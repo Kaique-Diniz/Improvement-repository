@@ -22,6 +22,7 @@ from starlette.datastructures import Headers, UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
 from conversor.adapters.document_probe import SondadorLocal
+from conversor.adapters.local_addresses import RepositorioEnderecosLocais, diretorio_padrao
 from conversor.readers.text_support import ErroLeitura
 from .service import LIMIT, PERFIS, PedidoDiagnostico, analisar
 from .local_context import ContextosLocais, ConfiguracaoLocal
@@ -98,8 +99,9 @@ class ResultadoTemporario:
 
 
 class CicloEfemero:
-    def __init__(self, *, pai=None, relogio=time.monotonic):
+    def __init__(self, *, pai=None, area_enderecos=None, relogio=time.monotonic):
         self.pai, self.relogio = pai, relogio
+        self.area_enderecos, self.enderecos = area_enderecos, None
         self.lock = threading.RLock()
         self.sessions, self.attempts, self.results = {}, {}, {}
         self.csrf = {}
@@ -112,6 +114,11 @@ class CicloEfemero:
         self.encerrando = False
 
     def iniciar(self):
+        if self.area_enderecos is not None:
+            self.enderecos = RepositorioEnderecosLocais(self.area_enderecos)
+            if self.pai is not None and (self.enderecos.raiz.is_relative_to(Path(self.pai).absolute())
+                    or Path(self.pai).absolute().is_relative_to(self.enderecos.raiz)):
+                raise ErroLeitura('CONFIGURACAO_LOCAL_SEPARAR_DOCUMENTOS_TEMPORARIOS')
         self.temp = tempfile.TemporaryDirectory(prefix='conversor-efemero-', dir=self.pai)
         self.root = Path(self.temp.name)
         self.pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix='conversor-efemero')
@@ -160,8 +167,8 @@ class CicloEfemero:
                     raise HTTPException(422, 'DOCUMENTO_NAO_EXTRAIVEL_COM_SEGURANCA')
             directory = tempfile.TemporaryDirectory(prefix='conversao-', dir=self.root)
             path = Path(directory.name)
-            # Só configuração versionada e evidência desta conversão. Não abrir
-            # inventários, vínculos, endereços ou fontes de processamentos anteriores.
+            # Só a configuração administrativa de endereço pode persistir.
+            # Inventários, vínculos e fontes continuam restritos à conversão atual.
             result = analisar(files['inadimplencia'], pedido, processamento_id='diagnostico_efemero',
                 destino=path, cadastro=files.get('cadastro'), referencia=files.get('referencia'),
                 historico=(), estado_historico='nao_disponivel', origem='upload_efemero',
@@ -197,6 +204,8 @@ class CicloEfemero:
         except HTTPException:
             raise
         except ErroLeitura as error:
+            if error.codigo in ('EXP04_POLITICA_COBRANCA_NAO_APROVADA','EXP04_CADASTRO_IDENTIDADE_NAO_COMPROVADA'):
+                raise HTTPException(422,error.codigo)from None
             if error.codigo in ('PASSAREDO_LAYOUT_RECONHECIDO_INFORME_PERFIL','AUTO_GESTAO_LAYOUT_RECONHECIDO_INFORME_PERFIL','OMA_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','VERO_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','ITAJUBA_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA','BPQ_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','IDENTIDADE_DOCUMENTAL_CONFLITANTE'):
                 raise HTTPException(422, error.codigo) from None
             raise HTTPException(422, 'DOCUMENTO_NAO_CONVERTIDO_COM_SEGURANCA') from None
@@ -365,10 +374,10 @@ class ProtecaoLocal:
             if not started: await reject(500, 'FALHA_LOCAL_SEGURA')
 
 
-def criar_app_efemero(*, acesso=None, area_temporaria=None, relogio=time.monotonic):
+def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None, relogio=time.monotonic):
     if acesso is not None and (not isinstance(acesso, str) or not 12 <= len(acesso) <= 128):
         raise ValueError('CHAVE_LOCAL_INVALIDA')
-    runtime = CicloEfemero(pai=area_temporaria, relogio=relogio)
+    runtime = CicloEfemero(pai=area_temporaria, area_enderecos=area_enderecos, relogio=relogio)
     runtime.sem_login = acesso is None
     @asynccontextmanager
     async def vida(app):
@@ -588,9 +597,13 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, relogio=time.monoton
 def main():
     parser = argparse.ArgumentParser(description='Conversão local efêmera — Excel diagnóstico')
     parser.add_argument('--port', type=int, default=8000)
+    parser.add_argument('--enderecos-dir', type=Path, help='Diretório local exclusivo de configuração, fora do Git e dos documentos')
+    parser.add_argument('--sem-enderecos-persistentes', action='store_true', help='Manter endereços apenas na sessão')
     args = parser.parse_args()
+    if args.sem_enderecos_persistentes and args.enderecos_dir is not None:
+        parser.error('Escolha um diretório de endereços ou o modo somente de sessão')
     import uvicorn
-    app = criar_app_efemero()
+    app = criar_app_efemero(area_enderecos=None if args.sem_enderecos_persistentes else (args.enderecos_dir or diretorio_padrao()))
     print(f'Abra http://127.0.0.1:{args.port} — sessão automática; somente neste computador.')
     uvicorn.run(app, host='127.0.0.1', port=args.port, access_log=False, log_level='warning')
 

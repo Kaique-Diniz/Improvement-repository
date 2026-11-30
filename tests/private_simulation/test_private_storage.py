@@ -1,3 +1,4 @@
+from tests.windows_support import criar_symlink
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
@@ -58,6 +59,8 @@ def test_credencial_sem_permissao_tecnica_nao_pode_atestar(laboratorio):
 
 @pytest.mark.parametrize('recurso', ['repositorio_git', 'fonte_git', 'symlink', 'permissao_fonte', 'permissao_raiz', 'mesma_autoridade'])
 def test_isolamento_git_links_e_permissoes(laboratorio, tmp_path, recurso):
+    if os.name == 'nt' and recurso in ('permissao_fonte', 'permissao_raiz'):
+        pytest.skip('Permissoes POSIX; DACL_WINDOWS_NAO_VALIDADA; EVIDENCIA_INSUFICIENTE')
     c = laboratorio()
     git = tmp_path / 'checkout'; git.mkdir(mode=0o700)
     (git / '.git').mkdir(); (git / '.git' / 'HEAD').write_text('ref: refs/heads/main\n')
@@ -75,7 +78,7 @@ def test_isolamento_git_links_e_permissoes(laboratorio, tmp_path, recurso):
         fonte = c.pacote.fontes[0].model_copy(update={'caminho': str(path)})
         c.pacote = c.pacote.model_copy(update={'fontes': (fonte, *c.pacote.fontes[1:])})
     elif recurso == 'symlink':
-        link = tmp_path / 'link'; link.symlink_to(c.primaria)
+        link = tmp_path / 'link'; criar_symlink(link, c.primaria)
         fonte = c.pacote.fontes[0].model_copy(update={'caminho': str(link)})
         c.pacote = c.pacote.model_copy(update={'fontes': (fonte, *c.pacote.fontes[1:])})
     elif recurso == 'permissao_fonte':

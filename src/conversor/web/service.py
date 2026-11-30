@@ -75,6 +75,9 @@ from conversor.readers.beach_parque_identity import reconhecer_beach
 from conversor.application.beach_parque_cadastro import associar as associar_beach, resolver_linha_cadastral, POLITICA_B1
 from conversor.domain.beach_parque import rotulo_descricao as rotulo_beach
 from conversor.rules.engine import avaliar_regras, resolver_candidatos
+from conversor.readers.exp04_identity import reconhecer_documental as reconhecer_exp04
+from conversor.readers.do_it_xlsx import LeitorDoItXLSX
+from conversor.readers.do_it_cadastro import LeitorCadastroDoIt, CABECALHO as CABECALHO_CADASTRO_DOIT
 
 PERFIS_PATH = Path(__file__).with_name('perfis.json')
 PERFIS_SAIDA_PATH = Path(__file__).with_name('perfis_saida.json')
@@ -86,7 +89,7 @@ LIMIT = 20 * 1024 * 1024
 class PedidoDiagnostico(Modelo):
     data_ref: Data
     modo: Literal['A', 'B']
-    condominio: Literal['auto', 'tree', 'plaza', 'nova_york', 'innova_blue', 'nova_reboucas', 'edificio_win', 'abrolhos', 'passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque'] = 'auto'
+    condominio: Literal['auto', 'tree', 'plaza', 'nova_york', 'innova_blue', 'nova_reboucas', 'edificio_win', 'abrolhos', 'passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque', 'on_brooklin', 'citzy_paulista', 'panorama_diadema_club', 'do_it_pinheiros'] = 'auto'
 
 
 def normalizar(s):
@@ -125,6 +128,9 @@ def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil
         except ErroLeitura as erro:
             if erro.codigo!='FORMATO_DESCONHECIDO':raise
         else:
+            exp04=reconhecer_exp04(conteudo,PERFIS,cadastro=True,escolha=perfil_informado,
+                identidade=(identificacao['codigo'],identificacao['nome']))
+            if exp04:return exp04
             if (identificacao['nome'] == ALIAS_CADASTRO_OMA or perfil_informado == 'parque_santa_monica' or
                     sha256(conteudo).hexdigest() == PERFIS['parque_santa_monica']['fontes_homologacao_sha256']['cadastro']):
                 return reconhecer_oma(conteudo, PERFIS, cadastro=True, escolha=perfil_informado, identidade_pdf=identificacao)
@@ -132,6 +138,11 @@ def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil
             perfil=_perfil_bbz(codigo,identificacao['nome'],repositorio_identidades)
             return perfil,codigo,LeitorCadastroBBZ.formato_id
     sonda = SondadorLocal().sondar(conteudo, arquivo_id='upload')
+    if sonda.tipo=='xlsx' and (perfil_informado=='do_it_pinheiros' or any(
+            ('Condomínio: DO IT PINHEIROS' in f.texto if not cadastro else any(
+                tuple(linha.split('\t'))==CABECALHO_CADASTRO_DOIT for linha in f.texto.splitlines()))
+            for f in sonda.fragmentos)):
+        return reconhecer_exp04(conteudo,PERFIS,cadastro=cadastro,escolha=perfil_informado,doit=True)
     if ((cadastro and sonda.tipo == 'pdf_texto' and any('Dados do condomínio' in f.texto for f in sonda.fragmentos[:1]))
             or (not cadastro and sonda.tipo == 'xlsx' and (perfil_informado == 'vero_encanto' or any(
                 tuple(c.strip() for c in linha.split('\t')) == CABECALHO_VERO
@@ -156,6 +167,8 @@ def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil
         if estrutura_oma or perfil_informado == 'parque_santa_monica':
             return reconhecer_oma(conteudo, PERFIS, escolha=perfil_informado)
         codigo,nome = identificar_bbz(conteudo)
+        exp04=reconhecer_exp04(conteudo,PERFIS,escolha=perfil_informado,identidade=(codigo,nome))
+        if exp04:return exp04
         if codigo == '3075' or normalizar(nome) == normalizar('TERRAÇO BEACH PARQUE') or perfil_informado == 'terraco_beach_parque':
             return reconhecer_beach(conteudo, PERFIS, escolha=perfil_informado)
         perfil=_perfil_bbz(codigo,nome,repositorio_identidades)
@@ -206,6 +219,13 @@ def ler(conteudo, perfil, codigo, leitor, papel):
     fonte = FonteProtegida(arquivo_id=papel, sha256=sha256(conteudo).hexdigest())
     ctx = ContextoLeitura(perfil['condominio_id'], perfil['administradora_id'], leitor,
                          papel, codigo, leitor_versao=leitor + '@1')
+    if perfil.get('etapa')=='EXP04':
+        if perfil['familia']=='do_it_exp04':
+            parser=LeitorCadastroDoIt()if papel=='cadastro'else LeitorDoItXLSX()
+        else:
+            parser=LeitorCadastroBBZ()if papel=='cadastro'else LeitorBBZXLSX()
+        if leitor!=parser.formato_id:raise ErroLeitura('EXP04_LEITOR_DE_OUTRO_PAPEL')
+        return parser.ler(conteudo,contexto=ctx),ctx
     if perfil['familia'] == 'lello_vero':
         parser = LeitorCadastroVero() if papel == 'cadastro' else LeitorVeroXLSX()
         if leitor != parser.formato_id:
@@ -252,6 +272,8 @@ class ConfiguracaoDiagnostica:
 
 
 def configurar(perfil, namespace):
+    if perfil.get('etapa')=='EXP04':
+        raise ErroLeitura('EXP04_POLITICA_COBRANCA_NAO_APROVADA')
     fontes, regras, exclusoes = [], [], []
     config_hash = sha256(PERFIS_PATH.read_bytes()).hexdigest()
     def regra(id_, condicao, acao, prioridade, fonte_id=None, alvo='boleto'):
@@ -401,6 +423,8 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
     perfil, codigo, leitor = reconhecer(conteudo, perfil_informado=pedido.condominio)
     if pedido.condominio != 'auto' and pedido.condominio != perfil['id']:
         raise ErroLeitura('SELECAO_DIVERGENTE_DO_CABECALHO')
+    if perfil.get('etapa')=='EXP04':
+        raise ErroLeitura('EXP04_POLITICA_COBRANCA_NAO_APROVADA')
     progresso('Extraindo unidades, cotas e composições')
     lote, ctx = ler(conteudo, perfil, codigo, leitor, 'inadimplencia')
     dados_itajuba = originais_itajuba(lote) if perfil['familia'] == 'bn_planner' else {}

@@ -1,0 +1,34 @@
+{
+  "on_brooklin": {
+    "codigo_destino_template": "3132",
+    "administradora_template": "BBZ",
+    "nome_template": "CONDOMINIO ON BROOKLIN",
+    "sha256_template": "a4d53d4d894e0a1b886d44dc5b55a76ba47842c137b4547c82f208014c4c979c",
+    "estado": "EVIDENCIA_HISTORICA_NAO_AUTORIZA_INTEGRACAO",
+    "codigo_origem_financeiro": "1343"
+  },
+  "citzy_paulista": {
+    "codigo_destino_template": "3310",
+    "administradora_template": "BBZ",
+    "nome_template": "CONDOMINIO CITZY PAULISTA",
+    "sha256_template": "d43960e0a657f3f9cc387cc09797bc239eb8743b8cd0f21fa3554baebb3ab1b3",
+    "estado": "EVIDENCIA_HISTORICA_NAO_AUTORIZA_INTEGRACAO",
+    "codigo_origem_financeiro": "1704"
+  },
+  "panorama_diadema_club": {
+    "codigo_destino_template": "653",
+    "administradora_template": "GRAICHE_2",
+    "nome_template": "PANORAMA DIADEMA CONDOMINIO CLUBE",
+    "sha256_template": "31a6ac5fe6bcb994448c9a0843bd3a0a3bf0876868c73ca65c17330e0008b896",
+    "estado": "EVIDENCIA_HISTORICA_NAO_AUTORIZA_INTEGRACAO",
+    "codigo_origem_financeiro": "1991"
+  },
+  "do_it_pinheiros": {
+    "codigo_destino_template": "3224",
+    "administradora_template": "GRAICHE",
+    "nome_template": "CONDOMINIO DO IT PINHEIROS",
+    "sha256_template": "01f395c1d025458af42f570232d265a8507fb091cae2d3ef246c149cfa8ffd11",
+    "estado": "EVIDENCIA_HISTORICA_NAO_AUTORIZA_INTEGRACAO",
+    "codigo_origem_financeiro": null
+  }
+}

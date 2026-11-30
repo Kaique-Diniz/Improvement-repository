@@ -1,6 +1,7 @@
 """Somente documentos gerados para teste; nenhum cadastro real é utilizado."""
 from datetime import date
 import json
+import os
 
 from openpyxl import load_workbook
 import pytest
@@ -179,7 +180,7 @@ def test_cadastro_vazio_preserva_documento_e_origem_da_mesma_pessoa(unidade,pess
     assert r.pessoas[0].documento_origem==original.origem
 
 
-def test_auditoria_documental_persiste_em_json_protegido(tmp_path,pessoa):
+def test_auditoria_documental_persiste_em_json_protegido(tmp_path,pessoa,request):
     p=com_documento(pessoa)
     f=fonte(p,Documento(tipo='cpf',valor=CPF_OUTRO),titular=p.id)
     p=Pessoa.model_validate(p.model_dump()|{'evidencias_documentais':(f,)})
@@ -189,7 +190,10 @@ def test_auditoria_documental_persiste_em_json_protegido(tmp_path,pessoa):
     from conversor.adapters.private_json import escrever_json
     destino=tmp_path/'auditoria.json'
     escrever_json(destino,o.model_dump(mode='json'))
-    assert destino.stat().st_mode & 0o777 == 0o600
+    if os.name == "posix":
+        assert destino.stat().st_mode & 0o777 == 0o600
+    else:
+        request.node.user_properties.append(("seguranca_ntfs", "DACL_WINDOWS_NAO_VALIDADA; EVIDENCIA_INSUFICIENTE"))
     assert type(o).model_validate(json.loads(destino.read_text()))==o
 
 

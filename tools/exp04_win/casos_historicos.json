@@ -1,0 +1,378 @@
+{
+  "schema": "EXP04_WIN_CASOS@1",
+  "natureza": "CORRESPONDENCIA_PROPOSTA_COM_OS_HISTORICOS_D2; NAO_E_TRANSCRICAO_DE_JUNIT_EXP04",
+  "evidencia_usuario": {
+    "coletados": 2842,
+    "aprovados": 2816,
+    "falhas": 19,
+    "ignorados": 7,
+    "erros_coleta": 0,
+    "hashes_EXP04": 448,
+    "pythonutf8": "1",
+    "nodeids_individuais_recebidos": false,
+    "motivos_7_skips_recebidos": false
+  },
+  "casos": [
+    {
+      "id": "WIN-01",
+      "grupo": "API",
+      "nodeid_correspondente_D2": "tests/test_acl_evidence.py::test_evidencia_sempre_hardcoded_false",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "DLL oleaut32 incorreta e sete argumentos; contrato Win32 exige Kernel32 e cinco argumentos. Confirmacao estatica e evidencia de grupo fornecida pelo usuario.",
+      "alteracao": "Reuso exato da correcao diagnostica D2: ctypes com UTF-16, erros fechados e NUL recusado; sem integrar ACL na producao.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-02",
+      "grupo": "API",
+      "nodeid_correspondente_D2": "tests/test_acl_evidence.py::test_normalizacao_8_3_expande_nome_curto",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "DLL oleaut32 incorreta e sete argumentos; contrato Win32 exige Kernel32 e cinco argumentos. Confirmacao estatica e evidencia de grupo fornecida pelo usuario.",
+      "alteracao": "Reuso exato da correcao diagnostica D2: ctypes com UTF-16, erros fechados e NUL recusado; sem integrar ACL na producao.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-03",
+      "grupo": "API",
+      "nodeid_correspondente_D2": "tests/test_acl_evidence.py::test_comparacao_de_caminho_e_case_insensitive_ordinal",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "DLL oleaut32 incorreta e sete argumentos; contrato Win32 exige Kernel32 e cinco argumentos. Confirmacao estatica e evidencia de grupo fornecida pelo usuario.",
+      "alteracao": "Reuso exato da correcao diagnostica D2: ctypes com UTF-16, erros fechados e NUL recusado; sem integrar ACL na producao.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-04",
+      "grupo": "API",
+      "nodeid_correspondente_D2": "tests/test_acl_evidence.py::test_hardlink_e_rejeitado_na_comparacao_de_caminho",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "DLL oleaut32 incorreta e sete argumentos; contrato Win32 exige Kernel32 e cinco argumentos. Confirmacao estatica e evidencia de grupo fornecida pelo usuario.",
+      "alteracao": "Reuso exato da correcao diagnostica D2: ctypes com UTF-16, erros fechados e NUL recusado; sem integrar ACL na producao.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-05",
+      "grupo": "API",
+      "nodeid_correspondente_D2": "tests/test_acl_evidence.py::test_evidencia_com_baseline_registra_artefato_mas_nao_autoriza",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "DLL oleaut32 incorreta e sete argumentos; contrato Win32 exige Kernel32 e cinco argumentos. Confirmacao estatica e evidencia de grupo fornecida pelo usuario.",
+      "alteracao": "Reuso exato da correcao diagnostica D2: ctypes com UTF-16, erros fechados e NUL recusado; sem integrar ACL na producao.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-06",
+      "grupo": "LINK",
+      "nodeid_correspondente_D2": "tests/bbz/test_persistent_links.py::test_symlinks_rejeitados_sem_escrever_no_destino[registro.json]",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "WinError 1314 reportado para o grupo: criacao do link nao foi executada; nao demonstra falha de rejeicao do leitor.",
+      "alteracao": "Helper D2 ignora somente WinError 1314 no Windows; demais erros continuam falhando. Verificacao Git independente precede eventual skip.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-07",
+      "grupo": "LINK",
+      "nodeid_correspondente_D2": "tests/bbz/test_persistent_links.py::test_symlinks_rejeitados_sem_escrever_no_destino[chave.bin]",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "WinError 1314 reportado para o grupo: criacao do link nao foi executada; nao demonstra falha de rejeicao do leitor.",
+      "alteracao": "Helper D2 ignora somente WinError 1314 no Windows; demais erros continuam falhando. Verificacao Git independente precede eventual skip.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-08",
+      "grupo": "LINK",
+      "nodeid_correspondente_D2": "tests/bbz/test_persistent_links.py::test_symlinks_rejeitados_sem_escrever_no_destino[escrita.lock]",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "WinError 1314 reportado para o grupo: criacao do link nao foi executada; nao demonstra falha de rejeicao do leitor.",
+      "alteracao": "Helper D2 ignora somente WinError 1314 no Windows; demais erros continuam falhando. Verificacao Git independente precede eventual skip.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-09",
+      "grupo": "LINK",
+      "nodeid_correspondente_D2": "tests/bbz/test_persistent_links.py::test_symlinks_rejeitados_sem_escrever_no_destino[evidencias]",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "WinError 1314 reportado para o grupo: criacao do link nao foi executada; nao demonstra falha de rejeicao do leitor.",
+      "alteracao": "Helper D2 ignora somente WinError 1314 no Windows; demais erros continuam falhando. Verificacao Git independente precede eventual skip.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-10",
+      "grupo": "LINK",
+      "nodeid_correspondente_D2": "tests/bbz/test_persistent_links.py::test_symlinks_rejeitados_sem_escrever_no_destino[cabecas]",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "WinError 1314 reportado para o grupo: criacao do link nao foi executada; nao demonstra falha de rejeicao do leitor.",
+      "alteracao": "Helper D2 ignora somente WinError 1314 no Windows; demais erros continuam falhando. Verificacao Git independente precede eventual skip.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-11",
+      "grupo": "LINK",
+      "nodeid_correspondente_D2": "tests/bbz/test_persistent_links.py::test_raiz_link_ancestral_e_git_recusados",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "WinError 1314 reportado para o grupo: criacao do link nao foi executada; nao demonstra falha de rejeicao do leitor.",
+      "alteracao": "Helper D2 ignora somente WinError 1314 no Windows; demais erros continuam falhando. Verificacao Git independente precede eventual skip.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-12",
+      "grupo": "LINK",
+      "nodeid_correspondente_D2": "tests/bbz/test_persistent_links.py::test_fonte_em_link_com_mesmos_bytes_tambem_e_recusada",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "WinError 1314 reportado para o grupo: criacao do link nao foi executada; nao demonstra falha de rejeicao do leitor.",
+      "alteracao": "Helper D2 ignora somente WinError 1314 no Windows; demais erros continuam falhando. Verificacao Git independente precede eventual skip.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-13",
+      "grupo": "LINK",
+      "nodeid_correspondente_D2": "tests/phase3/test_protected_sources.py::test_fontes_rejeitam_acesso_invalido_sem_conteudo_no_erro[link-FONTE_CONTEM_LINK]",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "WinError 1314 reportado para o grupo: criacao do link nao foi executada; nao demonstra falha de rejeicao do leitor.",
+      "alteracao": "Helper D2 ignora somente WinError 1314 no Windows; demais erros continuam falhando. Verificacao Git independente precede eventual skip.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-14",
+      "grupo": "LINK",
+      "nodeid_correspondente_D2": "tests/private_simulation/test_private_storage.py::test_isolamento_git_links_e_permissoes[symlink]",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "WinError 1314 reportado para o grupo: criacao do link nao foi executada; nao demonstra falha de rejeicao do leitor.",
+      "alteracao": "Helper D2 ignora somente WinError 1314 no Windows; demais erros continuam falhando. Verificacao Git independente precede eventual skip.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "Controles nativos exigem revalidacao; indisponibilidade nao equivale a aprovacao"
+    },
+    {
+      "id": "WIN-15",
+      "grupo": "MODO",
+      "nodeid_correspondente_D2": "tests/phase3/test_private_validation.py::test_canonicos_so_por_opcao_explicita_na_area_privada",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "Bits POSIX de st_mode nao comprovam DACL NTFS. As verificacoes documentais continuam independentes.",
+      "alteracao": "Assercao exata 0600 preservada sob os.name == posix; no Windows, property DACL_WINDOWS_NAO_VALIDADA. Sem skip da funcao documental.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "DACL_WINDOWS_NAO_VALIDADA; EVIDENCIA_INSUFICIENTE"
+    },
+    {
+      "id": "WIN-16",
+      "grupo": "MODO",
+      "nodeid_correspondente_D2": "tests/phase3/test_private_validation.py::test_conflito_documental_nao_confirma_gabarito_e_grava_auditoria_protegida",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "Bits POSIX de st_mode nao comprovam DACL NTFS. As verificacoes documentais continuam independentes.",
+      "alteracao": "Assercao exata 0600 preservada sob os.name == posix; no Windows, property DACL_WINDOWS_NAO_VALIDADA. Sem skip da funcao documental.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "DACL_WINDOWS_NAO_VALIDADA; EVIDENCIA_INSUFICIENTE"
+    },
+    {
+      "id": "WIN-17",
+      "grupo": "MODO",
+      "nodeid_correspondente_D2": "tests/test_documents.py::test_auditoria_documental_persiste_em_json_protegido",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "Bits POSIX de st_mode nao comprovam DACL NTFS. As verificacoes documentais continuam independentes.",
+      "alteracao": "Assercao exata 0600 preservada sob os.name == posix; no Windows, property DACL_WINDOWS_NAO_VALIDADA. Sem skip da funcao documental.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "DACL_WINDOWS_NAO_VALIDADA; EVIDENCIA_INSUFICIENTE"
+    },
+    {
+      "id": "WIN-18",
+      "grupo": "CHMOD",
+      "nodeid_correspondente_D2": "tests/private_simulation/test_private_storage.py::test_isolamento_git_links_e_permissoes[permissao_fonte]",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "chmod nao simula ampliacao de DACL; protecao de modo no fluxo existente e condicionada a POSIX. Isolamento Windows nao comprovado.",
+      "alteracao": "Ignorar apenas os dois parametros POSIX no Windows; EVIDENCIA_INSUFICIENTE, bloqueio de homologacao preservado.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "DACL_WINDOWS_NAO_VALIDADA; EVIDENCIA_INSUFICIENTE"
+    },
+    {
+      "id": "WIN-19",
+      "grupo": "CHMOD",
+      "nodeid_correspondente_D2": "tests/private_simulation/test_private_storage.py::test_isolamento_git_links_e_permissoes[permissao_raiz]",
+      "vinculo_com_execucao_EXP04": "PROVISORIO_AGUARDA_NODEIDS_USUARIO",
+      "causa": "chmod nao simula ampliacao de DACL; protecao de modo no fluxo existente e condicionada a POSIX. Isolamento Windows nao comprovado.",
+      "alteracao": "Ignorar apenas os dois parametros POSIX no Windows; EVIDENCIA_INSUFICIENTE, bloqueio de homologacao preservado.",
+      "herdado_baseline": "TESTE_ORIGINAL_IDENTICO_EM_BYTES_A_BPQ04",
+      "linux": {
+        "estado": "APROVADO",
+        "sistema": "Linux/Python 3.12.14",
+        "escopo": "teste original; nao comprova API ou DACL Windows"
+      },
+      "windows_candidata": {
+        "estado": "NÃO_VALIDADO",
+        "ressalva": "Execucao Windows real nao disponivel nesta tarefa"
+      },
+      "seguranca": "DACL_WINDOWS_NAO_VALIDADA; EVIDENCIA_INSUFICIENTE"
+    }
+  ]
+}

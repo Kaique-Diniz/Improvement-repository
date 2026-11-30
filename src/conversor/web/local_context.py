@@ -7,21 +7,13 @@ import secrets
 
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
+from filelock import Timeout
 
+from conversor.adapters.local_addresses import EnderecoLocal
 from conversor.domain.canonical import Endereco, Unidade
 from conversor.export.identifiers import EnderecoPadrao, OrigemEnderecoUsuario, selecionar_perfil
 from conversor.readers.text_support import ErroLeitura
 from .service import PERFIS, PERFIS_SAIDA_PATH, reconhecer, ler
-
-
-class EnderecoLocal(BaseModel):
-    model_config = ConfigDict(extra='forbid', strict=True)
-    logradouro: str = Field(min_length=1, max_length=200)
-    numero: str = Field(default='', max_length=30)
-    cep: str = Field(default='', pattern=r'^(?:[0-9]{8})?$')
-    bairro: str = Field(default='', max_length=120)
-    cidade: str = Field(default='', max_length=120)
-    uf: str = Field(default='', pattern=r'^(?:[A-Z]{2})?$')
 
 
 class MapeamentoLocal(BaseModel):
@@ -46,6 +38,12 @@ class ContextosLocais:
         self.contextos = {k:v for k,v in self.contextos.items()
             if v['owner'] in self.runtime.sessions and v['prazo'] > now}
         self.configs = {k:v for k,v in self.configs.items() if k[0] in self.runtime.sessions}
+
+    def _endereco_salvo(self, perfil):
+        try:
+            return self.runtime.enderecos.obter(perfil['administradora_id'], perfil['condominio_id'])
+        except (ErroLeitura, OSError, Timeout):
+            raise HTTPException(409, 'CONFIGURACAO_LOCAL_INDISPONIVEL') from None
 
     def criar(self, raw, owner, escolha='auto'):
         perfil, codigo, leitor = reconhecer(raw, perfil_informado=escolha)
@@ -79,6 +77,13 @@ class ContextosLocais:
         with self.runtime.lock:
             ctx=self.obter(id_,owner);p=PERFIS[ctx['perfil']]
             config=self.configs.get((owner,p['id']),{})
+            if self.runtime.enderecos is not None:
+                padrao = self._endereco_salvo(p)
+                versao = padrao.evidencia.versao if padrao else 0
+                if versao != config.get('versao_endereco', 0):
+                    config = dict(config, revisao=config.get('revisao', 0)+1)
+                config = dict(config, padrao=padrao, versao_endereco=versao)
+                self.configs[(owner,p['id'])] = config
             saida=selecionar_perfil(json.loads(PERFIS_SAIDA_PATH.read_bytes()),
                 administradora_id=p['administradora_id'],condominio_id=p['condominio_id'])
             unidades=[]
@@ -102,8 +107,9 @@ class ContextosLocais:
             return {'contexto':id_,'perfil':p['id'],'nome':p['nome'],'administradora':p['administradora'],
                 'administradora_id':p['administradora_id'],'condominio_id':p['condominio_id'],
                 'revisao':config.get('revisao',0),'endereco':padrao.endereco.model_dump(mode='json',exclude={'complemento'}) if padrao else None,
+                'endereco_persistente':self.runtime.enderecos is not None,
                 'mapeamentos':mapeamentos,'unidades':unidades,
-                'limite':'Formato documentado não comprova pertencimento ou titularidade. Propostas sem prova não alteram codificação ou seleção. Metadados somente desta sessão.'}
+                'limite':'Formato documentado não comprova pertencimento ou titularidade. Propostas sem prova não alteram codificação ou seleção. Propostas de mapeamento somente desta sessão; endereço local persistente apenas quando habilitado.'}
 
     def salvar(self,id_,owner,dados):
         with self.runtime.lock:
@@ -117,7 +123,24 @@ class ContextosLocais:
             padrao=EnderecoPadrao(endereco=Endereco(**dados.endereco.model_dump()),evidencia=OrigemEnderecoUsuario(
                 registro_id='endereco_'+p['id'],versao=revision,registrado_em=datetime.now(timezone.utc),
                 sessao_sha256=sha256(owner.encode()).hexdigest())) if dados.endereco else None
+            if self.runtime.enderecos is not None:
+                # A versão consultada é mantida até salvar: nunca atualizar aqui
+                # para disfarçar uma edição concorrente feita por outra sessão.
+                if padrao is not None:
+                    try:
+                        padrao = self.runtime.enderecos.salvar(p['administradora_id'],p['condominio_id'],
+                            padrao.endereco, versao_esperada=current.get('versao_endereco',0),
+                            sessao_sha256=sha256(owner.encode()).hexdigest())
+                    except ErroLeitura as error:
+                        code = ('CONFIGURACAO_ALTERADA_RECARREGUE' if error.codigo ==
+                            'ENDERECO_ALTERADO_POR_OUTRA_SESSAO' else 'CONFIGURACAO_LOCAL_INDISPONIVEL')
+                        raise HTTPException(409,code) from None
+                    except (OSError,Timeout):
+                        raise HTTPException(409,'CONFIGURACAO_LOCAL_INDISPONIVEL') from None
+                elif current.get('padrao') is not None:
+                    raise HTTPException(422,'ENDERECO_LOCAL_NAO_PODE_SER_APAGADO_IMPLICITAMENTE')
             self.configs[key]={'revisao':revision,'padrao':padrao,
+                'versao_endereco':padrao.evidencia.versao if padrao else 0,
                 'mapeamentos':[m.model_dump() for m in dados.mapeamentos]}
             return self.consultar(id_,owner)
 
@@ -126,4 +149,6 @@ class ContextosLocais:
             if not self.runtime.autenticar(owner):return None
             perfil=next((p for p in PERFIS.values() if (p['administradora_id'],p['condominio_id'])==
                 (administradora_id,condominio_id)),None)
+            if perfil and self.runtime.enderecos is not None:
+                return self._endereco_salvo(perfil)
             return self.configs.get((owner,perfil['id']),{}).get('padrao') if perfil else None
