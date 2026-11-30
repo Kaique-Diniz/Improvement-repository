@@ -1,6 +1,7 @@
 {
   "formato": "sha256-tamanho-v1",
   "base_commit": "9462866a6c492c1ae5b7e5685d68a294405dd13f",
+  "commit_codigo_testado": "21920c625e382eba21af3acdbe509c8c93881e85",
   "arquivos": {
     ".github/workflows/testes.yml": {
       "sha256": "b8cccaabdfdd9820981aab76825b58889c5c89e88d899d7100804722b97e740a",
@@ -283,16 +284,16 @@
       "tamanho_bytes": 14104
     },
     "docs/MVP_REVISAO_CPF_CADASTRAL.md": {
-      "sha256": "284edae7463e7b410e25dfddf9ea760bb3a62a6e7a340f9082a3de9cedd45793",
-      "tamanho_bytes": 13700
+      "sha256": "173c457fdfb2520712ba26df769d6668b22f994a95326bddb5e0131de79dbb4d",
+      "tamanho_bytes": 13918
     },
     "docs/MVP_REVISAO_CPF_MATRIZ.csv": {
-      "sha256": "cb0a4d8290bc782237235b8b70380ea635eedf53863af1a55f9a50acecfbc129",
-      "tamanho_bytes": 16099
+      "sha256": "d30d480ae8d556f1f622e609d31a5f12262e6c66664b14d462992446e8d4f208",
+      "tamanho_bytes": 16203
     },
     "docs/MVP_REVISAO_CPF_PROVENIENCIA.json": {
-      "sha256": "38dba0d636294ee2cabd4e3d7ab9c92bb793b16f44a63bf4d7669157f283131c",
-      "tamanho_bytes": 3657
+      "sha256": "d8afe223bdbcc69fcb41320792fe3a61aecd899f09bd0fdee9b9f92c11551002",
+      "tamanho_bytes": 4281
     },
     "docs/PARQUE_SANTA_MONICA.md": {
       "sha256": "eb6d9d68f08ca6b404023dabb9211ec92c20f5b60e21282e588eb93a3b53603d",
@@ -361,6 +362,26 @@
     "docs/fichas_tree_4_3B/tree_prazo_30.md": {
       "sha256": "2decac690a3ffbce59852fc088c86d2f15dd3f56b08a6c83f413930834c06e8f",
       "tamanho_bytes": 5873
+    },
+    "docs/mvp_cpf/ADENDO_AUDITORIA_ANEXOS.md": {
+      "sha256": "f6f2560dc289afcb44a7642fe787a6c97e0df1246f05c2163fbf7b8d7136f1df",
+      "tamanho_bytes": 8428
+    },
+    "docs/mvp_cpf/ANEXOS_INVENTARIO_HASHES.json": {
+      "sha256": "cc1ce32e09730bc1c994afa4c521eeea139cd128d58eb6a428c63f0cc48b2cc7",
+      "tamanho_bytes": 3846
+    },
+    "docs/mvp_cpf/ANEXOS_MATRIZ_DOCUMENTAL.csv": {
+      "sha256": "522c740f25b0bc74a3f9482865090c6b926f6a1afc15914c59185810d1c90bfa",
+      "tamanho_bytes": 1338
+    },
+    "docs/mvp_cpf/ANEXOS_RESULTADO_AGREGADO.json": {
+      "sha256": "48ba1f0813e4f624b3e85dc7a9b73d1be2e5fcc1a584380df649ffaa78241c2f",
+      "tamanho_bytes": 10996
+    },
+    "docs/mvp_cpf/ITAJUBA_COMPARACAO_FONTE_HOMOLOGADA.json": {
+      "sha256": "76e1a52763ecc3ddd39a8462936efc86fbfffe93fe2b80bcf49c788bc7fabf1e",
+      "tamanho_bytes": 1530
     },
     "docs/mvp_cpf/evidencias/ANTES_CORRECAO.log": {
       "sha256": "b52435f90f4ec90f0370b24b251ba5ecb69797c8260c55b0d92e797d094c58f7",

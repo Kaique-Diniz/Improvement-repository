@@ -8,10 +8,10 @@
   "base_composta_arquivos": 474,
   "base_manifesto_sha256": "2739cfe93e4915dfe32c5158f6d7db4c2c5201a935e398c72ec01a3ca15d5432",
   "commit_base_materializada": "9462866a6c492c1ae5b7e5685d68a294405dd13f",
-  "dados_privados_usados": false,
-  "relatorios_AB_reais_recuperados": 0,
-  "originais_quatro_condominios_recuperados": false,
-  "contagens_reais": "NAO_DISPONIVEL",
+  "dados_privados_usados": true,
+  "relatorios_AB_reais_recuperados": 8,
+  "originais_quatro_condominios_recuperados": true,
+  "contagens_reais": "AMOSTRAS_RECEBIDAS_CLASSIFICADAS;HISTORICOS_COMPLETOS_NAO_REEXECUTADOS",
   "fonte_contagens_historicas": "INFORMADAS_PELO_USUARIO_NAO_REEXECUTADAS",
   "natureza_execucoes": "LINUX_SINTETICO",
   "resultados": {
@@ -113,5 +113,15 @@
       "sha256_publico": "f3b77ceaee9cc973c896fc03fbe8b0156f3bf5bcc1178de637a019f7ec23d36c",
       "redacoes_numericas": 0
     }
-  ]
+  ],
+  "anexos_tratados_como_privados": true,
+  "dados_privados_publicados": false,
+  "natureza_das_fontes_recebidas": "AMOSTRAS_UMA_UNIDADE_TRES_LANCAMENTOS_MARCADORES_NOMINAIS_FICTICIOS",
+  "anexos_recebidos": 32,
+  "conteudos_unicos": 20,
+  "referencia_diagnosticos_A": "OUTRA_REFERENCIA_ESPECIFICA_DECLARADA_PELO_USUARIO_DATA_NUMERICA_NAO_INFORMADA",
+  "origem_itajuba": "HASH_DIVERGENTE;BLOQUEIO_NORMAL_PRESERVADO;LEITURA_DECLARADA_AUTORIZADA",
+  "adendo": "mvp_cpf/ADENDO_AUDITORIA_ANEXOS.md",
+  "originais_adicionados_ao_git": 0,
+  "novos_XLSX_gerados_dos_anexos": 0
 }

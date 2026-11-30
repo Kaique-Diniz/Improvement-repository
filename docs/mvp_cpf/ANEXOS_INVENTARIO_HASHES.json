@@ -1,0 +1,129 @@
+{
+  "anexos_recebidos": 32,
+  "conteudos_unicos": 20,
+  "repeticoes_identicas": 12,
+  "arquivos": [
+    {
+      "nome": "DIAGNOSTICO_BeachParque-A.xlsx",
+      "sha256": "be03987db29e964cec09b2b1fe42127aede0a33b21bbdb7cd8f91b8312d06061",
+      "bytes": 5487,
+      "copias": 1
+    },
+    {
+      "nome": "DIAGNOSTICO_BeachParque-B.xlsx",
+      "sha256": "7e4d12d7d7d5442181dc8b3eb8eaef81685b979e7edab6cd565058abbc492d37",
+      "bytes": 5398,
+      "copias": 1
+    },
+    {
+      "nome": "DIAGNOSTICO_Itajuba-A.xlsx",
+      "sha256": "5a4eaa6dd6408d0397fcdc041c31ba51340659a21ce451f5e22d4ba2321ecd67",
+      "bytes": 5498,
+      "copias": 1
+    },
+    {
+      "nome": "DIAGNOSTICO_Itajuba-B.xlsx",
+      "sha256": "c09caf14c556c57e8720af43b3e36d21e3737913d7eb1bf59c3cbad591feaa3b",
+      "bytes": 5372,
+      "copias": 1
+    },
+    {
+      "nome": "DIAGNOSTICO_SantaMonica-A.xlsx",
+      "sha256": "ee86bfae21b33ad2c2cce20d543583a307dbb9a59eae30bf7bbf2557f45fe149",
+      "bytes": 5487,
+      "copias": 1
+    },
+    {
+      "nome": "DIAGNOSTICO_SantaMonica-B.xlsx",
+      "sha256": "b7f54b24b6a2095e242e398ed2ff8310ed47370c64416658b2f815eeb4651b14",
+      "bytes": 5369,
+      "copias": 1
+    },
+    {
+      "nome": "DIAGNOSTICO_VeroEncanto-A.xlsx",
+      "sha256": "44a21fcfcae103048cffde08e51597d65a7f928fa227632e2a9b9d65dbdb812a",
+      "bytes": 5516,
+      "copias": 1
+    },
+    {
+      "nome": "DIAGNOSTICO_VeroEncanto-B.xlsx",
+      "sha256": "eb9503776c37dccbe92dd60ac428fa609ac28957128a69f7d0e7dc4d7bd2bd77",
+      "bytes": 5373,
+      "copias": 1
+    },
+    {
+      "nome": "forest_hill-cadastro.xlsx",
+      "sha256": "d986303c61067d78596b3d25016221a6dccaae8ccc630ab0a5943f023c30dbda",
+      "bytes": 5222,
+      "copias": 2
+    },
+    {
+      "nome": "forest_hill-inadimplencia.xlsx",
+      "sha256": "fe702b69584f2c414e81309f298b6533c5ca45bcf675d2fa67873403cddca0b1",
+      "bytes": 5268,
+      "copias": 2
+    },
+    {
+      "nome": "itajuba-cadastro.xlsx",
+      "sha256": "87720bcffc28c7bf9f4954124339532d490ebe8adeb7a62534572b04fe82172d",
+      "bytes": 5060,
+      "copias": 2
+    },
+    {
+      "nome": "itajuba-inadimplencia.pdf",
+      "sha256": "2b31843309cb48ebe7f74db71b4fac5c264a391f32ded87f72bb80a1c90eba37",
+      "bytes": 4878,
+      "copias": 2
+    },
+    {
+      "nome": "parque_santa_monica-cadastro.pdf",
+      "sha256": "483120643ef29307e61733e30f30cbbb2796f9f9749bfba5ade61739ce0318de",
+      "bytes": 2359,
+      "copias": 2
+    },
+    {
+      "nome": "parque_santa_monica-inadimplencia.xlsx",
+      "sha256": "0b3b19acf2202c888b9bfbbed7853ea2ea3142cf688a07f955481378b4dd659e",
+      "bytes": 5734,
+      "copias": 2
+    },
+    {
+      "nome": "passaredo-cadastro.xlsx",
+      "sha256": "d6ffb8c7e3c4399a28dd8ab77736298f4ed36d3701ef522166b478abe83e18e0",
+      "bytes": 5216,
+      "copias": 2
+    },
+    {
+      "nome": "passaredo-inadimplencia.xlsx",
+      "sha256": "a82a788de7b7d9920af7a561ac8c57afe09590359b95fa01b14b22a47d396263",
+      "bytes": 5264,
+      "copias": 2
+    },
+    {
+      "nome": "terraco_beach_parque-cadastro.pdf",
+      "sha256": "e4abf0af08a4a3d8bee57e00889628c96eb77095e2df0fb96d0206e929d092a2",
+      "bytes": 2279,
+      "copias": 2
+    },
+    {
+      "nome": "terraco_beach_parque-inadimplencia.xlsx",
+      "sha256": "6ff9eddba579d8b992e384dfd34486484b4b1a83fdc94d3e3e9cf33bca67818f",
+      "bytes": 5600,
+      "copias": 2
+    },
+    {
+      "nome": "vero_encanto-cadastro.pdf",
+      "sha256": "37bbe9c05ca719b19e311aedfaadcab6cc5dcef4720a8faeab9ee4c4a3faa158",
+      "bytes": 3326,
+      "copias": 2
+    },
+    {
+      "nome": "vero_encanto-inadimplencia.xlsx",
+      "sha256": "84ed9b594199581781ff4ac987d8339b19f70943c8c820c9299814c10dbcb002",
+      "bytes": 5599,
+      "copias": 2
+    }
+  ],
+  "originais_adicionados_ao_git": false,
+  "caminhos_privados_omitidos": true
+}

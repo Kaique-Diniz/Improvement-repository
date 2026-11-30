@@ -1,0 +1,352 @@
+[
+  {
+    "perfil": "parque_santa_monica",
+    "fontes": {
+      "financeiro": {
+        "nome": "parque_santa_monica-inadimplencia.xlsx",
+        "sha256": "0b3b19acf2202c888b9bfbbed7853ea2ea3142cf688a07f955481378b4dd659e",
+        "bytes": 5734
+      },
+      "cadastro": {
+        "nome": "parque_santa_monica-cadastro.pdf",
+        "sha256": "483120643ef29307e61733e30f30cbbb2796f9f9749bfba5ade61739ce0318de",
+        "bytes": 2359,
+        "identidade": "IDENTIDADE_INTERNA_CONFERIDA_SELECAO_EXPLICITA_DIAGNOSTICA"
+      }
+    },
+    "amostra": {
+      "unidades": 1,
+      "pessoas_financeiras": 1,
+      "pessoas_cadastro": 1,
+      "boletos": 3,
+      "marcadores_nominais_ficticios": 1
+    },
+    "documentos": {
+      "encontrados_titular": 1,
+      "validos": 1,
+      "invalidos": 0,
+      "ausentes": 0,
+      "conflitantes": 0,
+      "associacao_pendente": 0,
+      "ilegibilidade_comprovada": 0,
+      "tipos_celula_excel": {}
+    },
+    "associacoes_A1": {
+      "concordantes_por_lancamento": 3,
+      "retidas_por_lancamento": 0,
+      "documentos_validos_vinculados_por_lancamento": 3,
+      "origem_itajuba_permanece_bloqueada": false
+    },
+    "diagnosticos_recebidos": {
+      "A": {
+        "linhas": 1,
+        "colunas": 30,
+        "ordem_correta": true,
+        "dividas": 1,
+        "cadastrais": 0,
+        "documentos_preenchidos": 1,
+        "documentos_validos": 1,
+        "valor_original_agregado": "100.10",
+        "referencia_autenticada": false,
+        "fonte_exata_autenticada_por_manifesto": false
+      },
+      "B": {
+        "linhas": 1,
+        "colunas": 30,
+        "ordem_correta": true,
+        "dividas": 0,
+        "cadastrais": 1,
+        "documentos_preenchidos": 0,
+        "documentos_validos": 0,
+        "valor_original_agregado": "0.00",
+        "referencia_autenticada": false,
+        "fonte_exata_autenticada_por_manifesto": false
+      },
+      "unidade_e_nome_compativeis_com_fontes": true,
+      "cpf_A_coincide_com_cadastro_sem_usar_template_como_fonte": true,
+      "enderecos_A_B_identicos": true
+    },
+    "regua_sem_exportacao": {
+      "2026-10-07": {
+        "dividas_pela_regua": 0,
+        "valor_original": "0.00"
+      },
+      "2026-10-13": {
+        "dividas_pela_regua": 1,
+        "valor_original": "100.10"
+      }
+    },
+    "projecao_B_codigo_corrigido": {
+      "documento_valido_disponivel": true,
+      "estado": "B_ASSOCIACAO_A1_REAPROVEITADA",
+      "somente_auditoria_interna": true,
+      "origem_independente_condiciona_uso": false
+    },
+    "classificacao_do_vazio": "DOCUMENTO_VALIDO_CONCORDANTE_PERDIDO_NA_PROJECAO_B_COMPATIVEL_COM_DEFEITO_REPRODUZIDO",
+    "conjunto_homologacao_historica_completo": false,
+    "exportacao_operacional_autorizada": false
+  },
+  {
+    "perfil": "vero_encanto",
+    "fontes": {
+      "financeiro": {
+        "nome": "vero_encanto-inadimplencia.xlsx",
+        "sha256": "84ed9b594199581781ff4ac987d8339b19f70943c8c820c9299814c10dbcb002",
+        "bytes": 5599
+      },
+      "cadastro": {
+        "nome": "vero_encanto-cadastro.pdf",
+        "sha256": "37bbe9c05ca719b19e311aedfaadcab6cc5dcef4720a8faeab9ee4c4a3faa158",
+        "bytes": 3326,
+        "identidade": "IDENTIDADE_INTERNA_CONFERIDA_SELECAO_EXPLICITA_DIAGNOSTICA"
+      }
+    },
+    "amostra": {
+      "unidades": 1,
+      "pessoas_financeiras": 1,
+      "pessoas_cadastro": 1,
+      "boletos": 3,
+      "marcadores_nominais_ficticios": 1
+    },
+    "documentos": {
+      "encontrados_titular": 1,
+      "validos": 1,
+      "invalidos": 0,
+      "ausentes": 0,
+      "conflitantes": 0,
+      "associacao_pendente": 0,
+      "ilegibilidade_comprovada": 0,
+      "tipos_celula_excel": {}
+    },
+    "associacoes_A1": {
+      "concordantes_por_lancamento": 3,
+      "retidas_por_lancamento": 0,
+      "documentos_validos_vinculados_por_lancamento": 3,
+      "origem_itajuba_permanece_bloqueada": false
+    },
+    "diagnosticos_recebidos": {
+      "A": {
+        "linhas": 1,
+        "colunas": 30,
+        "ordem_correta": true,
+        "dividas": 1,
+        "cadastrais": 0,
+        "documentos_preenchidos": 1,
+        "documentos_validos": 1,
+        "valor_original_agregado": "100.10",
+        "referencia_autenticada": false,
+        "fonte_exata_autenticada_por_manifesto": false
+      },
+      "B": {
+        "linhas": 1,
+        "colunas": 30,
+        "ordem_correta": true,
+        "dividas": 0,
+        "cadastrais": 1,
+        "documentos_preenchidos": 0,
+        "documentos_validos": 0,
+        "valor_original_agregado": "0.00",
+        "referencia_autenticada": false,
+        "fonte_exata_autenticada_por_manifesto": false
+      },
+      "unidade_e_nome_compativeis_com_fontes": true,
+      "cpf_A_coincide_com_cadastro_sem_usar_template_como_fonte": true,
+      "enderecos_A_B_identicos": true
+    },
+    "regua_sem_exportacao": {
+      "2026-10-07": {
+        "dividas_pela_regua": 0,
+        "valor_original": "0.00"
+      },
+      "2026-11-06": {
+        "dividas_pela_regua": 1,
+        "valor_original": "100.10"
+      }
+    },
+    "projecao_B_codigo_corrigido": {
+      "documento_valido_disponivel": true,
+      "estado": "B_ASSOCIACAO_A1_REAPROVEITADA",
+      "somente_auditoria_interna": true,
+      "origem_independente_condiciona_uso": false
+    },
+    "classificacao_do_vazio": "DOCUMENTO_VALIDO_CONCORDANTE_PERDIDO_NA_PROJECAO_B_COMPATIVEL_COM_DEFEITO_REPRODUZIDO",
+    "conjunto_homologacao_historica_completo": false,
+    "exportacao_operacional_autorizada": false
+  },
+  {
+    "perfil": "itajuba",
+    "fontes": {
+      "financeiro": {
+        "nome": "itajuba-inadimplencia.pdf",
+        "sha256": "2b31843309cb48ebe7f74db71b4fac5c264a391f32ded87f72bb80a1c90eba37",
+        "bytes": 4878
+      },
+      "cadastro": {
+        "nome": "itajuba-cadastro.xlsx",
+        "sha256": "87720bcffc28c7bf9f4954124339532d490ebe8adeb7a62534572b04fe82172d",
+        "bytes": 5060,
+        "identidade": "ORIGEM_NAO_COMPROVADA_LEITURA_SOB_CONTEXTO_DECLARADO_SEM_LIBERAR_FLUXO_NORMAL"
+      }
+    },
+    "amostra": {
+      "unidades": 1,
+      "pessoas_financeiras": 1,
+      "pessoas_cadastro": 1,
+      "boletos": 3,
+      "marcadores_nominais_ficticios": 1
+    },
+    "documentos": {
+      "encontrados_titular": 1,
+      "validos": 1,
+      "invalidos": 0,
+      "ausentes": 0,
+      "conflitantes": 0,
+      "associacao_pendente": 0,
+      "ilegibilidade_comprovada": 0,
+      "tipos_celula_excel": {
+        "s": 1
+      }
+    },
+    "associacoes_A1": {
+      "concordantes_por_lancamento": 3,
+      "retidas_por_lancamento": 0,
+      "documentos_validos_vinculados_por_lancamento": 3,
+      "origem_itajuba_permanece_bloqueada": true
+    },
+    "diagnosticos_recebidos": {
+      "A": {
+        "linhas": 1,
+        "colunas": 30,
+        "ordem_correta": true,
+        "dividas": 1,
+        "cadastrais": 0,
+        "documentos_preenchidos": 1,
+        "documentos_validos": 1,
+        "valor_original_agregado": "105.00",
+        "referencia_autenticada": false,
+        "fonte_exata_autenticada_por_manifesto": false
+      },
+      "B": {
+        "linhas": 1,
+        "colunas": 30,
+        "ordem_correta": true,
+        "dividas": 0,
+        "cadastrais": 1,
+        "documentos_preenchidos": 0,
+        "documentos_validos": 0,
+        "valor_original_agregado": "0.00",
+        "referencia_autenticada": false,
+        "fonte_exata_autenticada_por_manifesto": false
+      },
+      "unidade_e_nome_compativeis_com_fontes": true,
+      "cpf_A_coincide_com_cadastro_sem_usar_template_como_fonte": true,
+      "enderecos_A_B_identicos": true
+    },
+    "regua_sem_exportacao": {
+      "2026-10-07": {
+        "dividas_pela_regua": 0,
+        "valor_original": "0.00"
+      },
+      "2026-10-20": {
+        "dividas_pela_regua": 1,
+        "valor_original": "105.00"
+      }
+    },
+    "projecao_B_codigo_corrigido": {
+      "documento_valido_disponivel": true,
+      "estado": "B_ASSOCIACAO_A1_REAPROVEITADA",
+      "somente_auditoria_interna": true,
+      "origem_independente_condiciona_uso": true
+    },
+    "classificacao_do_vazio": "DOCUMENTO_VALIDO_CONCORDANTE_PERDIDO_NA_PROJECAO_B_COMPATIVEL_COM_DEFEITO_REPRODUZIDO;ORIGEM_CADASTRAL_INDEPENDENTE_PENDENTE",
+    "conjunto_homologacao_historica_completo": false,
+    "exportacao_operacional_autorizada": false
+  },
+  {
+    "perfil": "terraco_beach_parque",
+    "fontes": {
+      "financeiro": {
+        "nome": "terraco_beach_parque-inadimplencia.xlsx",
+        "sha256": "6ff9eddba579d8b992e384dfd34486484b4b1a83fdc94d3e3e9cf33bca67818f",
+        "bytes": 5600
+      },
+      "cadastro": {
+        "nome": "terraco_beach_parque-cadastro.pdf",
+        "sha256": "e4abf0af08a4a3d8bee57e00889628c96eb77095e2df0fb96d0206e929d092a2",
+        "bytes": 2279,
+        "identidade": "IDENTIDADE_INTERNA_CONFERIDA_SELECAO_EXPLICITA_DIAGNOSTICA"
+      }
+    },
+    "amostra": {
+      "unidades": 1,
+      "pessoas_financeiras": 1,
+      "pessoas_cadastro": 1,
+      "boletos": 3,
+      "marcadores_nominais_ficticios": 1
+    },
+    "documentos": {
+      "encontrados_titular": 1,
+      "validos": 1,
+      "invalidos": 0,
+      "ausentes": 0,
+      "conflitantes": 0,
+      "associacao_pendente": 0,
+      "ilegibilidade_comprovada": 0,
+      "tipos_celula_excel": {}
+    },
+    "associacoes_A1": {
+      "concordantes_por_lancamento": 3,
+      "retidas_por_lancamento": 0,
+      "documentos_validos_vinculados_por_lancamento": 3,
+      "origem_itajuba_permanece_bloqueada": false
+    },
+    "diagnosticos_recebidos": {
+      "A": {
+        "linhas": 1,
+        "colunas": 30,
+        "ordem_correta": true,
+        "dividas": 1,
+        "cadastrais": 0,
+        "documentos_preenchidos": 1,
+        "documentos_validos": 1,
+        "valor_original_agregado": "100.10",
+        "referencia_autenticada": false,
+        "fonte_exata_autenticada_por_manifesto": false
+      },
+      "B": {
+        "linhas": 1,
+        "colunas": 30,
+        "ordem_correta": true,
+        "dividas": 0,
+        "cadastrais": 1,
+        "documentos_preenchidos": 1,
+        "documentos_validos": 1,
+        "valor_original_agregado": "0.00",
+        "referencia_autenticada": false,
+        "fonte_exata_autenticada_por_manifesto": false
+      },
+      "unidade_e_nome_compativeis_com_fontes": true,
+      "cpf_A_coincide_com_cadastro_sem_usar_template_como_fonte": true,
+      "enderecos_A_B_identicos": true
+    },
+    "regua_sem_exportacao": {
+      "2026-10-07": {
+        "dividas_pela_regua": 0,
+        "valor_original": "0.00"
+      },
+      "2026-10-16": {
+        "dividas_pela_regua": 1,
+        "valor_original": "100.10"
+      }
+    },
+    "projecao_B_codigo_corrigido": {
+      "documento_valido_disponivel": true,
+      "estado": "BPQ_B1_ASSOCIACAO_COMPROVADA",
+      "somente_auditoria_interna": true,
+      "origem_independente_condiciona_uso": false
+    },
+    "classificacao_do_vazio": "DOCUMENTO_PRESENTE_VALIDO_E_CONCORDANTE",
+    "conjunto_homologacao_historica_completo": false,
+    "exportacao_operacional_autorizada": false
+  }
+]
