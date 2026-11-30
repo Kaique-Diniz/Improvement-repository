@@ -1,0 +1,117 @@
+{
+  "instrucao": {
+    "nome": "Texto colado.txt",
+    "sha256": "0e913e238b4474d7e846f0c6cf616d148d476dbe2f596fdfffa2cbff62de57b4",
+    "bytes": 12673
+  },
+  "baseline_git": "770d062d29c4361d6932592883df9339bb4089bc",
+  "base_composta_arquivos": 474,
+  "base_manifesto_sha256": "2739cfe93e4915dfe32c5158f6d7db4c2c5201a935e398c72ec01a3ca15d5432",
+  "commit_base_materializada": "9462866a6c492c1ae5b7e5685d68a294405dd13f",
+  "dados_privados_usados": false,
+  "relatorios_AB_reais_recuperados": 0,
+  "originais_quatro_condominios_recuperados": false,
+  "contagens_reais": "NAO_DISPONIVEL",
+  "fonte_contagens_historicas": "INFORMADAS_PELO_USUARIO_NAO_REEXECUTADAS",
+  "natureza_execucoes": "LINUX_SINTETICO",
+  "resultados": {
+    "ANTES_CORRECAO": {
+      "tests": 57,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 49,
+      "segundos": 5.675
+    },
+    "FOCADOS_1": {
+      "tests": 610,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 610,
+      "segundos": 59.004
+    },
+    "NOVOS_COMPLEMENTARES": {
+      "tests": 74,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 72,
+      "segundos": 8.442
+    },
+    "NOVOS_FINAL": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 76,
+      "segundos": 8.443
+    },
+    "FOCADOS_FINAL": {
+      "tests": 629,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 629,
+      "segundos": 63.773
+    },
+    "SUITE_COMPLETA": {
+      "tests": 2969,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2969,
+      "segundos": 199.576
+    },
+    "SUITE_COMPLETA_FINAL": {
+      "tests": 2969,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2969,
+      "segundos": 205.562
+    }
+  },
+  "windows_nativo": "NAO_EXECUTADO",
+  "DACL": "NAO_VALIDADO",
+  "conversoes_reais": "BLOQUEADAS",
+  "filelock": "3.20.0_INALTERADO_RISCO_CONHECIDO_PENDENTE_REVISAO_SEPARADA",
+  "custodia_logs_sinteticos": [
+    {
+      "arquivo": "ANTES_CORRECAO.xml",
+      "sha256_original": "278585e354588910b0f8b88e1474c931750b4e3e0772562da367fed6dbf0cbf4",
+      "sha256_publico": "d6b3408b15112a6e0a49021d3f960e15b18241362b75cfe32da1db361696569b",
+      "redacoes_numericas": 29
+    },
+    {
+      "arquivo": "ANTES_CORRECAO.log",
+      "sha256_original": "12c1d0e5bf39e633e06c039159013e4a2a83240fcaee68c01862203b064dda2f",
+      "sha256_publico": "b52435f90f4ec90f0370b24b251ba5ecb69797c8260c55b0d92e797d094c58f7",
+      "redacoes_numericas": 9
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.xml",
+      "sha256_original": "795b020756bf3b1ff1dfb5816ba578b01c449afc511f2b34cddc988e399b2ed7",
+      "sha256_publico": "50e3f9bc04e2886c5962cd5c6c03950a3a83bfe1936bc58a37b08fc828ee8929",
+      "redacoes_numericas": 40
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.log",
+      "sha256_original": "97c87a3070849664fbf550e03e5e5b564683dfa4cb78f932f67ebd7a08da8a18",
+      "sha256_publico": "97c87a3070849664fbf550e03e5e5b564683dfa4cb78f932f67ebd7a08da8a18",
+      "redacoes_numericas": 0
+    },
+    {
+      "arquivo": "SUITE_COMPLETA_FINAL.xml",
+      "sha256_original": "b36178a0d4016408c6c41efab18bddb50564f121f91704a24a89fdfee1cf855c",
+      "sha256_publico": "1cf4d317befcaf2140b5af9954a2246769cf8665778f55baa1a8d6ce83f1d6e1",
+      "redacoes_numericas": 137
+    },
+    {
+      "arquivo": "SUITE_COMPLETA_FINAL.log",
+      "sha256_original": "f3b77ceaee9cc973c896fc03fbe8b0156f3bf5bcc1178de637a019f7ec23d36c",
+      "sha256_publico": "f3b77ceaee9cc973c896fc03fbe8b0156f3bf5bcc1178de637a019f7ec23d36c",
+      "redacoes_numericas": 0
+    }
+  ]
+}

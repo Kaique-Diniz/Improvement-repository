@@ -1,6 +1,7 @@
 """Parser de cadastro auxiliar Passaredo (XLSX, aba Sheet1)."""
 from dataclasses import dataclass
 import json
+import math
 import re
 import unicodedata
 from openpyxl.utils import get_column_letter
@@ -30,10 +31,23 @@ def _sem_acentos(texto):
 def _texto(valor):
     return "" if valor is None else str(valor).strip()
 
-def normalizar_documento(valor):
+def normalizar_documento(valor, *, formato_excel=None):
     texto = _texto(valor)
     if not texto or isinstance(valor, bool):
         return None
+    # Só uma máscara explícita da célula numérica comprova zeros iniciais.
+    # Texto curto/General não autoriza completar dígitos por hipótese.
+    larguras = {'00000000000': 11, '000"."000"."000"-"00': 11,
+        r'000\.000\.000\-00': 11, '00000000000000': 14,
+        '00"."000"."000"/"0000"-"00': 14, r'00\.000\.000\/0000\-00': 14}
+    largura = larguras.get(formato_excel)
+    if largura and isinstance(valor, (int, float)):
+        if isinstance(valor, float) and (not math.isfinite(valor) or not valor.is_integer()):
+            return None
+        numero = int(valor)
+        if not 0 <= numero < 10**largura:
+            return None
+        texto = str(numero).zfill(largura)
     if CPF_FORMATO.fullmatch(texto):
         tipo = 'cpf'
     elif CNPJ_FORMATO.fullmatch(texto):

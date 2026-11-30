@@ -45,8 +45,13 @@ class LeitorCadastroItajuba:
                 u=unidade(text[0],text[1],contexto,origin)
                 if u.id in seen:raise ErroLeitura('ITAJUBA_CADASTRO_UNIDADE_DUPLICADA',linha=n)
                 seen.add(u.id);units.append(u)
-                pid=id_estavel('cadastro_itajuba',u.id,text[2]);doc=normalizar_documento(values[3])
+                pid=id_estavel('cadastro_itajuba',u.id,text[2])
+                doc=normalizar_documento(values[3], formato_excel=row[3].number_format)
                 doc_origin=origin.model_copy(update={'identificador':f'Sheet1_D{n}'})
+                if doc is not None and normalizar_documento(values[3]) is None:
+                    notes.append(RessalvaLeitura(codigo='ITAJUBA_DOCUMENTO_RECUPERADO_MASCARA_EXCEL',
+                        gravidade='informativo', registro_id=u.id, origens=(doc_origin,),
+                        valores_originais=(text[3],row[3].number_format)))
                 phones=[]
                 for field in text[4:6]:
                     parsed=extrair_telefones(field)

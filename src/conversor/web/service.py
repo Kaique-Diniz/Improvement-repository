@@ -33,6 +33,7 @@ from conversor.application.document_links import resolver_vinculos, registrar_co
 from conversor.application.grouped_diagnostics import projetar_cotas
 from conversor.application.reading import resultado_leitura
 from conversor.application.passaredo_cadastro import associar as associar_passaredo
+from conversor.application.cadastral_rows import associacao_cadastral_b
 from conversor.domain.audit_identity import ReconciliacaoOcorrencias
 from conversor.domain.base import Data, Modelo
 from conversor.domain.billing_evaluation import CoberturaApontamentos, EntradaSimulacao
@@ -598,6 +599,7 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
     fora_vigencia = bool(perfil['vigente_de'] and pedido.data_ref < date.fromisoformat(perfil['vigente_de']))
     decisoes, linhas, linhas_info, previa = [], [], [], []
     decisoes_b1 = []
+    associacoes_cadastrais_b = []
     rotulos_template, enderecos_template = {}, {}
     retencoes_vinculos=retencoes_do_snapshot(snapshot_vinculos,lote_extraido,codigo) if snapshot_vinculos else {}
 
@@ -783,6 +785,14 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
             cadastral_inequivoca = len({dados_itajuba[b.id]['responsavel'] for b in boletos_por_id.values()}) == 1
         base_cadastral = base
         if pedido.modo == 'B' and any(d['situacao_financeira'] == 'excluido' for d in ds):
+            if perfil['familia'] in ('oma', 'lello_vero', 'bn_planner'):
+                pessoal, auditoria_b = associacao_cadastral_b(lote,u,pessoa,ds,pessoas_passaredo,cad)
+                associacoes_cadastrais_b.append(auditoria_b)
+                if pessoal is not None:
+                    endereco_b, _ = preencher_endereco(pessoal.contato.endereco, padrao_endereco)
+                    contato_b = pessoal.contato.model_copy(update={'endereco':endereco_b.model_copy(
+                        update={'complemento':identificacao['complemento']})})
+                    base_cadastral = dict(base,pessoa=pessoal.model_copy(update={'contato':contato_b}))
             if perfil['familia'] == 'habitacional_beach':
                 pessoal,decisao_b1 = resolver_linha_cadastral(lote,u,pessoa,ds,pessoas_passaredo,cad)
                 decisao_b1['exportada'] = cadastral_inequivoca and any(d['situacao']=='nao_elegivel' for d in ds) and not any(d['situacao']=='revisao' for d in ds)
@@ -885,6 +895,7 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         'previa_template': {'colunas': list(Template(id='previa', nome='Universal', versao='1.1', espaco_final_coluna_27=False).cabecalhos_fisicos),
                            'linhas': previa, 'somente_conferencia': True, 'exportacao_operacional': False},
         'politica_cadastral': 'cadastro_por_unidade@2',
+        'associacoes_cadastrais_modo_b': associacoes_cadastrais_b,
         'codificacao_template': {'perfil_id': perfil_saida.id if perfil_saida else None,
             'versao': perfil_saida.versao if perfil_saida else None, 'configuracao_sha256': sha256(saida_bytes).hexdigest(),
             'uso': 'diagnostico_nao_operacional', 'evidencia': perfil_saida.evidencia.model_dump(mode='json') if perfil_saida else None,

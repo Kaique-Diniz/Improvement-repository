@@ -1,0 +1,70 @@
+FFF.FFF.................................FF...............                [100%]
+=================================== FAILURES ===================================
+_ test_modo_b_sem_divida_reaproveita_documento_comprovado[parque_santa_monica] _
+tests/mvp_cpf/test_revisao.py:35: in test_modo_b_sem_divida_reaproveita_documento_comprovado
+    assert rows[0] == COLUNAS and len(rows) == 2 and rows[1][2] == CPF
+E   AssertionError: assert (('NM_CEDENTE_...'NUMERO', ...) == ('NM_CEDENTE_...'NUMERO', ...)
+E
+E     Use -v to get more diff and 2 == 2 and None == 'DOC_SINTETICO_3063d153fa20')
+E    +  where 2 = len([('NM_CEDENTE_CEDENTE', 'CEDENTE', 'CPF', 'NOME', 'ENDERECO', 'NUMERO', ...), ('OMA', 'BL01-UNI0001-PARQUE SANTA MONICA', None, 'Pessoa Integralmente Ficticia', None, None, ...)])
+____ test_modo_b_sem_divida_reaproveita_documento_comprovado[vero_encanto] _____
+tests/mvp_cpf/test_revisao.py:35: in test_modo_b_sem_divida_reaproveita_documento_comprovado
+    assert rows[0] == COLUNAS and len(rows) == 2 and rows[1][2] == CPF
+E   AssertionError: assert (('NM_CEDENTE_...'NUMERO', ...) == ('NM_CEDENTE_...'NUMERO', ...)
+E
+E     Use -v to get more diff and 2 == 2 and None == 'DOC_SINTETICO_3063d153fa20')
+E    +  where 2 = len([('NM_CEDENTE_CEDENTE', 'CEDENTE', 'CPF', 'NOME', 'ENDERECO', 'NUMERO', ...), ('LELLO_2', 'BLA-UNI0004-DI 31 I – VERO ENCANTO', None, 'Pessoa Integralmente Ficticia', None, None, ...)])
+_______ test_modo_b_sem_divida_reaproveita_documento_comprovado[itajuba] _______
+tests/mvp_cpf/test_revisao.py:35: in test_modo_b_sem_divida_reaproveita_documento_comprovado
+    assert rows[0] == COLUNAS and len(rows) == 2 and rows[1][2] == CPF
+E   AssertionError: assert (('NM_CEDENTE_...'NUMERO', ...) == ('NM_CEDENTE_...'NUMERO', ...)
+E
+E     Use -v to get more diff and 2 == 2 and None == 'DOC_SINTETICO_3063d153fa20')
+E    +  where 2 = len([('NM_CEDENTE_CEDENTE', 'CEDENTE', 'CPF', 'NOME', 'ENDERECO', 'NUMERO', ...), ('BN PLANNER', 'QUAT01-LTA0001-CONDOMINIO ITAJUBA', None, 'Pessoa Integralmente Ficticia', None, None, ...)])
+_ test_modo_b_preserva_financeiro_a_e_documento_cadastral[parque_santa_monica] _
+tests/mvp_cpf/test_revisao.py:50: in test_modo_b_preserva_financeiro_a_e_documento_cadastral
+    assert len(rb) == 3 and all(row[2] == CPF for row in rb[1:])
+E   AssertionError: assert (3 == 3 and False)
+E    +  where 3 = len([('NM_CEDENTE_CEDENTE', 'CEDENTE', 'CPF', 'NOME', 'ENDERECO', 'NUMERO', ...), ('OMA', 'BL01-UNI0001-PARQUE SANTA MONIC... None, None, ...), ('OMA', 'BL01-UNI0001-PARQUE SANTA MONICA', None, 'Pessoa Integralmente Ficticia', None, None, ...)])
+E    +  and   False = all(<generator object test_modo_b_preserva_financeiro_a_e_documento_cadastral.<locals>.<genexpr> at 0x7f9ef993be00>)
+____ test_modo_b_preserva_financeiro_a_e_documento_cadastral[vero_encanto] _____
+tests/mvp_cpf/test_revisao.py:50: in test_modo_b_preserva_financeiro_a_e_documento_cadastral
+    assert len(rb) == 3 and all(row[2] == CPF for row in rb[1:])
+E   AssertionError: assert (3 == 3 and False)
+E    +  where 3 = len([('NM_CEDENTE_CEDENTE', 'CEDENTE', 'CPF', 'NOME', 'ENDERECO', 'NUMERO', ...), ('LELLO_2', 'BLA-UNI0004-DI 31 I – VERO ... None, ...), ('LELLO_2', 'BLA-UNI0004-DI 31 I – VERO ENCANTO', None, 'Pessoa Integralmente Ficticia', None, None, ...)])
+E    +  and   False = all(<generator object test_modo_b_preserva_financeiro_a_e_documento_cadastral.<locals>.<genexpr> at 0x7f9ef99bcd40>)
+_______ test_modo_b_preserva_financeiro_a_e_documento_cadastral[itajuba] _______
+tests/mvp_cpf/test_revisao.py:50: in test_modo_b_preserva_financeiro_a_e_documento_cadastral
+    assert len(rb) == 3 and all(row[2] == CPF for row in rb[1:])
+E   AssertionError: assert (3 == 3 and False)
+E    +  where 3 = len([('NM_CEDENTE_CEDENTE', 'CEDENTE', 'CPF', 'NOME', 'ENDERECO', 'NUMERO', ...), ('BN PLANNER', 'QUAT01-LTA0001-CONDOMINI...one, ...), ('BN PLANNER', 'QUAT01-LTA0001-CONDOMINIO ITAJUBA', None, 'Pessoa Integralmente Ficticia', None, None, ...)])
+E    +  and   False = all(<generator object test_modo_b_preserva_financeiro_a_e_documento_cadastral.<locals>.<genexpr> at 0x7f9ef9eb5150>)
+_ test_itajuba_excel_mascara_explicita_recupera_zero_com_proveniencia[DOC_SINTETICO_9c9f57efe04f] _
+tests/mvp_cpf/test_revisao.py:87: in test_itajuba_excel_mascara_explicita_recupera_zero_com_proveniencia
+    assert resolver_documento(lote.pessoas[0]).valor == CPF
+E   AssertionError: assert '' == 'DOC_SINTETICO_3063d153fa20'
+E
+E     - DOC_SINTETICO_3063d153fa20
+_ test_itajuba_excel_mascara_explicita_recupera_zero_com_proveniencia[000"."000"."000"-"00] _
+tests/mvp_cpf/test_revisao.py:87: in test_itajuba_excel_mascara_explicita_recupera_zero_com_proveniencia
+    assert resolver_documento(lote.pessoas[0]).valor == CPF
+E   AssertionError: assert '' == 'DOC_SINTETICO_3063d153fa20'
+E
+E     - DOC_SINTETICO_3063d153fa20
+=============================== warnings summary ===============================
+../../win01a-venv/lib/python3.12/site-packages/starlette/testclient.py:51
+  /workspace/work/win01a-venv/lib/python3.12/site-packages/starlette/testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /workspace/work/MVP-REVISAO-CPF-CADASTRAL/evidencias/ANTES_CORRECAO.xml -
+=========================== short test summary info ============================
+FAILED tests/mvp_cpf/test_revisao.py::test_modo_b_sem_divida_reaproveita_documento_comprovado[parque_santa_monica]
+FAILED tests/mvp_cpf/test_revisao.py::test_modo_b_sem_divida_reaproveita_documento_comprovado[vero_encanto]
+FAILED tests/mvp_cpf/test_revisao.py::test_modo_b_sem_divida_reaproveita_documento_comprovado[itajuba]
+FAILED tests/mvp_cpf/test_revisao.py::test_modo_b_preserva_financeiro_a_e_documento_cadastral[parque_santa_monica]
+FAILED tests/mvp_cpf/test_revisao.py::test_modo_b_preserva_financeiro_a_e_documento_cadastral[vero_encanto]
+FAILED tests/mvp_cpf/test_revisao.py::test_modo_b_preserva_financeiro_a_e_documento_cadastral[itajuba]
+FAILED tests/mvp_cpf/test_revisao.py::test_itajuba_excel_mascara_explicita_recupera_zero_com_proveniencia[DOC_SINTETICO_9c9f57efe04f]
+FAILED tests/mvp_cpf/test_revisao.py::test_itajuba_excel_mascara_explicita_recupera_zero_com_proveniencia[000"."000"."000"-"00]
+8 failed, 49 passed, 1 warning in 5.67s
