@@ -1,0 +1,33 @@
+{
+  "ambiente": "Linux/Python 3.12.14",
+  "execucoes": {
+    "ANTES": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "aprovados": 0,
+      "segundos": 2.03
+    },
+    "FOCADOS": {
+      "tests": 273,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "aprovados": 273,
+      "segundos": 31.81
+    },
+    "SUITE_COMPLETA": {
+      "tests": 3058,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "aprovados": 3058,
+      "segundos": 232.678
+    }
+  },
+  "novos_casos_permanentes": 2,
+  "focados_sao_subconjunto_da_integral": true,
+  "aviso": "Deprecacao preexistente anyio.abc.BlockingPortal em Starlette",
+  "Windows_DACL": "NAO_VALIDADO"
+}

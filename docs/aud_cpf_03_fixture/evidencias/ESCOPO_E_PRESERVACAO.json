@@ -1,0 +1,11 @@
+{
+  "arquivos_producao_ferramentas_e_dependencias_inalterados": 190,
+  "codigo_producao_modificado": false,
+  "tools_exp04_win_inalterado": true,
+  "testes_symlink_inalterados": true,
+  "hashes_homologados_inalterados": true,
+  "dependencias_atualizadas": false,
+  "UTF8_Windows_e_DACL": "NAO_VALIDADO_NESTA_TAREFA",
+  "base": "78d6863ec14eebcc92444e4dca3768f1b75808c2",
+  "todos_demais_testes_preexistentes_inalterados": true
+}

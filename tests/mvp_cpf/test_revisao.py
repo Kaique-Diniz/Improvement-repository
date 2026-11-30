@@ -68,7 +68,9 @@ def test_retencoes_legitimas_permanecem_sem_atribuicao(tmp_path, monkeypatch, pe
 @pytest.mark.parametrize('financeiro', PERFIS)
 @pytest.mark.parametrize('cadastral', PERFIS)
 def test_perfil_cadastral_nao_se_transfere_por_unidade(tmp_path, monkeypatch, financeiro, cadastral):
-    c, other = caso(financeiro), caso(cadastral); homologar(monkeypatch, [c, other])
+    c = caso(financeiro)
+    other = c if financeiro == cadastral else caso(cadastral)
+    homologar(monkeypatch, [c, other])
     if financeiro == cadastral:
         assert executar(tmp_path, c, modo='B')['resumo']['cadastros_adicionais'] == 1
     else:
