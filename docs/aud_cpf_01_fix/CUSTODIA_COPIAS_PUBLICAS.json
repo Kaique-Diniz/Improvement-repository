@@ -1,0 +1,42 @@
+{
+  "ANTES_REPRODUCOES.xml": {
+    "sha256_bruto": "604730866873f69b956dd4396322f87701884811060f9bf3eed30764a3c976ea",
+    "sha256_copia_sanitizada": "79fb85883300c06110a0bcaef9d1a711fd138b35e3f4d9ae67504a8fc474bb76",
+    "supressoes_documentos_sinteticos": 8
+  },
+  "ANTES_REPRODUCOES.log": {
+    "sha256_bruto": "3676ed46fb97f4b63022b43cc7670011654c9fb1c85507b5697f24683389e2ae",
+    "sha256_copia_sanitizada": "b317fab4ac84f0eb8a7ecab509cd1533cbd25c57e0af86e8fe136069d10971ad",
+    "supressoes_documentos_sinteticos": 4
+  },
+  "ACEITE_INDEPENDENTE.xml": {
+    "sha256_bruto": "d49ae7917e4974bbeedcf48340527287aaef1a84bbf2e398fc98aba259036705",
+    "sha256_copia_sanitizada": "7a875749862dc2f7792449e1c93ba639b5b86ead1dd96777058bd9ed189cfc99",
+    "supressoes_documentos_sinteticos": 51
+  },
+  "ACEITE_INDEPENDENTE.log": {
+    "sha256_bruto": "0b97ad00a3864f3295a76244b044e41d562901041d0bc48d1a104234e1315b72",
+    "sha256_copia_sanitizada": "0b97ad00a3864f3295a76244b044e41d562901041d0bc48d1a104234e1315b72",
+    "supressoes_documentos_sinteticos": 0
+  },
+  "FOCADOS.xml": {
+    "sha256_bruto": "5c0b201badad3aee463686df2bff9d85f072c24717bd12b159352b15efcc35ba",
+    "sha256_copia_sanitizada": "48b560bae9d1d48671a32f65ad376134c1a3b6ac6898e07026834b4cf260f7bd",
+    "supressoes_documentos_sinteticos": 67
+  },
+  "FOCADOS.log": {
+    "sha256_bruto": "cec061cbf1592b9779a9673d516d6c070495af2b8edfecb30cdd91c24ba54fc4",
+    "sha256_copia_sanitizada": "cec061cbf1592b9779a9673d516d6c070495af2b8edfecb30cdd91c24ba54fc4",
+    "supressoes_documentos_sinteticos": 0
+  },
+  "SUITE_COMPLETA.xml": {
+    "sha256_bruto": "b5c902e24fba06b01a24b54e0189f7ae0da071afefddeb29a18b27b1c272be56",
+    "sha256_copia_sanitizada": "3fb1976d783b71f0e2c4215115d03c9844c0f75e976ff9fd6373ced85d4be648",
+    "supressoes_documentos_sinteticos": 163
+  },
+  "SUITE_COMPLETA.log": {
+    "sha256_bruto": "55a0901d91447c01bc8ad08c7ff284700f24bd3ebe83d4ec9b34eaf094dfada4",
+    "sha256_copia_sanitizada": "55a0901d91447c01bc8ad08c7ff284700f24bd3ebe83d4ec9b34eaf094dfada4",
+    "supressoes_documentos_sinteticos": 0
+  }
+}

@@ -1,0 +1,23 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___ test_fonte_fracionaria_exata_nao_deve_virar_documento[fracao-17-digitos] ___
+../../AUD-CPF-01/sondas/test_auditoria_independente.py:58: in test_fonte_fracionaria_exata_nao_deve_virar_documento
+    assert not bool(resolver_documento(lote.pessoas[0]).valor), 'FONTE_FRACIONARIA_PROMOVIDA_APOS_ARREDONDAMENTO'
+E   AssertionError: FONTE_FRACIONARIA_PROMOVIDA_APOS_ARREDONDAMENTO
+E   assert not True
+E    +  where True = bool('[DOCUMENTO_SINTETICO_SUPRIMIDO]')
+E    +    where '[DOCUMENTO_SINTETICO_SUPRIMIDO]' = ResolucaoDocumento(codigos=(), bloqueante=False).valor
+E    +      where ResolucaoDocumento(codigos=(), bloqueante=False) = resolver_documento(Pessoa(id='cadastro_itajuba:c6087d4af4cd6859b988744745a1c552ce1c46027c6714868f4c5f0b8d768b54', unidade_id='uni_real:09...itajuba_cadastro_xlsx_v1@1', pagina=None, linha=3, identificador='Sheet1_A_H_3', data_fonte=None, continuacao_de=None)))
+___ test_fonte_fracionaria_exata_nao_deve_virar_documento[fracao-22-digitos] ___
+../../AUD-CPF-01/sondas/test_auditoria_independente.py:58: in test_fonte_fracionaria_exata_nao_deve_virar_documento
+    assert not bool(resolver_documento(lote.pessoas[0]).valor), 'FONTE_FRACIONARIA_PROMOVIDA_APOS_ARREDONDAMENTO'
+E   AssertionError: FONTE_FRACIONARIA_PROMOVIDA_APOS_ARREDONDAMENTO
+E   assert not True
+E    +  where True = bool('[DOCUMENTO_SINTETICO_SUPRIMIDO]')
+E    +    where '[DOCUMENTO_SINTETICO_SUPRIMIDO]' = ResolucaoDocumento(codigos=(), bloqueante=False).valor
+E    +      where ResolucaoDocumento(codigos=(), bloqueante=False) = resolver_documento(Pessoa(id='cadastro_itajuba:c6087d4af4cd6859b988744745a1c552ce1c46027c6714868f4c5f0b8d768b54', unidade_id='uni_real:09...itajuba_cadastro_xlsx_v1@1', pagina=None, linha=3, identificador='Sheet1_A_H_3', data_fonte=None, continuacao_de=None)))
+- generated xml file: /workspace/work/AUD-CPF-01-FIX/evidencias/ANTES_REPRODUCOES.xml -
+=========================== short test summary info ============================
+FAILED ::test_fonte_fracionaria_exata_nao_deve_virar_documento[fracao-17-digitos]
+FAILED ::test_fonte_fracionaria_exata_nao_deve_virar_documento[fracao-22-digitos]
+2 failed, 46 deselected in 0.89s

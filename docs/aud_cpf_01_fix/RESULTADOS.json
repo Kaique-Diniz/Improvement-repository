@@ -1,0 +1,41 @@
+{
+  "ambiente": "Linux/Python 3.12.14",
+  "resultados": {
+    "ANTES_REPRODUCOES": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "aprovados": 0,
+      "segundos": 0.892
+    },
+    "ACEITE_INDEPENDENTE": {
+      "tests": 138,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "aprovados": 138,
+      "segundos": 3.18
+    },
+    "FOCADOS": {
+      "tests": 716,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "aprovados": 716,
+      "segundos": 88.796
+    },
+    "SUITE_COMPLETA": {
+      "tests": 3056,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "aprovados": 3056,
+      "segundos": 236.769
+    }
+  },
+  "aviso": "Deprecacao conhecida anyio.abc.BlockingPortal em Starlette",
+  "nao_somar_focados_e_integral": true,
+  "novos_testes_permanentes": 87,
+  "controle_sem_lexico_revisado_por_autorizacao": 1
+}

@@ -1,7 +1,7 @@
 """Parser de cadastro auxiliar Passaredo (XLSX, aba Sheet1)."""
 from dataclasses import dataclass
 import json
-import math
+from decimal import Decimal, DecimalException
 import re
 import unicodedata
 from openpyxl.utils import get_column_letter
@@ -31,7 +31,7 @@ def _sem_acentos(texto):
 def _texto(valor):
     return "" if valor is None else str(valor).strip()
 
-def normalizar_documento(valor, *, formato_excel=None):
+def normalizar_documento(valor, *, formato_excel=None, numero_original=None):
     texto = _texto(valor)
     if not texto or isinstance(valor, bool):
         return None
@@ -42,12 +42,26 @@ def normalizar_documento(valor, *, formato_excel=None):
         '00"."000"."000"/"0000"-"00': 14, r'00\.000\.000\/0000\-00': 14}
     largura = larguras.get(formato_excel)
     if largura and isinstance(valor, (int, float)):
-        if isinstance(valor, float) and (not math.isfinite(valor) or not valor.is_integer()):
-            return None
-        numero = int(valor)
+        # Um float pode ter perdido uma fração antes de chegar aqui. Sem
+        # léxico original, somente int (conversão decimal exata) é evidência.
+        if numero_original is None:
+            if not isinstance(valor, int):
+                return None
+            numero = valor
+        else:
+            if (not isinstance(numero_original, str) or len(numero_original) > 128
+                    or not re.fullmatch(r"[+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", numero_original)):
+                return None
+            try:
+                numero = Decimal(numero_original)
+                if (not numero.is_finite() or not 0 <= numero < 10**largura
+                        or numero != numero.to_integral_value() or numero != valor):
+                    return None
+            except DecimalException:
+                return None
         if not 0 <= numero < 10**largura:
             return None
-        texto = str(numero).zfill(largura)
+        texto = str(int(numero)).zfill(largura)
     if CPF_FORMATO.fullmatch(texto):
         tipo = 'cpf'
     elif CNPJ_FORMATO.fullmatch(texto):

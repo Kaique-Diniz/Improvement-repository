@@ -3,6 +3,9 @@ from hashlib import sha256
 from io import BytesIO
 import json
 import re
+from zipfile import ZipFile
+
+from defusedxml.ElementTree import fromstring
 
 from openpyxl import load_workbook
 
@@ -15,6 +18,48 @@ from .text_support import ErroLeitura, id_estavel
 FORMATO='itajuba_cadastro_xlsx_v1'
 CABECALHO=('Quadra','Lote','Proprietário','CPF/CNPJ','Telefone','Celular','e-mail','Inad Prop')
 TITULO='Lista de Proprietários - Boletos Emissão Administradora'
+
+
+def _numeros_documentais_originais(conteudo):
+    """Somente a coluna D da única Sheet1, após os limites do SondadorLocal.
+
+    Não extrai arquivos nem resolve URLs. A relação deve apontar para uma
+    worksheet local inequívoca; DTD/entidades permanecem proibidos.
+    """
+    main = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+    office = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
+    package = '{http://schemas.openxmlformats.org/package/2006/relationships}'
+    with ZipFile(BytesIO(conteudo)) as archive:
+        workbook = fromstring(archive.read('xl/workbook.xml'), forbid_dtd=True)
+        sheets = workbook.findall(main + 'sheets/' + main + 'sheet')
+        if len(sheets) != 1 or sheets[0].get('name') != 'Sheet1':
+            raise ErroLeitura('ITAJUBA_CADASTRO_XML_DOCUMENTAL_INVALIDO')
+        relations = fromstring(archive.read('xl/_rels/workbook.xml.rels'), forbid_dtd=True)
+        matches = [r for r in relations.findall(package + 'Relationship')
+                   if r.get('Id') == sheets[0].get(office + 'id')]
+        if (len(matches) != 1 or matches[0].get('TargetMode', 'Internal') != 'Internal'
+                or matches[0].get('Type') != office[1:-1] + '/worksheet'):
+            raise ErroLeitura('ITAJUBA_CADASTRO_XML_DOCUMENTAL_INVALIDO')
+        target = matches[0].get('Target', '')
+        target = target[1:] if target.startswith('/') else 'xl/' + target
+        if not re.fullmatch(r'xl/worksheets/[A-Za-z0-9_.-]+\.xml', target):
+            raise ErroLeitura('ITAJUBA_CADASTRO_XML_DOCUMENTAL_INVALIDO')
+        sheet = fromstring(archive.read(target), forbid_dtd=True)
+        numbers = {}
+        for row in sheet.findall(main + 'sheetData/' + main + 'row'):
+            for cell in row.findall(main + 'c'):
+                address = cell.get('r', '')
+                if not re.fullmatch(r'D[1-9][0-9]*', address):
+                    continue
+                if address[1:] != row.get('r') or address in numbers:
+                    raise ErroLeitura('ITAJUBA_CADASTRO_XML_DOCUMENTAL_INVALIDO')
+                values = cell.findall(main + 'v')
+                numbers[address] = None
+                if (cell.get('t', 'n') == 'n' and cell.find(main + 'f') is None
+                        and len(values) == 1 and values[0].text is not None
+                        and len(values[0].text) <= 128):
+                    numbers[address] = values[0].text
+        return numbers
 
 
 class LeitorCadastroItajuba:
@@ -34,6 +79,12 @@ class LeitorCadastroItajuba:
             if any(c.data_type=='f'for row in s for c in row):raise ErroLeitura('ITAJUBA_CADASTRO_FORMULA_NAO_SUPORTADA')
             if s['A1'].value!=TITULO or any(c.value is not None for c in s[1][1:])or tuple(c.value for c in s[2])!=CABECALHO:
                 raise ErroLeitura('ITAJUBA_CADASTRO_CABECALHO_INVALIDO')
+            try:
+                numeros = _numeros_documentais_originais(conteudo)
+            except ErroLeitura:
+                raise
+            except Exception:
+                raise ErroLeitura('ITAJUBA_CADASTRO_XML_DOCUMENTAL_INVALIDO') from None
             digest=sha256(conteudo).hexdigest();units=[];people=[];notes=[];seen=set()
             for row in s.iter_rows(min_row=3):
                 values=tuple(c.value for c in row);n=row[0].row
@@ -46,9 +97,17 @@ class LeitorCadastroItajuba:
                 if u.id in seen:raise ErroLeitura('ITAJUBA_CADASTRO_UNIDADE_DUPLICADA',linha=n)
                 seen.add(u.id);units.append(u)
                 pid=id_estavel('cadastro_itajuba',u.id,text[2])
-                doc=normalizar_documento(values[3], formato_excel=row[3].number_format)
+                numero_original = numeros.get(f'D{n}')
+                numerico = row[3].data_type == 'n' and isinstance(values[3], (int, float))
+                doc = (None if numerico and numero_original is None else
+                    normalizar_documento(values[3], formato_excel=row[3].number_format,
+                        numero_original=numero_original if numerico else None))
+                # Auditoria privada conserva o léxico, nunca o float arredondado.
+                if numerico and numero_original is not None:
+                    values = values[:3] + (numero_original,) + values[4:]
+                    text = text[:3] + (numero_original,) + text[4:]
                 doc_origin=origin.model_copy(update={'identificador':f'Sheet1_D{n}'})
-                if doc is not None and normalizar_documento(values[3]) is None:
+                if doc is not None and normalizar_documento(row[3].value) is None:
                     notes.append(RessalvaLeitura(codigo='ITAJUBA_DOCUMENTO_RECUPERADO_MASCARA_EXCEL',
                         gravidade='informativo', registro_id=u.id, origens=(doc_origin,),
                         valores_originais=(text[3],row[3].number_format)))

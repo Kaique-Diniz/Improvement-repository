@@ -1,0 +1,7 @@
+{
+  "pip_check_codigo": 0,
+  "pip_check": "No broken requirements found.",
+  "git_diff_check_codigo": 0,
+  "sintaxe": "OK",
+  "dependencias_instaladas_ou_atualizadas": false
+}

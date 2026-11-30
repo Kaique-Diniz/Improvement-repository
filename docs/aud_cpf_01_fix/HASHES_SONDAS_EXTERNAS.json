@@ -1,0 +1,18 @@
+{
+  "comparar_regressao_sintetica.py": {
+    "sha256_executado": "8a7f35429410ea6693920fb207dc4f86eb763c4d28c7d524d093d8b69ac1a047",
+    "tamanho_bytes": 2788
+  },
+  "reproduzir_precisao_excel.py": {
+    "sha256_executado": "45f749069e0abc0f0dbf47d4dc04313662a583cbc64f9cef8b8400b0b5d60212",
+    "tamanho_bytes": 2169
+  },
+  "test_auditoria_independente_revisada.py": {
+    "sha256_executado": "70c818054b847237909408edff115e1d3eb21e03e882c2ad6f73a5ea2d6e7c55",
+    "tamanho_bytes": 8727
+  },
+  "test_bloqueio_exportacao.py": {
+    "sha256_executado": "d7ae1040b9c11b7792b344d882affbab356ed7c2dfdc80988ca5a0a04e55d0de",
+    "tamanho_bytes": 1567
+  }
+}
