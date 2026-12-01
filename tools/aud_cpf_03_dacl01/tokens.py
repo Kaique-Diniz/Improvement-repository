@@ -46,6 +46,13 @@ class LuidAttributes(C.Structure):
     _fields_ = [('id', Luid), ('flags', U32)]
 
 
+class TokenElevation(C.Structure):
+    _fields_ = [('TokenIsElevated', U32)]  # TOKEN_ELEVATION: DWORD
+
+
+TokenType = C.c_int32  # TOKEN_TYPE: enum Win32, TokenPrimary=1/TokenImpersonation=2
+
+
 def atual():
     if os.name != 'nt' or sys.platform != 'win32':
         raise TokenIndisponivel()
@@ -92,6 +99,16 @@ def atual():
             if not get(token, kind, buf, len(buf), C.byref(actual)) or actual.value != needed.value:
                 raise TokenIndisponivel()
             return buf
+
+        def info_fixo(kind, tipo):
+            value = tipo()
+            size = C.sizeof(value)
+            if size != 4:
+                raise TokenIndisponivel()
+            actual = U32()
+            if not get(token, kind, C.byref(value), size, C.byref(actual)) or actual.value != size:
+                raise TokenIndisponivel()
+            return value
 
         def sid_bytes(pointer, buf, minimum):
             start = C.addressof(buf)
@@ -145,11 +162,14 @@ def atual():
             if name == 'SeChangeNotifyPrivilege':
                 traverse = value in ids
         sensitive = bool(ids - allowed)
-        elevation, token_type = info(20), info(8)
-        if len(elevation) != 4 or len(token_type) != 4:
+        elevation = info_fixo(20, TokenElevation).TokenIsElevated
+        token_type = info_fixo(8, TokenType).value
+        # TOKEN_ELEVATION define zero/não zero; não truncar o DWORD a um bit.
+        # TOKEN_TYPE, ao contrário, aceita somente os dois enumeradores Win32.
+        if token_type not in (1, 2):
             raise TokenIndisponivel()
-        return Identidade(own, admin, bool(U32.from_buffer(elevation).value), sensitive,
-                          U32.from_buffer(token_type).value == 1, traverse, interactive, service)
+        return Identidade(own, admin, bool(elevation), sensitive,
+                          token_type == 1, traverse, interactive, service)
     except TokenIndisponivel:
         raise
     except Exception:

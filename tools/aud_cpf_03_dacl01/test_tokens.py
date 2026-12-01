@@ -18,6 +18,7 @@ class Modelo:
         self.calls=[];self.closed=[];self.error=0;self.fail=None
         self.groups=[(11,0)];self.privileges=[(1,0)];self.elevated=0;self.token_type=1
         self.impersonation=False;self.bad_sid=False;self.bad_length=False
+        self.probe_errors={20:24};self.info_fail={};self.return_lengths={};self.write_limits={}
         self.kernel=SimpleNamespace(**{n:Fn(lambda *a,name=n:self.run(name,*a))for n in
             ['GetCurrentProcess','GetCurrentThread','CloseHandle']})
         self.security=SimpleNamespace(**{n:Fn(lambda *a,name=n:self.run(name,*a))for n in
@@ -43,7 +44,8 @@ class Modelo:
             return bytes(data)
         if kind==3:
             return struct.pack('<I',len(self.privileges))+b''.join(struct.pack('<IiI',low,0,flags)for low,flags in self.privileges)
-        return struct.pack('<I',self.elevated if kind==20 else self.token_type)
+        assert kind in (20,8)
+        return struct.pack('<I',self.elevated) if kind==20 else struct.pack('<i',self.token_type)
     def run(self,name,*a):
         self.calls.append((name,a))
         if name==self.fail:
@@ -60,10 +62,13 @@ class Modelo:
         if name=='OpenProcessToken':
             assert a[1]==8;put(a[2],C.c_void_p,55);return 1
         if name=='GetTokenInformation':
-            kind=a[1];base=0 if a[2]is None else C.addressof(a[2]);data=self.data(kind,base)
-            put(a[4],tokens.U32,len(data)+(1 if self.bad_length and a[2]is not None else 0))
-            if a[2]is None:self.error=122;return 0
-            C.memmove(a[2],data,len(data));return 1
+            kind=a[1];base=0 if a[2]is None else C.cast(a[2],C.c_void_p).value;data=self.data(kind,base)
+            put(a[4],tokens.U32,self.return_lengths.get(kind,len(data)+(1 if self.bad_length and a[2]is not None else 0)))
+            if a[2]is None:self.error=self.probe_errors.get(kind,122);return 0
+            if kind in self.info_fail:self.error=self.info_fail[kind];return 0
+            assert a[3]>=len(data), 'BUFFER_INSUFICIENTE_NO_MODELO'
+            size=self.write_limits.get(kind,len(data))
+            C.memmove(a[2],data,size);return 1
         if name=='IsValidSid':return 1
         if name=='GetLengthSid':return 12
         if name=='IsWellKnownSid':return int(int.from_bytes(C.string_at(number(a[0])+8,4),'little')==a[1])
@@ -135,3 +140,129 @@ def test_privilegio_removido_nao_e_marcado_como_disponivel(modelo):
 def test_linux_nao_consulta_identidade_windows(monkeypatch):
     monkeypatch.setattr(tokens,'os',SimpleNamespace(name='posix'))
     with pytest.raises(tokens.TokenIndisponivel):tokens.atual()
+
+
+@pytest.mark.parametrize('kind', [20, 8])
+def test_classe_fixa_recebe_buffer_tipado_quatro_bytes_sem_sondagem(modelo, kind):
+    t = tokens.atual()
+    requests = [a for name, a in modelo.calls if name == 'GetTokenInformation' and a[1] == kind]
+    assert len(requests) == 1
+    args = requests[0]
+    expected_type = tokens.TokenElevation if kind == 20 else tokens.TokenType
+    assert isinstance(args[2]._obj, expected_type)
+    assert args[2] is not None and args[3] == C.sizeof(expected_type) == 4
+    assert t.primario and not t.elevado
+    assert modelo.closed == [55]
+
+
+@pytest.mark.parametrize('kind', [20, 8])
+@pytest.mark.parametrize('error', [5, 24, 122])
+def test_falha_da_consulta_fixa_recusa_sem_fallback_ou_identidade(modelo, kind, error):
+    modelo.info_fail[kind] = error
+    with pytest.raises(tokens.TokenIndisponivel, match='^TOKEN_ATUAL_NAO_VERIFICADO$'):
+        tokens.atual()
+    requests = [a for name, a in modelo.calls if name == 'GetTokenInformation' and a[1] == kind]
+    assert len(requests) == 1 and requests[0][2] is not None and requests[0][3] == 4
+    assert modelo.closed == [55]
+
+
+@pytest.mark.parametrize('kind', [20, 8])
+@pytest.mark.parametrize('returned', [0, 1, 3, 5, 8, 0xFFFFFFFF])
+def test_comprimento_fixo_incorreto_nao_e_interpretado(modelo, kind, returned):
+    modelo.return_lengths[kind] = returned
+    with pytest.raises(tokens.TokenIndisponivel):
+        tokens.atual()
+    assert modelo.closed == [55]
+
+
+@pytest.mark.parametrize('kind', [20, 8])
+def test_estrutura_fixa_truncada_e_recusada(modelo, kind):
+    modelo.write_limits[kind] = 2
+    modelo.return_lengths[kind] = 2
+    with pytest.raises(tokens.TokenIndisponivel):
+        tokens.atual()
+    assert modelo.closed == [55]
+
+
+@pytest.mark.parametrize('value', [-1, 0, 3, 0x7FFFFFFF])
+def test_tipo_de_token_desconhecido_nao_produz_identidade(modelo, value):
+    modelo.token_type = value
+    with pytest.raises(tokens.TokenIndisponivel):
+        tokens.atual()
+    assert modelo.closed == [55]
+
+
+@pytest.mark.parametrize('value', [1, 2, 0x80000000, 0xFFFFFFFF])
+def test_elevacao_dword_nao_zero_e_preservada_sem_mascaramento(modelo, value):
+    modelo.elevated = value
+    assert tokens.atual().elevado is True
+    assert modelo.closed == [55]
+
+
+@pytest.mark.parametrize('kind', [1, 2, 3])
+def test_consultas_dinamicas_preservam_duas_chamadas_e_tamanho_exato(modelo, kind):
+    tokens.atual()
+    calls = [a for name, a in modelo.calls if name == 'GetTokenInformation' and a[1] == kind]
+    assert len(calls) == 2
+    assert calls[0][2] is None and calls[0][3] == 0
+    assert calls[1][2] is not None and calls[1][3] == len(modelo.data(kind, 0))
+    assert modelo.closed == [55]
+
+
+@pytest.mark.parametrize('kind', [1, 2, 3])
+def test_bad_length_nao_e_aceito_indiscriminadamente_em_classes_dinamicas(modelo, kind):
+    modelo.probe_errors[kind] = 24
+    with pytest.raises(tokens.TokenIndisponivel):
+        tokens.atual()
+    calls = [a for name, a in modelo.calls if name == 'GetTokenInformation' and a[1] == kind]
+    assert len(calls) == 1 and calls[0][2] is None
+    assert modelo.closed == [55]
+
+
+@pytest.mark.parametrize('kind', ['tipo-impersonacao', 'elevado', 'administrador', 'deny-only'])
+def test_token_consultado_nao_e_promovido_a_elegivel_pelo_preflight(modelo, kind):
+    from tools.aud_cpf_03_dacl01.preflight import diagnosticar
+    if kind == 'tipo-impersonacao':
+        modelo.token_type = 2
+    elif kind == 'elevado':
+        modelo.elevated = 1
+    else:
+        modelo.groups.append((26, 16 if kind == 'deny-only' else 4))
+    backend = SimpleNamespace(windows=lambda: True, identidade=tokens.atual)
+    out = diagnosticar('AREA_NAO_DEVE_SER_ABERTA', _backend=backend)
+    assert out['ambiente'] == 'MODELO'
+    assert out['codigo'] == 'TOKEN_FORA_DO_CENARIO_PADRAO'
+    assert out['estado'] == 'BLOQUEADO' and out['pre_requisitos_locais_conferidos'] is False
+    assert out['portao_B_autorizado'] is False and out['dacl_efetiva_homologada'] is False
+    assert modelo.closed == [55]
+
+
+@pytest.mark.parametrize('kind', [20, 8])
+def test_falha_fixa_nao_divulga_sid_nem_erro_privado_e_fecha_handle(modelo, kind):
+    modelo.info_fail[kind] = 5
+    with pytest.raises(tokens.TokenIndisponivel) as error:
+        tokens.atual()
+    assert str(error.value) == 'TOKEN_ATUAL_NAO_VERIFICADO'
+    assert SID.hex() not in repr(error.value) and str(SID) not in repr(error.value)
+    assert modelo.closed == [55]
+    assert all(not n.startswith(('Set', 'Adjust', 'CreateProcess', 'Logon')) for n, _ in modelo.calls)
+
+
+def test_falha_de_fechamento_apos_consultas_fixas_invalida_identidade(modelo):
+    modelo.fail = 'CloseHandle'
+    with pytest.raises(tokens.TokenIndisponivel):
+        tokens.atual()
+    assert {a[1] for n, a in modelo.calls if n == 'GetTokenInformation'} == {1, 2, 3, 8, 20}
+    assert modelo.closed == [55]
+
+
+def test_falha_de_api_nao_vira_identidade_padrao_no_preflight(modelo):
+    from tools.aud_cpf_03_dacl01.preflight import diagnosticar
+    modelo.info_fail[20] = 24
+    out = diagnosticar('AREA_NAO_DEVE_SER_ABERTA', _backend=SimpleNamespace(
+        windows=lambda: True, identidade=tokens.atual))
+    assert out['codigo'] == 'EVIDENCIA_INSUFICIENTE'
+    assert out['pre_requisitos_locais_conferidos'] is False
+    assert 'identidade_atual_verificada' not in out
+    assert out['dacl_efetiva_homologada'] is False and out['portao_B_autorizado'] is False
+    assert modelo.closed == [55]

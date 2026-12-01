@@ -1,0 +1,16 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_token_atual_so_query_sem_sid_no_resumo __________________
+tools/aud_cpf_03_dacl01/test_tokens.py:91: in test_token_atual_so_query_sem_sid_no_resumo
+    t=tokens.atual()
+      ^^^^^^^^^^^^^^
+tools/aud_cpf_03_dacl01/tokens.py:148: in atual
+    elevation, token_type = info(20), info(8)
+                            ^^^^^^^^
+tools/aud_cpf_03_dacl01/tokens.py:89: in info
+    raise TokenIndisponivel()
+E   tools.aud_cpf_03_dacl01.tokens.TokenIndisponivel: TOKEN_ATUAL_NAO_VERIFICADO
+- generated xml file: [EVIDENCIAS]/REPRODUCAO_BASE_MODELO.xml -
+=========================== short test summary info ============================
+FAILED tools/aud_cpf_03_dacl01/test_tokens.py::test_token_atual_so_query_sem_sid_no_resumo
+1 failed in 0.10s
