@@ -1,0 +1,10 @@
+{
+  "sintaxe_4_arquivos_Python": "OK",
+  "validador_11_campos_tipos_e_flags_identico_a_base": true,
+  "pip_check": "No broken requirements found.",
+  "pip_exitcode": 0,
+  "politica_execucao_windows_alterada": false,
+  "PowerShell_51_do_roteiro_executado_ou_parseado_nativamente": false,
+  "bibliotecas_novas": "somente biblioteca padrao",
+  "dependencias_alteradas": false
+}

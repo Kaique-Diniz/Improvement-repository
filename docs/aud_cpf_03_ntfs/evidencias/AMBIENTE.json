@@ -1,0 +1,9 @@
+{
+  "sistema": "Linux",
+  "python": "3.12.14",
+  "pytest": "8.4.2",
+  "filelock": "3.20.0",
+  "dependencias_instaladas_ou_atualizadas": false,
+  "execucao_nativa_Windows_nesta_tarefa": false,
+  "mocks_nao_comprovam_Windows": true
+}

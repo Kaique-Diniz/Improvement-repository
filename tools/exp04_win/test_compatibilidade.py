@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 from tests import windows_support as suporte
-from tools.exp04_win import ntfs
+from tools.exp04_win import ntfs, ntfs_native
 from tools.exp04_win.executar import ler_junit, resumo, fora_git, Bloqueio, sanitizar_xml
 
 
@@ -40,12 +40,12 @@ def test_sonda_nao_windows_nao_simula_aprovacao(monkeypatch):
 
 
 @pytest.mark.parametrize('saida,codigo', [
-    ('{"caminho":"SENTINELA_PRIVADA"}', 'SONDA_RESULTADO_INVALIDO'),
-    ('NAO_JSON', 'SONDA_NTFS_INDISPONIVEL'),
+    ({'caminho': 'SENTINELA_PRIVADA'}, 'SONDA_RESULTADO_INVALIDO'),
+    ('NAO_JSON', 'SONDA_RESULTADO_INVALIDO'),
 ])
 def test_sonda_recusa_saida_nao_sanitizada(monkeypatch, saida, codigo):
     monkeypatch.setattr(ntfs, 'os', SimpleNamespace(name='nt'))
-    monkeypatch.setattr(ntfs.subprocess, 'run', lambda *a, **k: SimpleNamespace(returncode=0, stdout=saida))
+    monkeypatch.setattr(ntfs_native, 'coletar', lambda *a, **k: saida)
     with pytest.raises(ntfs.EvidenciaInsuficiente, match=codigo) as e:
         ntfs.inventariar('CAMINHO_SINTETICO')
     assert 'SENTINELA' not in str(e.value)
@@ -55,7 +55,7 @@ def test_sonda_timeout_nao_expoe_caminho(monkeypatch):
     monkeypatch.setattr(ntfs, 'os', SimpleNamespace(name='nt'))
     def falhar(*a, **k):
         raise TimeoutError('CAMINHO_PRIVADO_NAO_EXIBIR')
-    monkeypatch.setattr(ntfs.subprocess, 'run', falhar)
+    monkeypatch.setattr(ntfs_native, 'coletar', falhar)
     with pytest.raises(ntfs.EvidenciaInsuficiente, match='SONDA_NTFS_INDISPONIVEL') as e:
         ntfs.inventariar('CAMINHO_SINTETICO')
     assert 'CAMINHO_PRIVADO' not in str(e.value)

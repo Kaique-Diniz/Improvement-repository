@@ -1,0 +1,43 @@
+{
+  "sistema": "Linux",
+  "python": "3.12.14",
+  "execucoes_finais": {
+    "FOCADOS_FINAL": {
+      "tests": 233,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 20,
+      "aprovados": 213,
+      "segundos": 3.348
+    },
+    "SUITE_COMPLETA": {
+      "tests": 3058,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "aprovados": 3058,
+      "segundos": 202.248
+    }
+  },
+  "coleta_focada_por_modulo": {
+    "tools.exp04_win.test_cleanup_modelo": 20,
+    "tools.exp04_win.test_cleanup_regressoes": 6,
+    "tools.exp04_win.test_cleanup_windows": 13,
+    "tools.exp04_win.test_compatibilidade": 14,
+    "tools.exp04_win.test_nativo": 7,
+    "tools.exp04_win.test_ntfs_native": 107,
+    "tools.exp04_win.test_ordinal": 22,
+    "tools.exp04_win.test_temporarios": 32,
+    "tests.test_acl_evidence": 12
+  },
+  "resultados_intermediarios_preservados_somente_no_registro_local": [
+    "UNITARIOS_INICIAL",
+    "FOCADOS",
+    "SEGURANCA_INTERMEDIARIA",
+    "REVISAO_ESCOPO",
+    "SUITE_INTERMEDIARIA"
+  ],
+  "aprovacao_nativa_da_nova_sonda": false,
+  "avisos": "Deprecacao preexistente anyio.abc.BlockingPortal em Starlette",
+  "contagens_sobrepostas_nao_somar": true
+}

@@ -1,0 +1,43 @@
+{
+  "origem": "instrução anexada à conversa, nao execucao Codex",
+  "fonte_instrucao_sha256": "66f1b77a0abf89a629c231e5d5f4663bb4b2c16c287182f92e31f46a808e0e21",
+  "python": "3.12.10",
+  "suite_completa": {
+    "aprovados": 3037,
+    "skips": 18,
+    "desselecionados": 3,
+    "falhas": 0
+  },
+  "suite_nativa_inicial": {
+    "aprovados": 81,
+    "skips": 5,
+    "falhas": 2
+  },
+  "share3_reexecucao_isolada": "aprovada em diretorio exclusivo; colisao anterior de evidencia",
+  "hardlink": "aprovado conforme relato",
+  "symlink": "NAO_VALIDADO; privilegio 1314",
+  "powershell": "5.1.26100.10068",
+  "politica_efetiva": "Restricted",
+  "assinatura_script": "NotSigned",
+  "zone_identifier": "ausente",
+  "coleta_legada": {
+    "exitcode": 1,
+    "stdout": "vazio",
+    "causa_relatada": "UnauthorizedAccess de politica; stderr nao decodificavel por UTF8 estrito"
+  },
+  "inventario_manual_relatado": {
+    "schema": "EXP04_WIN_NTFS@1",
+    "sistema_arquivos": "NTFS",
+    "arquivo_herda_dacl": true,
+    "pasta_herda_dacl": true,
+    "quantidade_regras": 3,
+    "regras_amplas_permitindo_leitura": 0,
+    "regras_nao_resolvidas": 0,
+    "acesso_outro_usuario_testado": false,
+    "dacl_efetiva_homologada": false,
+    "politica_integrada_ao_escritor": false,
+    "codigo": "DACL_WINDOWS_NAO_VALIDADA"
+  },
+  "nova_sonda_nativa_executada_pelo_usuario": false,
+  "JUnit_Windows_bruto_da_nova_sonda": "NAO_DISPONIVEL"
+}

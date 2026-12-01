@@ -1,8 +1,7 @@
 """Inventário nativo separado de autorização; não altera ACLs nem políticas."""
-import json
 import os
-from pathlib import Path
-import subprocess
+
+from tools.exp04_win import ntfs_native
 
 
 class EvidenciaInsuficiente(Exception):
@@ -13,15 +12,9 @@ def inventariar(arquivo):
     if os.name != 'nt':
         raise EvidenciaInsuficiente('WINDOWS_REAL_NAO_DISPONIVEL')
     try:
-        p = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-File',
-                            str(Path(__file__).with_name('inventario_ntfs.ps1')),
-                            '-Arquivo', str(arquivo)], capture_output=True, text=True,
-                           encoding='utf-8', errors='strict', timeout=30, check=False)
-        if p.returncode:
-            raise EvidenciaInsuficiente('SONDA_NTFS_INDISPONIVEL')
-        obj = json.loads(p.stdout)
-    except EvidenciaInsuficiente:
-        raise
+        obj = ntfs_native.coletar(arquivo)
+    except ntfs_native.FalhaNativa as error:
+        raise EvidenciaInsuficiente(str(error)) from None
     except Exception:
         raise EvidenciaInsuficiente('SONDA_NTFS_INDISPONIVEL') from None
     keys = {'schema', 'sistema_arquivos', 'arquivo_herda_dacl', 'pasta_herda_dacl',

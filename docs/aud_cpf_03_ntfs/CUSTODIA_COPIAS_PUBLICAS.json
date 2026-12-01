@@ -1,0 +1,22 @@
+{
+  "FOCADOS_FINAL.xml": {
+    "sha256_original_local": "9c0764968d64c1cbe4ab54f64f11e618af57518ac8dab21fc4a85eaf60f52769",
+    "sha256_copia_sanitizada": "e5682f6f4d8aa41c21f214f9d6abcb5c8cd2a5933d29686ebc574e3036a7288f",
+    "bytes_publicos": 36398
+  },
+  "FOCADOS_FINAL.log": {
+    "sha256_original_local": "84acb6f44c7d78b88debb661c72c31692fe89643146effef166e23097dd815e8",
+    "sha256_copia_sanitizada": "bae0e942cc0b45212811d1e7fce90a315b6468cf7dc683d1b377aca1c84f04a1",
+    "bytes_publicos": 2782
+  },
+  "SUITE_COMPLETA.xml": {
+    "sha256_original_local": "77852e153e399be8b9325c9656bcd5844e3eb6ad8c39035299ba6c46e8b5590e",
+    "sha256_copia_sanitizada": "1fdeb30c8c9559784df24215e812d61d5372c877eb1688428cecc36549def8cb",
+    "bytes_publicos": 453841
+  },
+  "SUITE_COMPLETA.log": {
+    "sha256_original_local": "9ccbe90d50156129450616ee2c7791e9ddccec2fa63ebab5d14443395549506b",
+    "sha256_copia_sanitizada": "9a96548257610a38d68a6db74c3c91c3020c045fb9b0a2c6d208c4f50b671d25",
+    "bytes_publicos": 4047
+  }
+}

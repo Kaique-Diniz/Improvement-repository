@@ -1,0 +1,81 @@
+{
+  "contrato": "EXP04_WIN_NTFS@1",
+  "campos_anteriores": [
+    "schema",
+    "sistema_arquivos",
+    "arquivo_herda_dacl",
+    "pasta_herda_dacl",
+    "quantidade_regras",
+    "regras_amplas_permitindo_leitura",
+    "regras_nao_resolvidas",
+    "acesso_outro_usuario_testado",
+    "dacl_efetiva_homologada",
+    "politica_integrada_ao_escritor",
+    "codigo"
+  ],
+  "campos_preservados": {
+    "schema": {
+      "tipo": "str",
+      "semantica_ou_valor": "EXP04_WIN_NTFS@1"
+    },
+    "sistema_arquivos": {
+      "tipo": "str",
+      "semantica_ou_valor": "tipo informado pelo volume consultado via handle"
+    },
+    "arquivo_herda_dacl": {
+      "tipo": "bool",
+      "semantica_ou_valor": "inverso de SE_DACL_PROTECTED do arquivo"
+    },
+    "pasta_herda_dacl": {
+      "tipo": "bool",
+      "semantica_ou_valor": "inverso de SE_DACL_PROTECTED da pasta"
+    },
+    "quantidade_regras": {
+      "tipo": "int",
+      "semantica_ou_valor": "quantidade de regras no subconjunto interpretavel, sem coalescer ou omitir ACEs"
+    },
+    "regras_amplas_permitindo_leitura": {
+      "tipo": "int",
+      "semantica_ou_valor": "Allow com ReadData e SID de um dos cinco grupos do contrato; nao calcula acesso efetivo"
+    },
+    "regras_nao_resolvidas": {
+      "tipo": "int",
+      "semantica_ou_valor": "identidades nao resolvidas; zero nativo somente apos validar todos os SIDs, caso contrario a coleta falha"
+    },
+    "acesso_outro_usuario_testado": {
+      "tipo": "bool",
+      "semantica_ou_valor": false
+    },
+    "dacl_efetiva_homologada": {
+      "tipo": "bool",
+      "semantica_ou_valor": false
+    },
+    "politica_integrada_ao_escritor": {
+      "tipo": "bool",
+      "semantica_ou_valor": false
+    },
+    "codigo": {
+      "tipo": "str",
+      "semantica_ou_valor": "DACL_WINDOWS_NAO_VALIDADA"
+    }
+  },
+  "campos_novos": [],
+  "campos_removidos": [],
+  "promocao_a_autorizacao": false,
+  "mecanismo_anterior": "processo powershell.exe -File em script historico preservado",
+  "mecanismo_novo": "consultas Win32 por ctypes; sem processo PowerShell",
+  "diferencas_de_aceitacao": [
+    "Coleta incompleta, DACL ausente/nula/invalida ou SID ilegivel aborta; nao gera contadores parciais.",
+    "Aceita apenas Allow/Deny simples com SIDs e layout completos; ACEs condicionais/object, flags nao interpretaveis e projecao com SID/qualificador repetido bloqueiam a coleta.",
+    "Restricao a unidade local fixa e raiz nao redirecionada; todos os componentes fixados sem seguir reparse.",
+    "Processo PowerShell e sua decodificacao/timeout de 30s foram removidos; nao ha novo deadline para chamadas locais sincronicamente bloqueadas pelo SO."
+  ],
+  "limites_semanticos": [
+    "ReadData continua teste do bit, sem reinterpretar GENERIC_READ como acesso efetivo.",
+    "SID binario valido ja identifica a regra: falta de nome de conta nao e falha de traducao para SID.",
+    "Nunca ignora ACE ou substitui falha de identidade por zero em retorno normal.",
+    "Nao implementa projecao generica .NET: estruturas fora do subconjunto seguro falham, em vez de mudar o significado do contador.",
+    "Equivalencia nativa com inventario anterior ainda depende da rodada Windows; nao foi demonstrada por mocks."
+  ],
+  "validacao_nativa": "PENDENTE"
+}

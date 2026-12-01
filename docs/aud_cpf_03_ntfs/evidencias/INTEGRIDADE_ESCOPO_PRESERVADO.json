@@ -1,0 +1,719 @@
+{
+  "base": "fddf262ad2836f8338f5a448fe584345844d5a29",
+  "todos_arquivos_base_fora_das_duas_alteracoes_inalterados": true,
+  "src_conversor_alterado": false,
+  "dependencias_alteradas": false,
+  "script_historico_preservado": true,
+  "teste_nativo_integrado_e_assercoes_preservados": true,
+  "share3_links_cleanup_e_diagnostico_ACL_inalterados": true,
+  "arquivos_preservados": {
+    "pyproject.toml": {
+      "sha256": "9d1c4bad94475fc0077938726480e35b654c404e4be8dc323d404cb027008d3f",
+      "tamanho_bytes": 1084
+    },
+    "src/conversor/__init__.py": {
+      "sha256": "5974c74dda7817d17e2a4f0f761600225fddf739709c94d318c1fee4af9069dc",
+      "tamanho_bytes": 90
+    },
+    "src/conversor/adapters/__init__.py": {
+      "sha256": "995a28d720400c9f1d8b74712ba5f5016757e01c544134dc77b145259a1ab0e1",
+      "tamanho_bytes": 43
+    },
+    "src/conversor/adapters/audit_history.py": {
+      "sha256": "ac1ddcdbf2bb4466275c9e9f814c2fdb19bf267d6595822de9511791dc4b23e3",
+      "tamanho_bytes": 3894
+    },
+    "src/conversor/adapters/billing_authority.py": {
+      "sha256": "a287a3f30d4160242d814f251c2756ea45115013851343934244efcef450fe59",
+      "tamanho_bytes": 7520
+    },
+    "src/conversor/adapters/billing_evaluation_authority.py": {
+      "sha256": "843f90ea7331abff770d17adddf9de0c4d6e90aa4c4272b19f6014da8e0f2edb",
+      "tamanho_bytes": 816
+    },
+    "src/conversor/adapters/billing_json.py": {
+      "sha256": "a567a7e39fe21b9990036588338ec1559fd0ce7785f1e6808bd1636619f1410b",
+      "tamanho_bytes": 9691
+    },
+    "src/conversor/adapters/cadastral_reference.py": {
+      "sha256": "894bccea36307f8c1fac0e8355428ede914e240407bd2e1d9bf621c9a2ad698f",
+      "tamanho_bytes": 2961
+    },
+    "src/conversor/adapters/condominium_addresses.py": {
+      "sha256": "3c094c114ee3ae3c571c6d0300564fd3cd9aff9f65c53a50d854bd03b879a366",
+      "tamanho_bytes": 4840
+    },
+    "src/conversor/adapters/document_links_json.py": {
+      "sha256": "86796574aaf6c1d572230b2f02ae7844240c7b3bbe1bae86570f50b257e3e131",
+      "tamanho_bytes": 17751
+    },
+    "src/conversor/adapters/document_probe.py": {
+      "sha256": "f8cf1c886990011a3fc926f3b884bb17a96bbb036749d3ba9dd7ed138f47c710",
+      "tamanho_bytes": 9295
+    },
+    "src/conversor/adapters/historical_xls.py": {
+      "sha256": "196ea971863fdabdb6acded30d22fdfaa995d88e3f2586f1e3fe31c72913de31",
+      "tamanho_bytes": 9729
+    },
+    "src/conversor/adapters/integrated_processing_json.py": {
+      "sha256": "52b946777cd9caab04cf6bef50403703e301ab772f0fcb353c67ec871353e3de",
+      "tamanho_bytes": 5194
+    },
+    "src/conversor/adapters/integration_identity_json.py": {
+      "sha256": "d20797c338b016c12c272294e99abbfed7307cd60d21dc3bb38897dfdb4c4cfa",
+      "tamanho_bytes": 898
+    },
+    "src/conversor/adapters/json_repository.py": {
+      "sha256": "6bb856f3ca70a7e24829c6e6aeca1493b1f64120985861a1c4223789f6cba5ed",
+      "tamanho_bytes": 8622
+    },
+    "src/conversor/adapters/local_addresses.py": {
+      "sha256": "b2fd6f4371b6eb6a089fe80617d50dc2a90e65003e197bb8f8d4e17b9d76ddb9",
+      "tamanho_bytes": 5341
+    },
+    "src/conversor/adapters/private_json.py": {
+      "sha256": "7fca5b0738e4facb2df881259ae3cfcab579e0a5a2749ccb8ac46429f09cb253",
+      "tamanho_bytes": 696
+    },
+    "src/conversor/adapters/private_permissions.py": {
+      "sha256": "98e5d3cb3757a28abcc7ba5bbeb9e5d03b1fef2013f5ccddeda3edc999e61936",
+      "tamanho_bytes": 1919
+    },
+    "src/conversor/adapters/private_simulation_json.py": {
+      "sha256": "dc678eabb431b16a87685241d5e067ed2ac1421d1bb20e88cc7e47e0adab9df3",
+      "tamanho_bytes": 12069
+    },
+    "src/conversor/adapters/protected_sources.py": {
+      "sha256": "352968d1e587cb58870df5e4ea89b87729f717e5209c07a0341ea6370051c720",
+      "tamanho_bytes": 1755
+    },
+    "src/conversor/adapters/scope_reference.py": {
+      "sha256": "6a2f10c33229f74108f880c49a0160926d3aa7e4de2ce2f2de9bdb6315515939",
+      "tamanho_bytes": 5470
+    },
+    "src/conversor/adapters/signature_repository.py": {
+      "sha256": "09a2e1ec6ee1b87693aa92c7c7ac7d7244ec8cf0b4d694262ab9dc15fbcb2075",
+      "tamanho_bytes": 1138
+    },
+    "src/conversor/adapters/simulation_reference.py": {
+      "sha256": "fbf06ecf6a2339d6982c274a2193069f07163fe3edcd8d84e67990c60a86940a",
+      "tamanho_bytes": 12171
+    },
+    "src/conversor/adapters/windows_acl_evidence.py": {
+      "sha256": "c0077055370402c36605b288540af79e91c55331f5baa8eeb4b23c1bae254388",
+      "tamanho_bytes": 15434
+    },
+    "src/conversor/adapters/xlsx_reader.py": {
+      "sha256": "1389dc5bdbda84f9984f733cd5077e7e524e83e806b043e794034b5c3826b072",
+      "tamanho_bytes": 5292
+    },
+    "src/conversor/application/__init__.py": {
+      "sha256": "02300bf0dec955158f8e364d2dfac7e84c749c482f0c772c77c6a1844b7a9f96",
+      "tamanho_bytes": 62
+    },
+    "src/conversor/application/bbz_cadastro.py": {
+      "sha256": "b8d14785466ec4238f83f7fbe1b7ebe1772645c6ab571b926741846a7873a8fd",
+      "tamanho_bytes": 16082
+    },
+    "src/conversor/application/beach_parque_cadastro.py": {
+      "sha256": "677bc565313f093d78099f1532bf06ebcd11f03bc29123dd4a6efb28aaadc254",
+      "tamanho_bytes": 15849
+    },
+    "src/conversor/application/billing_evaluation.py": {
+      "sha256": "ee0cac0652201a0c49011fef2627546e3d52fbefc5490709085413acd29b7a7d",
+      "tamanho_bytes": 11382
+    },
+    "src/conversor/application/billing_evaluation_ports.py": {
+      "sha256": "9d0751f399466becc5bfb63f53fc1ad093c1ee878bd78c3ee61d80492aafb917",
+      "tamanho_bytes": 377
+    },
+    "src/conversor/application/billing_plans.py": {
+      "sha256": "13037e1f8aa5004853d1ab7053fff447479c68426103d93c406bab80ea17c2a5",
+      "tamanho_bytes": 1162
+    },
+    "src/conversor/application/billing_ports.py": {
+      "sha256": "d972d914727b68522397d7eb9daa21f2fc80b708bccb2d91134591fff8ffb6db",
+      "tamanho_bytes": 735
+    },
+    "src/conversor/application/cadastral_rows.py": {
+      "sha256": "7038e847dfe5673e163a5c593bf1bf849d9b5ba6ecdd853e283a271ffc395b86",
+      "tamanho_bytes": 3356
+    },
+    "src/conversor/application/cadastro.py": {
+      "sha256": "ecb6b640c996b5a0b2617fd98a66a740b0434f9c5f1326b44cb4fcd3113f6339",
+      "tamanho_bytes": 6682
+    },
+    "src/conversor/application/configuration.py": {
+      "sha256": "cc017b2966540787a088d866deb1a565b5d35ba67b2bf71ba5c71199429a8f9d",
+      "tamanho_bytes": 5449
+    },
+    "src/conversor/application/conversion_validation.py": {
+      "sha256": "3db33cae56f24bf7639a6eedd4a0629d1390eac79a232ec29a7c03f65cd6bdb0",
+      "tamanho_bytes": 10373
+    },
+    "src/conversor/application/debt_descriptions.py": {
+      "sha256": "136299a98c88ce0feb5cfbccdff35de6ab05d4ce14d3f18bb7ea9c9ac451ae0c",
+      "tamanho_bytes": 14332
+    },
+    "src/conversor/application/document_link_ports.py": {
+      "sha256": "378ea8e049d814b365f3c3ccdbee76261f8175bfe7c2f3309455f5be32a2f6cf",
+      "tamanho_bytes": 1096
+    },
+    "src/conversor/application/document_links.py": {
+      "sha256": "b42e060b376d2bb84e9903f6422e227c2525100cb57aaa9b7e690f9e7c975a22",
+      "tamanho_bytes": 12113
+    },
+    "src/conversor/application/documents.py": {
+      "sha256": "ab7e93e73126e943cbda73b65ebb7196bc6d5e42eb86c4caf0db9275628d2376",
+      "tamanho_bytes": 1679
+    },
+    "src/conversor/application/enrichment.py": {
+      "sha256": "62978e61d618e5f606d00a430f87ecd259f0569a0cf821765258301672d80008",
+      "tamanho_bytes": 6679
+    },
+    "src/conversor/application/exp04_preparation.py": {
+      "sha256": "984c5673942eda2517b5b84237b76ee502b4a5369dafba353f02e9bd602f413d",
+      "tamanho_bytes": 7913
+    },
+    "src/conversor/application/grouped_diagnostics.py": {
+      "sha256": "fc98490fca08bdbc600474d994ef1e56b69ac7fef7d7627d4deee7589e22bd0e",
+      "tamanho_bytes": 2766
+    },
+    "src/conversor/application/integrated_processing.py": {
+      "sha256": "edaa0ee9d2b8027a4930c009fc367dcdc3994d7a925afa4ca1937e0bc09e3be4",
+      "tamanho_bytes": 10741
+    },
+    "src/conversor/application/integrated_processing_ports.py": {
+      "sha256": "880efb51c2da25cebf82e968d3ace1f486528279ac3359cbca7bda2d84d0e9f5",
+      "tamanho_bytes": 1119
+    },
+    "src/conversor/application/integration_identity_ports.py": {
+      "sha256": "b526bdda0ed2a5cb40d3507e123a44c07f441009516403148892ecd3ca74f6cd",
+      "tamanho_bytes": 378
+    },
+    "src/conversor/application/itajuba.py": {
+      "sha256": "a2f3b7d5ed0b7de735f229c5b9e235e93f9e8f4c4dc5838fb695354642512601",
+      "tamanho_bytes": 1550
+    },
+    "src/conversor/application/oma_cadastro.py": {
+      "sha256": "5278aa4f541007c72c5ae792dd11cb511a5ea195e1dcdad30e778eb69d172632",
+      "tamanho_bytes": 3322
+    },
+    "src/conversor/application/passaredo_cadastro.py": {
+      "sha256": "ec5e03f7881f33c90a2114aab002158ed42781a268350a0814784bc0f4597736",
+      "tamanho_bytes": 5916
+    },
+    "src/conversor/application/ports.py": {
+      "sha256": "ae32bea4f1b51465835a390cc3cdecf4f7a9cf60c312b968f8f00176b70d02d6",
+      "tamanho_bytes": 1934
+    },
+    "src/conversor/application/private_simulation.py": {
+      "sha256": "29cdd4bc6ef7ed78fca7fdd0d2fcd8006c475dced6ce0fdea768efdfee95af9a",
+      "tamanho_bytes": 6484
+    },
+    "src/conversor/application/private_simulation_ports.py": {
+      "sha256": "5097e4cb1c1816cc110a35d4cfe5323ba3faa2fafb3017040ada4e7e475af132",
+      "tamanho_bytes": 1629
+    },
+    "src/conversor/application/reading.py": {
+      "sha256": "c2782d09bb19c6e2569d2701862a0578e3c666b2702371806eef390f6d83aa0e",
+      "tamanho_bytes": 3842
+    },
+    "src/conversor/application/recognition.py": {
+      "sha256": "0b30e09813e9e339eac7f0d89c50bcba076bbf4aec0c1ea45fb9ca714f252463",
+      "tamanho_bytes": 9989
+    },
+    "src/conversor/application/recognition_ports.py": {
+      "sha256": "b7b05a3062ebb115a6b2d33c7703dcde026b6dd9f90c6a25eac0eeebd9e93b14",
+      "tamanho_bytes": 321
+    },
+    "src/conversor/application/simulation_inventory.py": {
+      "sha256": "e5735c8c65e5d8792ff4186b636165be9342458c8f5054d2ba1d88ac107dc59f",
+      "tamanho_bytes": 9054
+    },
+    "src/conversor/application/synthetic_processing.py": {
+      "sha256": "b914235b840e280a4f1ce1ada56d6982c52c8f02703c137c8f1763549710b134",
+      "tamanho_bytes": 4890
+    },
+    "src/conversor/application/vero_cadastro.py": {
+      "sha256": "96fad1929431675eab9e1a85cdc97357464f13778937b6bd8ed189f935a651f9",
+      "tamanho_bytes": 5150
+    },
+    "src/conversor/audit_schemas.py": {
+      "sha256": "e6864d4af23e9962bea9f64d2a77b5df37f62aa1a598b7cdb0f917e928d6833d",
+      "tamanho_bytes": 1846
+    },
+    "src/conversor/billing_schemas.py": {
+      "sha256": "26ac65981f59a060dded9ca49db2223fbea774bc52a8b1b5003f7983b8bffc6d",
+      "tamanho_bytes": 1695
+    },
+    "src/conversor/cli.py": {
+      "sha256": "2ce2bd8126ae17140e53b134847bf9860562a8f082ea2e9094207e5361747071",
+      "tamanho_bytes": 4573
+    },
+    "src/conversor/core/__init__.py": {
+      "sha256": "5da8f69d2459dd999c41e7fe75d9c3f86686bc1d7f235a8c20e312a0493af959",
+      "tamanho_bytes": 85
+    },
+    "src/conversor/core/format_detector.py": {
+      "sha256": "f0d1097036e806af9ea258102c0a00fb7aa3de4dc4156d52ca09631a0376406d",
+      "tamanho_bytes": 1940
+    },
+    "src/conversor/document_link_schemas.py": {
+      "sha256": "98c5dbf42a20b2158b8d246f01217d54e089701fe5d8be76ac5335b6afcd30e5",
+      "tamanho_bytes": 1356
+    },
+    "src/conversor/domain/__init__.py": {
+      "sha256": "bc052f6074f484c1443ea97984ba73a56e88cd3cdb7fd2e97b7a96f71dfb6da8",
+      "tamanho_bytes": 68
+    },
+    "src/conversor/domain/audit_identity.py": {
+      "sha256": "1499009bd2a52bc2feb4572b5a7a38a09892531bb87a7bd02d901c7753ad20fe",
+      "tamanho_bytes": 5281
+    },
+    "src/conversor/domain/base.py": {
+      "sha256": "ccf8c3ab7a52492ffc8d35c8b1377bfe41526d25626e66c8106db73240d61349",
+      "tamanho_bytes": 1578
+    },
+    "src/conversor/domain/bbz_cadastro.py": {
+      "sha256": "a6b8d9a64d97733f47cf3f2cfa710f331668c9711b7ace069da6568aff900a80",
+      "tamanho_bytes": 1279
+    },
+    "src/conversor/domain/beach_parque.py": {
+      "sha256": "974d59a4dea038832c70204ef2c94bed6ede95c11cb13631b30f7f86fb9d5f50",
+      "tamanho_bytes": 1326
+    },
+    "src/conversor/domain/billing_evaluation.py": {
+      "sha256": "17abcfcef9fb6616d69530fd6bf13be5439b61faba4585d515e8a50f4abf60ff",
+      "tamanho_bytes": 4751
+    },
+    "src/conversor/domain/billing_lifecycle.py": {
+      "sha256": "29bb1d58ae842c7cbdb533fd1614e520e1d82bea0a1242a4ff93e4cf64aca3be",
+      "tamanho_bytes": 4300
+    },
+    "src/conversor/domain/billing_rules.py": {
+      "sha256": "ccc044a950b817995d6be0f5ae0eb3810d170345bf4818c988d61bcd5daa4803",
+      "tamanho_bytes": 9516
+    },
+    "src/conversor/domain/canonical.py": {
+      "sha256": "9e70788a0dbc70329f03cc25b8bbaae529e410603bb150228117de8e41de8023",
+      "tamanho_bytes": 8832
+    },
+    "src/conversor/domain/catalog.py": {
+      "sha256": "27c4b7622b10bf630a415e0e8ffea02d155a966564302da65c5e799799b2eccb",
+      "tamanho_bytes": 10045
+    },
+    "src/conversor/domain/debt_description.py": {
+      "sha256": "0dd1c43462c2f36cef56410dfef6b01fa1b26e4d7927a43fab7069a1f2f821f8",
+      "tamanho_bytes": 3299
+    },
+    "src/conversor/domain/document_links.py": {
+      "sha256": "4858cd61da7b346034b899b4a5e0642420d5db3191b1a21a946a96a2237d6443",
+      "tamanho_bytes": 4249
+    },
+    "src/conversor/domain/document_scope.py": {
+      "sha256": "e514d79c3df9120686d41214692b0f4019658c2b5d4ce7d8c0fd5621853a1372",
+      "tamanho_bytes": 4558
+    },
+    "src/conversor/domain/documents.py": {
+      "sha256": "5b104fb4fcf71079567e9a959033901b5e3fc813fcaa80bd7eff67e879dad943",
+      "tamanho_bytes": 2272
+    },
+    "src/conversor/domain/forest_hill.py": {
+      "sha256": "c77ca1a5c772d08e70e6f41c1070f2600e051e3a3f65ea20411cca06a99055c9",
+      "tamanho_bytes": 1295
+    },
+    "src/conversor/domain/identity.py": {
+      "sha256": "6612e99c0cf982ad6951428be7e576938a1bbb1e7e3dcb2af5d3fba6dae1f2b8",
+      "tamanho_bytes": 684
+    },
+    "src/conversor/domain/integrated_processing.py": {
+      "sha256": "0f91de5adfbde66454a6ea44641ac5c577a7dca0af298da91f8c0fd1bb712290",
+      "tamanho_bytes": 4664
+    },
+    "src/conversor/domain/integration_identity.py": {
+      "sha256": "74277e4375fcb98bc1be063c804268cb196fbed8f6772d03aef64f3bd54887aa",
+      "tamanho_bytes": 2149
+    },
+    "src/conversor/domain/itajuba.py": {
+      "sha256": "89d90faaba2c073a5dd8ccc44d4d03e62e3ba6e9dddfbac12d8309194165e5a9",
+      "tamanho_bytes": 402
+    },
+    "src/conversor/domain/oma.py": {
+      "sha256": "479224bd0543976fbf8d4897b2126f645077dc9cf9305a7bddd3aa8f3600e12d",
+      "tamanho_bytes": 1175
+    },
+    "src/conversor/domain/private_simulation.py": {
+      "sha256": "401dc2bef6da08ecd62da61432929861514bece6f7f8bb795f24108a958f34ef",
+      "tamanho_bytes": 5084
+    },
+    "src/conversor/domain/recognition.py": {
+      "sha256": "0c135bc2561acd85d7f3a0ecd1928d3710b6fc80f17197accb8fc188e2290452",
+      "tamanho_bytes": 8107
+    },
+    "src/conversor/domain/rule_preparation.py": {
+      "sha256": "23c2b62788df8b56f4b129dd1551323eed0408b743d00487d18f139274fc72ac",
+      "tamanho_bytes": 3004
+    },
+    "src/conversor/domain/simulation_comparison.py": {
+      "sha256": "463ed015e22bcbd15f7a03d34a7484785b9c8b72d74695747ef8d5b3f6a23776",
+      "tamanho_bytes": 2807
+    },
+    "src/conversor/domain/synthetic_processing.py": {
+      "sha256": "333c98c30866abb3af3c94a7c0e550def0c1e6c16e610318e9c7bc782b4caa51",
+      "tamanho_bytes": 3200
+    },
+    "src/conversor/domain/template.py": {
+      "sha256": "f2c4de5df621df1a85e8dc4f09dbb816eb20163f56a75015937085e81a66dc3d",
+      "tamanho_bytes": 1113
+    },
+    "src/conversor/domain/vero_encanto.py": {
+      "sha256": "e53b884ebd5929de26ecd2ceaf8ab895597c76a07bdee49f4951ae366e9c1d51",
+      "tamanho_bytes": 486
+    },
+    "src/conversor/evaluation_schemas.py": {
+      "sha256": "02d1689d70a5b845585ff46029d938ae939fbf707dbb0624555e7167318b058b",
+      "tamanho_bytes": 1380
+    },
+    "src/conversor/export/__init__.py": {
+      "sha256": "de2181ead65947a2db0d43a49cc3cf075503cf72514852ebda348115cf3910d5",
+      "tamanho_bytes": 64
+    },
+    "src/conversor/export/build_lines.py": {
+      "sha256": "1209011f30c44c6087d174cd05d4b9bdb21536a6be81dad5fcf75091b6d3d0c4",
+      "tamanho_bytes": 6245
+    },
+    "src/conversor/export/contract.py": {
+      "sha256": "2e89b59fc46616f9bd0d81b5900f76c860a3d9e066419055ae89e650f4db6bf3",
+      "tamanho_bytes": 3127
+    },
+    "src/conversor/export/historical_comparison.py": {
+      "sha256": "08b82e877acfd92bc45d2ce86ea830a25744e55661b144c917166088ea5ef708",
+      "tamanho_bytes": 6949
+    },
+    "src/conversor/export/identifiers.py": {
+      "sha256": "534f561bf4cd67e4f8d9ad1aeedd1f5a78677b68f8b8c05b577b79e5ccdb5c08",
+      "tamanho_bytes": 14048
+    },
+    "src/conversor/export/xlsx.py": {
+      "sha256": "7559f9ea5e7c3a87d4f91b9e3aeb40706d0fae3c200534534672a67fef7e6e1e",
+      "tamanho_bytes": 4325
+    },
+    "src/conversor/integrated_processing_schemas.py": {
+      "sha256": "7321f07d034a8284dec5f0c6b22adf1bfb2a25f076b5758072bff44752d1ebc7",
+      "tamanho_bytes": 1702
+    },
+    "src/conversor/laboratorio/__init__.py": {
+      "sha256": "5bc19dcb21ab082bab0169f51d091336bb0b0cb4ab4fdb5e0b3106b403884834",
+      "tamanho_bytes": 99
+    },
+    "src/conversor/laboratorio/__main__.py": {
+      "sha256": "908f537eeae15c8629a35d05da7f585e93e98db917d5e62a7a893beef1cfa6a6",
+      "tamanho_bytes": 1407
+    },
+    "src/conversor/laboratorio/comparison.py": {
+      "sha256": "c4cd7926e685a9e4b5642aeffeb3029d0aca8ab6c4ba2966919d441a11c93eb5",
+      "tamanho_bytes": 7096
+    },
+    "src/conversor/laboratorio/config.py": {
+      "sha256": "9857c5c703e5b1a32cd054980ad9fa00f9ae2aeb56347a02985997d069a5c5e0",
+      "tamanho_bytes": 3258
+    },
+    "src/conversor/laboratorio/review.py": {
+      "sha256": "c6b32773baf041b1baed4b7799285dfd01b40b27d23207044e8963d0dd345e6b",
+      "tamanho_bytes": 10124
+    },
+    "src/conversor/laboratorio/run.py": {
+      "sha256": "213ccbe2614e4ae4a02593f48ce64d4f8659835bda7c08ac8f5cfbb6ae19a251",
+      "tamanho_bytes": 14146
+    },
+    "src/conversor/private_simulation_schemas.py": {
+      "sha256": "8dfa2916b8e4e02e65057812d7083199b455e91015cb53764fc55495ae8d8793",
+      "tamanho_bytes": 1814
+    },
+    "src/conversor/readers/__init__.py": {
+      "sha256": "a0f0376801c8c95c4314f78124c35afe21fee718ee34722630d3aae09c762c88",
+      "tamanho_bytes": 76
+    },
+    "src/conversor/readers/auto_gestao_identity.py": {
+      "sha256": "2ca9d6e1a94b77261c7593dddcd5cc721fca4763303fd9fbde1b23b5f65cb935",
+      "tamanho_bytes": 4679
+    },
+    "src/conversor/readers/bbz_cadastro.py": {
+      "sha256": "c08d7a20bcb38839f19348e80159babe845c4fa9af73c752b40140c4ea811aef",
+      "tamanho_bytes": 19941
+    },
+    "src/conversor/readers/bbz_xlsx.py": {
+      "sha256": "e225f8334f6b41d7fc92c66abb475cc4c9a3792c2194aa390013798a482ea998",
+      "tamanho_bytes": 13741
+    },
+    "src/conversor/readers/beach_parque_cadastro.py": {
+      "sha256": "553ea547bb7e77c522ddbb5842702f28ad7fb02c1c0868cf549b9c034c602db7",
+      "tamanho_bytes": 20159
+    },
+    "src/conversor/readers/beach_parque_identity.py": {
+      "sha256": "9eece76ac6c4c9b7b2e054ba76a1ce698e48f4b5a12eaa6edd4e8c3e92e2963d",
+      "tamanho_bytes": 1556
+    },
+    "src/conversor/readers/beach_parque_xlsx.py": {
+      "sha256": "d51d30c8faf427133b9d274f6f7ad10a44f52782253b2e3aa11300c0bb24a28a",
+      "tamanho_bytes": 14349
+    },
+    "src/conversor/readers/cadastro.py": {
+      "sha256": "6a235c71792ae943ea2c0d16d70f831192380da14f4f7f246cb2b40cae7e392b",
+      "tamanho_bytes": 3143
+    },
+    "src/conversor/readers/cadastro_real.py": {
+      "sha256": "306fffa751e0164aeb460a608ea625cf9988a8a63092d9474cd1936803cf1fbf",
+      "tamanho_bytes": 5269
+    },
+    "src/conversor/readers/contact_segments.py": {
+      "sha256": "59c66413b4af7bcb1a6c42549fc2857b33a6d75e6521bf880779573127b19150",
+      "tamanho_bytes": 4215
+    },
+    "src/conversor/readers/contracts.py": {
+      "sha256": "8d01df7bbbd4a7433eeb96d4dbc7cb29aa18ee40f4204c4e70774314e5597414",
+      "tamanho_bytes": 1657
+    },
+    "src/conversor/readers/do_it_cadastro.py": {
+      "sha256": "30094775d2f46b0bcbd32c49a41a70a7b3f36618f1740ce89612dcfc1bdceb4e",
+      "tamanho_bytes": 4928
+    },
+    "src/conversor/readers/do_it_xlsx.py": {
+      "sha256": "287de91a4f8ccbccff18be2fffd3f0ae5b693a888fd7749dbbd4eeb00141aa76",
+      "tamanho_bytes": 10807
+    },
+    "src/conversor/readers/exp04_identity.py": {
+      "sha256": "358a08ecfa4fbfa4fa046f52b0742b9e40d23283e82e9ce4064cad1436ed5659",
+      "tamanho_bytes": 2448
+    },
+    "src/conversor/readers/fl.py": {
+      "sha256": "3c493dafcb0228694c1b1206c95bec4591789c73bcfeaf7654144db4feb76ee1",
+      "tamanho_bytes": 3247
+    },
+    "src/conversor/readers/fl_real.py": {
+      "sha256": "0965eeaa96a6d3cee6dd4b25d51193e2db4284605da0904ae9c64cf680eb0c2b",
+      "tamanho_bytes": 7934
+    },
+    "src/conversor/readers/forest_hill.py": {
+      "sha256": "ee0ad1d3965384c744bd1961787c40a0853bd50adf5fbde77de9757404aaa800",
+      "tamanho_bytes": 1205
+    },
+    "src/conversor/readers/habita.py": {
+      "sha256": "95b69518f121e623967802d918cbcc5ee519fa5d53e55ce05f98c51b33b217a7",
+      "tamanho_bytes": 5033
+    },
+    "src/conversor/readers/habita_closing.py": {
+      "sha256": "20b309de9ea6ad7123c9f8b41adc5e8733e0388a78452f176915961a2062014b",
+      "tamanho_bytes": 9632
+    },
+    "src/conversor/readers/habita_contacts.py": {
+      "sha256": "8d6d9b843adc8b5098efbab306e795f4f5db17085569c497a23368369aaf0cde",
+      "tamanho_bytes": 1643
+    },
+    "src/conversor/readers/habita_point_coverage.py": {
+      "sha256": "40e305ffb4f5ddd0b4dcd64002c43d4612663497cd5fc094999b555e1e926c65",
+      "tamanho_bytes": 8323
+    },
+    "src/conversor/readers/habita_real.py": {
+      "sha256": "2b512034aed3edcc490de11e54e536e5f3b2b4f746de6c7d9ea6b7c9c1f75a25",
+      "tamanho_bytes": 7963
+    },
+    "src/conversor/readers/itajuba_cadastro.py": {
+      "sha256": "d3b936dae7f311e3de1d57b753b7caccc6c070ade59dd9538ad4dd9055d4d84a",
+      "tamanho_bytes": 8613
+    },
+    "src/conversor/readers/itajuba_identity.py": {
+      "sha256": "c7b4d855fa305b0cd6fca9561fe33b55f9ec518b8642b3d5e762526824af64e5",
+      "tamanho_bytes": 1385
+    },
+    "src/conversor/readers/itajuba_pdf.py": {
+      "sha256": "5d05db211867ad8cf3cadfbb943564406f3305e6b42a13983e4e448275ca4aa6",
+      "tamanho_bytes": 10708
+    },
+    "src/conversor/readers/oma_cadastro.py": {
+      "sha256": "47069c223e49e588957ec96e9646a640bf1bce6ace558929ef58b25d7d4a5fe5",
+      "tamanho_bytes": 12900
+    },
+    "src/conversor/readers/oma_identity.py": {
+      "sha256": "0506f98beb67e706981ccf6f7547544f5a4bf518a544ea86a92082646fb7d194",
+      "tamanho_bytes": 2131
+    },
+    "src/conversor/readers/oma_xlsx.py": {
+      "sha256": "61d096038c077e2f420aab732e82d688ae5a3a9ce1b7389b43b6264624e686a0",
+      "tamanho_bytes": 11507
+    },
+    "src/conversor/readers/operational.py": {
+      "sha256": "aaf6411a1393ef5e9704e1b8cfa482cb79fdb4da1d41e46cc7062dd73b28e2d8",
+      "tamanho_bytes": 10763
+    },
+    "src/conversor/readers/passaredo_cadastro.py": {
+      "sha256": "8c88ca6a76763d12a543374af36df0f4eaa7c3c8d54409b0cab79564e5243292",
+      "tamanho_bytes": 10765
+    },
+    "src/conversor/readers/passaredo_canonical.py": {
+      "sha256": "fad541697401c64211291fb5f1e0fa4968508b6267373a1daf1e353797e2d757",
+      "tamanho_bytes": 5955
+    },
+    "src/conversor/readers/passaredo_inadimplencia.py": {
+      "sha256": "d7f9ea49f0da48488108fc2e9d7c8d177bfbcc4ddb600b6c4312d947a1c8dfd3",
+      "tamanho_bytes": 4768
+    },
+    "src/conversor/readers/passaredo_table.py": {
+      "sha256": "6840d1c68d9f3707102079497af0d15d65c07e8f4f9626d1618425ca68d51dab",
+      "tamanho_bytes": 2575
+    },
+    "src/conversor/readers/real_support.py": {
+      "sha256": "c025be65427d13dbf4e35bf015d00bf6451bd8f6f667b66750a5848465f191fc",
+      "tamanho_bytes": 9400
+    },
+    "src/conversor/readers/text_support.py": {
+      "sha256": "a97a1f8dd51ea7c2c900d6ff9f1e5395aca12db2f84b67aca0a456da33c0ef01",
+      "tamanho_bytes": 9257
+    },
+    "src/conversor/readers/vero_cadastro.py": {
+      "sha256": "87ce0eff6729062d743d5a563d95a7e384a45050975dc56480f2e9c704f0fd9a",
+      "tamanho_bytes": 11645
+    },
+    "src/conversor/readers/vero_identity.py": {
+      "sha256": "283d14ed5ac9a32d0e2c0f093b0576d77380e0aa168c8148f537537ff63f7bea",
+      "tamanho_bytes": 1364
+    },
+    "src/conversor/readers/vero_xlsx.py": {
+      "sha256": "f0dd58980ae837183a7979051c2788984bffd1ce8fd14ff2ee37e26707354811",
+      "tamanho_bytes": 9527
+    },
+    "src/conversor/recognition_schemas.py": {
+      "sha256": "1a7e65c015baa315c3f671972e58723ca187a199046e8eab17880cb7860f05d8",
+      "tamanho_bytes": 1377
+    },
+    "src/conversor/rules/__init__.py": {
+      "sha256": "89a0f550db9d062db828e533bf9ffe13005b696c7c5be922e8a44ec094e2ecf4",
+      "tamanho_bytes": 83
+    },
+    "src/conversor/rules/conditions.py": {
+      "sha256": "778551832b136ac44ee0bcebf5e10cfc8881ece6d80cda051030b8c01ad39955",
+      "tamanho_bytes": 6051
+    },
+    "src/conversor/rules/engine.py": {
+      "sha256": "343d99a53e5a1584e15c12eabc6f6a6f64ceef05fd2409f249467be1f139acc4",
+      "tamanho_bytes": 3858
+    },
+    "src/conversor/rules/laboratory.py": {
+      "sha256": "b75a3dc45534abdb962a3ec2df37a3aeca1177cb4890c981461babd26e49b404",
+      "tamanho_bytes": 2582
+    },
+    "src/conversor/schemas.py": {
+      "sha256": "834b7c961594d13fbbdddeb6032739205024cb6904d835e4a42ea995d92c5391",
+      "tamanho_bytes": 1832
+    },
+    "src/conversor/synthetic_processing_schemas.py": {
+      "sha256": "0210a34922cdb42a01a699b712e4d7224fe963e66a02a4682e8afdebb7e49a99",
+      "tamanho_bytes": 1497
+    },
+    "src/conversor/validacao_leitores.py": {
+      "sha256": "1b4c53a6f24b1eabb8109488e43a3cd64700402f43652308c54ed594ad907373",
+      "tamanho_bytes": 10634
+    },
+    "src/conversor/web/__init__.py": {
+      "sha256": "9d0347a695fe3cb614c164ad7350b42c4e64bf03ba0c406ff0c03680a081169e",
+      "tamanho_bytes": 76
+    },
+    "src/conversor/web/__main__.py": {
+      "sha256": "af0cca9543ca95cb9b28ba8e3e097d7df4994be399c09b84ac82b377f56500d8",
+      "tamanho_bytes": 1273
+    },
+    "src/conversor/web/app.py": {
+      "sha256": "26983fc7aa5ceba3ab0054bf801327f159f3e2de855d2b25d299d8104e0553d2",
+      "tamanho_bytes": 29660
+    },
+    "src/conversor/web/demo.py": {
+      "sha256": "c5aa039092b5445ae2e8ee73ebdea86af5a7d4858d3585b6e0d47ea30ac4f256",
+      "tamanho_bytes": 3291
+    },
+    "src/conversor/web/ephemeral.py": {
+      "sha256": "2f42605126bb953c5ee1fb162794ea23ed84968d327f1aa584b9ceba43db9946",
+      "tamanho_bytes": 30888
+    },
+    "src/conversor/web/exp04_historicos.json": {
+      "sha256": "1129075ea2315b9473aff0480a339ec5eb1dd600d320f86acc3f9eddd28c6bfd",
+      "tamanho_bytes": 1401
+    },
+    "src/conversor/web/identidades_integracao.json": {
+      "sha256": "64973b77fbf7628e5b0e314ed107ace7b24a43cd693c3723f6b59676e06bdc53",
+      "tamanho_bytes": 1862
+    },
+    "src/conversor/web/local_context.py": {
+      "sha256": "236929271a14253d570ac2ed468a37b0af1de6247e1bec0635ff897922ca8797",
+      "tamanho_bytes": 8644
+    },
+    "src/conversor/web/perfis.json": {
+      "sha256": "22dda84412f5d828de3189a3893837789e77d053f27284833811d413cf28fc95",
+      "tamanho_bytes": 26341
+    },
+    "src/conversor/web/perfis_saida.json": {
+      "sha256": "7530b373109a8697d711955659a388155891f1e6f5b839f17205b40070362013",
+      "tamanho_bytes": 12688
+    },
+    "src/conversor/web/service.py": {
+      "sha256": "8c45b0873fb332af58691d4d9dd5e2877bbe26314f98c9c8d9adc94dade2a425",
+      "tamanho_bytes": 70311
+    },
+    "src/conversor/web/static/app.js": {
+      "sha256": "e0fbd411355563519b0ba01c886620ee7e8ba170ddc467908bf40a3db7922538",
+      "tamanho_bytes": 33080
+    },
+    "src/conversor/web/static/classico.css": {
+      "sha256": "9e0bdc65169854e37644bb6072a3b47486f6482f8df05bc4d7c69e15564dd1a4",
+      "tamanho_bytes": 2014
+    },
+    "src/conversor/web/static/classico.html": {
+      "sha256": "de064edcf512a537fef1328ff6114b8d59c0f80f1082d83dc667f06aee581868",
+      "tamanho_bytes": 8960
+    },
+    "src/conversor/web/static/classico.js": {
+      "sha256": "7f0cd81ffabd19d17c94ef8cc905daca1ef7f37d137c3b370e1dc0f90cec8a16",
+      "tamanho_bytes": 18596
+    },
+    "src/conversor/web/static/efemero.css": {
+      "sha256": "0452cfed6fdfd923f6321008cbd0933901d9c566930712da26826680edd92d81",
+      "tamanho_bytes": 1988
+    },
+    "src/conversor/web/static/efemero.html": {
+      "sha256": "3bb270b4c49777a8302f3b2d60e36003e7361ff7c7a541cbcf0cb63b6e64dc0e",
+      "tamanho_bytes": 3492
+    },
+    "src/conversor/web/static/efemero.js": {
+      "sha256": "e47fdd827534464c3ed168bb1b90f68059ce7bc12f2196ae991ac4bcaf8339b9",
+      "tamanho_bytes": 6644
+    },
+    "src/conversor/web/static/index.html": {
+      "sha256": "f94176a66a5545f334b8727d4324f47ef54da271e1d6bfb055defcf8ab99a330",
+      "tamanho_bytes": 12839
+    },
+    "src/conversor/web/static/style.css": {
+      "sha256": "588abb24143a4a624c2a8d60854ad8b4aac917318181f5041a1088529ef600db",
+      "tamanho_bytes": 11688
+    },
+    "src/conversor/web/static/vinculos.js": {
+      "sha256": "0ad38c44d00409211175a235118aee5e8c1a0c26fa3047c98908d6d4f45cf45a",
+      "tamanho_bytes": 5466
+    },
+    "tools/exp04_win/inventario_ntfs.ps1": {
+      "sha256": "d1dea6fb1d5b65f6ceba16f3dc5c5bc6b4445c8681e69f7e32a8fadc40a90a5c",
+      "tamanho_bytes": 2009
+    },
+    "tools/exp04_win/temporarios.py": {
+      "sha256": "eb1149c945e93cca1564bfae89af331d3200225a727565358cb4c4fb9789253f",
+      "tamanho_bytes": 29307
+    },
+    "tools/exp04_win/test_cleanup_windows.py": {
+      "sha256": "ab1cbc4e4a7513bc72cb94efe460c50b8a49c76bc7660bdc85939758bc260c37",
+      "tamanho_bytes": 12562
+    },
+    "tools/exp04_win/test_nativo.py": {
+      "sha256": "4b81db02dc58afef8fbeea5094cdb38fc03ce2c8cd99fe3a714b86608db3f609",
+      "tamanho_bytes": 4948
+    }
+  }
+}
