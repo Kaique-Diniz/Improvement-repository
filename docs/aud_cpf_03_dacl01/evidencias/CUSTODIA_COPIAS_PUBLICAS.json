@@ -1,0 +1,30 @@
+{
+  "copias": [
+    {
+      "arquivo": "FOCADOS_FINAL.xml",
+      "sha256_bruto_local": "4398ef18de9f6d66f2420c9672fe684ae5b391f018c42a82d186d60dfb4a9781",
+      "sha256_copia_publica": "d2d96d470b696f9e8002539f73a3946621252cba30d78d4e232dbae63cecff11",
+      "transformacoes": "aliases de caminhos do executor; hostname XML; supressão preventiva de SIDs e documentos numéricos; brutos preservados fora do Git"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.log",
+      "sha256_bruto_local": "962fe17b6c516a3c78c970cabf436828554b0ecd2cb7b8d6705906a63866507a",
+      "sha256_copia_publica": "4cf497066718f918c5e1bf866470e4c8290ce6a913455a2adb0039b32c92fb28",
+      "transformacoes": "aliases de caminhos do executor; hostname XML; supressão preventiva de SIDs e documentos numéricos; brutos preservados fora do Git"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.xml",
+      "sha256_bruto_local": "180ef143869b65a3580ce0abc9058281d4142c18d5616f131559083ab5361d8c",
+      "sha256_copia_publica": "18820c02b733de5e01abdf8cc04d3abb81d3b7a46dd25c130097a7894fdc40bc",
+      "transformacoes": "aliases de caminhos do executor; hostname XML; supressão preventiva de SIDs e documentos numéricos; brutos preservados fora do Git"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.log",
+      "sha256_bruto_local": "628cda6e7662f4312c123749245b6ad85b17cc0e3d826fb354b8f6a3f0888e55",
+      "sha256_copia_publica": "6506710d25647f1b94d6a77a72a5c41d714015a25eeb4de2a4c64fd674075d86",
+      "transformacoes": "aliases de caminhos do executor; hostname XML; supressão preventiva de SIDs e documentos numéricos; brutos preservados fora do Git"
+    }
+  ],
+  "dados_windows_novos": false,
+  "origem": "Execuções sintéticas Linux desta entrega"
+}

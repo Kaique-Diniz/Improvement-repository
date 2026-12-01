@@ -1,0 +1,983 @@
+diff --git a/tools/aud_cpf_03_dacl01/__init__.py b/tools/aud_cpf_03_dacl01/__init__.py
+new file mode 100644
+index 0000000..7ad24c9
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl01/__init__.py
+@@ -0,0 +1 @@
++"""Preparação DACL-01: diagnóstico passivo; nenhum ensaio entre contas."""
+diff --git a/tools/aud_cpf_03_dacl01/__main__.py b/tools/aud_cpf_03_dacl01/__main__.py
+new file mode 100644
+index 0000000..6e3c791
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl01/__main__.py
+@@ -0,0 +1,28 @@
++"""CLI de leitura; não cria objetos, contas, evidências ou permissões."""
++import argparse
++import json
++from .preflight import diagnosticar
++
++
++class Args(argparse.ArgumentParser):
++    def error(self, message):
++        raise ValueError('ARGUMENTOS_INVALIDOS')
++
++
++def main(argv=None):
++    try:
++        parser = Args(description=__doc__)
++        parser.add_argument('--area')
++        parser.add_argument('--ativo', action='store_true')
++        args = parser.parse_args(argv)
++        obj = diagnosticar(args.area, ativo=args.ativo)
++    except Exception:
++        obj = {'schema': 'DACL01_PREFLIGHT@1', 'estado': 'BLOQUEADO',
++               'codigo': 'ARGUMENTOS_INVALIDOS', 'portao_B_autorizado': False,
++               'dacl_efetiva_homologada': False, 'modo_ativo_habilitado': False}
++    print(json.dumps(obj, ensure_ascii=True, sort_keys=True))
++    return 2  # preparação atual nunca aprova ensaio entre contas
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/tools/aud_cpf_03_dacl01/modelo.py b/tools/aud_cpf_03_dacl01/modelo.py
+new file mode 100644
+index 0000000..6b0ed55
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl01/modelo.py
+@@ -0,0 +1,40 @@
++"""Contratos de modelo, sem autenticar relatos nem abrir arquivos sob conta B."""
++ESTADOS = {'APROVADO', 'REPROVADO', 'NAO_VALIDADO', 'BLOQUEADO', 'INCONCLUSIVO'}
++CAMPOS = {'ambiente', 'identidades_verificadas', 'identidades_distintas', 'objeto_existente',
++          'controle_A_positivo', 'tentativa_B_real', 'erro_win32', 'acesso_B',
++          'causas_alternativas_excluidas', 'bytes_preservados', 'correlacao_objeto', 'repetivel'}
++
++
++class ContratoInvalido(Exception):
++    def __init__(self):
++        super().__init__('CONTRATO_MODELO_INVALIDO')
++
++
++def avaliar_modelo(obj):
++    if (type(obj) is not dict or set(obj) != CAMPOS or obj['ambiente'] != 'MODELO'
++            or type(obj['erro_win32']) is not int or obj['erro_win32'] < 0
++            or any(type(v) is not bool for k, v in obj.items() if k not in ('ambiente', 'erro_win32'))):
++        raise ContratoInvalido()
++    if not obj['identidades_verificadas'] or not obj['identidades_distintas']:
++        code = 'IDENTIDADES_DISTINTAS_NAO_COMPROVADAS'
++    elif not obj['objeto_existente'] or not obj['controle_A_positivo'] or not obj['correlacao_objeto']:
++        code = 'OBJETO_OU_CONTROLE_POSITIVO_INSUFICIENTE'
++    elif not obj['tentativa_B_real']:
++        code = 'TENTATIVA_REAL_B_AUSENTE'
++    elif obj['acesso_B']:
++        code = 'ACESSO_B_CONTRARIA_POLITICA_PROPOSTA'
++    elif obj['erro_win32'] != 5 or not obj['causas_alternativas_excluidas']:
++        code = 'NEGACAO_NAO_DISTINGUIDA_DE_OUTRAS_CAUSAS'
++    elif not obj['bytes_preservados'] or not obj['repetivel']:
++        code = 'INTEGRIDADE_OU_REPETIBILIDADE_INSUFICIENTE'
++    else:
++        code = 'CRITERIOS_COERENTES_SOMENTE_NO_MODELO'
++    return {'schema': 'DACL01_MODELO@1', 'estado': 'NAO_VALIDADO', 'codigo': code,
++            'ambiente': 'MODELO', 'comprova_isolamento': False, 'portao_B_autorizado': False}
++
++
++def comparar_sids_no_modelo(a, b):
++    if any(type(value) is not bytes or not 8 <= len(value) <= 68 for value in (a, b)):
++        raise ContratoInvalido()
++    return {'ambiente': 'MODELO', 'identidades_distintas': a != b,
++            'comprova_isolamento': False, 'portao_B_autorizado': False}
+diff --git a/tools/aud_cpf_03_dacl01/passivo.py b/tools/aud_cpf_03_dacl01/passivo.py
+new file mode 100644
+index 0000000..97ec8fe
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl01/passivo.py
+@@ -0,0 +1,85 @@
++"""Backend somente leitura: reutiliza as APIs da sonda NTFS já versionada."""
++from contextlib import contextmanager
++import ctypes as C
++from pathlib import Path
++
++from tools.exp04_win import ntfs_native as win
++from tools.exp04_win.ntfs import inventariar
++from tools.exp04_win.temporarios import _pasta_registrada
++from .tokens import atual
++
++
++class EscopoIndisponivel(Exception):
++    def __init__(self):
++        super().__init__('ESCOPO_SINTETICO_NAO_COMPROVADO')
++
++
++class Nativo:
++    def windows(self):
++        return win._windows()
++
++    def base(self):
++        return Path(_pasta_registrada('f1b32785-6fba-4fcf-9d55-7b8e7f157091'))
++
++    def identidade(self):
++        return atual()
++
++    def inventario(self, arquivo):
++        return inventariar(arquivo)
++
++    @contextmanager
++    def fixar(self, path, *, diretorio=False, ler=False):
++        if not self.windows():
++            raise EscopoIndisponivel()
++        api, handles = win.Api(), []
++        try:
++            paths = win._caminhos(path)
++            if api.drive(paths[0]) != 3:
++                raise EscopoIndisponivel()
++            snapshots = []
++            for i, component in enumerate(paths):
++                directory = diretorio or i != len(paths) - 1
++                access = 0x80 | (1 if ler and not directory else 0)
++                h = api.open(component, access, 3, None, 3, 0x02200000, None)
++                if h in (None, C.c_void_p(-1).value):
++                    raise EscopoIndisponivel()
++                handles.append(h)
++                snapshots.append(api.metadados(h, diretorio=directory))
++                if i == 0:
++                    buf = C.create_unicode_buffer(32768)
++                    size = api.final(h, buf, len(buf), 0)
++                    if not 0 < size < len(buf) or buf.value.upper() != ('\\\\?\\' + paths[0]).upper():
++                        raise EscopoIndisponivel()
++            if any(s[0] != snapshots[0][0] for s in snapshots):
++                raise EscopoIndisponivel()
++            yield handles[-1], snapshots[-1]
++            for i, h in enumerate(handles):
++                directory = diretorio or i != len(handles) - 1
++                info = api.metadados(h, diretorio=directory)
++                if info[:5] != snapshots[i][:5] or (not directory and info != snapshots[i]):
++                    raise EscopoIndisponivel()
++        finally:
++            failed = False
++            for h in reversed(handles):
++                try:
++                    if not api.close(h):
++                        failed = True
++                except Exception:
++                    failed = True
++            if failed:
++                raise EscopoIndisponivel() from None
++
++    def ler(self, path, limite):
++        # READ_DATA de objeto sintético, sempre por handle aberto sem seguir links.
++        with self.fixar(path, ler=True) as (h, info):
++            size = (info[5] << 32) | info[6]
++            if size > limite:
++                raise EscopoIndisponivel()
++            kernel = C.WinDLL('kernel32', use_last_error=True)
++            read = kernel.ReadFile
++            read.argtypes = [C.c_void_p, C.c_void_p, C.c_uint32, C.POINTER(C.c_uint32), C.c_void_p]
++            read.restype = C.c_int32
++            buf, count = C.create_string_buffer(limite + 1), C.c_uint32()
++            if not read(h, buf, limite + 1, C.byref(count), None) or count.value != size:
++                raise EscopoIndisponivel()
++            return buf.raw[:count.value]
+diff --git a/tools/aud_cpf_03_dacl01/preflight.py b/tools/aud_cpf_03_dacl01/preflight.py
+new file mode 100644
+index 0000000..d2d5678
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl01/preflight.py
+@@ -0,0 +1,151 @@
++"""Diagnóstico passivo; nenhum ensaio efetivo entre identidades é habilitado."""
++from contextlib import ExitStack
++import hashlib
++import json
++from pathlib import Path
++import re
++import stat
++import sys
++
++from .passivo import Nativo
++
++MANIFESTO = '.dacl01-sintetico.json'
++AMOSTRA = 'amostra_sintetica.json'
++CONTEUDO = {'tipo': 'DACL01_AMOSTRA_SINTETICA', 'documento_real': False}
++
++
++class Bloqueio(Exception):
++    def __init__(self, codigo):
++        super().__init__(codigo)
++
++
++def _json(raw):
++    def pairs(items):
++        d = {}
++        for k, v in items:
++            if k in d:
++                raise Bloqueio('MANIFESTO_INVALIDO')
++            d[k] = v
++        return d
++    try:
++        return json.loads(raw.decode('utf-8'), object_pairs_hook=pairs,
++                          parse_constant=lambda _: (_ for _ in ()).throw(Bloqueio('MANIFESTO_INVALIDO')))
++    except Bloqueio:
++        raise
++    except Exception:
++        raise Bloqueio('MANIFESTO_INVALIDO') from None
++
++
++def _validar_diretorio(area, base):
++    if (not area.is_absolute() or any(p in ('.', '..') for p in area.parts)
++            or str(area.parent) != str(base) or not re.fullmatch(r'DACL01-[0-9a-f]{32}', area.name)):
++        raise Bloqueio('ESCOPO_NAO_EXCLUSIVO')
++    def presente(path):
++        try:
++            path.lstat()
++            return True
++        except FileNotFoundError:
++            return False
++        # PermissionError/outros erros não comprovam ausência: propagar e bloquear.
++    for path in (area, *area.parents):
++        info = path.lstat()
++        if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400:
++            raise Bloqueio('LINK_OU_REPARSE_RECUSADO')
++        if not stat.S_ISDIR(info.st_mode):
++            raise Bloqueio('ESCOPO_NAO_EXCLUSIVO')
++        if presente(path/'.git'):
++            raise Bloqueio('AREA_GIT_RECUSADA')
++        if sum(presente(path/n) for n in ('HEAD', 'objects', 'refs', 'config')) >= 2:
++            raise Bloqueio('AREA_GIT_RECUSADA')
++        if presente(path/'src/conversor') or presente(path/'pyproject.toml'):
++            raise Bloqueio('AREA_OPERACIONAL_RECUSADA')
++    entries = list(area.iterdir())
++    if {p.name for p in entries} != {MANIFESTO, AMOSTRA}:
++        raise Bloqueio('AREA_CONTEM_OBJETOS_NAO_AUTORIZADOS')
++    for p in entries:
++        st = p.lstat()
++        if stat.S_ISLNK(st.st_mode) or getattr(st, 'st_file_attributes', 0) & 0x400 or not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
++            raise Bloqueio('LINK_OU_TIPO_RECUSADO')
++
++
++def diagnosticar(area=None, *, ativo=False, _backend=None):
++    modelo = _backend is not None
++    out = {'schema': 'DACL01_PREFLIGHT@1', 'ambiente': 'MODELO' if modelo else 'OBSERVACAO_LOCAL',
++           'estado': 'BLOQUEADO', 'codigo': 'EVIDENCIA_INSUFICIENTE',
++           'somente_leitura': True, 'ensaio_entre_contas_executado': False,
++           'segunda_identidade_disponivel': False, 'dacl_efetiva_homologada': False,
++           'politica_integrada_ao_escritor': False, 'portao_B_autorizado': False,
++           'modo_ativo_habilitado': False, 'pre_requisitos_locais_conferidos': False}
++    try:
++        if ativo:
++            raise Bloqueio('MODO_ATIVO_NAO_AUTORIZADO')
++        backend = _backend if modelo else Nativo()
++        if not backend.windows():
++            raise Bloqueio('WINDOWS_REAL_NAO_DISPONIVEL')
++        if area is None:
++            raise Bloqueio('AREA_NAO_INFORMADA')
++        if sys.version_info[:2] != (3, 12):
++            raise Bloqueio('PYTHON_312_OBRIGATORIO')
++        identity = backend.identidade()
++        summary = identity.resumo()
++        names = {'identidade_atual_verificada', 'grupo_administrativo_presente', 'token_elevado',
++                 'privilegios_especiais_presentes', 'token_primario', 'bypass_travessia_presente',
++                 'token_interativo', 'conta_ou_grupo_de_servico'}
++        if (type(summary) is not dict or set(summary) != names or any(type(v) is not bool for v in summary.values())
++                or summary['identidade_atual_verificada'] is not True):
++            raise Bloqueio('EVIDENCIA_INSUFICIENTE')
++        if type(identity.sid) is not bytes or not 8 <= len(identity.sid) <= 68:
++            raise Bloqueio('TOKEN_ATUAL_NAO_VERIFICADO')
++        out.update(summary)
++        if (not identity.sid or identity.administrador or identity.elevado
++                or identity.privilegios_especiais or not identity.primario
++                or not identity.interativo or identity.servico):
++            raise Bloqueio('TOKEN_FORA_DO_CENARIO_PADRAO')
++        path, base = Path(area), backend.base()
++        # Fixar a área antes de enumerar ou ler os dois objetos permitidos.
++        with ExitStack() as stack:
++            stack.enter_context(backend.fixar(path, diretorio=True))
++            _validar_diretorio(path, base)
++            stack.enter_context(backend.fixar(path/MANIFESTO, ler=True))
++            stack.enter_context(backend.fixar(path/AMOSTRA, ler=True))
++            _validar_diretorio(path, base)
++            raw = backend.ler(path/MANIFESTO, 4096)
++            doc = _json(raw)
++            keys = {'schema', 'execucao_id', 'arquivo', 'sha256_arquivo', 'documento_real', 'proposito'}
++            if (type(doc) is not dict or set(doc) != keys or doc['schema'] != 'DACL01_AREA_SINTETICA@1'
++                    or doc['execucao_id'] != path.name[7:] or doc['arquivo'] != AMOSTRA
++                    or doc['documento_real'] is not False or doc['proposito'] != 'AUDITORIA_DESCARTAVEL'
++                    or not isinstance(doc['sha256_arquivo'], str)
++                    or not re.fullmatch('[0-9a-f]{64}', doc['sha256_arquivo'])):
++                raise Bloqueio('MANIFESTO_INVALIDO')
++            sample = backend.ler(path/AMOSTRA, 256)
++            sample_obj = _json(sample)
++            if (type(sample_obj) is not dict or set(sample_obj) != set(CONTEUDO)
++                    or sample_obj['tipo'] != CONTEUDO['tipo'] or sample_obj['documento_real'] is not False
++                    or hashlib.sha256(sample).hexdigest() != doc['sha256_arquivo']):
++                raise Bloqueio('AMOSTRA_SINTETICA_NAO_COMPROVADA')
++            inventory = backend.inventario(path/AMOSTRA)
++            inv_keys = {'schema', 'sistema_arquivos', 'arquivo_herda_dacl', 'pasta_herda_dacl',
++                        'quantidade_regras', 'regras_amplas_permitindo_leitura', 'regras_nao_resolvidas',
++                        'acesso_outro_usuario_testado', 'dacl_efetiva_homologada', 'politica_integrada_ao_escritor', 'codigo'}
++            if (type(inventory) is not dict or set(inventory) != inv_keys
++                    or any(type(inventory[k]) is not int or inventory[k] < 0 for k in
++                       ('quantidade_regras', 'regras_amplas_permitindo_leitura', 'regras_nao_resolvidas'))
++                    or any(type(inventory[k]) is not bool for k in ('arquivo_herda_dacl', 'pasta_herda_dacl'))
++                    or inventory['regras_nao_resolvidas'] != 0
++                    or inventory['sistema_arquivos'] != 'NTFS' or inventory['schema'] != 'EXP04_WIN_NTFS@1'
++                    or inventory['codigo'] != 'DACL_WINDOWS_NAO_VALIDADA'
++                    or any(inventory[k] is not False for k in ('acesso_outro_usuario_testado',
++                       'dacl_efetiva_homologada', 'politica_integrada_ao_escritor'))):
++                raise Bloqueio('INVENTARIO_INSUFICIENTE')
++            if backend.ler(path/MANIFESTO, 4096) != raw or backend.ler(path/AMOSTRA, 256) != sample:
++                raise Bloqueio('INTEGRIDADE_DIVERGENTE')
++            out.update(execucao_id=doc['execucao_id'], inventario_ntfs=inventory)
++        _validar_diretorio(path, base)
++        out['pre_requisitos_locais_conferidos'] = True
++        raise Bloqueio('SEGUNDA_IDENTIDADE_NAO_DISPONIVEL')
++    except Bloqueio as e:
++        out['codigo'] = str(e)
++    except Exception:
++        out['codigo'] = 'EVIDENCIA_INSUFICIENTE'
++    return out
+diff --git a/tools/aud_cpf_03_dacl01/test_passivo.py b/tools/aud_cpf_03_dacl01/test_passivo.py
+new file mode 100644
+index 0000000..533f14f
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl01/test_passivo.py
+@@ -0,0 +1,62 @@
++"""Leitura por handles em modelo de memória, sem consulta Windows real."""
++import ctypes as C
++from types import SimpleNamespace
++import pytest
++from tools.aud_cpf_03_dacl01.passivo import Nativo, EscopoIndisponivel
++from tools.exp04_win import ntfs_native as native
++from tools.exp04_win.test_ntfs_native import Modelo, Fn, FILE, assert_closed
++
++
++@pytest.fixture
++def reader(monkeypatch):
++    m=Modelo();m.data=b'{"documento_real":false}'
++    original=m.kernel.GetFileInformationByHandle.function
++    def info(h,target):
++        result=original(h,target)
++        if m.handles.get(h)==FILE:
++            C.cast(target,C.POINTER(native.FileInfo)).contents.size_low=len(m.data)
++        return result
++    m.kernel.GetFileInformationByHandle.function=info
++    def read(h,buf,limit,out,overlapped):
++        assert overlapped is None and limit==257
++        C.memmove(buf,m.data,len(m.data));C.cast(out,C.POINTER(C.c_uint32))[0]=len(m.data)
++        return 1
++    m.kernel.ReadFile=Fn(read)
++    # O leitor pede READ_DATA, mas não solicita escrita/DELETE/WRITE_DAC.
++    original_open=m.kernel.CreateFileW.function
++    def open_(path,access,*args):
++        assert access in (0x80,0x81)
++        return original_open(path,0x80,*args)
++    m.kernel.CreateFileW.function=open_
++    monkeypatch.setattr(native,'_windows',lambda:True)
++    monkeypatch.setattr(C,'WinDLL',m.load,raising=False)
++    monkeypatch.setattr(C,'get_last_error',lambda:m.error,raising=False)
++    return m
++
++
++def test_leitura_limitada_somente_do_objeto_fixado(reader):
++    assert Nativo().ler(FILE,256)==reader.data
++    assert_closed(reader)
++
++
++def test_leitura_oversize_recusada_antes_de_ler(reader):
++    reader.data=b'x'*257
++    with pytest.raises(EscopoIndisponivel):Nativo().ler(FILE,256)
++    assert_closed(reader)
++
++
++def test_falha_de_leitura_fecha_handles(reader):
++    reader.kernel.ReadFile.function=lambda *args:0
++    with pytest.raises(EscopoIndisponivel):Nativo().ler(FILE,256)
++    assert_closed(reader)
++
++
++def test_link_nunca_e_percorrido_pelo_leitor(reader):
++    reader.reparse_at=FILE
++    with pytest.raises(Exception):Nativo().ler(FILE,256)
++    assert_closed(reader)
++
++
++def test_sem_windows_nao_abre_arquivo(monkeypatch):
++    monkeypatch.setattr(native,'_windows',lambda:False)
++    with pytest.raises(EscopoIndisponivel):Nativo().ler(FILE,256)
+diff --git a/tools/aud_cpf_03_dacl01/test_preflight.py b/tools/aud_cpf_03_dacl01/test_preflight.py
+new file mode 100644
+index 0000000..d0b219b
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl01/test_preflight.py
+@@ -0,0 +1,258 @@
++"""Somente objetos sintéticos e identidades simuladas; não comprova Windows."""
++from contextlib import contextmanager
++from dataclasses import replace
++from hashlib import sha256
++import json
++from pathlib import Path
++from types import SimpleNamespace
++
++import pytest
++
++from tools.aud_cpf_03_dacl01.preflight import diagnosticar, CONTEUDO, MANIFESTO, AMOSTRA
++from tools.aud_cpf_03_dacl01.tokens import Identidade
++from tools.aud_cpf_03_dacl01.modelo import avaliar_modelo, ContratoInvalido
++from tools.aud_cpf_03_dacl01.__main__ import main
++
++RUN = 'a' * 32
++
++
++class Modelo:
++    def __init__(self, base):
++        self.root = base
++        self.token = Identidade(b'IDENTIDADE_SIMULADA_NAO_WINDOWS', False, False, False, True, True)
++        self.opened = []
++        self.closed = []
++        self.read = []
++        self.report = {'schema':'EXP04_WIN_NTFS@1', 'sistema_arquivos':'NTFS',
++            'arquivo_herda_dacl':True, 'pasta_herda_dacl':True, 'quantidade_regras':3,
++            'regras_amplas_permitindo_leitura':0, 'regras_nao_resolvidas':0,
++            'acesso_outro_usuario_testado':False, 'dacl_efetiva_homologada':False,
++            'politica_integrada_ao_escritor':False, 'codigo':'DACL_WINDOWS_NAO_VALIDADA'}
++    def windows(self): return True
++    def base(self): return self.root
++    def identidade(self): return self.token
++    def inventario(self, _): return self.report
++    @contextmanager
++    def fixar(self, path, **kwargs):
++        self.opened.append(path.name)
++        try: yield None
++        finally: self.closed.append(path.name)
++    def ler(self, path, limite):
++        self.read.append(path.name)
++        raw = path.read_bytes()
++        if len(raw) > limite: raise OSError('SENTINELA_PRIVADA')
++        return raw
++
++
++@pytest.fixture
++def area(tmp_path):
++    root = tmp_path / ('DACL01-' + RUN);root.mkdir()
++    data = json.dumps(CONTEUDO).encode()
++    (root/AMOSTRA).write_bytes(data)
++    (root/MANIFESTO).write_text(json.dumps({'schema':'DACL01_AREA_SINTETICA@1','execucao_id':RUN,
++        'arquivo':AMOSTRA,'sha256_arquivo':sha256(data).hexdigest(),
++        'documento_real':False,'proposito':'AUDITORIA_DESCARTAVEL'}))
++    return root
++
++
++def test_diagnostico_modelo_nunca_aprova_b_ou_dacl(area):
++    m=Modelo(area.parent);r=diagnosticar(area,_backend=m)
++    assert r['ambiente']=='MODELO' and r['estado']=='BLOQUEADO'
++    assert r['codigo']=='SEGUNDA_IDENTIDADE_NAO_DISPONIVEL'
++    assert r['pre_requisitos_locais_conferidos'] is True
++    assert r['dacl_efetiva_homologada'] is r['portao_B_autorizado'] is r['modo_ativo_habilitado'] is False
++    assert m.opened==['DACL01-'+RUN,MANIFESTO,AMOSTRA]
++    assert m.closed==[AMOSTRA,MANIFESTO,'DACL01-'+RUN]
++    text=json.dumps(r)
++    assert 'IDENTIDADE_SIMULADA' not in text and str(area) not in text
++
++
++def test_modo_ativo_recusado_antes_de_qualquer_leitura(area):
++    m=Modelo(area.parent);r=diagnosticar(area,ativo=True,_backend=m)
++    assert r['codigo']=='MODO_ATIVO_NAO_AUTORIZADO' and not m.opened and not m.read
++
++
++def test_windows_indisponivel_nao_abre(area):
++    m=Modelo(area.parent);m.windows=lambda:False
++    r=diagnosticar(area,_backend=m)
++    assert r['codigo']=='WINDOWS_REAL_NAO_DISPONIVEL' and not m.opened
++
++
++@pytest.mark.parametrize('key,value',[('administrador',True),('elevado',True),
++    ('privilegios_especiais',True),('primario',False),('interativo',False),('servico',True),('sid',b'')])
++def test_tokens_fora_do_cenario_nao_aprovam(area,key,value):
++    m=Modelo(area.parent);m.token=replace(m.token,**{key:value})
++    r=diagnosticar(area,_backend=m)
++    assert r['codigo']==('TOKEN_ATUAL_NAO_VERIFICADO' if key=='sid' else 'TOKEN_FORA_DO_CENARIO_PADRAO') and not m.opened
++
++
++@pytest.mark.parametrize('kind',['fora','relativo','git','bare','operacional','extra','diretorio','link-quebrado','hardlink'])
++def test_caminhos_e_escopos_inadequados(area,kind,tmp_path):
++    m=Modelo(area.parent);target=area
++    if kind=='fora':m.root=tmp_path/'outro'
++    elif kind=='relativo':target=Path('relativo')
++    elif kind=='git':(area.parent/'.git').mkdir()
++    elif kind=='bare':(area.parent/'objects').mkdir();(area.parent/'config').write_text('')
++    elif kind=='operacional':(area.parent/'pyproject.toml').write_text('')
++    elif kind=='extra':(area/'terceiro.txt').write_text('SINTETICO')
++    elif kind=='diretorio':(area/AMOSTRA).unlink();(area/AMOSTRA).mkdir()
++    elif kind=='link-quebrado':
++        from tests.windows_support import criar_symlink
++        (area/AMOSTRA).unlink();criar_symlink(area/AMOSTRA,area/'ausente')
++    else:
++        import os
++        os.link(area/AMOSTRA,area.parent/'link-sintetico')
++    r=diagnosticar(target,_backend=m)
++    assert r['estado']=='BLOQUEADO' and not r['pre_requisitos_locais_conferidos'] and not m.read
++    assert m.closed==list(reversed(m.opened))
++
++
++@pytest.mark.parametrize('change',['hash','real','run','filename','extra','duplicate','nonfinite','content'])
++def test_manifesto_nao_promove_dados_arbitrarios(area,change):
++    p=area/MANIFESTO;d=json.loads(p.read_text())
++    if change=='hash':d['sha256_arquivo']='0'*64
++    elif change=='real':d['documento_real']=True
++    elif change=='run':d['execucao_id']='b'*32
++    elif change=='filename':d['arquivo']='../SENTINELA_PRIVADA'
++    elif change=='extra':d['nome']='SENTINELA_PRIVADA'
++    elif change=='content':(area/AMOSTRA).write_text('SENTINELA_PRIVADA')
++    elif change=='duplicate':p.write_text('{"schema":1,"schema":2}')
++    else:p.write_text('{"schema":NaN}')
++    if change not in ('duplicate','nonfinite'):p.write_text(json.dumps(d))
++    m=Modelo(area.parent);r=diagnosticar(area,_backend=m)
++    assert r['estado']=='BLOQUEADO' and not r['pre_requisitos_locais_conferidos']
++    assert 'SENTINELA' not in json.dumps(r) and m.closed==list(reversed(m.opened))
++
++
++@pytest.mark.parametrize('field,value',[('dacl_efetiva_homologada',True),('sistema_arquivos','FAT32'),
++    ('codigo','APROVADO'),('regras_nao_resolvidas',-1),('quantidade_regras',True),('caminho','SENTINELA_PRIVADA')])
++def test_contrato_inventario_invalido_nao_vaza(area,field,value):
++    m=Modelo(area.parent);m.report[field]=value;r=diagnosticar(area,_backend=m)
++    assert r['codigo']=='INVENTARIO_INSUFICIENTE' and 'SENTINELA' not in json.dumps(r)
++
++
++def test_excecao_privada_nao_vaza_e_recursos_sao_finalizados(area):
++    m=Modelo(area.parent)
++    def fail(*a):raise OSError('SENTINELA_PRIVADA')
++    m.inventario=fail;r=diagnosticar(area,_backend=m)
++    assert r['codigo']=='EVIDENCIA_INSUFICIENTE' and 'SENTINELA' not in json.dumps(r)
++    assert m.closed==list(reversed(m.opened))
++
++
++def test_cli_ativo_nao_habilita_portao(capsys):
++    assert main(['--ativo','--area','SENTINELA_PRIVADA'])==2
++    text=capsys.readouterr().out
++    assert 'MODO_ATIVO_NAO_AUTORIZADO'in text and 'SENTINELA_PRIVADA'not in text
++
++
++def test_cli_argumento_arbitrario_nao_expoe_entrada(capsys):
++    assert main(['--senha','SENTINELA_PRIVADA'])==2
++    assert 'SENTINELA_PRIVADA'not in capsys.readouterr().out
++
++
++def caso_modelo():
++    return {'ambiente':'MODELO','identidades_verificadas':True,'identidades_distintas':True,
++        'objeto_existente':True,'controle_A_positivo':True,'tentativa_B_real':True,
++        'erro_win32':5,'acesso_B':False,'causas_alternativas_excluidas':True,
++        'bytes_preservados':True,'correlacao_objeto':True,'repetivel':True}
++
++
++@pytest.mark.parametrize('field,value',[('identidades_distintas',False),('identidades_verificadas',False),
++    ('objeto_existente',False),('controle_A_positivo',False),('tentativa_B_real',False),
++    ('acesso_B',True),('erro_win32',2),('erro_win32',3),('erro_win32',32),('erro_win32',33),
++    ('causas_alternativas_excluidas',False),('bytes_preservados',False),('correlacao_objeto',False),('repetivel',False)])
++def test_logica_do_ensaio_futuro_sem_aceitar_erros_genericos(field,value):
++    obj=caso_modelo();obj[field]=value;r=avaliar_modelo(obj)
++    assert r['estado']=='NAO_VALIDADO' and not r['comprova_isolamento']
++    assert r['codigo']!='CRITERIOS_COERENTES_SOMENTE_NO_MODELO'
++
++
++def test_modelo_coerente_tambem_nao_gera_prova():
++    r=avaliar_modelo(caso_modelo())
++    assert r['codigo']=='CRITERIOS_COERENTES_SOMENTE_NO_MODELO' and not r['portao_B_autorizado']
++
++
++@pytest.mark.parametrize('change',['tipo','extra','estado','bool','erro'])
++def test_contrato_modelo_estrito(change):
++    obj=caso_modelo()
++    if change=='tipo':obj=[]
++    elif change=='extra':obj['sid']='SENTINELA_PRIVADA'
++    elif change=='estado':obj['ambiente']='NATIVO'
++    elif change=='bool':obj['identidades_distintas']=1
++    else:obj['erro_win32']=True
++    with pytest.raises(ContratoInvalido,match='CONTRATO_MODELO_INVALIDO'):avaliar_modelo(obj)
++
++
++@pytest.mark.parametrize('iguais',[True,False])
++def test_dois_processos_com_mesmo_sid_nao_viram_contas_distintas(iguais):
++    from tools.aud_cpf_03_dacl01.modelo import comparar_sids_no_modelo
++    a=b'IDENTIDADE_SIMULADA_A';b=bytes(bytearray(a)) if iguais else b'IDENTIDADE_SIMULADA_B'
++    assert a is not b
++    r=comparar_sids_no_modelo(a,b)
++    assert r['identidades_distintas'] is (not iguais)
++    assert r['ambiente']=='MODELO' and not r['comprova_isolamento']
++
++
++def test_documento_real_falso_exige_booleano_na_amostra(area):
++    value={'tipo':CONTEUDO['tipo'],'documento_real':0}
++    raw=json.dumps(value).encode();(area/AMOSTRA).write_bytes(raw)
++    d=json.loads((area/MANIFESTO).read_text());d['sha256_arquivo']=sha256(raw).hexdigest()
++    (area/MANIFESTO).write_text(json.dumps(d))
++    r=diagnosticar(area,_backend=Modelo(area.parent))
++    assert r['codigo']=='AMOSTRA_SINTETICA_NAO_COMPROVADA'
++
++
++def test_identidade_com_campo_privado_nao_e_repassada(area):
++    m=Modelo(area.parent)
++    m.token=SimpleNamespace(resumo=lambda:{'SID':'SENTINELA_PRIVADA'})
++    r=diagnosticar(area,_backend=m)
++    assert r['codigo']=='EVIDENCIA_INSUFICIENTE' and 'SENTINELA'not in json.dumps(r)
++
++
++def test_python_incompativel_bloqueia_sem_ler_objeto(area,monkeypatch):
++    from tools.aud_cpf_03_dacl01 import preflight
++    monkeypatch.setattr(preflight,'sys',SimpleNamespace(version_info=(3,11)))
++    m=Modelo(area.parent);r=diagnosticar(area,_backend=m)
++    assert r['codigo']=='PYTHON_312_OBRIGATORIO' and not m.read
++
++
++def test_area_ausente_bloqueia_sem_ler_identidade(tmp_path):
++    m=Modelo(tmp_path);m.identidade=lambda:pytest.fail('NAO_CONSULTAR_TOKEN')
++    assert diagnosticar(_backend=m)['codigo']=='AREA_NAO_INFORMADA'
++
++
++def test_inventario_parcial_nao_vira_pre_requisito_conferido(area):
++    m=Modelo(area.parent);m.report['regras_nao_resolvidas']=1
++    r=diagnosticar(area,_backend=m)
++    assert r['codigo']=='INVENTARIO_INSUFICIENTE' and not r['pre_requisitos_locais_conferidos']
++
++
++def test_metadado_negado_nao_e_interpretado_como_ausencia(area,monkeypatch):
++    original=Path.lstat
++    def negar(path,*a,**kw):
++        if path==area.parent/'.git':raise PermissionError('SENTINELA_PRIVADA')
++        return original(path,*a,**kw)
++    monkeypatch.setattr(Path,'lstat',negar)
++    m=Modelo(area.parent);r=diagnosticar(area,_backend=m)
++    assert r['codigo']=='EVIDENCIA_INSUFICIENTE' and not r['pre_requisitos_locais_conferidos']
++    assert not m.read and 'SENTINELA'not in json.dumps(r)
++
++
++def test_falha_de_fechamento_nao_mantem_preflight_concluido(area):
++    m=Modelo(area.parent)
++    original=m.fixar
++    @contextmanager
++    def fechar_com_falha(path,**kw):
++        with original(path,**kw):yield None
++        raise OSError('SENTINELA_PRIVADA')
++    m.fixar=fechar_com_falha
++    r=diagnosticar(area,_backend=m)
++    assert r['codigo']=='EVIDENCIA_INSUFICIENTE' and not r['pre_requisitos_locais_conferidos']
++    assert not r['portao_B_autorizado'] and 'SENTINELA'not in json.dumps(r)
++
++
++def test_identidade_nao_verificada_nao_completa_preflight(area):
++    m=Modelo(area.parent);obj=m.token.resumo();obj['identidade_atual_verificada']=False
++    m.token=SimpleNamespace(resumo=lambda:obj)
++    r=diagnosticar(area,_backend=m)
++    assert r['codigo']=='EVIDENCIA_INSUFICIENTE' and not m.opened
+diff --git a/tools/aud_cpf_03_dacl01/test_tokens.py b/tools/aud_cpf_03_dacl01/test_tokens.py
+new file mode 100644
+index 0000000..40371bb
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl01/test_tokens.py
+@@ -0,0 +1,137 @@
++"""APIs de token simuladas; não consulta identidades do computador."""
++import ctypes as C
++import struct
++from types import SimpleNamespace
++import pytest
++
++from tools.aud_cpf_03_dacl01 import tokens
++from tools.exp04_win.test_ntfs_native import Fn, put, number
++
++
++SID = b'\x01\x01'+b'\0'*6+struct.pack('<I',777)
++NAMES = ('SeChangeNotifyPrivilege','SeShutdownPrivilege','SeUndockPrivilege',
++    'SeIncreaseWorkingSetPrivilege','SeTimeZonePrivilege')
++
++
++class Modelo:
++    def __init__(self):
++        self.calls=[];self.closed=[];self.error=0;self.fail=None
++        self.groups=[(11,0)];self.privileges=[(1,0)];self.elevated=0;self.token_type=1
++        self.impersonation=False;self.bad_sid=False;self.bad_length=False
++        self.kernel=SimpleNamespace(**{n:Fn(lambda *a,name=n:self.run(name,*a))for n in
++            ['GetCurrentProcess','GetCurrentThread','CloseHandle']})
++        self.security=SimpleNamespace(**{n:Fn(lambda *a,name=n:self.run(name,*a))for n in
++            ['OpenProcessToken','OpenThreadToken','GetTokenInformation','IsValidSid','GetLengthSid',
++             'IsWellKnownSid','LookupPrivilegeValueW']})
++    def load(self,name,**kw):
++        assert kw=={'use_last_error':True}
++        return {'kernel32':self.kernel,'advapi32':self.security}[name]
++    def data(self,kind,base):
++        if kind==1:
++            offset=C.sizeof(tokens.SidAttributes)
++            item=tokens.SidAttributes(base+offset,0)
++            data=bytes(item)+(b'\x01\xff'+SID[2:]if self.bad_sid else SID)
++            return data
++        if kind==2:
++            offset=tokens.GroupHeader.groups.offset
++            end=offset+len(self.groups)*C.sizeof(tokens.SidAttributes)
++            data=bytearray(end+len(self.groups)*12);struct.pack_into('<I',data,0,len(self.groups))
++            for index,(tag,flags) in enumerate(self.groups):
++                raw=bytes(tokens.SidAttributes(base+end+index*12,flags))
++                start=offset+index*C.sizeof(tokens.SidAttributes);data[start:start+len(raw)]=raw
++                data[end+index*12:end+(index+1)*12]=SID[:8]+struct.pack('<I',tag)
++            return bytes(data)
++        if kind==3:
++            return struct.pack('<I',len(self.privileges))+b''.join(struct.pack('<IiI',low,0,flags)for low,flags in self.privileges)
++        return struct.pack('<I',self.elevated if kind==20 else self.token_type)
++    def run(self,name,*a):
++        self.calls.append((name,a))
++        if name==self.fail:
++            self.error=5
++            if name=='CloseHandle':self.closed.append(number(a[0]))
++            return 0
++        if name=='GetCurrentProcess':return C.c_void_p(-1).value
++        if name=='GetCurrentThread':return C.c_void_p(-2).value
++        if name=='CloseHandle':self.closed.append(number(a[0]));return 1
++        if name=='OpenThreadToken':
++            assert a[1:3]==(8,1)
++            if self.impersonation:put(a[3],C.c_void_p,66);return 1
++            self.error=1008;return 0
++        if name=='OpenProcessToken':
++            assert a[1]==8;put(a[2],C.c_void_p,55);return 1
++        if name=='GetTokenInformation':
++            kind=a[1];base=0 if a[2]is None else C.addressof(a[2]);data=self.data(kind,base)
++            put(a[4],tokens.U32,len(data)+(1 if self.bad_length and a[2]is not None else 0))
++            if a[2]is None:self.error=122;return 0
++            C.memmove(a[2],data,len(data));return 1
++        if name=='IsValidSid':return 1
++        if name=='GetLengthSid':return 12
++        if name=='IsWellKnownSid':return int(int.from_bytes(C.string_at(number(a[0])+8,4),'little')==a[1])
++        if name=='LookupPrivilegeValueW':
++            assert a[0]is None
++            luid=tokens.Luid(NAMES.index(a[1])+1,0);C.memmove(a[2],C.byref(luid),C.sizeof(luid));return 1
++        raise AssertionError('API_NAO_PREVISTA')
++
++
++@pytest.fixture
++def modelo(monkeypatch):
++    m=Modelo()
++    monkeypatch.setattr(tokens,'os',SimpleNamespace(name='nt'))
++    monkeypatch.setattr(tokens,'sys',SimpleNamespace(platform='win32'))
++    monkeypatch.setattr(C,'WinDLL',m.load,raising=False)
++    monkeypatch.setattr(C,'get_last_error',lambda:m.error,raising=False)
++    return m
++
++
++def test_token_atual_so_query_sem_sid_no_resumo(modelo):
++    t=tokens.atual()
++    assert t.sid==SID and t.interativo and t.primario and t.bypass_travessia
++    assert not t.elevado and not t.administrador and not t.privilegios_especiais
++    assert 'sid'not in t.resumo()and SID.hex()not in repr(t)
++    assert modelo.closed==[55]
++    assert all(not n.startswith(('Set','Adjust','CreateProcess','Logon'))for n,_ in modelo.calls)
++
++
++@pytest.mark.parametrize('kind',['administrador','deny-only','elevado','privilegio-desabilitado','servico','nao-interativo','impersonation-type'])
++def test_sinais_nao_sao_omitidos_por_filtro_uac_ou_flags(modelo,kind):
++    if kind in ('administrador','deny-only'):modelo.groups.append((26,16 if kind=='deny-only' else 4))
++    elif kind=='elevado':modelo.elevated=1
++    elif kind=='privilegio-desabilitado':modelo.privileges.append((999,0))
++    elif kind=='servico':modelo.groups.append((12,0))
++    elif kind=='nao-interativo':modelo.groups=[]
++    else:modelo.token_type=2
++    t=tokens.atual()
++    assert t.administrador or t.elevado or t.privilegios_especiais or t.servico or not t.interativo or not t.primario
++    assert modelo.closed==[55]
++
++
++def test_impersonacao_atual_bloqueia_sem_prosseguir(modelo):
++    modelo.impersonation=True
++    with pytest.raises(tokens.TokenIndisponivel):tokens.atual()
++    assert modelo.closed==[66]
++    assert not any(n=='OpenProcessToken'for n,_ in modelo.calls)
++
++
++@pytest.mark.parametrize('api',['OpenProcessToken','OpenThreadToken','GetTokenInformation','IsValidSid',
++    'GetLengthSid','LookupPrivilegeValueW','CloseHandle'])
++def test_falhas_de_token_nao_produzem_identidade(modelo,api):
++    modelo.fail=api
++    with pytest.raises(tokens.TokenIndisponivel,match='TOKEN_ATUAL_NAO_VERIFICADO'):tokens.atual()
++    if api not in ('OpenProcessToken','OpenThreadToken'):assert modelo.closed==[55]
++
++
++@pytest.mark.parametrize('field',['bad_sid','bad_length'])
++def test_estruturas_incompletas_nao_viram_sid_verificado(modelo,field):
++    setattr(modelo,field,True)
++    with pytest.raises(tokens.TokenIndisponivel):tokens.atual()
++    assert modelo.closed==[55]
++
++
++def test_privilegio_removido_nao_e_marcado_como_disponivel(modelo):
++    modelo.privileges.append((999,4))
++    assert not tokens.atual().privilegios_especiais
++
++
++def test_linux_nao_consulta_identidade_windows(monkeypatch):
++    monkeypatch.setattr(tokens,'os',SimpleNamespace(name='posix'))
++    with pytest.raises(tokens.TokenIndisponivel):tokens.atual()
+diff --git a/tools/aud_cpf_03_dacl01/tokens.py b/tools/aud_cpf_03_dacl01/tokens.py
+new file mode 100644
+index 0000000..53d83ee
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl01/tokens.py
+@@ -0,0 +1,167 @@
++"""Leitura do token atual. Não altera privilégios nem executa outra identidade."""
++import ctypes as C
++from dataclasses import dataclass, field
++import os
++import sys
++
++U32, PTR = C.c_uint32, C.c_void_p
++
++
++class TokenIndisponivel(Exception):
++    def __init__(self):
++        super().__init__('TOKEN_ATUAL_NAO_VERIFICADO')
++
++
++@dataclass(frozen=True)
++class Identidade:
++    sid: bytes = field(repr=False)
++    administrador: bool
++    elevado: bool
++    privilegios_especiais: bool
++    primario: bool
++    bypass_travessia: bool
++    interativo: bool = True
++    servico: bool = False
++
++    def resumo(self):
++        return {'identidade_atual_verificada': True, 'grupo_administrativo_presente': self.administrador,
++                'token_elevado': self.elevado, 'privilegios_especiais_presentes': self.privilegios_especiais,
++                'token_primario': self.primario, 'bypass_travessia_presente': self.bypass_travessia,
++                'token_interativo': self.interativo, 'conta_ou_grupo_de_servico': self.servico}
++
++
++class SidAttributes(C.Structure):
++    _fields_ = [('sid', PTR), ('flags', U32)]
++
++
++class GroupHeader(C.Structure):
++    _fields_ = [('count', U32), ('groups', SidAttributes * 1)]
++
++
++class Luid(C.Structure):
++    _fields_ = [('low', U32), ('high', C.c_int32)]
++
++
++class LuidAttributes(C.Structure):
++    _fields_ = [('id', Luid), ('flags', U32)]
++
++
++def atual():
++    if os.name != 'nt' or sys.platform != 'win32':
++        raise TokenIndisponivel()
++    handles = []
++    kernel = None
++    try:
++        kernel = C.WinDLL('kernel32', use_last_error=True)
++        security = C.WinDLL('advapi32', use_last_error=True)
++        def bind(dll, name, result, *args):
++            fn = getattr(dll, name);fn.argtypes, fn.restype = list(args), result
++            return fn
++        current = bind(kernel, 'GetCurrentProcess', PTR)
++        thread = bind(kernel, 'GetCurrentThread', PTR)
++        close = bind(kernel, 'CloseHandle', C.c_int32, PTR)
++        open_process = bind(security, 'OpenProcessToken', C.c_int32, PTR, U32, C.POINTER(PTR))
++        open_thread = bind(security, 'OpenThreadToken', C.c_int32, PTR, U32, C.c_int32, C.POINTER(PTR))
++        get = bind(security, 'GetTokenInformation', C.c_int32, PTR, C.c_int32, PTR, U32, C.POINTER(U32))
++        valid = bind(security, 'IsValidSid', C.c_int32, PTR)
++        length = bind(security, 'GetLengthSid', U32, PTR)
++        known = bind(security, 'IsWellKnownSid', C.c_int32, PTR, C.c_int32)
++        lookup = bind(security, 'LookupPrivilegeValueW', C.c_int32, C.c_wchar_p, C.c_wchar_p, C.POINTER(Luid))
++        impersonated = PTR()
++        ok = open_thread(thread(), 8, 1, C.byref(impersonated))
++        error = C.get_last_error() if not ok else 0
++        if impersonated.value:
++            handles.append(impersonated.value)
++        if ok or impersonated.value or error != 1008:  # ERROR_NO_TOKEN; não interpretar impersonação como conta padrão
++            raise TokenIndisponivel()
++        token = PTR()
++        ok = open_process(current(), 8, C.byref(token))  # TOKEN_QUERY apenas
++        if token.value:
++            handles.append(token.value)
++        if not ok or not token.value:
++            raise TokenIndisponivel()
++
++        def info(kind):
++            needed = U32()
++            ok = get(token, kind, None, 0, C.byref(needed))
++            error = C.get_last_error() if not ok else 0
++            if ok or error != 122 or not 4 <= needed.value <= 65536:
++                raise TokenIndisponivel()
++            buf = C.create_string_buffer(needed.value)
++            actual = U32()
++            if not get(token, kind, buf, len(buf), C.byref(actual)) or actual.value != needed.value:
++                raise TokenIndisponivel()
++            return buf
++
++        def sid_bytes(pointer, buf, minimum):
++            start = C.addressof(buf)
++            if not pointer or not start + minimum <= pointer <= start + len(buf) - 8:
++                raise TokenIndisponivel()
++            header = C.string_at(pointer, 8)
++            size = 8 + 4 * header[1]
++            if (header[0] != 1 or header[1] > 15 or pointer + size > start + len(buf)
++                    or not valid(pointer) or length(pointer) != size):
++                raise TokenIndisponivel()
++            return C.string_at(pointer, size)
++
++        user = info(1)
++        if len(user) < C.sizeof(SidAttributes):
++            raise TokenIndisponivel()
++        own = sid_bytes(SidAttributes.from_buffer(user).sid, user, C.sizeof(SidAttributes))
++        groups = info(2)
++        offset = GroupHeader.groups.offset
++        count = U32.from_buffer(groups).value
++        if offset + count * C.sizeof(SidAttributes) > len(groups):
++            raise TokenIndisponivel()
++        admin, interactive = False, False
++        service = any(known(SidAttributes.from_buffer(user).sid, t) for t in (22, 23, 24))
++        for index in range(count):
++            entry = SidAttributes.from_buffer(groups, offset + index * C.sizeof(SidAttributes))
++            sid_bytes(entry.sid, groups, offset + count * C.sizeof(SidAttributes))
++            # Inclui grupos deny-only: UAC filtrado não vira conta padrão.
++            admin |= bool(known(entry.sid, 26))
++            interactive |= bool(known(entry.sid, 11))
++            service |= bool(known(entry.sid, 12))
++        privileges = info(3)
++        count = U32.from_buffer(privileges).value
++        if 4 + count * C.sizeof(LuidAttributes) != len(privileges):
++            raise TokenIndisponivel()
++        ids = set()
++        for i in range(count):
++            entry = LuidAttributes.from_buffer(privileges, 4 + i * C.sizeof(LuidAttributes))
++            if not entry.flags & 4:  # SE_PRIVILEGE_REMOVED
++                ids.add((entry.id.low, entry.id.high))
++        allowed, traverse = set(), False
++        # Perfil conservador de conta padrão; qualquer outro privilégio
++        # presente (mesmo desabilitado) exige revisão de outro cenário.
++        names = ('SeChangeNotifyPrivilege', 'SeShutdownPrivilege', 'SeUndockPrivilege',
++                 'SeIncreaseWorkingSetPrivilege', 'SeTimeZonePrivilege')
++        for name in names:
++            luid = Luid()
++            if not lookup(None, name, C.byref(luid)):
++                raise TokenIndisponivel()
++            value = (luid.low, luid.high)
++            allowed.add(value)
++            if name == 'SeChangeNotifyPrivilege':
++                traverse = value in ids
++        sensitive = bool(ids - allowed)
++        elevation, token_type = info(20), info(8)
++        if len(elevation) != 4 or len(token_type) != 4:
++            raise TokenIndisponivel()
++        return Identidade(own, admin, bool(U32.from_buffer(elevation).value), sensitive,
++                          U32.from_buffer(token_type).value == 1, traverse, interactive, service)
++    except TokenIndisponivel:
++        raise
++    except Exception:
++        raise TokenIndisponivel() from None
++    finally:
++        failure = False
++        if kernel is not None:
++            for handle in reversed(handles):
++                try:
++                    if not close(handle):
++                        failure = True
++                except Exception:
++                    failure = True
++        if failure:
++            raise TokenIndisponivel() from None

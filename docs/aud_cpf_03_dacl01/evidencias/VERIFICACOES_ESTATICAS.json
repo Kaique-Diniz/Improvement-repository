@@ -1,0 +1,10 @@
+{
+  "ferramenta": "ast.parse Python 3.12.14",
+  "nenhuma_instalacao": true,
+  "novos_arquivos_python_sintaxe_valida": 9,
+  "pip_check": {
+    "retorno": 0,
+    "saida": "No broken requirements found.",
+    "stderr_vazio": true
+  }
+}

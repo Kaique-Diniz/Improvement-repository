@@ -1,0 +1,13 @@
+id,operacao,objeto,conta_A_esperado,conta_B_esperado,metodo_futuro,evidencia_exigida,politica,estado_atual,portao_B
+AC01,Ler por abertura,"arquivo, temporario, recibo, chave sintetica, lock",PERMITIDO,NEGADO,CreateFileW/OpenExisting com direito especifico de leitura,"A positivo, B distinto, objeto existente e mesmo File ID; erro e share registrados",PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC02,Ler conteudo,arquivo e copias sinteticas,PERMITIDO,NEGADO,CreateFileW + ReadFile,Bytes em memoria sem divulgacao; nao confundir abrir atributos com ler dados,PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC03,Enumerar diretorio,area privada sintetica,A_DELIBERAR,NEGADO,FindFirstFile/consulta de diretorio em contexto real,Distinguir lista de nomes de travessia,PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC04,Criar arquivo,diretorio privado sintetico,PERMITIDO,NEGADO,Criacao exclusiva de copia descartavel,Autorizacao destrutiva posterior; impedir overwrite de arquivo anterior,PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC05,Modificar/acrescentar,copia sintetica,PERMITIDO,NEGADO,Abertura escrita/append e gravacao controlada,Hashes antes/depois; permissao especifica e ausencia de sharing artificial,PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC06,Sobrescrever existente,copia sintetica,PERMITIDO_CONFORME_FLUXO,NEGADO,Fluxo real de writer em laboratorio aprovado,Janela temporario/replace; nao testar somente o final,PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC07,Renomear,copia sintetica,A_DELIBERAR,NEGADO,API de rename/delete em escopo autorizado,Fechar pins 0x3; distinguir acesso negado de erro32,PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC08,Excluir,copia sintetica,A_DELIBERAR,NEGADO,Operacao real aprovada em copia,Sem residuos anteriores; observar delete pending e identidade,PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC09,Alterar DACL,objeto sintetico isolado,A_DELIBERAR,NEGADO,Teste de direito WRITE_DAC; mudanca efetiva so se explicitamente autorizada,Proprietario/direitos implicitos; nao aplicar politica durante DACL01,PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC10,Caminho alternativo,mesmo objeto sintetico,A_DELIBERAR,NEGADO,Caso separado para 8.3/link/junction/hardlink,"Identidade fisica, sentinelas e contrato do modulo",PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC11,Ler atributos/metadados,objeto sintetico,A_DELIBERAR,A_DELIBERAR,Acesso READ_ATTRIBUTES separado,Nao equivale a leitura de conteudo; deliberar politica de metadados,PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO
+AC12,Travessia,ancestrais sinteticos,A_DELIBERAR,A_DELIBERAR,Consulta separada de travessia,SeChangeNotifyPrivilege e controle de listagem/conteudo separados,PROPOSTA_NAO_APROVADA,NAO_VALIDADO,BLOQUEADO

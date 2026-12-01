@@ -1,0 +1,366 @@
+{
+  "tipo": "INSPECAO_ESTATICA; NAO_E_PROVA_DACL",
+  "arquivos": [
+    {
+      "arquivo": "src/conversor/adapters/private_simulation_json.py",
+      "sha256": "dc678eabb431b16a87685241d5e067ed2ac1421d1bb20e88cc7e47e0adab9df3",
+      "funcoes_mapeadas": [
+        {
+          "funcao": "conferir_fontes",
+          "linha": 53,
+          "chamadas": [
+            "conferir_local_privado"
+          ]
+        },
+        {
+          "funcao": "_conferir_historico_pacote",
+          "linha": 245,
+          "chamadas": [
+            "conferir_reconciliacao"
+          ]
+        },
+        {
+          "funcao": "_conferir_preparacao_tecnica",
+          "linha": 251,
+          "chamadas": [
+            "conferir_pacote",
+            "conferir_fontes",
+            "conferir_reconciliacao"
+          ]
+        },
+        {
+          "funcao": "conferir",
+          "linha": 67,
+          "chamadas": [
+            "self.autoridade.conferir_protecao",
+            "conferir_acervo",
+            "self.autoridade.conferir_evento"
+          ]
+        },
+        {
+          "funcao": "__init__",
+          "linha": 81,
+          "chamadas": [
+            "autoridade.conferir_protecao",
+            "autoridade.conferir_isolamento",
+            "self.raiz.mkdir",
+            "conferir_local_privado",
+            "sem_links(self.ancoras).mkdir",
+            "conferir_local_privado"
+          ]
+        },
+        {
+          "funcao": "_guardar",
+          "linha": 109,
+          "chamadas": [
+            "self.autoridade.conferir_protecao",
+            "conferir_local_privado",
+            "conferir_local_privado",
+            "FileLock",
+            "_gravar",
+            "os.replace",
+            "_gravar",
+            "os.replace",
+            "temporario.unlink",
+            "temp_recibo.unlink"
+          ]
+        },
+        {
+          "funcao": "_ler",
+          "linha": 141,
+          "chamadas": [
+            "self.autoridade.conferir_protecao",
+            "conferir_local_privado",
+            "conferir_local_privado",
+            "self.autoridade.conferir_autorizacao_historica"
+          ]
+        },
+        {
+          "funcao": "gravar_pacote",
+          "linha": 166,
+          "chamadas": [
+            "conferir_pacote",
+            "conferir_fontes",
+            "_conferir_historico_pacote"
+          ]
+        },
+        {
+          "funcao": "carregar_pacote",
+          "linha": 175,
+          "chamadas": [
+            "conferir_pacote",
+            "conferir_fontes",
+            "_conferir_historico_pacote"
+          ]
+        },
+        {
+          "funcao": "gravar_execucao",
+          "linha": 183,
+          "chamadas": [
+            "conferir_resultado_preservado"
+          ]
+        },
+        {
+          "funcao": "gravar_reconciliacao",
+          "linha": 210,
+          "chamadas": [
+            "conferir_reconciliacao"
+          ]
+        },
+        {
+          "funcao": "carregar_reconciliacao",
+          "linha": 217,
+          "chamadas": [
+            "conferir_reconciliacao"
+          ]
+        },
+        {
+          "funcao": "gravar_preparacao_tecnica",
+          "linha": 224,
+          "chamadas": [
+            "_conferir_preparacao_tecnica"
+          ]
+        },
+        {
+          "funcao": "carregar_preparacao_tecnica",
+          "linha": 230,
+          "chamadas": [
+            "_conferir_preparacao_tecnica"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/conversor/adapters/private_json.py",
+      "sha256": "7fca5b0738e4facb2df881259ae3cfcab579e0a5a2749ccb8ac46429f09cb253",
+      "funcoes_mapeadas": [
+        {
+          "funcao": "escrever_json",
+          "linha": 8,
+          "chamadas": [
+            "os.replace",
+            "arq.write",
+            "temporario.unlink"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/conversor/adapters/json_repository.py",
+      "sha256": "6bb856f3ca70a7e24829c6e6aeca1493b1f64120985861a1c4223789f6cba5ed",
+      "funcoes_mapeadas": [
+        {
+          "funcao": "_gravar",
+          "linha": 47,
+          "chamadas": [
+            "path.open",
+            "os.chmod",
+            "arquivo.write"
+          ]
+        },
+        {
+          "funcao": "_sincronizar_diretorio",
+          "linha": 55,
+          "chamadas": [
+            "os.open"
+          ]
+        },
+        {
+          "funcao": "carregar",
+          "linha": 75,
+          "chamadas": [
+            "ponteiro.read_bytes",
+            "self._arquivo(geracao / 'manifest.json').read_bytes",
+            "self._arquivo(geracao / nome).read_bytes"
+          ]
+        },
+        {
+          "funcao": "salvar",
+          "linha": 133,
+          "chamadas": [
+            "self.raiz.mkdir",
+            "FileLock",
+            "geracoes.mkdir",
+            "temporario.mkdir",
+            "_gravar",
+            "os.replace",
+            "_gravar",
+            "os.replace",
+            "shutil.rmtree",
+            "ponteiro_tmp.unlink",
+            "_gravar"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/conversor/adapters/document_links_json.py",
+      "sha256": "86796574aaf6c1d572230b2f02ae7844240c7b3bbe1bae86570f50b257e3e131",
+      "funcoes_mapeadas": [
+        {
+          "funcao": "__init__",
+          "linha": 42,
+          "chamadas": [
+            "conferir_local_privado",
+            "self.raiz.mkdir",
+            "conferir_local_privado"
+          ]
+        },
+        {
+          "funcao": "_travar",
+          "linha": 68,
+          "chamadas": [
+            "conferir_local_privado",
+            "conferir_local_privado",
+            "FileLock"
+          ]
+        },
+        {
+          "funcao": "_chave",
+          "linha": 75,
+          "chamadas": [
+            "_gravar"
+          ]
+        },
+        {
+          "funcao": "_carregar",
+          "linha": 85,
+          "chamadas": [
+            "self._conferir_fontes"
+          ]
+        },
+        {
+          "funcao": "_persistir",
+          "linha": 142,
+          "chamadas": [
+            "self.cabecas.mkdir",
+            "_gravar"
+          ]
+        },
+        {
+          "funcao": "guardar_fonte",
+          "linha": 169,
+          "chamadas": [
+            "self.fontes.mkdir",
+            "_gravar"
+          ]
+        },
+        {
+          "funcao": "candidatar",
+          "linha": 198,
+          "chamadas": [
+            "self._conferir_fontes",
+            "self._gravar_evento"
+          ]
+        },
+        {
+          "funcao": "decidir",
+          "linha": 226,
+          "chamadas": [
+            "self._gravar_evento",
+            "self._conferir_fontes"
+          ]
+        },
+        {
+          "funcao": "_validar_reabertura",
+          "linha": 253,
+          "chamadas": [
+            "self._conferir_fontes"
+          ]
+        },
+        {
+          "funcao": "observar",
+          "linha": 271,
+          "chamadas": [
+            "self._gravar_evento"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/conversor/adapters/billing_authority.py",
+      "sha256": "a287a3f30d4160242d814f251c2756ea45115013851343934244efcef450fe59",
+      "funcoes_mapeadas": [
+        {
+          "funcao": "ler_protegido",
+          "linha": 24,
+          "chamadas": [
+            "path.read_bytes"
+          ]
+        },
+        {
+          "funcao": "autorizar",
+          "linha": 97,
+          "chamadas": [
+            "pasta.mkdir",
+            "_gravar",
+            "os.replace",
+            "temporario.unlink"
+          ]
+        },
+        {
+          "funcao": "conferir_evento",
+          "linha": 143,
+          "chamadas": [
+            "self.conferir_autorizacao_historica"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/conversor/adapters/private_permissions.py",
+      "sha256": "98e5d3cb3757a28abcc7ba5bbeb9e5d03b1fef2013f5ccddeda3edc999e61936",
+      "funcoes_mapeadas": []
+    },
+    {
+      "arquivo": "src/conversor/adapters/windows_acl_evidence.py",
+      "sha256": "c0077055370402c36605b288540af79e91c55331f5baa8eeb4b23c1bae254388",
+      "funcoes_mapeadas": [
+        {
+          "funcao": "coletar_evidencia_acl",
+          "linha": 267,
+          "chamadas": [
+            "mesmas_regras_diagnostico"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/conversor/adapters/protected_sources.py",
+      "sha256": "352968d1e587cb58870df5e4ea89b87729f717e5209c07a0341ea6370051c720",
+      "funcoes_mapeadas": [
+        {
+          "funcao": "ler",
+          "linha": 17,
+          "chamadas": [
+            "caminho.open",
+            "arquivo.read"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/conversor/adapters/local_addresses.py",
+      "sha256": "b2fd6f4371b6eb6a089fe80617d50dc2a90e65003e197bb8f8d4e17b9d76ddb9",
+      "funcoes_mapeadas": [
+        {
+          "funcao": "__init__",
+          "linha": 47,
+          "chamadas": [
+            "self._conferir_area",
+            "raiz.mkdir",
+            "self._conferir_area"
+          ]
+        },
+        {
+          "funcao": "_conferir_caminhos",
+          "linha": 93,
+          "chamadas": [
+            "self._conferir_area",
+            "super()._conferir_caminhos"
+          ]
+        }
+      ]
+    }
+  ]
+}
