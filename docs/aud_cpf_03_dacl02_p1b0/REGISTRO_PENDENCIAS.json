@@ -1,0 +1,192 @@
+{
+  "AUD_CPF_02": "BLOQUEADA",
+  "DACL_efetiva_homologada": false,
+  "P1B_P2_P3": "BLOQUEADOS",
+  "P1B_autorizado": false,
+  "arquivos_novos_previstos": [
+    "RELATORIO_P1B0.md",
+    "REQUISITOS_LABORATORIO.md",
+    "POLITICA_DACL_PROPOSTA.md",
+    "PROTOCOLO_ENSAIO_AB.md",
+    "PLANO_INTEROPERABILIDADE_WIN32.md",
+    "MATRIZ_ACEITE_E_REPROVACAO.csv",
+    "PROTOCOLO_CUSTODIA_NATIVA.md",
+    "PORTOES_AUTORIZACAO.md",
+    "REGISTRO_PENDENCIAS.json",
+    "MANIFESTO_SHA256_P1B0.json"
+  ],
+  "backend_real_ativado": false,
+  "base": "7aeea31f5e39ecf6a060776c37dba48b830647ce",
+  "branch": "audit/aud-cpf03-dacl02-p1b0-plano-homologacao",
+  "conferencia_integridade": {
+    "base_arquivos_bytes_identicos_contra_blobs_Git": 722,
+    "checkouts_anteriores_preservar": 40,
+    "hashes_manifesto_ABI02_conferidos": 721,
+    "manifesto_ABI02_sha256": "398030f0b1cc17a0d8d4c4fa41f6d6b833718739a617470e355d1e13432a8342",
+    "producao_testes_dependencias_documentos_historicos_alterados": 0
+  },
+  "conversoes_operacionais": "BLOQUEADAS",
+  "data": "2026-12-02",
+  "documental_somente": true,
+  "ensaio_real_AB_executado": false,
+  "escopo_registrado_antes_da_redacao": true,
+  "evidencias_Windows_usuario": {
+    "ABI02": {
+      "HEAD_arvore_relato": "CORRETOS_LIMPA",
+      "alcance": "CORRESPONDENCIA_ESTRUTURAL; sem interoperabilidade funcional ou DACL",
+      "build_relatado": 26300,
+      "hashes_inicio_fim": 721,
+      "layout_bytes": {
+        "FILE_BASIC_INFO": 40,
+        "FILE_ID_128": 16,
+        "FILE_ID_INFO": 24,
+        "FILE_STANDARD_INFO": 24,
+        "LUID": 8,
+        "TOKEN_STATISTICS": 56,
+        "ponteiro": 8,
+        "wchar": 2
+      },
+      "saida": 0,
+      "sistema_relato": "Windows 11"
+    },
+    "DACL01": "Coleta token anteriormente validada no escopo autorizado, segundo usuário",
+    "P0": "Coordenador/modelos anteriormente aprovados",
+    "P1A_P1PR": "Validação Windows passiva anteriormente aprovada, sem backend nativo",
+    "natureza": "RELATO_USUARIO_NAO_REEXECUTADO; não recuperados brutos nativos nesta tarefa",
+    "origem": "Instrução P1-B0 anexada, identificada pelo hash acima"
+  },
+  "filelock_3_20_0": "RISCO_HERDADO_NAO_CORRIGIDO",
+  "fontes_contratuais_lidas": [
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/POLITICA_PROPOSTA_DACL02.md",
+      "sha256": "677d56f483e955b0a551ad8c7fc40043d551d0b397f2553bd3a35f7c9884b319"
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/CONTRATO_EVIDENCIAS_NATIVAS.md",
+      "sha256": "bfc350c342c4b2dc6fc421a9a9a5ea4c24009b78b2ff1f388aaf2f3fbcbb2c6b"
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/PLANO_ATIVACAO_P1B.md",
+      "sha256": "a2ff3b3d9716045622cabaadd44e01274af02c69b4fdeb60272960b4da47d2ce"
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/MATRIZ_DIREITOS_E_METADADOS.md",
+      "sha256": "0032dada8ea6f6b8ce427f5eb0804a87e9142eccf1bef0d2f76d143bf6fd70c8"
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/CONTRATO_IDENTIDADE_SUPLEMENTAR.md",
+      "sha256": "0386955f8aefae3a4f1390a3fcc8fe664f7974fe246f38d2bc628888409d2dbe"
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/PROTOCOLO_AUTENTICIDADE_E_CUSTODIA.md",
+      "sha256": "78a4fb794c20eea70d9eb6faeaf6b0da38b710959baca60b8a30cbd242304b27"
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/REQUISITOS_LABORATORIO_P1B.md",
+      "sha256": "e8d49d40e4449e3285c45ff267282999c71d7278d4e5a7f4452d3a8876e008dc"
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/CONTRATO_SONDA.md",
+      "sha256": "220697fac24e6735867a9804010e9bedc8de62f2b0b9b5fb704a05f999dd08c7"
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/REVISAO_CTYPES_E_LIMITES.md",
+      "sha256": "8d63d06506e797ff30c43225c277e988f5f42bafcca4be695be6229012eeba1e"
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/FONTES_REFERENCIA.json",
+      "sha256": "8692b086440327460cc23e863edd5e600a37654cb94d0d4668d7fc1f1a564423"
+    }
+  ],
+  "instrucao_usuario_sha256": "461690ff98256abcd22b0b3eb577b452b1d1df6f2bb150ecc8172361776c7df5",
+  "integracao_escritores": "BLOQUEADA",
+  "interoperabilidade_API_comprovada": false,
+  "matriz_criterios": {
+    "estado_atual": "NAO_EXECUTADO_PLANEJAMENTO",
+    "ids": "D01-D21; não são vínculos dos 19 controles históricos",
+    "quantidade": 21
+  },
+  "parecer": "DACL-02/P1-B0 PREPARADA — PLANO DE HOMOLOGAÇÃO DOCUMENTADO; EXECUÇÃO NATIVA NÃO AUTORIZADA.",
+  "pendencias": [
+    {
+      "id": "P01",
+      "portao": "G1",
+      "tema": "Laboratório externo identificado e autorizado; duas contas padrão reais já provisionadas; NTFS e isolamento verificáveis"
+    },
+    {
+      "id": "P02",
+      "portao": "G2",
+      "tema": "Deliberação da política exata, proprietário, grupos/ACEs/herança, ancestrais, manutenção, sentinelas e observador; aplicação autorizada separadamente"
+    },
+    {
+      "id": "P03",
+      "portao": "G3",
+      "tema": "Autorização própria para desenvolver backend nativo separado; assinaturas/erros/direitos/recursos revistos"
+    },
+    {
+      "id": "P04",
+      "portao": "G3",
+      "tema": "Método de correlação e estabilidade de namespace/objeto durante cada tentativa; não basta snapshot/hash; não inventar File ID B"
+    },
+    {
+      "id": "P05",
+      "portao": "G3",
+      "tema": "Extensão de token no mesmo contexto/tempo, primariedade, grupos e privilégios; sem defaults de elegibilidade"
+    },
+    {
+      "id": "P06",
+      "portao": "G4",
+      "tema": "Escolher/aprovar origem de confiança, canal, formato/assinaturas/chaves, supervisão independente, armazenamento durável e âncora antirrollback; nada provisionado"
+    },
+    {
+      "id": "P07",
+      "portao": "G5",
+      "tema": "Autorização expressa da janela/run A1-B1-A2-B2 após todos os outros aceites; parada e recuperação aprovadas"
+    },
+    {
+      "id": "P08",
+      "portao": "SEM_ABERTURA_AUTOMATICA",
+      "tema": "Brutos da execução Windows estrutural relatada não autenticados nesta tarefa; não repetir sem justificativa; vínculos WIN19 permanecem provisórios"
+    }
+  ],
+  "politica": "PROPOSTA_NAO_APROVADA_NAO_APLICADA",
+  "ponto_parada": "PUBLICAR_SOMENTE_BRANCH_DOCUMENTAL_E_AGUARDAR_REVISAO; sem PR/merge/rebase/main",
+  "portoes": {
+    "G1": {
+      "aprovacao_inferida": false,
+      "estado": "FECHADO"
+    },
+    "G2": {
+      "aprovacao_inferida": false,
+      "estado": "FECHADO"
+    },
+    "G3": {
+      "aprovacao_inferida": false,
+      "estado": "FECHADO"
+    },
+    "G4": {
+      "aprovacao_inferida": false,
+      "estado": "FECHADO"
+    },
+    "G5": {
+      "aprovacao_inferida": false,
+      "estado": "FECHADO"
+    }
+  },
+  "symlinks_Windows": "PENDENCIAS_HISTORICAS_PRESERVADAS; sem novos privilégios",
+  "verificacao_desta_entrega": {
+    "Windows_preflight_ABI_APIs_token_DACL_A_B_executados": false,
+    "checagens_documentais": "CSV/JSON, integridade, escopo, referências, critérios e diff; sem ensaio de produto",
+    "laboratorio_contas_chaves_servicos_canais_criados": false,
+    "motivo": "Dispensa expressa na seção 12 P1-B0: somente documentação nova; nenhum executável, teste ou dependência alterado",
+    "permissoes_privilegios_politicas_alterados": false,
+    "suíte_pytest_nova_executada": false,
+    "testes_Linux_anteriores_ABI02_apenas_referencia": {
+      "focados": 650,
+      "nao_somar": true,
+      "novos": 50,
+      "suite": 3058
+    }
+  },
+  "vinculos_WIN01_WIN19": "PROVISORIO_SEM_FONTE"
+}
