@@ -1,0 +1,84 @@
+[
+  {
+    "argumentos": [],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "DACL_efetiva_homologada": false,
+      "P1B_autorizado": false,
+      "antirreplay_duravel_implementado": false,
+      "autenticidade_real_comprovada": false,
+      "backend_real_ativado": false,
+      "codigo": "BACKEND_REAL_BLOQUEADO_P1PR",
+      "estado": "BLOQUEADO",
+      "eventos_modelo_validados": 0,
+      "interoperabilidade_Win32_comprovada": false,
+      "origem": "MODELO",
+      "schema": "P1PR_CUSTODIA@1"
+    }
+  },
+  {
+    "argumentos": [
+      "--modelo-sintetico"
+    ],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "DACL_efetiva_homologada": false,
+      "P1B_autorizado": false,
+      "antirreplay_duravel_implementado": false,
+      "autenticidade_real_comprovada": false,
+      "backend_real_ativado": false,
+      "codigo": "INTEGRIDADE_ORIGEM_FRESCOR_COERENTES_SOMENTE_MODELO",
+      "estado": "NAO_VALIDADO",
+      "eventos_modelo_validados": 4,
+      "identidades_modelo": [
+        {
+          "alias": "A",
+          "identidade_real_autenticada": false,
+          "identidade_verificada_somente_modelo": true,
+          "interativo": true,
+          "origem": "MODELO",
+          "primario": true,
+          "privilegios_habilitados_modelo": 1,
+          "privilegios_presentes_modelo": 1,
+          "privilegios_removidos_modelo": 1
+        },
+        {
+          "alias": "B",
+          "identidade_real_autenticada": false,
+          "identidade_verificada_somente_modelo": true,
+          "interativo": true,
+          "origem": "MODELO",
+          "primario": true,
+          "privilegios_habilitados_modelo": 1,
+          "privilegios_presentes_modelo": 1,
+          "privilegios_removidos_modelo": 1
+        }
+      ],
+      "interoperabilidade_Win32_comprovada": false,
+      "origem": "MODELO",
+      "schema": "P1PR_CUSTODIA@1"
+    }
+  },
+  {
+    "argumentos": [
+      "--ativo"
+    ],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "DACL_efetiva_homologada": false,
+      "P1B_autorizado": false,
+      "antirreplay_duravel_implementado": false,
+      "autenticidade_real_comprovada": false,
+      "backend_real_ativado": false,
+      "codigo": "ARGUMENTOS_INVALIDOS",
+      "estado": "BLOQUEADO",
+      "eventos_modelo_validados": 0,
+      "interoperabilidade_Win32_comprovada": false,
+      "origem": "MODELO",
+      "schema": "P1PR_CUSTODIA@1"
+    }
+  }
+]

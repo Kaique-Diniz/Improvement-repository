@@ -1,0 +1,11 @@
+{
+  "PowerShell_Windows": "NAO_EXECUTADO",
+  "Python_arquivos_sintaxe_valida": 11,
+  "ferramenta": "ast.parse 3.12.14",
+  "instalacoes_ou_atualizacoes": false,
+  "pip_check": {
+    "retorno": 0,
+    "saida": "No broken requirements found."
+  },
+  "snippets_roteiro_sintaxe_valida_sem_execucao": 1
+}

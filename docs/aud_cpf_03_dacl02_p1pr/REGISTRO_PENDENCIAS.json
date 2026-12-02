@@ -1,0 +1,21 @@
+{
+  "AUD_CPF_02": "BLOQUEADA",
+  "DACL_efetiva": "NAO_VALIDADO",
+  "P1B_P2_P3": "BLOQUEADOS",
+  "antirreplay_duravel": "NAO_IMPLEMENTADO",
+  "contas_DACLs_privilegios_ExecutionPolicy_virtualizacao_modificados": false,
+  "conversoes_operacionais": "BLOQUEADAS",
+  "custodia": "Integridade/origem/frescor apenas modelos; sem chaves/assinaturas/canais/persistencia",
+  "estabilidade_janela_concorrente": "NAO_COMPROVADA",
+  "filelock_3_20_0": "RISCO_HERDADO_NAO_CORRIGIDO",
+  "identidade_real_suplementar": "NAO_COLETADA",
+  "importacao_ctypes": "CPython 3.12.10 inicializa referencia kernel32.GetLastError; nao declarar ausencia global de DLLs",
+  "integracao_escritores": "BLOQUEADO",
+  "interoperabilidade_Win32": "NAO_VALIDADO",
+  "laboratorio": "A_DEFINIR_AUTORIZAR; preferir maquina dedicada ou infraestrutura separada existente",
+  "metadados": "Handle observador modelado, sem ampliar prova FILE_READ_DATA; capacidade nativa pendente",
+  "parecer": "DACL-02/P1-PR PREPARADA — PRÉ-REQUISITOS MODELADOS; ENSAIO NATIVO BLOQUEADO",
+  "politica_real": "PROPOSTA_NAO_APROVADA_NAO_APLICADA",
+  "sonda_Windows": "PREPARADA_NAO_EXECUTADA; em processo novo bloqueia importacao ctypes ate revisao",
+  "symlinks_nativos": "NAO_VALIDADO; WinError1314 preservado"
+}

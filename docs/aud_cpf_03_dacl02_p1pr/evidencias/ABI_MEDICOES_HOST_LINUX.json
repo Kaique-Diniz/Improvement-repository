@@ -1,0 +1,165 @@
+{
+  "correspondencia_modelo": true,
+  "medicoes_host": {
+    "estruturas": {
+      "FILE_BASIC_INFO": [
+        40,
+        8,
+        {
+          "ChangeTime": 24,
+          "CreationTime": 0,
+          "FileAttributes": 32,
+          "LastAccessTime": 8,
+          "LastWriteTime": 16
+        }
+      ],
+      "FILE_ID_128": [
+        16,
+        1,
+        {
+          "Identifier": 0
+        }
+      ],
+      "FILE_ID_INFO": [
+        24,
+        8,
+        {
+          "FileId": 8,
+          "VolumeSerialNumber": 0
+        }
+      ],
+      "FILE_STANDARD_INFO": [
+        24,
+        8,
+        {
+          "AllocationSize": 0,
+          "DeletePending": 20,
+          "Directory": 21,
+          "EndOfFile": 8,
+          "NumberOfLinks": 16
+        }
+      ],
+      "LUID": [
+        8,
+        4,
+        {
+          "HighPart": 4,
+          "LowPart": 0
+        }
+      ],
+      "TOKEN_STATISTICS": [
+        56,
+        8,
+        {
+          "AuthenticationId": 8,
+          "DynamicAvailable": 36,
+          "DynamicCharged": 32,
+          "ExpirationTime": 16,
+          "GroupCount": 40,
+          "ImpersonationLevel": 28,
+          "ModifiedId": 48,
+          "PrivilegeCount": 44,
+          "TokenId": 0,
+          "TokenType": 24
+        }
+      ]
+    },
+    "larguras": {
+      "BOOL": 4,
+      "BOOLEAN": 1,
+      "DWORD": 4,
+      "HANDLE": 8,
+      "WCHAR_SDK": 2,
+      "wchar_ctypes_host": 4
+    }
+  },
+  "observacao": "Somente host Linux, sem DLL ou API Win32 operacional. Não comprova Windows.",
+  "sonda_host": {
+    "DACL_efetiva_homologada": false,
+    "DLLs_do_processo_inventariadas": false,
+    "P1B_autorizado": false,
+    "bindings_operacionais_criados_pela_sonda": false,
+    "codigo": "PERFIL_WINDOWS_NAO_VALIDADO",
+    "ctypes_preexistente": false,
+    "estado": "NAO_VALIDADO",
+    "estruturas_correspondem_ao_perfil": true,
+    "interoperabilidade_API_comprovada": false,
+    "medicoes": {
+      "estruturas": {
+        "FILE_BASIC_INFO": [
+          40,
+          8,
+          {
+            "ChangeTime": 24,
+            "CreationTime": 0,
+            "FileAttributes": 32,
+            "LastAccessTime": 8,
+            "LastWriteTime": 16
+          }
+        ],
+        "FILE_ID_128": [
+          16,
+          1,
+          {
+            "Identifier": 0
+          }
+        ],
+        "FILE_ID_INFO": [
+          24,
+          8,
+          {
+            "FileId": 8,
+            "VolumeSerialNumber": 0
+          }
+        ],
+        "FILE_STANDARD_INFO": [
+          24,
+          8,
+          {
+            "AllocationSize": 0,
+            "DeletePending": 20,
+            "Directory": 21,
+            "EndOfFile": 8,
+            "NumberOfLinks": 16
+          }
+        ],
+        "LUID": [
+          8,
+          4,
+          {
+            "HighPart": 4,
+            "LowPart": 0
+          }
+        ],
+        "TOKEN_STATISTICS": [
+          56,
+          8,
+          {
+            "AuthenticationId": 8,
+            "DynamicAvailable": 36,
+            "DynamicCharged": 32,
+            "ExpirationTime": 16,
+            "GroupCount": 40,
+            "ImpersonationLevel": 28,
+            "ModifiedId": 48,
+            "PrivilegeCount": 44,
+            "TokenId": 0,
+            "TokenType": 24
+          }
+        ]
+      },
+      "larguras": {
+        "BOOL": 4,
+        "BOOLEAN": 1,
+        "DWORD": 4,
+        "HANDLE": 8,
+        "WCHAR_SDK": 2,
+        "wchar_ctypes_host": 4
+      }
+    },
+    "origem": "MEDICAO_ESTRUTURAL_LOCAL",
+    "perfil": "WIN64_AMD64",
+    "perfil_Windows_observado": false,
+    "schema": "P1PR_ESTRUTURAL@1"
+  }
+}
