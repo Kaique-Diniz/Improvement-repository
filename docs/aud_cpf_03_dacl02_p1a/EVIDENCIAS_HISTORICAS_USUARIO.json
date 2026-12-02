@@ -1,0 +1,22 @@
+{
+  "DACL01_token_Windows": "Validado segundo relato; primario/interativo e perfil padrao",
+  "JUnit_Windows_novo_recuperado": false,
+  "P0_Linux_historico": {
+    "completa": 3058,
+    "falhas": 0,
+    "focados": 416,
+    "novos": 142
+  },
+  "P0_Windows": {
+    "hashes_antes_depois": 628,
+    "head_worktree_corretos_relato": true,
+    "modelo_estado": "NAO_VALIDADO",
+    "modelo_exit": 2,
+    "padrao_estado": "BLOQUEADO",
+    "padrao_exit": 2
+  },
+  "P1A_Windows_novo": "NAO_EXECUTADO",
+  "fonte": "Instrucao AUD-CPF-03-DACL-02/P1-A fornecida pelo usuario",
+  "nenhuma_prova_de_isolamento_AB": true,
+  "sha256_instrucao": "6ffabdc2b25666d98ff5e15e2b179d35114079beb101536be88c493633fb6f36"
+}

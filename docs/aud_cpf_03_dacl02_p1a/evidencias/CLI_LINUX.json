@@ -1,0 +1,114 @@
+[
+  {
+    "argumentos": [],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "DACL_efetiva_homologada": false,
+      "P1B_autorizado": false,
+      "ambiente": "MODELO",
+      "backend_real_ativado": false,
+      "codigo": "AGENTE_NATIVO_NAO_ATIVADO_P1A",
+      "ensaio_real_AB_executado": false,
+      "estado": "BLOQUEADO",
+      "schema": "DACL02_P1A_EVIDENCIA@1"
+    }
+  },
+  {
+    "argumentos": [
+      "--modelo-sintetico"
+    ],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "DACL_efetiva_homologada": false,
+      "P1B_autorizado": false,
+      "ambiente": "MODELO",
+      "backend_real_ativado": false,
+      "codigo": "MODELOS_AVALIADOS_SEM_ATIVACAO_NATIVA",
+      "ensaio_real_AB_executado": false,
+      "estado": "NAO_VALIDADO",
+      "resultados_modelo": [
+        {
+          "DACL_efetiva_homologada": false,
+          "P1B_autorizado": false,
+          "abertura_alvo_tentada_modelo": true,
+          "abertura_concedida_modelo": true,
+          "alcance_somente_do_contexto_modelado": "OBJETO",
+          "ambiente": "MODELO",
+          "backend_real_ativado": false,
+          "codigo": "LEITURA_COERENTE_SOMENTE_NO_MODELO",
+          "compartilhamento": 7,
+          "direito_solicitado": 1,
+          "disposicao": 3,
+          "ensaio_real_AB_executado": false,
+          "erros_api_modelo": [],
+          "estado": "NAO_VALIDADO",
+          "fechamentos_concluidos_modelo": 4,
+          "fechamentos_tentados_modelo": 4,
+          "fim_modelo": 62,
+          "identidade_no_handle_antes_observada_modelo": true,
+          "identidade_no_handle_depois_observada_modelo": true,
+          "inicio_modelo": 10,
+          "leitura_concluida_modelo": true,
+          "papel": "A",
+          "quantidade_bytes_lidos": 59,
+          "run_id": "1b6499c33e9f80040da6e9ed625c9323",
+          "schema": "DACL02_P1A_EVIDENCIA@1",
+          "versao": "DACL02_P1A@1"
+        },
+        {
+          "DACL_efetiva_homologada": false,
+          "P1B_autorizado": false,
+          "abertura_alvo_tentada_modelo": true,
+          "abertura_concedida_modelo": false,
+          "alcance_somente_do_contexto_modelado": "OBJETO",
+          "ambiente": "MODELO",
+          "backend_real_ativado": false,
+          "codigo": "NEGACAO_CONTEXTUALIZADA_SOMENTE_NO_MODELO",
+          "compartilhamento": 7,
+          "direito_solicitado": 1,
+          "disposicao": 3,
+          "ensaio_real_AB_executado": false,
+          "erros_api_modelo": [
+            {
+              "api": "CreateFileW",
+              "win32": 5
+            }
+          ],
+          "estado": "NAO_VALIDADO",
+          "fechamentos_concluidos_modelo": 3,
+          "fechamentos_tentados_modelo": 3,
+          "fim_modelo": 34,
+          "identidade_no_handle_antes_observada_modelo": false,
+          "identidade_no_handle_depois_observada_modelo": false,
+          "inicio_modelo": 10,
+          "leitura_concluida_modelo": false,
+          "papel": "B",
+          "quantidade_bytes_lidos": 0,
+          "run_id": "1b6499c33e9f80040da6e9ed625c9323",
+          "schema": "DACL02_P1A_EVIDENCIA@1",
+          "versao": "DACL02_P1A@1"
+        }
+      ],
+      "schema": "DACL02_P1A_EVIDENCIA@1"
+    }
+  },
+  {
+    "argumentos": [
+      "--ativo"
+    ],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "DACL_efetiva_homologada": false,
+      "P1B_autorizado": false,
+      "ambiente": "MODELO",
+      "backend_real_ativado": false,
+      "codigo": "ARGUMENTOS_INVALIDOS",
+      "ensaio_real_AB_executado": false,
+      "estado": "BLOQUEADO",
+      "schema": "DACL02_P1A_EVIDENCIA@1"
+    }
+  }
+]

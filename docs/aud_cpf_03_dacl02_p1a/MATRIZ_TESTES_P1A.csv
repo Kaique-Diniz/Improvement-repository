@@ -1,0 +1,33 @@
+id,cenario,esperado,teste_associado,casos_localizados,resultado_unitario_Linux,estado_controle_Windows,agente_real
+T01,Abertura bem-sucedida FILE_READ_DATA,"Concessao em modelo, sem GENERIC_READ",test_abertura_leitura_integral,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T02,ReadFile e bytes integrais,"Leitura modelada comprovada, nao atributos",test_abertura_leitura_integral,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T03,Leitura parcial,Acumular integralmente ou recusar EOF/contagem,test_leituras_parciais,4,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T04,Erro CreateFileW,"Erro imediato, nenhum handle inventado",test_falha_createfile,6,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T05,Erro ReadFile,Preservar erro e encerrar recursos,test_erro_readfile,4,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T06,Erro CloseHandle,BLOQUEADO e erro original preservado,test_fechamento_falho,2,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T07,File ID divergente,INCONCLUSIVO; sem fallback 64/128,test_metadados_substituidos,5,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T08,Volume divergente,INCONCLUSIVO,test_metadados_substituidos,5,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T09,Conteudo alterado,INCONCLUSIVO e integridade recusada,test_conteudo_alterado,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T10,B com acesso indevido,REPROVADO SOMENTE NO MODELO,test_b_com_file_read,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T11,B negado por 5 contextualizado,NAO_VALIDADO; nenhuma homologacao,test_falha_createfile,6,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T12,Erro 5 sem contexto,INCONCLUSIVO,test_erro_cinco_sem,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T13,Erros 2/3/32/33/87,Nao comprovam DACL,test_falha_createfile,6,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T14,Token invalido nao verificado,BLOQUEADO sem API,test_identidade_nao_verificada,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T15,Reuso de evidencia/run,BLOQUEADO,test_run_reutilizado,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T16,Politica real nao aprovada,Somente hipotese de modelo; real continua bloqueado,test_politica_modelada,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T17,Backend real solicitado,AGENTE_NATIVO_NAO_ATIVADO_P1A,test_backend_real_nao,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T18,Ausencia de vazamento,"Sem SID, path, conteudo, credenciais",test_sem_vazamento,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T19,Regras DACL01/P0 preservadas,Mesmos gates anteriores e regressao completa,test_preserva_guardas,3,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T20,Modelo tentando homologar DACL,Flags nativos falsos,test_cli_so_modelos,4,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T21,Erro READ_ATTRIBUTES em ancestral,INCONCLUSIVO; alvo nao tentado,test_escopo_ancestral,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T22,Origem ancestral declarada no contexto,"CAMINHO_OBSERVADO, nunca DACL do arquivo",test_origem_ancestral,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T23,B abriu e ReadFile falhou depois,Concessao de abertura nao e mascarada,test_abertura_b_concedida,4,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T24,FileIdInfo indisponivel,Recusa sem padding/fallback,test_fileid_info_indisponivel,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T25,Reparse/junction/symlink modelados,Recusa em todos os handles,test_reparse_em_qualquer,4,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T26,Hardlink/tipo/caminho/volume,Recusa de divergencia,test_tipo_links,5,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T27,Session/AuthId/privilegios incompletos,"Extensao nao inferida, bloqueio",test_extensao_token,6,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T28,Tipos e ABI,Larguras/tamanhos/assinaturas explicitos no host,test_abi_larguras,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T29,Nao carregar DLL/token/arquivo real,Nenhuma operacao real,test_modelo_nao_carrega,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T30,Callback externo no binding,Recusa,test_binding_nao_aceita,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T31,Evento de outra execucao,BLOQUEADO,test_eventos_de_outro_run,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
+T32,SID igual A/B,BLOQUEADO,test_contexto_com_mesmo_sid,1,APROVADO,NAO_VALIDADO,NAO_ATIVADO
