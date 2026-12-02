@@ -1,0 +1,22 @@
+id,cenario,teste,casos,resultado_modelo_Linux,Windows_nativo,interoperabilidade_API,DACL_efetiva,P1B
+AB01,Importação explícita somente ctypes,test_importacao_controlada,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB02,Perfil arquitetura/versão/tipo inválido recusa antes de importar,test_perfil_incorreto,12,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB03,Falha de importação sem dados privados,test_falha_de_importacao,3,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB04,Falha de ambiente antes de importar,test_falha_de_ambiente,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB05,Módulo incompleto recusado,test_resultado_de_importacao,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB06,Medição inválida não publicada,test_medicao_privada,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB07,Larguras divergentes recusadas,test_largura_de_tipo,5,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB08,Offsets divergentes recusados,test_offset_divergente,3,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB09,Tamanho/alinhamento/tipo divergentes,test_tamanho_alinhamento,4,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB10,Backend retorna layout incorreto,test_medicao_incorreta,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB11,WCHAR host precisa 2 bytes no perfil Windows,test_wchar_do_host,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB12,Signedness incorreto recusado,test_signedness,3,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB13,Correspondência do modelo host sem aprovação Windows,test_larguras_alinhamentos,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB14,Guarda P1PR preservada,test_guarda_historica,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB15,Operações fora de escopo recusadas,test_nenhuma_operacao,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB16,Inspeção AST de funções proibidas,test_ast_nao_contem,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB17,CLI não ativa ensaio,test_cli_apenas,6,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB18,Flags obrigatoriamente falsos em modelos,test_toda_saida,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB19,Sucesso estrutural simulado mantém 4 flags falsos,test_fluxo_windows_simulado,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB20,Sem importação ctypes no topo,test_default_modulo,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+AB21,Metadados básicos de versão simulados,test_ler_ambiente_win,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO

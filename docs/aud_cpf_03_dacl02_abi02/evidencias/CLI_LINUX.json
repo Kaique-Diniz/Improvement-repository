@@ -1,0 +1,169 @@
+[
+  {
+    "argumentos": [],
+    "codigo_saida": 2,
+    "observacao": "Host Linux apenas; não valida Windows.",
+    "stderr_vazio": true,
+    "stdout_json": {
+      "DACL_efetiva_homologada": false,
+      "DLLs_adicionais_solicitadas_deliberadamente_pela_sonda": false,
+      "DLLs_do_processo_inventariadas": false,
+      "P1B_autorizado": false,
+      "bindings_operacionais_criados_pela_sonda": false,
+      "codigo": "WINDOWS_NAO_DISPONIVEL",
+      "correspondencia_estrutural_na_plataforma": false,
+      "ctypes_importacao_concluida": false,
+      "ctypes_importacao_solicitada": false,
+      "ensaio_real_AB_executado": false,
+      "estado": "BLOQUEADO",
+      "interoperabilidade_API_comprovada": false,
+      "origem": "OBSERVACAO_LOCAL",
+      "perfil_alvo": "CPYTHON312_WINDOWS11_AMD64",
+      "schema": "DACL02_ABI02@1"
+    }
+  },
+  {
+    "argumentos": [
+      "--modelo-estrutural"
+    ],
+    "codigo_saida": 2,
+    "observacao": "Host Linux apenas; não valida Windows.",
+    "stderr_vazio": true,
+    "stdout_json": {
+      "DACL_efetiva_homologada": false,
+      "DLLs_adicionais_solicitadas_deliberadamente_pela_sonda": false,
+      "DLLs_do_processo_inventariadas": false,
+      "P1B_autorizado": false,
+      "bindings_operacionais_criados_pela_sonda": false,
+      "codigo": "MODELO_ESTRUTURAL_NAO_VALIDA_WINDOWS",
+      "correspondencia_estrutural_na_plataforma": false,
+      "ctypes_importacao_concluida": true,
+      "ctypes_importacao_solicitada": true,
+      "ctypes_preexistente_no_processo": false,
+      "ensaio_real_AB_executado": false,
+      "estado": "NAO_VALIDADO",
+      "inicializacao_padrao_ctypes_pode_referenciar_kernel32_GetLastError": false,
+      "interoperabilidade_API_comprovada": false,
+      "layouts_modelados_correspondem": true,
+      "medicoes": {
+        "BOOL_com_sinal": true,
+        "DWORD_sem_sinal": true,
+        "LONG_com_sinal": true,
+        "alinhamentos": {
+          "BOOL": 4,
+          "BOOLEAN": 1,
+          "DWORD": 4,
+          "HANDLE": 8,
+          "LONG": 4,
+          "PVOID": 8,
+          "PWSTR": 8,
+          "P_DWORD": 8,
+          "WCHAR_SDK": 2
+        },
+        "estruturas": {
+          "FILE_BASIC_INFO": {
+            "alinhamento": 8,
+            "offsets": {
+              "ChangeTime": 24,
+              "CreationTime": 0,
+              "FileAttributes": 32,
+              "LastAccessTime": 8,
+              "LastWriteTime": 16
+            },
+            "tamanho": 40
+          },
+          "FILE_ID_128": {
+            "alinhamento": 1,
+            "offsets": {
+              "Identifier": 0
+            },
+            "tamanho": 16
+          },
+          "FILE_ID_INFO": {
+            "alinhamento": 8,
+            "offsets": {
+              "FileId": 8,
+              "VolumeSerialNumber": 0
+            },
+            "tamanho": 24
+          },
+          "FILE_STANDARD_INFO": {
+            "alinhamento": 8,
+            "offsets": {
+              "AllocationSize": 0,
+              "DeletePending": 20,
+              "Directory": 21,
+              "EndOfFile": 8,
+              "NumberOfLinks": 16
+            },
+            "tamanho": 24
+          },
+          "LUID": {
+            "alinhamento": 4,
+            "offsets": {
+              "HighPart": 4,
+              "LowPart": 0
+            },
+            "tamanho": 8
+          },
+          "TOKEN_STATISTICS": {
+            "alinhamento": 8,
+            "offsets": {
+              "AuthenticationId": 8,
+              "DynamicAvailable": 36,
+              "DynamicCharged": 32,
+              "ExpirationTime": 16,
+              "GroupCount": 40,
+              "ImpersonationLevel": 28,
+              "ModifiedId": 48,
+              "PrivilegeCount": 44,
+              "TokenId": 0,
+              "TokenType": 24
+            },
+            "tamanho": 56
+          }
+        },
+        "larguras": {
+          "BOOL": 4,
+          "BOOLEAN": 1,
+          "DWORD": 4,
+          "HANDLE": 8,
+          "LONG": 4,
+          "PVOID": 8,
+          "PWSTR": 8,
+          "P_DWORD": 8,
+          "WCHAR_SDK": 2
+        },
+        "wchar_ctypes_host_bytes": 4
+      },
+      "origem": "MODELO",
+      "perfil_alvo": "CPYTHON312_WINDOWS11_AMD64",
+      "schema": "DACL02_ABI02@1"
+    }
+  },
+  {
+    "argumentos": [
+      "--ativo"
+    ],
+    "codigo_saida": 2,
+    "observacao": "Host Linux apenas; não valida Windows.",
+    "stderr_vazio": true,
+    "stdout_json": {
+      "DACL_efetiva_homologada": false,
+      "DLLs_adicionais_solicitadas_deliberadamente_pela_sonda": false,
+      "DLLs_do_processo_inventariadas": false,
+      "P1B_autorizado": false,
+      "bindings_operacionais_criados_pela_sonda": false,
+      "codigo": "ARGUMENTOS_INVALIDOS",
+      "correspondencia_estrutural_na_plataforma": false,
+      "ctypes_importacao_concluida": false,
+      "ctypes_importacao_solicitada": false,
+      "ensaio_real_AB_executado": false,
+      "estado": "BLOQUEADO",
+      "interoperabilidade_API_comprovada": false,
+      "origem": "OBSERVACAO_LOCAL",
+      "perfil_alvo": "CPYTHON312_WINDOWS11_AMD64",
+      "schema": "DACL02_ABI02@1"
+    }
+  }
+]
