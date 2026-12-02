@@ -1,0 +1,25 @@
+{
+  "JUnit_Windows_original_recuperado": false,
+  "Linux_historico": {
+    "completa_aprovados": 3058,
+    "falhas": 0,
+    "focados_aprovados": 274,
+    "token_aprovados": 64
+  },
+  "Windows_historico": {
+    "acesso_segunda_conta": "NAO_VALIDADO",
+    "codigo": "TOKEN_NATIVO_LIDO",
+    "hashes_conferidos": 598,
+    "head_e_worktree_corretos_relato": true,
+    "identidade_verificada": true,
+    "primario_interativo": true,
+    "python": "3.12.10",
+    "retorno": 0,
+    "sem_admin_elevacao_privilegios_especiais": true,
+    "symlinks_skips_relacionados": 2
+  },
+  "fonte": "Instrução AUD-CPF-03-DACL-02/P0 fornecida pelo usuário",
+  "nao_transferir_aprovacoes": true,
+  "novo_Windows_P0": "NAO_EXECUTADO",
+  "sha256_instrucao": "8bd60b6b8ec6c654f6a5239e1aa5a8183537d1700b837b32b4f2f495341e6ce2"
+}

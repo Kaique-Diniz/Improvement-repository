@@ -1,0 +1,37 @@
+{
+  "brutos_preservados_fora_git": true,
+  "copias": [
+    {
+      "arquivo": "P0_FINAL.log",
+      "sha256_bruto_local": "94b1537bede78160ad199e5678e51d0ac03aaeec545254a1bdeca7fd3c1c16f8",
+      "sha256_copia_publica": "9d08feaa26f94790d3d02f78b00f2f96eda9250d335f9d7cabf2f623ef5a1bae"
+    },
+    {
+      "arquivo": "P0_FINAL.xml",
+      "sha256_bruto_local": "4f4fe9969fa99f7a0ec35953f50df8a695d55f80a658645d8210e28be38f1793",
+      "sha256_copia_publica": "cb915d04a4a282c4784c5e118cfe46dded9173f26ae4511596bd639604109f01"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.log",
+      "sha256_bruto_local": "ec7c229894564b3eb491ef037627dc646b725b9caafec3e33969f8edb289d706",
+      "sha256_copia_publica": "b5d23abcf4f5aba969e2698f640c6281a84e97539648e52716353f1b0d29553a"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.xml",
+      "sha256_bruto_local": "2f8e0a5c2e7afa3b9714dc6ca07ed963f639196d920cbbced75a5b48a3c0eb9a",
+      "sha256_copia_publica": "a942adfd130c2e8c513f503f50c338fbd28822b20e2528b7ce508d348b2b2b9f"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.log",
+      "sha256_bruto_local": "f12cc0e36aacec19bc7605b8c08cdf3f98012c39f29b2ab521a18329c82aee9d",
+      "sha256_copia_publica": "4418fe81d6e7810c6e65fa5eabfcf8ded72c352ed3e66a7db1686e0a99d96cc3"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.xml",
+      "sha256_bruto_local": "b661154460f7381da54f7406c6f924b7fa67ceb8b69d1da15bdbf689467f6c84",
+      "sha256_copia_publica": "27b1b0618b3b30a3049ce65f988f4382555b3d5f17d73d27f59247e75a1289cc"
+    }
+  ],
+  "intermediarios": "P0_INICIAL/P0_REVISAO preservados localmente; o primeiro detectou tamanho incorreto de File IDs sintéticos novos. Não são aprovação final.",
+  "transformacoes": "Aliases de caminhos do executor, hostname XML, supressão preventiva de SIDs/documentos numéricos; resultados preservados."
+}

@@ -1,0 +1,11 @@
+{
+  "PowerShell51_nativo": "NAO_EXECUTADO",
+  "ferramenta": "ast.parse 3.12.14",
+  "instalacoes_ou_alteracoes_dependencias": false,
+  "novos_arquivos_Python_sintaxe_valida": 9,
+  "pip_check": {
+    "retorno": 0,
+    "saida": "No broken requirements found."
+  },
+  "snippets_python_roteiro_validos_sem_execucao": 1
+}
