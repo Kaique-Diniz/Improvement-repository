@@ -26,6 +26,7 @@ from conversor.adapters.local_addresses import RepositorioEnderecosLocais, diret
 from conversor.readers.text_support import ErroLeitura
 from .service import LIMIT, PERFIS, PedidoDiagnostico, analisar
 from .local_context import ContextosLocais, ConfiguracaoLocal
+from .validation_view import projetar_validacao
 from conversor.readers.auto_gestao_identity import IdentidadeTabularNaoComprovada
 from conversor.readers.vero_identity import IdentidadeVeroNaoComprovada
 from conversor.readers.itajuba_identity import IdentidadeItajubaNaoComprovada
@@ -173,14 +174,18 @@ class CicloEfemero:
                 destino=path, cadastro=files.get('cadastro'), referencia=files.get('referencia'),
                 historico=(), estado_historico='nao_disponivel', origem='upload_efemero',
                 repositorio_vinculos=None, buscar_endereco=lambda a,c:self.administracao.buscar_endereco(owner,a,c))
+            validacao = projetar_validacao(result.get('validacao_conversao'),
+                arquivo_disponivel=result['arquivo_teste_disponivel'])
             excel = None
-            if result['arquivo_teste_disponivel']:
+            if validacao['excel_diagnostico_disponivel']:
                 output = path / 'TESTE_LOCAL_NAO_IMPORTAR.xlsx'
                 if output.stat().st_size > MAX_EXCEL:
                     raise HTTPException(413, 'RESULTADO_EXCEDE_LIMITE')
                 excel = output.read_bytes()
             summary = {k: result[k] for k in ('condominio', 'perfil', 'administradora', 'resumo', 'data_ref', 'modo',
                 'arquivo_teste_disponivel', 'autoriza_cobranca', 'permite_exportacao_operacional')}
+            summary['validacao_conversao'] = validacao
+            summary['arquivo_teste_disponivel'] = validacao['excel_diagnostico_disponivel']
             detalhes = b''
             if self.sem_login:
                 canonical = json.loads((path/'canonico.json').read_text(encoding='utf-8'))
@@ -243,7 +248,9 @@ class CicloEfemero:
     def adquirir_download(self, id_, owner):
         with self.lock:
             result = self.obter(id_, owner)
-            if result.excel is None:
+            if result.resumo.get('validacao_conversao', {}).get('estado') == 'erro_critico':
+                raise HTTPException(409, 'EXCEL_BLOQUEADO_PELA_CONFERENCIA')
+            if result.excel is None or not result.resumo.get('arquivo_teste_disponivel'):
                 raise HTTPException(409, 'SEM_LINHAS_APTAS_PARA_EXCEL_DIAGNOSTICO')
             result.ativos += 1
             return result.excel
@@ -511,6 +518,12 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
     def download(id_: str, request: Request):
         content = runtime.adquirir_download(id_, request.cookies.get('conversor_session', ''))
         return DownloadTemporario(runtime, id_, content)
+
+    @app.get('/api/conversoes/{id_}/validacao')
+    def validacao(id_: str, request: Request):
+        with runtime.lock:
+            result = runtime.obter(id_, request.cookies.get('conversor_session', ''))
+            return JSONResponse(result.resumo['validacao_conversao'])
 
     @app.delete('/api/conversoes/{id_}')
     def apagar(id_: str, request: Request):

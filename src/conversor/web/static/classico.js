@@ -11,7 +11,8 @@ async function api(path,opts={}){
 function error(e){$('erro').textContent=e.message||'Falha local. Tente novamente.';$('erro').hidden=false;}
 function clearResult(message='Sua análise aparecerá aqui.'){
   clearTimeout(expiry);current=null;details=null;$('resultado').hidden=true;$('vazio').hidden=false;
-  for(const id of ['linhas','previa-linhas','previa-cabecalho','resumo','avisos','detalhes-legiveis','json-detalhes','revisao-cadastral-lista'])$(id).replaceChildren();
+  for(const id of ['linhas','previa-linhas','previa-cabecalho','resumo','avisos','detalhes-legiveis','json-detalhes','revisao-cadastral-lista','validacao-estado','validacao-mensagem','validacao-indicadores','validacao-pendencias'])$(id).replaceChildren();
+  $('central-validacao').removeAttribute('data-estado');$('download').disabled=true;
   $('detalhes').close();$('revisao-cadastral').hidden=true;$('contexto').textContent=message;
 }
 function clearContext(){ctx=config=null;proposals=[];$('endereco-campos').disabled=true;$('mapeamento-campos').disabled=true;$('endereco-condominio').value='';$('vinculos-lista').replaceChildren();$('unidades-lista').replaceChildren();$('endereco-cadastro-resumo').textContent='Identifique o relatório para configurar';}
@@ -49,6 +50,24 @@ $('inadimplencia').onchange=()=>{identifying=identify();};
 function unitLabel(id){const u=details?.codificacao_template?.unidades?.[id];return u?`${u.bloco_original?u.bloco_original+' / ':''}${u.unidade_original}`:id;}
 function money(value){const [whole,cents='00']=String(value).split('.');return 'R$ '+whole.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+cents.padEnd(2,'0');}
 function brDate(s){return s?s.split('-').reverse().join('/'):'';}
+function renderValidation(){
+  const v=current?.validacao_conversao;
+  const estados={conforme:['Conforme','O Excel corresponde às linhas planejadas. Confira os dados antes de baixar.'],conforme_com_ressalvas:['Conforme com ressalvas','O Excel foi conferido, com pendências para revisão. O download permanece apenas diagnóstico.'],erro_critico:['Erro crítico','A conferência encontrou divergências. O download está bloqueado; confira os motivos abaixo.'],sem_arquivo:['Sem arquivo gerado','Não há linhas para gerar o Excel. Isso não representa, por si só, uma falha técnica.']};
+  const conhecido=v?.versao==='painel_validacao@1'&&Object.hasOwn(estados,v.estado);
+  const estado=conhecido?v.estado:'erro_critico';
+  $('central-validacao').dataset.estado=estado;
+  $('validacao-estado').textContent=estados[estado][0];
+  $('validacao-mensagem').textContent=conhecido?estados[estado][1]:'A conferência está indisponível. O download está bloqueado.';
+  $('validacao-indicadores').replaceChildren();
+  for(const [key,label] of [['boletos_analisados','Boletos analisados'],['boletos_elegiveis','Boletos elegíveis'],['linhas_divida','Dívidas incluídas'],['linhas_cadastrais','Cadastros adicionais · modo B'],['boletos_em_revisao','Boletos retidos para revisão'],['linhas_lidas_xlsx','Linhas conferidas no Excel']]){
+    const card=node('div','','indicador');card.dataset.indicador=key;
+    card.append(node('strong',conhecido?v.indicadores?.[key]??'—':'—'),node('span',label));$('validacao-indicadores').append(card);
+  }
+  $('validacao-pendencias').replaceChildren();
+  if(conhecido)for(const item of [...v.erros_criticos,...v.ressalvas])$('validacao-pendencias').append(node('li',`${item.codigo} · ${item.quantidade}: ${item.mensagem}`));
+  $('validacao-pendencias').hidden=!$('validacao-pendencias').childElementCount;
+  $('download').disabled=!(conhecido&&['conforme','conforme_com_ressalvas'].includes(estado)&&v.excel_diagnostico_disponivel&&current.arquivo_teste_disponivel);
+}
 const restricoesCadastrais={BPQ_REVISAO_BLOQUEIO_REENVIO:'bloqueio de reenvio automático de boletos',BPQ_REVISAO_NAO_RECEBER_CARTA:'restrição ao recebimento de cartas',BPQ_REVISAO_LITIGIO_SUSPENSAO_CONTATO:'litígio e suspensão de contatos para revisão'};
 function renderBills(){
   if(!details)return;const q=$('busca').value.toLocaleLowerCase('pt-BR'),filter=$('filtro').value;
@@ -80,7 +99,7 @@ async function convert(demo=false){
     body.append('data_ref',$('data-ref').value);body.append('modo',document.querySelector('[name=modo]:checked').value);body.append('condominio',config.perfil);body.append('contexto',ctx);
   }
   if(current){try{await api(`/api/conversoes/${current.id}`,{method:'DELETE'});}catch{}clearResult();}
-  $('progresso').hidden=false;$('vazio').hidden=true;$('analisar').disabled=true;$('demo').disabled=true;
+  $('progresso').hidden=false;$('vazio').hidden=true;$('analisar').disabled=true;$('demo').disabled=true;$('download').disabled=true;
   try{
     current=await(await api(demo?'/api/exemplo':'/api/conversoes',{method:'POST',body})).json();
     details=await(await api(`/api/conversoes/${current.id}/detalhes`)).json();$('resultado').hidden=false;$('contexto').textContent=`${current.administradora} · ${current.condominio} · ${brDate(current.data_ref)} · modo ${current.modo}`;
@@ -98,7 +117,7 @@ async function convert(demo=false){
     $('revisao-cadastral').hidden=!revisaoAtual.length;$('revisao-cadastral-lista').replaceChildren();
     const motivosCadastro={BPQ_TITULAR_SEM_DOCUMENTO_VALIDO_ASSOCIACAO_RETIDA:'Titular sem documento válido; pagador e locatário não substituem titularidade',VERO_RESPONSAVEL_DIVERGENTE_CADASTRO:"Nome financeiro não corresponde a participante cadastrado",VERO_PARTICIPANTES_AMBIGUOS_ASSOCIACAO_RETIDA:"Participantes ambíguos",VERO_RESPONSAVEL_MULTIPLO_DOCUMENTO_RETIDO:"Multiplicidade sem vínculo pessoal comprovado",VERO_DOCUMENTOS_CONFLITANTES_CADASTRO:"Documentos conflitantes",VERO_DOCUMENTO_INVALIDO_ASSOCIACAO_RETIDA:"Documento inválido",VERO_DOCUMENTO_AUSENTE_ASSOCIACAO_RETIDA:"Documento ausente",VERO_CADASTRO_AUSENTE_ASSOCIACAO_RETIDA:"Unidade sem cadastro",OMA_DOCUMENTO_AUSENTE_OU_INVALIDO_ASSOCIACAO_RETIDA:'Documento ausente ou inválido; associação pessoal retida',PASSAREDO_RESPONSAVEL_DIVERGENTE_CADASTRO:'Nomes divergentes',PASSAREDO_RESPONSAVEL_MULTIPLO_DOCUMENTO_RETIDO:'Multiplicidade sem vínculo documental suficiente',PASSAREDO_DOCUMENTOS_CONFLITANTES_CADASTRO:'Documentos conflitantes'};
     for(const item of revisaoAtual)$('revisao-cadastral-lista').append(node('p',`Unidade ${item.unidade} · inadimplência: ${item.responsavel_inadimplencia||'nome preservado na fonte'} · cadastro: ${item.responsavel_cadastro||'associação não comprovada'} · ${item.lancamentos} lançamento(s) · ${motivosCadastro[item.motivo]||'Revisão documental'}.`));
-    visibleBills=100;visiblePreview=50;renderBills();renderPreview();$('download').disabled=!current.arquivo_teste_disponivel;
+    visibleBills=100;visiblePreview=50;renderBills();renderPreview();renderValidation();
     expiry=setTimeout(()=>discard('Resultado expirado e descartado.'),current.retencao_segundos*1000);
   }catch(e){error(e);}finally{$('progresso').hidden=true;$('analisar').disabled=false;$('demo').disabled=false;}
 }

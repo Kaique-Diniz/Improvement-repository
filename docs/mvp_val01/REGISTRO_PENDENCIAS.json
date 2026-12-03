@@ -1,0 +1,61 @@
+{
+  "AUD_CPF_02": "BLOQUEADA; NAO_REABERTA",
+  "DACL_efetiva": "NAO_VALIDADO",
+  "G1_G5_DACL": "FECHADOS; etapa independente não os abre",
+  "P1B_P2_P3": "BLOQUEADOS",
+  "arquivo_contador_ou_formato_incompativel": "BLOQUEIO_SEGURO_DA_PROJECAO; nao inventa conferencia nem recalcula elegibilidade",
+  "autoriza_cobranca": false,
+  "base": "3fc769e9c664752888cea72f75be32a724091bb9",
+  "branch": "feat/mvp-val01-painel-validacao-efemero",
+  "browser_Linux": {
+    "aprovados": true,
+    "cenarios": 3,
+    "estados": 4,
+    "fora_dos_testes": "Nenhum endpoint de corrupção ou entrada de fixture nova no produto",
+    "instalacoes": false
+  },
+  "codigo_producao_modificado": [
+    "src/conversor/web/ephemeral.py",
+    "src/conversor/web/static/classico.html",
+    "src/conversor/web/static/classico.js",
+    "src/conversor/web/static/classico.css"
+  ],
+  "codigo_producao_novo": [
+    "src/conversor/web/validation_view.py"
+  ],
+  "contas_ACLs_privilegios_politicas_alterados": false,
+  "data": "2026-12-03",
+  "documentos_privados_utilizados": false,
+  "dominio_regras_financeiras_cadastro_readers_escritor_enderecos_DACL": "INALTERADOS",
+  "estado_implementacao": "UI e API integradas, testes Linux e Chromium sintéticos aprovados",
+  "fonte_central": "validar_conversao já existente, sem segundo motor",
+  "homologacao_producao": false,
+  "instrucao_sha256": "d044a791472a064630741ca201addd7586c22d301c603b60c3805e0692e7e94f",
+  "limitacoes_preexistentes": [
+    {
+      "id": "L01",
+      "tema": "Estado do conferidor observa XLSX versus plano e controles recebidos, não toda revisão cadastral. Quadro cadastral existente preservado; teste novo demonstra sem corrigir fora do escopo."
+    },
+    {
+      "id": "L02",
+      "tema": "CPF de linha adicional B AUTO GESTÃO permanece retido segundo contrato existente; não promovido a partir da dívida."
+    },
+    {
+      "id": "L03",
+      "tema": "Bytes ZIP/XLSX podem diferir por timestamps; igualdade de resultado avaliada por células/valores/indicadores, sem modificar escritor."
+    },
+    {
+      "id": "L04",
+      "tema": "Risco filelock 3.20.0 e controles nativos Windows não corrigidos aqui."
+    }
+  ],
+  "manifesto_base_autenticado_sha256": "9168d7b1ef53b0f0867394aa967865c9b0548bbf215db1cf6ae473fe8fcf5257",
+  "parecer": "MVP-VAL-01 PREPARADA — CENTRAL EFÊMERA IMPLEMENTADA; VALIDAÇÃO WINDOWS LOCAL PENDENTE.",
+  "permite_exportacao_operacional": false,
+  "persistencia_nova": "NENHUMA; endereços existentes preservados",
+  "politica_Itajuba": "BLOQUEIO_IDENTIDADE_CADASTRO_NAO_COMPROVADA_PRESERVADO; somente hashes sintéticos temporários dos testes",
+  "ponto_parada": "Publicar somente branch nova/ZIP e encerrar para revisão e validação Windows pelo usuário. Sem PR/merge/rebase/main.",
+  "quatro_perfis_EXP04": "CONVERSOES_REAIS_BLOQUEADAS",
+  "validacao_Windows": "NAO_EXECUTADA; roteiro uma sessão normal, sem privilégio ou DACL",
+  "vinculos_WIN01_WIN19": "PROVISORIO_SEM_FONTE"
+}

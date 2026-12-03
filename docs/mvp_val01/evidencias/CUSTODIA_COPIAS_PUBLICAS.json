@@ -1,0 +1,136 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "NOVOS_FINAL.xml",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "c2cd8597e7a7322408e267d5a8fa61809b10eddecc67c1dbeb3b90335a7ebaae",
+      "publico_sha256": "189e4714af94a2bd77db74d9fff64ea11c2f1537820cd2504f702debcbbbe5f5"
+    },
+    {
+      "arquivo": "NOVOS_FINAL.log",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "2d15c6f05906f21d9e39ab32fec8ab4781201e91a7229384b6c25018b7c3136d",
+      "publico_sha256": "69dcaa879420b049239b9a7c57edab2531034140179e2900ce8778fa100f4ee7"
+    },
+    {
+      "arquivo": "SEIS_FINAL.xml",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "42d3765df9e64e695dc3d51f136e446cc89444e83cbe32f2df72d0ed1f821572",
+      "publico_sha256": "0bd28c5c12764a0246dfacbc6d593a8579c3ad0300b1e2ae6b0cb2ee90e28e99"
+    },
+    {
+      "arquivo": "SEIS_FINAL.log",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "a1e5d4b232516fdaead9591c4c215451c3ca78e1217bf238bf1b4a28b2949e2b",
+      "publico_sha256": "788506ee658fd604c50f58b83a0b369df3f03368899070fa41b162568bd65d37"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.xml",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "fb587e44d0a058b39f034e1fc57abb4d0cb814c082d0545f280e317f02fc7cdc",
+      "publico_sha256": "f329aaa8ad3d20c9df520f2d14014d269d38b76974ef8a5c3a936a6fb17f4217"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.log",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "ea314557f12f7b857446afbd7c71dbf6eaf40225935a1e637846a30f2e793a1a",
+      "publico_sha256": "a78b33060f71078c9896664b16853823ced8cd4276ba1f80cc0c73813fdd9eb8"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.xml",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "d648bb8fa176c69b4f428ca36f61b117ac9dcae5386e641309a09cb511677aa1",
+      "publico_sha256": "596614fd6b2281551566adf17acfaa996689f97300c358a541c32bc309da3b16"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.log",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "4268d51f6b5b940be6c7de2a0e742d11955b1407ba55abad6e73c188262f946a",
+      "publico_sha256": "3fe9c077be30702187e27e9ed7e07c3a0110c2d8436c81d4211425abec215223"
+    },
+    {
+      "arquivo": "CHROMIUM_critico.json",
+      "copia_publica_sanitizada": "Somente metadados permitidos ou captura de dados fictícios; sem contexto de cliente",
+      "origem": "Chromium Linux; demo e adulterações exclusivamente sintéticas do harness",
+      "original_sha256": "a9cdac93b4370230a5bb753e1f72a95e2e2abf8fb9404d40f0254033c2b34939",
+      "publico_sha256": "a9cdac93b4370230a5bb753e1f72a95e2e2abf8fb9404d40f0254033c2b34939"
+    },
+    {
+      "arquivo": "CHROMIUM_critico_desktop.png",
+      "copia_publica_sanitizada": "Somente metadados permitidos ou captura de dados fictícios; sem contexto de cliente",
+      "origem": "Chromium Linux; demo e adulterações exclusivamente sintéticas do harness",
+      "original_sha256": "9ec8df83ed15b32a154d9f2a2a8c8f16ac263fbd7572137c812dd2e944879dce",
+      "publico_sha256": "9ec8df83ed15b32a154d9f2a2a8c8f16ac263fbd7572137c812dd2e944879dce"
+    },
+    {
+      "arquivo": "CHROMIUM_critico_mobile.png",
+      "copia_publica_sanitizada": "Somente metadados permitidos ou captura de dados fictícios; sem contexto de cliente",
+      "origem": "Chromium Linux; demo e adulterações exclusivamente sintéticas do harness",
+      "original_sha256": "3a1a720846a94a1d51c8c77865f273bdb101b9f4b6c17f97e4d2cfae731fc797",
+      "publico_sha256": "3a1a720846a94a1d51c8c77865f273bdb101b9f4b6c17f97e4d2cfae731fc797"
+    },
+    {
+      "arquivo": "CHROMIUM_normal.json",
+      "copia_publica_sanitizada": "Somente metadados permitidos ou captura de dados fictícios; sem contexto de cliente",
+      "origem": "Chromium Linux; demo e adulterações exclusivamente sintéticas do harness",
+      "original_sha256": "5588ad23173e595b2ac6330449ba5ef41089567f4cc375ad6960d3f6501433cd",
+      "publico_sha256": "5588ad23173e595b2ac6330449ba5ef41089567f4cc375ad6960d3f6501433cd"
+    },
+    {
+      "arquivo": "CHROMIUM_normal_desktop.png",
+      "copia_publica_sanitizada": "Somente metadados permitidos ou captura de dados fictícios; sem contexto de cliente",
+      "origem": "Chromium Linux; demo e adulterações exclusivamente sintéticas do harness",
+      "original_sha256": "a2b8a630cc8d469fddf94a3756ae7b9c4b53afb53035c9d8f14ce4ceb0976d77",
+      "publico_sha256": "a2b8a630cc8d469fddf94a3756ae7b9c4b53afb53035c9d8f14ce4ceb0976d77"
+    },
+    {
+      "arquivo": "CHROMIUM_normal_mobile.png",
+      "copia_publica_sanitizada": "Somente metadados permitidos ou captura de dados fictícios; sem contexto de cliente",
+      "origem": "Chromium Linux; demo e adulterações exclusivamente sintéticas do harness",
+      "original_sha256": "bc3a157e6a83fa8e2199f7ccb75044dd5155c336cec310ca89d3b21bbd588ba5",
+      "publico_sha256": "bc3a157e6a83fa8e2199f7ccb75044dd5155c336cec310ca89d3b21bbd588ba5"
+    },
+    {
+      "arquivo": "CHROMIUM_ressalva.json",
+      "copia_publica_sanitizada": "Somente metadados permitidos ou captura de dados fictícios; sem contexto de cliente",
+      "origem": "Chromium Linux; demo e adulterações exclusivamente sintéticas do harness",
+      "original_sha256": "31ae9d9728d6f18ac2df426b133786bdc29fa06dd340b6c824218d823b75d5d9",
+      "publico_sha256": "31ae9d9728d6f18ac2df426b133786bdc29fa06dd340b6c824218d823b75d5d9"
+    },
+    {
+      "arquivo": "CHROMIUM_ressalva_desktop.png",
+      "copia_publica_sanitizada": "Somente metadados permitidos ou captura de dados fictícios; sem contexto de cliente",
+      "origem": "Chromium Linux; demo e adulterações exclusivamente sintéticas do harness",
+      "original_sha256": "17e045be780bd95596a3c696bf61a810e0d40bef533970cafcdfd046063e652b",
+      "publico_sha256": "17e045be780bd95596a3c696bf61a810e0d40bef533970cafcdfd046063e652b"
+    },
+    {
+      "arquivo": "CHROMIUM_ressalva_mobile.png",
+      "copia_publica_sanitizada": "Somente metadados permitidos ou captura de dados fictícios; sem contexto de cliente",
+      "origem": "Chromium Linux; demo e adulterações exclusivamente sintéticas do harness",
+      "original_sha256": "5a3b65250fbda1ab6df104f1a2e0c7af8f8f9dc65a1ee961daf3754d9bc630e7",
+      "publico_sha256": "5a3b65250fbda1ab6df104f1a2e0c7af8f8f9dc65a1ee961daf3754d9bc630e7"
+    },
+    {
+      "arquivo": "RESULTADOS_CHROMIUM.json",
+      "copia_publica_sanitizada": "Somente metadados permitidos ou captura de dados fictícios; sem contexto de cliente",
+      "origem": "Chromium Linux; demo e adulterações exclusivamente sintéticas do harness",
+      "original_sha256": "b3cbfe6a65f2060306f7fd5becacadb1871559b8a7742f42a2417f8b440c62b6",
+      "publico_sha256": "b3cbfe6a65f2060306f7fd5becacadb1871559b8a7742f42a2417f8b440c62b6"
+    }
+  ],
+  "limite": "Cópias públicas não substituem bytes originais; resultados e contagens preservados. Dados documentais da conversa não utilizados.",
+  "transformacoes": [
+    "Paths de execução/venv substituídos por aliases",
+    "hostname JUnit sanitizado",
+    "SIDs e sequências documentais sintéticas longas omitidos, se presentes"
+  ]
+}

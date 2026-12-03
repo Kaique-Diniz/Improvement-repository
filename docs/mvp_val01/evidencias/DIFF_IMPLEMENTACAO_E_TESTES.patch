@@ -1,0 +1,826 @@
+diff --git a/src/conversor/web/ephemeral.py b/src/conversor/web/ephemeral.py
+index 68cbbee..c3a7a7a 100644
+--- a/src/conversor/web/ephemeral.py
++++ b/src/conversor/web/ephemeral.py
+@@ -28,0 +29 @@ from .local_context import ContextosLocais, ConfiguracaoLocal
++from .validation_view import projetar_validacao
+@@ -175,0 +177,2 @@ class CicloEfemero:
++            validacao = projetar_validacao(result.get('validacao_conversao'),
++                arquivo_disponivel=result['arquivo_teste_disponivel'])
+@@ -177 +180 @@ class CicloEfemero:
+-            if result['arquivo_teste_disponivel']:
++            if validacao['excel_diagnostico_disponivel']:
+@@ -183,0 +187,2 @@ class CicloEfemero:
++            summary['validacao_conversao'] = validacao
++            summary['arquivo_teste_disponivel'] = validacao['excel_diagnostico_disponivel']
+@@ -246 +251,3 @@ class CicloEfemero:
+-            if result.excel is None:
++            if result.resumo.get('validacao_conversao', {}).get('estado') == 'erro_critico':
++                raise HTTPException(409, 'EXCEL_BLOQUEADO_PELA_CONFERENCIA')
++            if result.excel is None or not result.resumo.get('arquivo_teste_disponivel'):
+@@ -514,0 +522,6 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
++    @app.get('/api/conversoes/{id_}/validacao')
++    def validacao(id_: str, request: Request):
++        with runtime.lock:
++            result = runtime.obter(id_, request.cookies.get('conversor_session', ''))
++            return JSONResponse(result.resumo['validacao_conversao'])
++
+diff --git a/src/conversor/web/static/classico.css b/src/conversor/web/static/classico.css
+index 1a10f02..766bb2e 100644
+--- a/src/conversor/web/static/classico.css
++++ b/src/conversor/web/static/classico.css
+@@ -3,0 +4,2 @@ fieldset{min-width:0}fieldset:disabled{opacity:.65}.entrada input[type=file]{dis
++
++.central-validacao{border:1px solid #b8d8c5;border-left:4px solid #248151;border-radius:8px;padding:16px;margin-bottom:22px;background:#f7fcf9;overflow-wrap:anywhere}.validacao-cabecalho{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.validacao-cabecalho h3{margin:0;font-size:15px}#validacao-estado{font-size:13px;color:#11633b}.validacao-indicadores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.validacao-indicadores .indicador{min-width:0;background:#fff;border:1px solid #e3e9ef;border-radius:6px;padding:10px}.validacao-indicadores strong{display:block;font-size:23px;color:#173c58}.validacao-indicadores span{font-size:11px;line-height:1.5;color:#475467}.validacao-pendencias{font-size:12px;line-height:1.6;padding-left:20px}.validacao-pendencias li{margin:8px 0}.central-validacao .validacao-limite{font-size:11px;margin-bottom:0}.central-validacao[data-estado=conforme_com_ressalvas]{background:#fffcf4;border-color:#e4c87f}.central-validacao[data-estado=conforme_com_ressalvas] #validacao-estado{color:#805c14}.central-validacao[data-estado=erro_critico]{background:#fff5f5;border-color:#e3a5a5}.central-validacao[data-estado=erro_critico] #validacao-estado{color:#a22b27}.central-validacao[data-estado=sem_arquivo]{background:#f8fafc;border-color:#cbd5e1}.central-validacao[data-estado=sem_arquivo] #validacao-estado{color:#475467}@media(max-width:600px){.validacao-indicadores{grid-template-columns:repeat(2,minmax(0,1fr))}.central-validacao{padding:12px}}
+diff --git a/src/conversor/web/static/classico.html b/src/conversor/web/static/classico.html
+index 2cac4ae..8a89803 100644
+--- a/src/conversor/web/static/classico.html
++++ b/src/conversor/web/static/classico.html
+@@ -19 +19,8 @@
+-<div id="resultado" hidden><div id="resumo" class="resumo"></div><div id="avisos" class="alerta"></div><details id="revisao-cadastral" hidden><summary>Pendências cadastrais desta conversão</summary><p>Documentos e contatos retidos não excluem dívidas elegíveis. Nenhuma titularidade é presumida.</p><div id="revisao-cadastral-lista"></div></details><div class="filtros"><label>Resultado<select id="filtro"><option value="todas">Todos os boletos</option><option value="elegivel">Elegíveis</option><option value="excluido">Não elegíveis</option><option value="revisao">Revisão</option></select></label><label>Buscar unidade ou boleto<input type="search" id="busca" placeholder="Bloco, unidade ou identificador"></label></div>
++<div id="resultado" hidden>
++<section id="central-validacao" class="central-validacao" aria-labelledby="validacao-titulo">
++<div class="validacao-cabecalho"><h3 id="validacao-titulo">Central de validação</h3><strong id="validacao-estado" role="status" aria-live="polite"></strong></div>
++<p id="validacao-mensagem"></p><div id="validacao-indicadores" class="validacao-indicadores"></div>
++<ul id="validacao-pendencias" class="validacao-pendencias"></ul>
++<p class="validacao-limite">Conferência do Excel gerado com as linhas planejadas. Ressalvas cadastrais não excluem automaticamente dívidas elegíveis. Não autoriza cobrança, envio ao CRM ou uso operacional.</p>
++</section>
++<div id="resumo" class="resumo"></div><div id="avisos" class="alerta"></div><details id="revisao-cadastral" hidden><summary>Pendências cadastrais desta conversão</summary><p>Documentos e contatos retidos não excluem dívidas elegíveis. Nenhuma titularidade é presumida.</p><div id="revisao-cadastral-lista"></div></details><div class="filtros"><label>Resultado<select id="filtro"><option value="todas">Todos os boletos</option><option value="elegivel">Elegíveis</option><option value="excluido">Não elegíveis</option><option value="revisao">Revisão</option></select></label><label>Buscar unidade ou boleto<input type="search" id="busca" placeholder="Bloco, unidade ou identificador"></label></div>
+diff --git a/src/conversor/web/static/classico.js b/src/conversor/web/static/classico.js
+index 74cfcb8..98929c7 100644
+--- a/src/conversor/web/static/classico.js
++++ b/src/conversor/web/static/classico.js
+@@ -14 +14,2 @@ function clearResult(message='Sua análise aparecerá aqui.'){
+-  for(const id of ['linhas','previa-linhas','previa-cabecalho','resumo','avisos','detalhes-legiveis','json-detalhes','revisao-cadastral-lista'])$(id).replaceChildren();
++  for(const id of ['linhas','previa-linhas','previa-cabecalho','resumo','avisos','detalhes-legiveis','json-detalhes','revisao-cadastral-lista','validacao-estado','validacao-mensagem','validacao-indicadores','validacao-pendencias'])$(id).replaceChildren();
++  $('central-validacao').removeAttribute('data-estado');$('download').disabled=true;
+@@ -51,0 +53,18 @@ function brDate(s){return s?s.split('-').reverse().join('/'):'';}
++function renderValidation(){
++  const v=current?.validacao_conversao;
++  const estados={conforme:['Conforme','O Excel corresponde às linhas planejadas. Confira os dados antes de baixar.'],conforme_com_ressalvas:['Conforme com ressalvas','O Excel foi conferido, com pendências para revisão. O download permanece apenas diagnóstico.'],erro_critico:['Erro crítico','A conferência encontrou divergências. O download está bloqueado; confira os motivos abaixo.'],sem_arquivo:['Sem arquivo gerado','Não há linhas para gerar o Excel. Isso não representa, por si só, uma falha técnica.']};
++  const conhecido=v?.versao==='painel_validacao@1'&&Object.hasOwn(estados,v.estado);
++  const estado=conhecido?v.estado:'erro_critico';
++  $('central-validacao').dataset.estado=estado;
++  $('validacao-estado').textContent=estados[estado][0];
++  $('validacao-mensagem').textContent=conhecido?estados[estado][1]:'A conferência está indisponível. O download está bloqueado.';
++  $('validacao-indicadores').replaceChildren();
++  for(const [key,label] of [['boletos_analisados','Boletos analisados'],['boletos_elegiveis','Boletos elegíveis'],['linhas_divida','Dívidas incluídas'],['linhas_cadastrais','Cadastros adicionais · modo B'],['boletos_em_revisao','Boletos retidos para revisão'],['linhas_lidas_xlsx','Linhas conferidas no Excel']]){
++    const card=node('div','','indicador');card.dataset.indicador=key;
++    card.append(node('strong',conhecido?v.indicadores?.[key]??'—':'—'),node('span',label));$('validacao-indicadores').append(card);
++  }
++  $('validacao-pendencias').replaceChildren();
++  if(conhecido)for(const item of [...v.erros_criticos,...v.ressalvas])$('validacao-pendencias').append(node('li',`${item.codigo} · ${item.quantidade}: ${item.mensagem}`));
++  $('validacao-pendencias').hidden=!$('validacao-pendencias').childElementCount;
++  $('download').disabled=!(conhecido&&['conforme','conforme_com_ressalvas'].includes(estado)&&v.excel_diagnostico_disponivel&&current.arquivo_teste_disponivel);
++}
+@@ -83 +102 @@ async function convert(demo=false){
+-  $('progresso').hidden=false;$('vazio').hidden=true;$('analisar').disabled=true;$('demo').disabled=true;
++  $('progresso').hidden=false;$('vazio').hidden=true;$('analisar').disabled=true;$('demo').disabled=true;$('download').disabled=true;
+@@ -101 +120 @@ async function convert(demo=false){
+-    visibleBills=100;visiblePreview=50;renderBills();renderPreview();$('download').disabled=!current.arquivo_teste_disponivel;
++    visibleBills=100;visiblePreview=50;renderBills();renderPreview();renderValidation();
+diff --git a/src/conversor/web/validation_view.py b/src/conversor/web/validation_view.py
+new file mode 100644
+index 0000000..66ab6f7
+--- /dev/null
++++ b/src/conversor/web/validation_view.py
+@@ -0,0 +1,88 @@
++"""Projeção pública do relatório existente; não executa regras de conversão."""
++from collections import Counter
++
++
++INDICADORES = ('boletos_analisados', 'boletos_elegiveis', 'boletos_em_revisao',
++               'linhas_divida', 'linhas_cadastrais', 'linhas_lidas_xlsx')
++RESSALVAS = {
++    'BOLETOS_EM_REVISAO': 'Há boletos retidos para revisão; eles não foram liberados automaticamente.',
++    'CONTATOS_DOCUMENTAIS_RETIDOS': 'Documentos ou contatos foram retidos. Isso não exclui automaticamente dívidas elegíveis.',
++    'ESCOPO_NAO_COMPROVADO': 'Há unidades sem pertencimento comprovado, mantidas fora do Excel.',
++    'RESSALVA_NAO_CATALOGADA': 'Há uma ressalva de conferência que exige revisão.',
++}
++ERROS = {
++    'METADADOS_DIVERGENTES': 'Os vínculos de rastreio diferem das linhas planejadas.',
++    'BOLETOS_DIVERGENTES': 'As dívidas planejadas diferem da seleção de boletos elegíveis.',
++    'UNIDADE_FORA_DO_ESCOPO': 'Há linha de unidade sem pertencimento comprovado.',
++    'TIPO_LINHA_INESPERADO': 'O tipo de uma linha planejada não foi reconhecido.',
++    'ARQUIVO_AUSENTE': 'O Excel planejado não está disponível para conferência.',
++    'ABAS_DIVERGENTES': 'As abas do Excel diferem da estrutura esperada.',
++    'QUANTIDADE_COLUNAS_INVALIDA': 'O Excel não possui exatamente 30 colunas.',
++    'CABECALHO_DIVERGENTE': 'Os nomes ou a ordem das 30 colunas divergiram.',
++    'LINHA_EXCEDENTE': 'Há linhas no Excel além das planejadas.',
++    'COLUNAS_NA_LINHA': 'Uma linha possui quantidade incorreta de colunas.',
++    'FORMULA_NO_XLSX': 'Foi encontrada uma fórmula indevida no Excel.',
++    'CELULA_DIVERGENTE': 'Um valor ou tipo no Excel difere da linha planejada.',
++    'FINANCEIRO_EM_CADASTRO': 'Uma linha cadastral adicional contém campos financeiros.',
++    'VALOR_DIVIDA_INVALIDO': 'O valor financeiro de uma dívida no Excel é inválido.',
++    'VENCIMENTO_INVALIDO': 'O vencimento no Excel não é uma data válida.',
++    'CONTATO_RETIDO_EXPOSTO': 'Um documento ou contato protegido apareceu indevidamente no Excel.',
++    'DOCUMENTO_SEM_TEXTO': 'Um documento não foi preservado como texto.',
++    'XLSX_ILEGIVEL': 'Não foi possível conferir a estrutura do Excel.',
++    'ARQUIVO_INESPERADO': 'Foi encontrado Excel sem linhas planejadas.',
++    'TOTAL_LINHAS_DIVERGENTE': 'A quantidade de linhas difere do planejado.',
++    'SOMA_FINANCEIRA_DIVERGENTE': 'A soma financeira do Excel difere das linhas planejadas.',
++    'ERRO_NAO_CATALOGADO': 'A conferência encontrou um erro crítico que exige revisão.',
++    'VALIDACAO_INDISPONIVEL': 'Não foi possível obter uma conferência compatível. O download está bloqueado.',
++}
++
++
++def _quantidade(n):
++    return type(n) is int and 0 <= n <= 10_000_000
++
++
++def projetar_validacao(relatorio, *, arquivo_disponivel):
++    """Somente lista positiva: nunca copiar descrições, IDs ou valores privados."""
++    out = {'versao': 'painel_validacao@1', 'versao_validacao': None,
++           'estado': 'erro_critico', 'indicadores': {k: None for k in INDICADORES},
++           'ressalvas': [], 'erros_criticos': [
++               {'codigo': 'VALIDACAO_INDISPONIVEL', 'quantidade': 1,
++                'mensagem': ERROS['VALIDACAO_INDISPONIVEL']}],
++           'excel_diagnostico_disponivel': False, 'autoriza_cobranca': False,
++           'permite_exportacao_operacional': False}
++    if type(relatorio) is not dict or relatorio.get('versao') != 'validacao_conversao@1':
++        return out
++    estado = relatorio.get('estado')
++    if estado not in ('conforme', 'conforme_com_ressalvas', 'erro_critico', 'sem_arquivo'):
++        return out
++    indicadores = relatorio.get('indicadores')
++    if type(indicadores) is not dict or any(not _quantidade(indicadores.get(k)) for k in INDICADORES):
++        return out
++    grupos = {}
++    for campo, catalogo, fallback in (('avisos', RESSALVAS, 'RESSALVA_NAO_CATALOGADA'),
++                                      ('erros', ERROS, 'ERRO_NAO_CATALOGADO')):
++        itens = relatorio.get(campo)
++        if type(itens) is not list or len(itens) > 30:
++            return out
++        contagens = Counter()
++        for item in itens:
++            if type(item) is not dict:
++                return out
++            codigo = item.get('codigo')
++            codigo = codigo if type(codigo) is str and codigo in catalogo else fallback
++            quantidade = item.get('quantidade', 1)
++            if not _quantidade(quantidade) or quantidade == 0:
++                return out
++            contagens[codigo] += quantidade
++        grupos[campo] = [{'codigo': k, 'quantidade': v, 'mensagem': catalogo[k]}
++                         for k, v in sorted(contagens.items())]
++    # Inconsistência do contrato nunca vira uma aprovação pelo painel.
++    if (bool(grupos['erros']) != (estado == 'erro_critico')
++            or (estado == 'conforme' and grupos['avisos'])):
++        return out
++    out.update(versao_validacao='validacao_conversao@1', estado=estado,
++               indicadores={k: indicadores[k] for k in INDICADORES},
++               ressalvas=grupos['avisos'], erros_criticos=grupos['erros'],
++               excel_diagnostico_disponivel=(arquivo_disponivel is True and
++                   estado in ('conforme', 'conforme_com_ressalvas')))
++    return out
+diff --git a/tests/mvp_val01/__init__.py b/tests/mvp_val01/__init__.py
+new file mode 100644
+index 0000000..05cd907
+--- /dev/null
++++ b/tests/mvp_val01/__init__.py
+@@ -0,0 +1 @@
++"""MVP-VAL-01: somente fontes e corrupções inteiramente sintéticas."""
+diff --git a/tests/mvp_val01/browser_app.py b/tests/mvp_val01/browser_app.py
+new file mode 100644
+index 0000000..6126c0d
+--- /dev/null
++++ b/tests/mvp_val01/browser_app.py
+@@ -0,0 +1,29 @@
++"""Servidor APENAS de teste; cenários sintéticos fixos, sem endpoint de manipulação.
++
++Usado pelo ensaio Chromium local. Nunca importar isto na aplicação do produto.
++"""
++import os
++from openpyxl import load_workbook
++from conversor.web import ephemeral, service
++
++
++def criar():
++    cenario = os.environ.get('MVP_VAL01_CENARIO', 'normal')
++    if cenario not in ('normal', 'ressalva', 'critico'):
++        raise ValueError('CENARIO_SINTETICO_INVALIDO')
++    if cenario == 'critico':
++        original = service.escrever_xlsx
++        def adulterar(*args, **kwargs):
++            original(*args, **kwargs)
++            book = load_workbook(args[2]); book['Dados']['A1'] = 'CABECALHO_SINTETICO_ADVERSARIAL'
++            book.save(args[2]); book.close()
++        service.escrever_xlsx = adulterar
++    if cenario == 'ressalva':
++        original = service.validar_conversao
++        def revisar(*args, **kwargs):
++            # Entrada artificial do conferidor, não uma mudança da seleção.
++            kwargs['decisoes'] = (*kwargs['decisoes'], {'id': 'BOLETO_APENAS_SINTETICO_EM_REVISAO',
++                'situacao': 'revisao', 'bloqueios': ['PENDENCIA_SINTETICA']})
++            return original(*args, **kwargs)
++        service.validar_conversao = revisar
++    return ephemeral.criar_app_efemero()
+diff --git a/tests/mvp_val01/browser_validation.cjs b/tests/mvp_val01/browser_validation.cjs
+new file mode 100644
+index 0000000..af56926
+--- /dev/null
++++ b/tests/mvp_val01/browser_validation.cjs
+@@ -0,0 +1,77 @@
++'use strict';
++// Executar somente contra o servidor sintético de teste em localhost.
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const path = require('node:path');
++const {chromium} = require('playwright');
++const [url, scenario, output, financialFile] = process.argv.slice(2);
++assert(['normal','ressalva','critico'].includes(scenario));
++assert(new URL(url).hostname === '127.0.0.1');
++const expected={normal:['conforme','Conforme'],ressalva:['conforme_com_ressalvas','Conforme com ressalvas'],critico:['erro_critico','Erro crítico']}[scenario];
++(async()=>{
++  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
++  const context=await browser.newContext({viewport:{width:1440,height:1000}});
++  const page=await context.newPage();let pageErrors=0;page.on('pageerror',()=>pageErrors++);
++  try{
++    const sessionReady=page.waitForResponse(r=>r.url().endsWith('/api/sessao'));
++    await page.goto(url);await sessionReady;
++    const responsePromise=page.waitForResponse(r=>r.url().endsWith('/api/exemplo'));
++    await page.locator('#demo').click();const response=await responsePromise;
++    assert.equal(response.status(),200);const result=await response.json();
++    await page.locator('#resultado:visible').waitFor();
++    assert.equal(result.validacao_conversao.estado,expected[0]);
++    assert.equal(await page.locator('#validacao-estado').innerText(),expected[1]);
++    assert.equal(await page.locator('#validacao-indicadores .indicador').count(),6);
++    assert.equal(await page.locator('#download').isEnabled(),scenario!=='critico');
++    if(scenario==='ressalva')assert((await page.locator('#validacao-pendencias').innerText()).includes('BOLETOS_EM_REVISAO'));
++    if(scenario==='critico'){
++      assert((await page.locator('#validacao-pendencias').innerText()).includes('CABECALHO_DIVERGENTE'));
++      const session=await(await page.request.get(url+'/api/sessao')).json();
++      await page.locator('#download').evaluate(n=>n.disabled=false);
++      const denied=await page.request.get(url+'/api/conversoes/'+result.id+'/excel',{headers:{'X-CSRF-Token':session.csrf}});
++      assert.equal(denied.status(),409);
++      await page.evaluate(()=>renderValidation());
++    }
++    // Prova do sink textContent: mensagem artificial somente na memória do teste.
++    const safe=await page.evaluate(()=>{
++      const original=current.validacao_conversao;
++      current.validacao_conversao={...original,ressalvas:[{codigo:'TESTE_SINTETICO',quantidade:1,mensagem:'<img src=x onerror="window.VAZAMENTO=true">'}]};
++      renderValidation();const ok=!document.querySelector('#validacao-pendencias img')&&!window.VAZAMENTO&&document.querySelector('#validacao-pendencias').textContent.includes('<img');
++      current.validacao_conversao=original;renderValidation();return ok;
++    });assert(safe);
++    await page.screenshot({path:path.join(output,'CHROMIUM_'+scenario+'_desktop.png'),fullPage:true});
++    await page.setViewportSize({width:390,height:844});
++    assert(await page.locator('#validacao-estado').isVisible());
++    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
++    await page.screenshot({path:path.join(output,'CHROMIUM_'+scenario+'_mobile.png'),fullPage:true});
++    const storage=await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length}));
++    assert.deepEqual(storage,{local:0,session:0});
++    await page.locator('#descartar').click();await page.locator('#resultado').waitFor({state:'hidden'});
++    assert.equal(await page.locator('#validacao-estado').textContent(),'');
++    assert.equal((await page.request.get(url+'/api/conversoes/'+result.id+'/validacao')).status(),404);
++    let emptyChecked=false,expiryChecked=false;
++    if(scenario==='normal'){
++      assert(financialFile);
++      await page.locator('#inadimplencia').setInputFiles(financialFile);
++      await page.waitForFunction(()=>ctx!==null);
++      await page.locator('#data-ref').fill('2026-01-01');
++      await page.locator('#analisar').click();await page.locator('#resultado:visible').waitFor();
++      assert.equal(await page.locator('#validacao-estado').innerText(),'Sem arquivo gerado');
++      assert(await page.locator('#download').isDisabled());
++      assert((await page.locator('#validacao-mensagem').innerText()).includes('Não há linhas'));
++      emptyChecked=true;
++      await page.locator('#descartar').click();await page.locator('#resultado').waitFor({state:'hidden'});
++      await page.clock.install();
++      const next=page.waitForResponse(r=>r.url().endsWith('/api/exemplo'));
++      await page.locator('#demo').click();const expiring=await(await next).json();
++      await page.locator('#resultado:visible').waitFor();
++      await page.clock.fastForward(15*60*1000+1);
++      await page.locator('#resultado').waitFor({state:'hidden'});
++      assert.equal((await page.request.get(url+'/api/conversoes/'+expiring.id+'/validacao')).status(),404);
++      assert.equal(await page.locator('#validacao-estado').textContent(),'');
++      expiryChecked=true;
++    }
++    assert.equal(pageErrors,0);
++    fs.writeFileSync(path.join(output,'CHROMIUM_'+scenario+'.json'),JSON.stringify({cenario:scenario,sistema:'Linux',navegador:await browser.version(),estado:expected[0],desktop:true,mobile_390:true,sem_overflow:true,campos_indicadores:6,download_coerente:true,bloqueio_HTTP_critico:scenario==='critico'?'409_CONFIRMADO':'NAO_APLICAVEL',XSS_textContent_recusado:true,armazenamento_browser:storage,descarte_confirmado:true,sem_arquivo_conferido:emptyChecked,expiracao_timer_UI_conferida:expiryChecked,page_errors:pageErrors,resultado:'APROVADO_SINTETICO'},null,2)+'\n');
++  }finally{await context.close();await browser.close();}
++})().catch(e=>{process.stderr.write(JSON.stringify({resultado:'ENSAIO_CHROMIUM_SINTETICO_FALHOU',erro:e.name,frames:(e.stack||'').split('\n').filter(s=>s.includes('browser_validation.cjs:'))})+'\n');process.exitCode=1;});
+diff --git a/tests/mvp_val01/run_browser.py b/tests/mvp_val01/run_browser.py
+new file mode 100644
+index 0000000..04c5e25
+--- /dev/null
++++ b/tests/mvp_val01/run_browser.py
+@@ -0,0 +1,73 @@
++"""Ensaio Chromium sintético, separado do pytest; usa somente software instalado.
++
++python -B -m tests.mvp_val01.run_browser --evidencias <diretorio-novo-fora-Git>
++Não inicia preview público e não instala navegador/dependências.
++"""
++import argparse
++import json
++import os
++from pathlib import Path
++import shutil
++import socket
++import subprocess
++import sys
++import time
++import urllib.request
++
++
++def main():
++    parser = argparse.ArgumentParser(description='MVP-VAL-01 Chromium sintético local')
++    parser.add_argument('--evidencias', type=Path, required=True)
++    parser.add_argument('--chromium', default=shutil.which('chromium'))
++    args = parser.parse_args()
++    node = shutil.which('node')
++    if not node or not args.chromium:
++        raise SystemExit('BROWSER_OU_NODE_NAO_DISPONIVEL_NAO_INSTALAR')
++    root = Path(__file__).resolve().parents[2]
++    output = args.evidencias.absolute()
++    if output.is_relative_to(root) or any((p / '.git').exists() for p in (output, *output.parents)):
++        raise SystemExit('EVIDENCIAS_DEVEM_FICAR_FORA_DO_GIT')
++    output.mkdir(mode=0o700, parents=True, exist_ok=False)
++    from conversor.web.demo import documentos_demo
++    financial = output / 'financeiro_inteiramente_sintetico.pdf'
++    financial.write_bytes(documentos_demo()['inadimplencia'])
++    results = []
++    for scenario in ('normal', 'ressalva', 'critico'):
++        with socket.socket() as s:
++            s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]
++        url = f'http://127.0.0.1:{port}'
++        env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONPATH=str(root/'src')+os.pathsep+str(root),
++                   MVP_VAL01_CENARIO=scenario, CHROMIUM_EXECUTABLE=args.chromium)
++        with (output / ('SERVIDOR_' + scenario + '.log')).open('wb') as log:
++            process = subprocess.Popen([sys.executable, '-B', '-m', 'uvicorn',
++                'tests.mvp_val01.browser_app:criar', '--factory', '--host', '127.0.0.1',
++                '--port', str(port), '--no-access-log', '--log-level', 'warning'],
++                cwd=root, env=env, stdout=log, stderr=log)
++            try:
++                ready = False
++                for _ in range(50):
++                    if process.poll() is not None: break
++                    try:
++                        with urllib.request.urlopen(url, timeout=1) as r:
++                            ready = r.status == 200
++                        if ready: break
++                    except OSError: time.sleep(0.1)
++                if not ready: raise RuntimeError('SERVIDOR_SINTETICO_NAO_INICIOU')
++                run = subprocess.run([node, str(Path(__file__).with_name('browser_validation.cjs')),
++                    url, scenario, str(output), str(financial)], cwd=root, env=env,
++                    capture_output=True, timeout=120)
++                (output / ('BROWSER_' + scenario + '.log')).write_bytes(run.stdout + run.stderr)
++                if run.returncode: raise RuntimeError('BROWSER_SINTETICO_FALHOU_' + scenario)
++                results.append(json.loads((output / ('CHROMIUM_' + scenario + '.json')).read_text(encoding='utf-8')))
++            finally:
++                if process.poll() is None:
++                    process.terminate()
++                    try: process.wait(timeout=10)
++                    except subprocess.TimeoutExpired:
++                        process.kill(); process.wait(timeout=5)
++    (output/'RESULTADOS_CHROMIUM.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({'cenarios': len(results), 'resultado': 'APROVADO_SINTETICO_LINUX',
++                      'Windows_nativo': 'NAO_EXECUTADO'}))
++
++
++if __name__ == '__main__': main()
+diff --git a/tests/mvp_val01/test_classic_contract.py b/tests/mvp_val01/test_classic_contract.py
+new file mode 100644
+index 0000000..4830cb5
+--- /dev/null
++++ b/tests/mvp_val01/test_classic_contract.py
+@@ -0,0 +1,14 @@
++from pathlib import Path
++
++
++def test_painel_textContent_sem_historico_ou_sink_HTML():
++    static = Path(__file__).resolve().parents[2] / 'src/conversor/web/static'
++    js = (static / 'classico.js').read_text(encoding='utf-8')
++    html = (static / 'classico.html').read_text(encoding='utf-8')
++    for state in ('conforme', 'conforme_com_ressalvas', 'erro_critico', 'sem_arquivo'):
++        assert state in js
++    for forbidden in ('innerHTML', 'insertAdjacentHTML', 'localStorage', 'sessionStorage', 'indexedDB', 'console.log'):
++        assert forbidden not in js
++    assert 'renderValidation();' in js and "'validacao-estado'" in js
++    assert 'Central de validação' in html and 'aria-live="polite"' in html
++    assert 'Não autoriza cobrança' in html and 'Exportação operacional indisponível' in html
+diff --git a/tests/mvp_val01/test_panel_api.py b/tests/mvp_val01/test_panel_api.py
+new file mode 100644
+index 0000000..79ae731
+--- /dev/null
++++ b/tests/mvp_val01/test_panel_api.py
+@@ -0,0 +1,209 @@
++"""Conferência pós-escrita real; corrupção exclusivamente neste módulo de teste."""
++from io import BytesIO
++import json
++from pathlib import Path
++
++import pytest
++from fastapi.testclient import TestClient
++from openpyxl import load_workbook
++
++from conversor.web import ephemeral as ep, service
++from tests.web.test_classic_local import boot, ORIGIN
++from tests.web.test_ephemeral import Clock
++from tests.test_conversion_validation import _cenario, _validar
++
++
++@pytest.fixture
++def client(tmp_path):
++    app = ep.criar_app_efemero(area_temporaria=tmp_path, relogio=Clock())
++    with TestClient(app, base_url=ORIGIN) as c:
++        boot(c)
++        yield c
++
++
++def demo(c, modo='A', data='2026-10-21'):
++    # A interface usa FormData multipart, inclusive no exemplo sem uploads.
++    return c.post('/api/exemplo', files={'data_ref': (None, data), 'modo': (None, modo)})
++
++
++def conferir(c, r):
++    assert r.status_code == 200
++    body = r.json()
++    v = c.get('/api/conversoes/' + body['id'] + '/validacao')
++    assert v.status_code == 200 and v.headers['cache-control'] == 'no-store'
++    assert v.json() == body['validacao_conversao']
++    assert not body['autoriza_cobranca'] and not body['permite_exportacao_operacional']
++    return body, v.json()
++
++
++@pytest.mark.parametrize('tipo,codigo', [
++    ('cabecalho', 'CABECALHO_DIVERGENTE'), ('valor', 'SOMA_FINANCEIRA_DIVERGENTE'),
++    ('formula', 'FORMULA_NO_XLSX'), ('documento', 'CELULA_DIVERGENTE'),
++    ('contato', 'CELULA_DIVERGENTE'), ('excedente', 'LINHA_EXCEDENTE'),
++    ('ilegivel', 'XLSX_ILEGIVEL')])
++def test_corrupcoes_reais_bloqueiam_download_HTTP_e_expoem_so_codigos(client, monkeypatch, tipo, codigo):
++    original = service.escrever_xlsx
++    def adulterar(*args, **kwargs):
++        original(*args, **kwargs)
++        path = args[2]
++        if tipo == 'ilegivel':
++            Path(path).write_bytes(b'XLSX_SINTETICO_ILEGIVEL')
++            return
++        book = load_workbook(path); sh = book['Dados']
++        if tipo == 'cabecalho': sh['A1'] = 'SENTINELA_PRIVADA'
++        if tipo == 'valor': sh['AD2'] = 9876
++        if tipo == 'formula': sh['AD2'] = '=1+2'
++        if tipo == 'documento': sh['C2'] = 'DOCUMENTO_SINTETICO_PRIVADO'
++        if tipo == 'contato': sh['L2'] = 'CONTATO_SINTETICO_PRIVADO'
++        if tipo == 'excedente': sh.append(['SENTINELA_PRIVADA'] + [''] * 29)
++        book.save(path); book.close()
++    monkeypatch.setattr(service, 'escrever_xlsx', adulterar)
++    body, v = conferir(client, demo(client))
++    assert v['estado'] == 'erro_critico' and not v['excel_diagnostico_disponivel']
++    assert codigo in {e['codigo'] for e in v['erros_criticos']}
++    assert not body['arquivo_teste_disponivel']
++    response = client.get('/api/conversoes/' + body['id'] + '/excel')
++    assert response.status_code == 409 and response.json()['detail'] == 'EXCEL_BLOQUEADO_PELA_CONFERENCIA'
++    assert 'PRIVADA' not in json.dumps(v) and 'PRIVADO' not in json.dumps(v)
++    runtime = client.app.state.ciclo
++    assert runtime.results[body['id']].excel is None and not list(runtime.root.iterdir())
++    assert client.get('/api/conversoes/' + body['id'] + '/operacional.xlsx').status_code == 409
++
++
++@pytest.mark.parametrize('coluna', ['C2', 'L2', 'V2'])
++def test_contato_documento_retido_exposto_detectado_pelo_motor_existente(tmp_path, coluna):
++    arq, registros, infos, decisoes = _cenario(tmp_path)
++    book = load_workbook(arq); book.active[coluna] = 'SENTINELA_PRIVADA'
++    # Também iguala a linha planejada: a proteção específica não depende só de CELULA_DIVERGENTE.
++    registros[0][book.active[coluna].column - 1] = 'SENTINELA_PRIVADA'
++    book.save(arq); book.close()
++    real = _validar(arq, registros, infos, decisoes, unidades_contato_retido={'u1'})
++    from conversor.web.validation_view import projetar_validacao
++    v = projetar_validacao(real, arquivo_disponivel=False)
++    assert 'CONTATO_RETIDO_EXPOSTO' in {e['codigo'] for e in v['erros_criticos']}
++    assert 'SENTINELA_PRIVADA' not in json.dumps(v)
++
++
++def test_servico_conferido_uma_vez_e_painel_reflete_relatorio_real(client, monkeypatch):
++    original = service.validar_conversao; observados = []
++    def observar(*args, **kwargs):
++        r = original(*args, **kwargs); observados.append(r)
++        return r
++    monkeypatch.setattr(service, 'validar_conversao', observar)
++    body, v = conferir(client, demo(client))
++    assert len(observados) == 1 and v['estado'] == observados[0]['estado']
++    assert all(v['indicadores'][k] == observados[0]['indicadores'][k] for k in v['indicadores'])
++    assert v['excel_diagnostico_disponivel'] == body['arquivo_teste_disponivel']
++
++
++def test_sem_linhas_e_sem_arquivo_nao_viram_falha_tecnica(client):
++    body, v = conferir(client, demo(client, data='2026-01-01'))
++    assert v['estado'] == 'sem_arquivo' and not v['erros_criticos']
++    assert v['indicadores']['linhas_lidas_xlsx'] == v['indicadores']['linhas_divida'] == 0
++    assert client.get('/api/conversoes/' + body['id'] + '/excel').status_code == 409
++
++
++@pytest.mark.parametrize('fim', ['expiracao', 'descarte', 'download', 'sessao'])
++def test_validacao_desaparece_com_resultado(client, fim):
++    body, v = conferir(client, demo(client)); id_ = body['id']; url = '/api/conversoes/' + id_
++    runtime = client.app.state.ciclo
++    if fim == 'expiracao': runtime.relogio.now += ep.RETENCAO + 1
++    if fim == 'descarte': assert client.delete(url).status_code == 200
++    if fim == 'download': assert client.get(url + '/excel').status_code == 200
++    if fim == 'sessao': assert client.delete('/api/sessao').status_code == 200
++    runtime.limpar()
++    assert id_ not in runtime.results
++    assert client.get(url + '/validacao').status_code == (401 if fim == 'sessao' else 404)
++    assert not list(runtime.root.iterdir())
++
++
++def test_encerramento_limpa_conferencia(tmp_path):
++    app = ep.criar_app_efemero(area_temporaria=tmp_path)
++    with TestClient(app, base_url=ORIGIN) as c:
++        boot(c); body, _ = conferir(c, demo(c)); runtime = app.state.ciclo
++        assert body['id'] in runtime.results
++    assert not runtime.results and not runtime.root.exists()
++
++
++def test_sessoes_distintas_nao_consultam_mesma_validacao(client):
++    body, v = conferir(client, demo(client)); url = '/api/conversoes/' + body['id'] + '/validacao'
++    owner = client.cookies.get('conversor_session')
++    client.cookies.clear(); boot(client)
++    assert client.get(url).status_code == 404
++    other, _ = conferir(client, demo(client))
++    assert other['id'] != body['id']
++    client.cookies.clear(); client.cookies.set('conversor_session', owner)
++    assert client.get(url).json() == v
++
++
++@pytest.mark.parametrize('headers,status', [({'origin': 'http://outro.invalid'}, 403),
++    ({'sec-fetch-site': 'cross-site'}, 403), ({'host': 'outro.invalid'}, 400)])
++def test_validacao_respeita_protecao_origem_host(client, headers, status):
++    body, _ = conferir(client, demo(client))
++    assert client.get('/api/conversoes/' + body['id'] + '/validacao', headers=headers).status_code == status
++
++
++def test_resultado_repetido_e_deterministico_sem_comparar_timestamps_zip(client):
++    first, a = conferir(client, demo(client, 'B'))
++    output1 = client.get('/api/conversoes/' + first['id'] + '/excel').content
++    second, b = conferir(client, demo(client, 'B'))
++    output2 = client.get('/api/conversoes/' + second['id'] + '/excel').content
++    assert a == b and first['resumo'] == second['resumo']
++    def rows(data):
++        book = load_workbook(BytesIO(data)); values = list(book['Dados'].values); book.close()
++        return values
++    assert rows(output1) == rows(output2)
++
++
++def test_projecao_incompativel_bloqueia_mesmo_se_servico_declarar_download(client, monkeypatch):
++    original = ep.analisar
++    def invalida(*args, **kwargs):
++        r = original(*args, **kwargs); r['validacao_conversao']['versao'] = 'NAO_COMPATIVEL'
++        assert r['arquivo_teste_disponivel']
++        return r
++    monkeypatch.setattr(ep, 'analisar', invalida)
++    body, v = conferir(client, demo(client))
++    assert v['erros_criticos'][0]['codigo'] == 'VALIDACAO_INDISPONIVEL'
++    assert not body['arquivo_teste_disponivel']
++    assert client.get('/api/conversoes/' + body['id'] + '/excel').status_code == 409
++
++
++@pytest.mark.parametrize('coluna', ['C2', 'L2', 'V2'])
++def test_erro_de_contato_protegido_tambem_bloqueia_HTTP(client, monkeypatch, coluna):
++    original_writer = service.escrever_xlsx
++    original_validator = service.validar_conversao
++    def adulterar(*args, **kwargs):
++        original_writer(*args, **kwargs)
++        book = load_workbook(args[2]); book['Dados'][coluna] = 'CONTATO_PROTEGIDO_SINTETICO'
++        book.save(args[2]); book.close()
++    def conferir_retencao(*args, **kwargs):
++        # Contexto de retenção artificial só no teste; o conferidor é o existente.
++        kwargs['unidades_contato_retido'] = {kwargs['linhas_info'][0]['unidade_id']}
++        return original_validator(*args, **kwargs)
++    monkeypatch.setattr(service, 'escrever_xlsx', adulterar)
++    monkeypatch.setattr(service, 'validar_conversao', conferir_retencao)
++    body, v = conferir(client, demo(client))
++    assert 'CONTATO_RETIDO_EXPOSTO' in {e['codigo'] for e in v['erros_criticos']}
++    assert 'CONTATO_PROTEGIDO_SINTETICO' not in json.dumps(v)
++    assert client.get('/api/conversoes/' + body['id'] + '/excel').status_code == 409
++
++
++def test_ressalva_real_do_conferidor_nao_bloqueia_download(client, monkeypatch):
++    original = service.validar_conversao
++    def incluir_revisao(*args, **kwargs):
++        kwargs['decisoes'] = (*kwargs['decisoes'], {'id': 'BOLETO_SINTETICO_RETIDO',
++            'situacao': 'revisao', 'bloqueios': ['PENDENCIA_DOCUMENTAL_SINTETICA']})
++        return original(*args, **kwargs)
++    monkeypatch.setattr(service, 'validar_conversao', incluir_revisao)
++    body, v = conferir(client, demo(client))
++    assert v['estado'] == 'conforme_com_ressalvas'
++    assert v['ressalvas'][0]['codigo'] == 'BOLETOS_EM_REVISAO'
++    assert v['indicadores']['linhas_divida'] == 2 and v['indicadores']['boletos_em_revisao'] == 1
++    assert v['excel_diagnostico_disponivel'] and body['arquivo_teste_disponivel']
++    assert client.get('/api/conversoes/' + body['id'] + '/excel').status_code == 200
++
++
++def test_consulta_sem_sessao_e_recusada(client):
++    body, _ = conferir(client, demo(client))
++    client.cookies.clear()
++    assert client.get('/api/conversoes/' + body['id'] + '/validacao').status_code == 401
+diff --git a/tests/mvp_val01/test_projection.py b/tests/mvp_val01/test_projection.py
+new file mode 100644
+index 0000000..38dd35d
+--- /dev/null
++++ b/tests/mvp_val01/test_projection.py
+@@ -0,0 +1,87 @@
++from copy import deepcopy
++import json
++import pytest
++
++from conversor.web.validation_view import INDICADORES, projetar_validacao
++from tests.test_conversion_validation import _cenario, _validar
++
++
++def test_projecao_da_conferencia_real_so_tem_lista_positiva(tmp_path):
++    real = _validar(*_cenario(tmp_path))
++    real.update(nome='PESSOA_SINTETICA_NAO_PUBLICAR', caminho='/area-privada/SENTINELA',
++                documento='DOCUMENTO_SINTETICO_NAO_PUBLICAR', excecao='SEGREDO_SINTETICO')
++    real['indicadores']['valor_financeiro_xlsx'] = 'VALOR_PRIVADO_SINTETICO'
++    out = projetar_validacao(real, arquivo_disponivel=True)
++    assert set(out) == {'versao', 'versao_validacao', 'estado', 'indicadores', 'ressalvas',
++                        'erros_criticos', 'excel_diagnostico_disponivel', 'autoriza_cobranca',
++                        'permite_exportacao_operacional'}
++    assert set(out['indicadores']) == set(INDICADORES)
++    assert out['versao'] == 'painel_validacao@1' and out['versao_validacao'] == real['versao']
++    assert out['estado'] == real['estado'] == 'conforme'
++    assert out['indicadores']['linhas_divida'] == 1 and out['excel_diagnostico_disponivel']
++    text = json.dumps(out)
++    assert all(s not in text for s in ('NAO_PUBLICAR', 'SENTINELA', 'SEGREDO', 'VALOR_PRIVADO'))
++    assert not out['autoriza_cobranca'] and not out['permite_exportacao_operacional']
++
++
++@pytest.mark.parametrize('alteracao', [
++    None, {}, {'versao': 'VERSAO_PRIVADA'}, {'estado': 'ESTADO_PRIVADO'},
++    {'indicadores': {}}, {'avisos': 'MENSAGEM_PRIVADA'}, {'erros': [None]},
++    {'avisos': [{'codigo': 'X', 'quantidade': True}]},
++    {'avisos': [{'codigo': 'X', 'quantidade': -1}]},
++    {'avisos': [{'codigo': 'X', 'quantidade': 10000000000}]},
++    {'estado': 'erro_critico', 'erros': []},
++    {'erros': [{'codigo': 'CELULA_DIVERGENTE'}]},
++])
++def test_contrato_incompativel_nao_vira_conforme_nem_vaza_dados(tmp_path, alteracao):
++    real = _validar(*_cenario(tmp_path))
++    bad = alteracao if alteracao is None or alteracao == {} else real | alteracao
++    out = projetar_validacao(bad, arquivo_disponivel=True)
++    assert out['estado'] == 'erro_critico' and not out['excel_diagnostico_disponivel']
++    assert out['erros_criticos'][0]['codigo'] == 'VALIDACAO_INDISPONIVEL'
++    assert all(v is None for v in out['indicadores'].values())
++    assert 'PRIVADA' not in json.dumps(out)
++
++
++def test_codes_nao_catalogados_e_descricoes_livres_nunca_sao_repassados(tmp_path):
++    real = _validar(*_cenario(tmp_path))
++    real.update(estado='erro_critico', erros=[{'codigo': 'CPF_SINTETICO_NAO_PUBLICAR',
++                                           'descricao': 'CONTATO_SINTETICO_NAO_PUBLICAR',
++                                           'linha': 'CAMINHO_SINTETICO_PRIVADO'}] * 2)
++    real['avisos'] = [{'codigo': 'BOLETOS_EM_REVISAO', 'quantidade': 3, 'descricao': 'NOME_PRIVADO'},
++                      {'codigo': 'CODIGO_PRIVADO', 'quantidade': 2}]
++    out = projetar_validacao(real, arquivo_disponivel=True)
++    assert out['erros_criticos'][0]['codigo'] == 'ERRO_NAO_CATALOGADO'
++    assert out['erros_criticos'][0]['quantidade'] == 2
++    assert out['ressalvas'][0]['codigo'] == 'BOLETOS_EM_REVISAO'
++    assert out['ressalvas'][0]['quantidade'] == 3
++    assert 'PRIVADO' not in json.dumps(out) and 'NAO_PUBLICAR' not in json.dumps(out)
++
++
++@pytest.mark.parametrize('disponivel', [False, None, 1, 'true'])
++def test_projecao_nunca_libera_arquivo_negado_pelo_servico(tmp_path, disponivel):
++    out = projetar_validacao(_validar(*_cenario(tmp_path)), arquivo_disponivel=disponivel)
++    assert out['estado'] == 'conforme' and not out['excel_diagnostico_disponivel']
++
++
++def test_ressalva_preserva_quantidades_e_download_sem_mudar_relatorio(tmp_path):
++    real = _validar(*_cenario(tmp_path), unidades_contato_retido={'u1'})
++    before = deepcopy(real)
++    out = projetar_validacao(real, arquivo_disponivel=True)
++    assert real == before and out['estado'] == real['estado'] == 'conforme_com_ressalvas'
++    assert out['ressalvas'][0]['codigo'] == 'CONTATOS_DOCUMENTAIS_RETIDOS'
++    assert out['indicadores']['linhas_divida'] == 1 and out['excel_diagnostico_disponivel']
++
++
++def test_escopo_pendente_e_boletos_em_revisao_usam_textos_controlados(tmp_path):
++    from types import SimpleNamespace
++    arq, registros, infos, decisoes = _cenario(tmp_path)
++    decisoes += [{'id': 'SENTINELA_PRIVADA', 'situacao': 'revisao', 'bloqueios': ['CODIGO_PRIVADO']}]
++    escopo = SimpleNamespace(unidades=[SimpleNamespace(unidade_id='u1', estado='comprovado_documentalmente'),
++                                       SimpleNamespace(unidade_id='u2', estado='pendente')])
++    real = _validar(arq, registros, infos, decisoes, escopo_destino=escopo)
++    out = projetar_validacao(real, arquivo_disponivel=True)
++    assert out['estado'] == 'conforme_com_ressalvas'
++    assert {a['codigo'] for a in out['ressalvas']} == {'BOLETOS_EM_REVISAO', 'ESCOPO_NAO_COMPROVADO'}
++    assert out['indicadores']['boletos_em_revisao'] == 1
++    assert 'PRIVADA' not in json.dumps(out) and 'PRIVADO' not in json.dumps(out)
+diff --git a/tests/mvp_val01/test_six_profiles.py b/tests/mvp_val01/test_six_profiles.py
+new file mode 100644
+index 0000000..af4b03c
+--- /dev/null
++++ b/tests/mvp_val01/test_six_profiles.py
+@@ -0,0 +1,113 @@
++"""Seis perfis A/B reais do serviço, com fixtures de documentos fictícios INT-02."""
++from datetime import timedelta
++from decimal import Decimal
++from io import BytesIO
++import json
++
++import pytest
++from fastapi.testclient import TestClient
++from openpyxl import load_workbook
++
++from conversor.domain.template import COLUNAS
++from conversor.web import ephemeral as ep
++from tests.int02.fixtures import PERFIS, CPF, NOME, caso, homologar
++from tests.web.test_classic_local import boot, ORIGIN, ADDRESS
++from tests.web.test_ephemeral import Clock
++
++
++@pytest.mark.parametrize('perfil', PERFIS)
++@pytest.mark.parametrize('modo', ['A', 'B'])
++def test_seis_perfis_AB_painel_valores_endereco_e_descarte(tmp_path, monkeypatch, perfil, modo):
++    c = caso(perfil); homologar(monkeypatch, [c])
++    app = ep.criar_app_efemero(area_temporaria=tmp_path, relogio=Clock())
++    with TestClient(app, base_url=ORIGIN) as client:
++        boot(client)
++        identified = client.post('/api/identificar', files={'inadimplencia': ('ficticio.' + c.ext, c.financeiro)})
++        assert identified.status_code == 200 and identified.json()['perfil'] == perfil
++        ctx = identified.json()['contexto']
++        assert client.put('/api/contextos/' + ctx + '/configuracao', json={
++            'revisao_esperada': 0, 'endereco': ADDRESS, 'mapeamentos': []}).status_code == 200
++        r = client.post('/api/conversoes', data={'data_ref': str(c.ref), 'modo': modo,
++                'condominio': perfil, 'contexto': ctx}, files={
++                'inadimplencia': ('ficticio.' + c.ext, c.financeiro),
++                'cadastro': ('ficticio.' + c.ext_cad, c.cadastro)})
++        assert r.status_code == 200; body = r.json(); v = body['validacao_conversao']
++        assert body['perfil'] == perfil and body['data_ref'] == str(c.ref) and body['modo'] == modo
++        assert v['estado'] == 'conforme' and v['excel_diagnostico_disponivel']
++        assert v['indicadores'] == {'boletos_analisados': 3, 'boletos_elegiveis': 1,
++            'boletos_em_revisao': 0, 'linhas_divida': 1, 'linhas_cadastrais': int(modo == 'B'),
++            'linhas_lidas_xlsx': 1 + int(modo == 'B')}
++        assert CPF not in json.dumps(v) and NOME not in json.dumps(v)
++        url = '/api/conversoes/' + body['id']
++        assert client.get(url + '/validacao').json() == v
++        assert client.get(url + '/operacional.xlsx').status_code == 409
++        assert not body['autoriza_cobranca'] and not body['permite_exportacao_operacional']
++        data = client.get(url + '/excel'); assert data.status_code == 200
++        book = load_workbook(BytesIO(data.content)); rows = list(book['Dados'].values); book.close()
++        assert rows[0] == COLUNAS and len(rows) == 2 + int(modo == 'B')
++        assert all(len(row) == 30 for row in rows)
++        financial = [row for row in rows[1:] if row[29] is not None]
++        assert len(financial) == 1 and Decimal(str(financial[0][29])) == Decimal(c.valor)
++        assert financial[0][28].date() == c.ref - timedelta(days=c.prazo + 1)
++        assert financial[0][2] == CPF and financial[0][3] == NOME
++        assert all(row[3] == NOME for row in rows[1:])
++        if modo == 'B':
++            # A linha antecipada AUTO GESTÃO preserva a retenção documental
++            # própria do contrato B; não promover CPF de dívida à linha extra.
++            assert rows[-1][2] == (None if perfil in ('passaredo', 'forest_hill') else CPF)
++        for row in rows[1:]:
++            assert tuple(row[i] for i in (4, 5, 7, 8, 9, 10)) == tuple(ADDRESS[n] for n in ('logradouro', 'numero', 'cep', 'bairro', 'cidade', 'uf'))
++        if modo == 'B': assert all(value is None for value in rows[-1][24:30])
++        assert client.get(url + '/validacao').status_code == 404 and not app.state.ciclo.results
++        assert not list(app.state.ciclo.root.iterdir())
++    assert not list(tmp_path.iterdir())
++
++
++@pytest.mark.parametrize('perfil', PERFIS)
++@pytest.mark.parametrize('modo', ['A', 'B'])
++def test_retencao_cadastral_nao_exclui_financeiro_e_estado_reflete_motor(tmp_path, monkeypatch, perfil, modo):
++    c = caso(perfil, nome_cad='Outra Pessoa Integralmente Ficticia'); homologar(monkeypatch, [c])
++    app = ep.criar_app_efemero(area_temporaria=tmp_path, relogio=Clock())
++    with TestClient(app, base_url=ORIGIN) as client:
++        boot(client)
++        r = client.post('/api/conversoes', data={'data_ref': str(c.ref), 'modo': modo, 'condominio': perfil},
++            files={'inadimplencia': ('ficticio.' + c.ext, c.financeiro), 'cadastro': ('ficticio.' + c.ext_cad, c.cadastro)})
++        assert r.status_code == 200; body = r.json(); v = body['validacao_conversao']
++        assert body['cadastro_' + perfil]['associacoes_retidas'] >= 1
++        assert v['indicadores']['linhas_divida'] == body['resumo']['dividas_efetivamente_geradas'] == 1
++        assert v['estado'] in ('conforme', 'conforme_com_ressalvas')
++        # A conferência existente observa a planilha planejada; não inventamos
++        # avisos do motor para cobrir toda a revisão cadastral (documentada à parte).
++        assert not v['erros_criticos'] and v['excel_diagnostico_disponivel']
++        url = '/api/conversoes/' + body['id']
++        out = client.get(url + '/excel'); assert out.status_code == 200
++        book = load_workbook(BytesIO(out.content)); rows = list(book['Dados'].values); book.close()
++        financial = [row for row in rows[1:] if row[29] is not None]
++        assert len(financial) == 1 and Decimal(str(financial[0][29])) == Decimal(c.valor)
++        assert all(not row[2] and not any(row[11:24]) for row in rows[1:])
++        assert not body['autoriza_cobranca'] and not body['permite_exportacao_operacional']
++
++
++@pytest.mark.parametrize('perfil', PERFIS)
++def test_resultado_validacao_seis_expira(tmp_path, monkeypatch, perfil):
++    c = caso(perfil); homologar(monkeypatch, [c])
++    app = ep.criar_app_efemero(area_temporaria=tmp_path, relogio=Clock())
++    with TestClient(app, base_url=ORIGIN) as client:
++        boot(client)
++        r = client.post('/api/conversoes', data={'data_ref': str(c.ref), 'modo': 'B', 'condominio': perfil},
++            files={'inadimplencia': ('ficticio.' + c.ext, c.financeiro), 'cadastro': ('ficticio.' + c.ext_cad, c.cadastro)})
++        assert r.status_code == 200; id_ = r.json()['id']
++        app.state.ciclo.relogio.now += ep.RETENCAO + 1
++        assert client.get('/api/conversoes/' + id_ + '/validacao').status_code == 404
++        assert not app.state.ciclo.results
++
++
++def test_itajuba_sem_proveniencia_nao_obtem_validacao_nem_arquivo(tmp_path):
++    c = caso('itajuba')
++    app = ep.criar_app_efemero(area_temporaria=tmp_path)
++    with TestClient(app, base_url=ORIGIN) as client:
++        boot(client)
++        r = client.post('/api/conversoes', data={'data_ref': str(c.ref), 'modo': 'A', 'condominio': 'itajuba'},
++            files={'inadimplencia': ('ficticio.pdf', c.financeiro), 'cadastro': ('ficticio.xlsx', c.cadastro)})
++        assert r.status_code == 422 and r.json()['detail'] == 'ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA'
++        assert not app.state.ciclo.results and not list(app.state.ciclo.root.iterdir())

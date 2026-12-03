@@ -1,0 +1,21 @@
+{
+  "JS_node_check": [
+    {
+      "arquivo": "src/conversor/web/static/classico.js",
+      "retorno": 0
+    },
+    {
+      "arquivo": "tests/mvp_val01/browser_validation.cjs",
+      "retorno": 0
+    }
+  ],
+  "PowerShell_Windows": "NAO_EXECUTADO",
+  "Python_roteiro_AST_sem_execucao": 2,
+  "Python_sintaxe_AST": 9,
+  "inspecao_visual_capturas": "Desktop conforme e mobile erro crítico lidos; layout clássico preservado, sem overflow no ensaio.",
+  "pip_check": {
+    "retorno": 0,
+    "saida": "No broken requirements found."
+  },
+  "software_instalado_atualizado": false
+}
