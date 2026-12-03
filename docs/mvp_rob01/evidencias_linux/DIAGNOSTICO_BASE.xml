@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="1.476" timestamp="2026-12-03T19:37:50.990242+00:00" hostname="[AMBIENTE_LINUX]"><testcase classname="tests.mvp_rob01.test_reproductions" name="test_cancelar_worker_nao_retem_resultado_sem_destinatario" time="0.109"><failure message="AssertionError: assert not {'MJ-b3ijwW93UX4JcShACyUnin0Ilbz4Z': &lt;conversor.web.ephemeral.ResultadoTemporario object at 0x7fe079753920&gt;}&#10; +  where {'MJ-b3ijwW93UX4JcShACyUnin0Ilbz4Z': &lt;conversor.web.ephemeral.ResultadoTemporario object at 0x7fe079753920&gt;} = &lt;conversor.web.ephemeral.CicloEfemero object at 0x7fe07985d910&gt;.results">tests/mvp_rob01/test_reproductions.py:58: in test_cancelar_worker_nao_retem_resultado_sem_destinatario
+    assert not runtime.results
+E   AssertionError: assert not {'MJ-b3ijwW93UX4JcShACyUnin0Ilbz4Z': &lt;conversor.web.ephemeral.ResultadoTemporario object at 0x7fe079753920&gt;}
+E    +  where {'MJ-b3ijwW93UX4JcShACyUnin0Ilbz4Z': &lt;conversor.web.ephemeral.ResultadoTemporario object at 0x7fe079753920&gt;} = &lt;conversor.web.ephemeral.CicloEfemero object at 0x7fe07985d910&gt;.results</failure></testcase><testcase classname="tests.mvp_rob01.test_reproductions" name="test_cancelar_identificacao_mantem_slot_ate_fim_do_worker" time="0.070"><failure message="assert 2 == 1&#10; +  where 2 = free_slots(&lt;conversor.web.ephemeral.CicloEfemero object at 0x7fe0797537d0&gt;)">tests/mvp_rob01/test_reproductions.py:78: in test_cancelar_identificacao_mantem_slot_ate_fim_do_worker
+    asyncio.run(run())
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/mvp_rob01/test_reproductions.py:76: in run
+    assert free_slots(runtime)==1
+E   assert 2 == 1
+E    +  where 2 = free_slots(&lt;conversor.web.ephemeral.CicloEfemero object at 0x7fe0797537d0&gt;)</failure></testcase><testcase classname="tests.mvp_rob01.test_reproductions" name="test_limpeza_pendente_nao_se_executa_com_lock_de_estado" time="0.009"><failure message="assert False">tests/mvp_rob01/test_reproductions.py:95: in test_limpeza_pendente_nao_se_executa_com_lock_de_estado
+    assert acquired
+E   assert False</failure></testcase><testcase classname="tests.mvp_rob01.test_reproductions" name="test_orcamento_inclui_resumo_sem_truncar_payload" time="0.163"><failure message="assert 200 == 503&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">tests/mvp_rob01/test_reproductions.py:106: in test_orcamento_inclui_resumo_sem_truncar_payload
+    assert response.status_code==503
+E   assert 200 == 503
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code</failure></testcase><testcase classname="tests.mvp_rob01.test_reproductions" name="test_falha_no_close_do_formulario_libera_slot_nao_agendado" time="0.016"><failure message="assert 1 == 2&#10; +  where 1 = free_slots(&lt;conversor.web.ephemeral.CicloEfemero object at 0x7fe07a8fe990&gt;)&#10; +    where &lt;conversor.web.ephemeral.CicloEfemero object at 0x7fe07a8fe990&gt; = &lt;starlette.datastructures.State object at 0x7fe07a8fef00&gt;.ciclo&#10; +      where &lt;starlette.datastructures.State object at 0x7fe07a8fef00&gt; = &lt;fastapi.applications.FastAPI object at 0x7fe07a8fd6d0&gt;.state&#10; +        where &lt;fastapi.applications.FastAPI object at 0x7fe07a8fd6d0&gt; = &lt;starlette.testclient.TestClient object at 0x7fe079753fb0&gt;.app">tests/mvp_rob01/test_reproductions.py:118: in test_falha_no_close_do_formulario_libera_slot_nao_agendado
+    assert free_slots(client.app.state.ciclo)==2
+E   assert 1 == 2
+E    +  where 1 = free_slots(&lt;conversor.web.ephemeral.CicloEfemero object at 0x7fe07a8fe990&gt;)
+E    +    where &lt;conversor.web.ephemeral.CicloEfemero object at 0x7fe07a8fe990&gt; = &lt;starlette.datastructures.State object at 0x7fe07a8fef00&gt;.ciclo
+E    +      where &lt;starlette.datastructures.State object at 0x7fe07a8fef00&gt; = &lt;fastapi.applications.FastAPI object at 0x7fe07a8fd6d0&gt;.state
+E    +        where &lt;fastapi.applications.FastAPI object at 0x7fe07a8fd6d0&gt; = &lt;starlette.testclient.TestClient object at 0x7fe079753fb0&gt;.app</failure></testcase></testsuite></testsuites>

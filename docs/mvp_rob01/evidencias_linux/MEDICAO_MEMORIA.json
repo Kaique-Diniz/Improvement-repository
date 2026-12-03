@@ -1,0 +1,129 @@
+{
+  "plataforma": "Linux CPython 3.12; nenhuma evidencia Windows/DACL",
+  "limite_cache_inalterado": 33554432,
+  "metodo": "tracemalloc e weakref; sem medicao RSS/alocacoes nativas",
+  "limitacao": "Injecao de resumo nao representa carga financeira privada; picos Python excedem cache logico.",
+  "medicoes": [
+    {
+      "cenario": "demo_pequeno",
+      "insercao_sintetica_bytes": 0,
+      "termino": "descarte",
+      "HTTP": 200,
+      "bytes_corpo_HTTP": 1432,
+      "bytes_cache": {
+        "excel": 5541,
+        "detalhes": 22679,
+        "resumo_UTF8": 1368,
+        "cache_logico_total": 29588
+      },
+      "tracemalloc_base": 0,
+      "tracemalloc_com_resposta": 1791930,
+      "tracemalloc_pico": 2225391,
+      "tracemalloc_apos_descarte": 1302128,
+      "tracemalloc_apos_contexto": 1257230,
+      "referencia_resultado_liberada": true,
+      "cache_vazio": true,
+      "limpeza_propria_comprovada": true
+    },
+    {
+      "cenario": "demo_pequeno",
+      "insercao_sintetica_bytes": 0,
+      "termino": "expiracao",
+      "HTTP": 200,
+      "bytes_corpo_HTTP": 1432,
+      "bytes_cache": {
+        "excel": 5541,
+        "detalhes": 22679,
+        "resumo_UTF8": 1368,
+        "cache_logico_total": 29588
+      },
+      "tracemalloc_base": 0,
+      "tracemalloc_com_resposta": 641363,
+      "tracemalloc_pico": 1323220,
+      "tracemalloc_apos_descarte": 241061,
+      "tracemalloc_apos_contexto": 197103,
+      "referencia_resultado_liberada": true,
+      "cache_vazio": true,
+      "limpeza_propria_comprovada": true
+    },
+    {
+      "cenario": "demo_pequeno",
+      "insercao_sintetica_bytes": 0,
+      "termino": "logout",
+      "HTTP": 200,
+      "bytes_corpo_HTTP": 1432,
+      "bytes_cache": {
+        "excel": 5541,
+        "detalhes": 22679,
+        "resumo_UTF8": 1368,
+        "cache_logico_total": 29588
+      },
+      "tracemalloc_base": 0,
+      "tracemalloc_com_resposta": 642841,
+      "tracemalloc_pico": 1321952,
+      "tracemalloc_apos_descarte": 244367,
+      "tracemalloc_apos_contexto": 201727,
+      "referencia_resultado_liberada": true,
+      "cache_vazio": true,
+      "limpeza_propria_comprovada": true
+    },
+    {
+      "cenario": "demo_pequeno",
+      "insercao_sintetica_bytes": 0,
+      "termino": "encerramento",
+      "HTTP": 200,
+      "bytes_corpo_HTTP": 1432,
+      "bytes_cache": {
+        "excel": 5541,
+        "detalhes": 22679,
+        "resumo_UTF8": 1368,
+        "cache_logico_total": 29588
+      },
+      "tracemalloc_base": 0,
+      "tracemalloc_com_resposta": 630943,
+      "tracemalloc_pico": 1308995,
+      "tracemalloc_apos_descarte": 231429,
+      "tracemalloc_apos_contexto": 191667,
+      "referencia_resultado_liberada": true,
+      "cache_vazio": true,
+      "limpeza_propria_comprovada": true
+    },
+    {
+      "cenario": "resumo_e_previa_ASCII_injetados_somente_no_ensaio",
+      "insercao_sintetica_bytes": 16711680,
+      "termino": "descarte",
+      "HTTP": 200,
+      "bytes_corpo_HTTP": 16713157,
+      "bytes_cache": {
+        "excel": 5541,
+        "detalhes": 16734404,
+        "resumo_UTF8": 16713093,
+        "cache_logico_total": 33453038
+      },
+      "tracemalloc_base": 0,
+      "tracemalloc_com_resposta": 50765866,
+      "tracemalloc_pico": 71789637,
+      "tracemalloc_apos_descarte": 235533,
+      "tracemalloc_apos_contexto": 192545,
+      "referencia_resultado_liberada": true,
+      "cache_vazio": true,
+      "limpeza_propria_comprovada": true
+    },
+    {
+      "cenario": "resumo_e_previa_ASCII_injetados_somente_no_ensaio",
+      "insercao_sintetica_bytes": 16777216,
+      "termino": "descarte",
+      "HTTP": 503,
+      "bytes_corpo_HTTP": 51,
+      "bytes_cache": {},
+      "tracemalloc_base": 0,
+      "tracemalloc_com_resposta": 34304414,
+      "tracemalloc_pico": 72066883,
+      "tracemalloc_apos_descarte": 233295,
+      "tracemalloc_apos_contexto": 190308,
+      "referencia_resultado_liberada": true,
+      "cache_vazio": true,
+      "limpeza_propria_comprovada": true
+    }
+  ]
+}

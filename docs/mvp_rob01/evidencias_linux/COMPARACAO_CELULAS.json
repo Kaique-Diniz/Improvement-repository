@@ -1,0 +1,6 @@
+{
+  "cenarios": 12,
+  "todos_iguais": true,
+  "base": "2bce5d781806c7f4828d56cfabd4afca5ea0af45",
+  "metodo": "12 cenarios A/B dos seis perfis; mesmos parametros sinteticos, endereco configurado e fixtures; compara celulas/cabecalho completo por SHA256 e estruturas cadastrais/resumos; nao exige igualdade de ZIP."
+}

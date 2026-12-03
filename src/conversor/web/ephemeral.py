@@ -8,6 +8,7 @@ import hmac
 import json
 from pathlib import Path
 import secrets
+import stat
 import tempfile
 import threading
 import time
@@ -97,6 +98,23 @@ class ResultadoTemporario:
     detalhes: bytes = field(default=b'', repr=False)
     ativos: int = 0
     remover: bool = False
+    resumo_tamanho: int = 0
+
+
+@dataclass(repr=False)
+class EntregaPendente:
+    owner: str
+    tipo: str = 'resultado'
+    id_: str | None = None
+    abandonada: bool = False
+    corpo_iniciado: bool = False
+
+
+def consumir_excecao(future):
+    # Recuperar a exceção não impede que o await original a propague. Evita
+    # traceback de uma tarefa sem destinatário; nunca registrar seu conteúdo.
+    if not future.cancelled():
+        future.exception()
 
 
 class CicloEfemero:
@@ -110,11 +128,19 @@ class CicloEfemero:
         self.administracao = ContextosLocais(self)
         self.slots = threading.BoundedSemaphore(2)
         self.pendentes = []
+        self._identidades = {}
+        self._limpeza_lock = threading.Lock()
+        self._encerrar_lock = threading.Lock()
+        self._encerramento_concluido = False
         self.root = None
         self.pool = None
         self.encerrando = False
 
     def iniciar(self):
+        if self.pool is not None and not self._encerramento_concluido:
+            raise RuntimeError('LIMPEZA_TEMPORARIA_PENDENTE')
+        self._encerramento_concluido = False
+        self.encerrando = False
         if self.area_enderecos is not None:
             self.enderecos = RepositorioEnderecosLocais(self.area_enderecos)
             if self.pai is not None and (self.enderecos.raiz.is_relative_to(Path(self.pai).absolute())
@@ -122,7 +148,75 @@ class CicloEfemero:
                 raise ErroLeitura('CONFIGURACAO_LOCAL_SEPARAR_DOCUMENTOS_TEMPORARIOS')
         self.temp = tempfile.TemporaryDirectory(prefix='conversor-efemero-', dir=self.pai)
         self.root = Path(self.temp.name)
+        self._registrar_diretorio(self.temp)
         self.pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix='conversor-efemero')
+
+    @staticmethod
+    def _assinatura_diretorio(path):
+        path = Path(path).absolute()
+        for component in (path, *path.parents):
+            info = component.lstat()
+            if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
+                    or getattr(info, 'st_file_attributes', 0) & 0x400):
+                raise OSError('LIMPEZA_TEMPORARIA_PENDENTE')
+        info = path.lstat()
+        if not info.st_ino:
+            raise OSError('LIMPEZA_TEMPORARIA_PENDENTE')
+        return info.st_dev, info.st_ino
+
+    def _registrar_diretorio(self, directory):
+        path = Path(directory.name).absolute()
+        try:
+            identity = self._assinatura_diretorio(path)
+        except OSError:
+            directory._finalizer.detach()
+            raise OSError('LIMPEZA_TEMPORARIA_PENDENTE') from None
+        with self.lock:
+            self._identidades[directory] = (path, identity)
+
+    def _limpar_diretorio(self, directory):
+        # I/O somente fora do lock de estado. Não procurar por prefixos e não
+        # substituir a remoção protegida da biblioteca padrão por recursão própria.
+        with self.lock:
+            expected = self._identidades.get(directory)
+            root_identity = self._identidades.get(self.temp)
+        try:
+            if (expected is None or root_identity is None
+                    or Path(directory.name).absolute() != expected[0]
+                    or self._assinatura_diretorio(expected[0]) != expected[1]
+                    or self._assinatura_diretorio(root_identity[0]) != root_identity[1]):
+                raise OSError('LIMPEZA_TEMPORARIA_PENDENTE')
+        except OSError:
+            directory._finalizer.detach()
+            self.temp._finalizer.detach()
+            raise OSError('LIMPEZA_TEMPORARIA_PENDENTE') from None
+        try:
+            directory.cleanup()
+        except Exception:
+            directory._finalizer.detach()
+            raise OSError('LIMPEZA_TEMPORARIA_PENDENTE') from None
+        with self.lock:
+            self._identidades.pop(directory, None)
+            if directory in self.pendentes:
+                self.pendentes.remove(directory)
+
+    def retomar_limpezas(self, *, encerrar=False):
+        # Um único consumidor; lote pequeno e rotação em falhas persistentes.
+        if not self._limpeza_lock.acquire(blocking=False):
+            return
+        try:
+            with self.lock:
+                batch = self.pendentes[:] if encerrar else self.pendentes[:2]
+            for directory in batch:
+                try:
+                    self._limpar_diretorio(directory)
+                except OSError:
+                    with self.lock:
+                        if directory in self.pendentes:
+                            self.pendentes.remove(directory)
+                            self.pendentes.append(directory)
+        finally:
+            self._limpeza_lock.release()
 
     def limpar(self):
         with self.lock:
@@ -136,12 +230,35 @@ class CicloEfemero:
                     result.remover = True
                 if result.remover and not result.ativos:
                     del self.results[id_]
-            for directory in self.pendentes[:]:
-                try:
-                    directory.cleanup()
-                except OSError:
-                    continue
-                self.pendentes.remove(directory)
+
+    def abandonar_entrega(self, entrega):
+        with self.lock:
+            entrega.abandonada = True
+            if entrega.id_ is not None:
+                if entrega.tipo == 'contexto':
+                    ctx = self.administracao.contextos.get(entrega.id_)
+                    if ctx is not None and ctx['owner'] == entrega.owner:
+                        self.administracao.contextos.pop(entrega.id_, None)
+                else:
+                    result = self.results.get(entrega.id_)
+                    if result is not None and result.owner == entrega.owner:
+                        result.remover = True
+            self.limpar()
+
+    def identificar(self, raw, owner, escolha, entrega):
+        try:
+            with self.lock:
+                if self.encerrando or entrega.abandonada:
+                    return None
+            data = self.administracao.criar(raw, owner, escolha)
+            with self.lock:
+                entrega.id_ = data['contexto']
+                if entrega.abandonada or self.encerrando or not self.autenticar(owner):
+                    self.abandonar_entrega(entrega)
+                    return None
+            return data
+        finally:
+            self.slots.release()
 
     def autenticar(self, token):
         self.limpar()
@@ -153,11 +270,14 @@ class CicloEfemero:
             self.sessions.pop(token, None)
         self.limpar()
 
-    def processar(self, files, pedido, owner):
+    def processar(self, files, pedido, owner, entrega=None):
         directory = None
         try:
             if self.encerrando:
                 raise HTTPException(503, 'ENCERRANDO')
+            with self.lock:
+                if entrega is not None and entrega.abandonada:
+                    return None
             for role, content in files.items():
                 probe = SondadorLocal().sondar(content, arquivo_id=role)
                 if (role == 'cadastro' and content.startswith(b'%PDF-') and
@@ -167,6 +287,7 @@ class CicloEfemero:
                 if probe.tipo not in ('pdf_texto', 'xlsx') or probe.bloqueios or not probe.completo:
                     raise HTTPException(422, 'DOCUMENTO_NAO_EXTRAIVEL_COM_SEGURANCA')
             directory = tempfile.TemporaryDirectory(prefix='conversao-', dir=self.root)
+            self._registrar_diretorio(directory)
             path = Path(directory.name)
             # Só a configuração administrativa de endereço pode persistir.
             # Inventários, vínculos e fontes continuam restritos à conversão atual.
@@ -206,6 +327,8 @@ class CicloEfemero:
                     chave_revisao = 'revisao_cadastral_' + perfil_tabular
                     summary[chave_revisao] = result[chave_revisao]
                     summary['identificacao_condominio'] = result['identificacao_condominio']
+            resumo_tamanho = len(json.dumps(summary, ensure_ascii=False, allow_nan=False,
+                                            separators=(',', ':')).encode('utf-8'))
         except HTTPException:
             raise
         except ErroLeitura as error:
@@ -220,22 +343,28 @@ class CicloEfemero:
             try:
                 if directory is not None:
                     try:
-                        directory.cleanup()
+                        self._limpar_diretorio(directory)
                     except OSError:
                         with self.lock:
-                            self.pendentes.append(directory)
+                            if directory not in self.pendentes:
+                                self.pendentes.append(directory)
                         raise HTTPException(500, 'LIMPEZA_TEMPORARIA_PENDENTE') from None
             finally:
                 self.slots.release()
         # Não reter nem devolver o resultado se a limpeza dos arquivos falhou.
         with self.lock:
             self.limpar()
+            if entrega is not None and entrega.abandonada:
+                return None
             if self.encerrando or not self.autenticar(owner):
                 raise HTTPException(401, 'SESSAO_ENCERRADA')
-            if len(self.results) >= 8 or sum(len(r.excel or b'')+len(r.detalhes) for r in self.results.values()) + len(excel or b'')+len(detalhes) > MAX_CACHE:
+            if len(self.results) >= 8 or sum(len(r.excel or b'')+len(r.detalhes)+r.resumo_tamanho for r in self.results.values()) + len(excel or b'')+len(detalhes)+resumo_tamanho > MAX_CACHE:
                 raise HTTPException(503, 'LIMITE_DE_RESULTADOS_APAGUE_OU_AGUARDE')
             id_ = secrets.token_urlsafe(24)
-            self.results[id_] = ResultadoTemporario(owner, summary, excel, self.relogio()+RETENCAO, detalhes=detalhes)
+            self.results[id_] = ResultadoTemporario(owner, summary, excel, self.relogio()+RETENCAO,
+                                                  detalhes=detalhes, resumo_tamanho=resumo_tamanho)
+            if entrega is not None:
+                entrega.id_ = id_
             return {'id': id_, **summary, 'retencao_segundos': RETENCAO}
 
     def obter(self, id_, owner):
@@ -278,15 +407,24 @@ class CicloEfemero:
             return pending
 
     def encerrar(self):
-        self.encerrando = True
-        self.pool.shutdown(wait=True)
-        with self.lock:
-            self.sessions.clear()
-        self.limpar()
-        try:
-            self.temp.cleanup()
-        except OSError:
-            raise RuntimeError('LIMPEZA_TEMPORARIA_PENDENTE') from None
+        with self._encerrar_lock:
+            if self._encerramento_concluido:
+                return
+            with self.lock:
+                self.encerrando = True
+            self.pool.shutdown(wait=True)
+            with self.lock:
+                self.sessions.clear()
+            self.limpar()
+            self.retomar_limpezas(encerrar=True)
+            if self.pendentes:
+                self.temp._finalizer.detach()
+                raise RuntimeError('LIMPEZA_TEMPORARIA_PENDENTE')
+            try:
+                self._limpar_diretorio(self.temp)
+            except OSError:
+                raise RuntimeError('LIMPEZA_TEMPORARIA_PENDENTE') from None
+            self._encerramento_concluido = True
 
 
 class DownloadTemporario(Response):
@@ -328,6 +466,12 @@ class ProtecaoLocal:
         started = False
         async def seguro(message):
             nonlocal started
+            if message['type'] == 'http.response.body':
+                entrega = scope.get('state', {}).get('_entrega_efemera')
+                if entrega is not None:
+                    # O transporte já pode aceitar bytes mesmo se o await falhar.
+                    # Não inferir que o cliente recebeu ou deixou de receber o ID.
+                    entrega.corpo_iniciado = True
             if message['type'] == 'http.response.start':
                 started = True
                 message['headers'] = list(message.get('headers', [])) + [
@@ -376,6 +520,11 @@ class ProtecaoLocal:
             await self.app(scope, limitado, seguro)
         except UploadExcedido:
             if not started: await reject(413, 'LIMITE_UPLOAD_EXCEDIDO')
+        except asyncio.CancelledError:
+            entrega = scope.get('state', {}).get('_entrega_efemera')
+            if entrega is not None and not entrega.corpo_iniciado:
+                self.runtime.abandonar_entrega(entrega)
+            raise
         except Exception:
             # Nem parsers nem traceback do ASGI podem imprimir conteúdo enviado.
             if not started: await reject(500, 'FALHA_LOCAL_SEGURA')
@@ -389,10 +538,15 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
     @asynccontextmanager
     async def vida(app):
         runtime.iniciar()
+        cleanup = None
         async def janitor():
+            nonlocal cleanup
             while True:
                 await asyncio.sleep(1)
                 runtime.limpar()
+                if cleanup is None or cleanup.done():
+                    cleanup = asyncio.create_task(asyncio.to_thread(runtime.retomar_limpezas))
+                    cleanup.add_done_callback(consumir_excecao)
         cleaner = asyncio.create_task(janitor())
         try:
             yield
@@ -400,6 +554,8 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
             cleaner.cancel()
             try: await cleaner
             except asyncio.CancelledError: pass
+            if cleanup is not None:
+                await asyncio.shield(cleanup)
             await asyncio.to_thread(runtime.encerrar)
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=vida)
     app.state.ciclo = runtime
@@ -464,6 +620,7 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
             raise HTTPException(503, 'LIMITE_DE_CONVERSOES_SIMULTANEAS')
         scheduled = False
         form = None
+        entrega = None
         try:
             parser = FormularioMemoria(request.headers, request.stream(), max_files=3, max_fields=4, max_part_size=256)
             form = await parser.parse()
@@ -495,16 +652,26 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
                 from hashlib import sha256
                 if sha256(files['inadimplencia']).hexdigest()!=ctx['sha256'] or pedido.condominio not in ('auto',ctx['perfil']):
                     raise HTTPException(409,'DOCUMENTO_ALTERADO_IDENTIFIQUE_NOVAMENTE')
-            future = runtime.pool.submit(runtime.processar, files, pedido, owner)
+            entrega = EntregaPendente(owner)
+            request.scope.setdefault('state', {})['_entrega_efemera'] = entrega
+            future = runtime.pool.submit(runtime.processar, files, pedido, owner, entrega)
             scheduled = True
-            return await asyncio.shield(asyncio.wrap_future(future))
+            wrapped = asyncio.wrap_future(future)
+            wrapped.add_done_callback(consumir_excecao)
+            return await asyncio.shield(wrapped)
+        except asyncio.CancelledError:
+            if entrega is not None:
+                runtime.abandonar_entrega(entrega)
+            raise
         except UploadExcedido:
             raise HTTPException(413, 'LIMITE_UPLOAD_EXCEDIDO') from None
         except (MultiPartException, ValidationError, ValueError):
             raise HTTPException(422, 'FORMULARIO_INVALIDO') from None
         finally:
-            if form is not None: await form.close()
-            if not scheduled: runtime.slots.release()
+            try:
+                if form is not None: await form.close()
+            finally:
+                if not scheduled: runtime.slots.release()
 
     @app.post('/api/conversoes')
     async def upload(request: Request):
@@ -539,6 +706,8 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
     @app.post('/api/identificar')
     async def identificar_documento(request: Request):
         form=None
+        scheduled=False
+        entrega=None
         if runtime.encerrando or not runtime.slots.acquire(blocking=False):
             raise HTTPException(503,'LIMITE_DE_CONVERSOES_SIMULTANEAS')
         try:
@@ -552,7 +721,16 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
             if not raw or len(raw)>LIMIT:raise HTTPException(413,'LIMITE_UPLOAD_EXCEDIDO')
             owner=request.cookies.get('conversor_session','')
             escolha=form.get('condominio','auto')
-            return await asyncio.to_thread(runtime.administracao.criar,raw,owner,escolha)
+            entrega=EntregaPendente(owner,tipo='contexto')
+            request.scope.setdefault('state', {})['_entrega_efemera']=entrega
+            future=runtime.pool.submit(runtime.identificar,raw,owner,escolha,entrega)
+            scheduled=True
+            wrapped=asyncio.wrap_future(future)
+            wrapped.add_done_callback(consumir_excecao)
+            return await asyncio.shield(wrapped)
+        except asyncio.CancelledError:
+            if entrega is not None:runtime.abandonar_entrega(entrega)
+            raise
         except ErroLeitura as e:
             if isinstance(e,(IdentidadeTabularNaoComprovada,IdentidadeOMANaoComprovada,IdentidadeVeroNaoComprovada,IdentidadeItajubaNaoComprovada,IdentidadeBeachParqueNaoComprovada)):
                 return JSONResponse({'detail':e.codigo,'confirmacao_necessaria':True,
@@ -564,7 +742,8 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
         finally:
             try:
                 if form is not None:await form.close()
-            finally:runtime.slots.release()
+            finally:
+                if not scheduled:runtime.slots.release()
 
     @app.get('/api/contextos/{id_}/configuracao')
     def consultar_configuracao(id_:str,request:Request):

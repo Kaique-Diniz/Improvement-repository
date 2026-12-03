@@ -238,7 +238,7 @@ def test_falha_de_limpeza_nao_declara_sucesso_e_pode_ser_retentada(client,monkey
     r=post(client);runtime=client.app.state.ciclo
     assert r.status_code==500 and r.json()['detail']=='LIMPEZA_TEMPORARIA_PENDENTE'
     assert runtime.pendentes and not runtime.results
-    deny[0]=False;runtime.limpar()
+    deny[0]=False;runtime.retomar_limpezas();runtime.limpar()
     assert not runtime.pendentes and not list(runtime.root.iterdir())
 
 
@@ -328,11 +328,16 @@ def test_cancelamento_multipart_fecha_spool_sem_disco(monkeypatch):
     assert opened and all(file.closed and not file._rolled for file in opened)
 
 
-def test_cancelamento_de_requisicao_aguarda_worker_e_cache_expira(client,monkeypatch):
+def test_cancelamento_de_requisicao_aguarda_worker_sem_cache_orfao(client,monkeypatch):
     import threading
     import httpx
     started=threading.Event(); release=threading.Event(); original=ep.analisar
     runtime=client.app.state.ciclo
+    finished=threading.Event();processar=runtime.processar
+    def completar(*args,**kwargs):
+        try:return processar(*args,**kwargs)
+        finally:finished.set()
+    monkeypatch.setattr(runtime,'processar',completar)
     def blocking(*args,destino,**kwargs):
         Path(destino,'intermediario_sintetico.json').write_text('{}',encoding='utf-8')
         started.set()
@@ -353,9 +358,10 @@ def test_cancelamento_de_requisicao_aguarda_worker_e_cache_expira(client,monkeyp
                     pending.cancel()
                     with pytest.raises(asyncio.CancelledError): await pending
     asyncio.run(run())
-    aguardar(lambda:bool(runtime.results))
+    assert finished.wait(5)
+    assert not runtime.results
     assert not list(runtime.root.iterdir())
-    # O worker não é abortado: seu resultado sem resposta permanece até o TTL.
+    # O worker não é abortado; a entrega cancelada não publica resultado órfão.
     runtime.relogio.now += ep.RETENCAO+1
     aguardar(lambda:not runtime.results)
     assert runtime.slots.acquire(False) and runtime.slots.acquire(False)

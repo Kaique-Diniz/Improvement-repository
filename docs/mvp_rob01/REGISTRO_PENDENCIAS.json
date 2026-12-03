@@ -1,0 +1,54 @@
+{
+  "data": "2026-12-03",
+  "Windows_nativo": "NAO_EXECUTADO",
+  "DACL_efetiva": "NAO_VALIDADO",
+  "conversoes_operacionais": "BLOQUEADAS",
+  "novos_quatro_perfis": "BLOQUEADOS",
+  "pendencias": [
+    {
+      "id": "P01",
+      "estado": "PENDENTE",
+      "descricao": "Repetir roteiro Windows Python3.12 normal; handles bloqueados, cleanup/encerramento e reparse não provados por mocks Linux."
+    },
+    {
+      "id": "P02",
+      "estado": "LIMITACAO",
+      "descricao": "Snapshot de metadados não autentica identidade por handle nem exclui TOCTOU hostil entre lstat e cleanup."
+    },
+    {
+      "id": "P03",
+      "estado": "LIMITACAO",
+      "descricao": "I/O fora do lock/lote não impõe timeout a syscall travado; shutdown aguarda trabalho, sem forçar threads."
+    },
+    {
+      "id": "P04",
+      "estado": "LIMITACAO",
+      "descricao": "32MiB é orçamento lógico, não RSS; alocações transitórias/nativas e uploads/HTTP não são cobertos integralmente."
+    },
+    {
+      "id": "P05",
+      "estado": "BLOQUEADO",
+      "descricao": "Não recuperar resíduos de crash por prefixo nem tocar contêineres/custódias anteriores."
+    },
+    {
+      "id": "P06",
+      "estado": "PENDENTE",
+      "descricao": "Uso CPython3.12 TemporaryDirectory._finalizer para impedir cleanup automático sem guarda; validar Windows e futuras versões antes de aceitar."
+    },
+    {
+      "id": "P07",
+      "estado": "LIMITACAO",
+      "descricao": "Corpo ASGI já tentado não comprova entrega; conserva cache pelo TTL, sem idempotência global/reenvio automático."
+    },
+    {
+      "id": "P08",
+      "estado": "FORA_ESCOPO",
+      "descricao": "Risco filelock3.20.0 já conhecido: nenhuma dependência/locking/armazenamento alterado."
+    },
+    {
+      "id": "P09",
+      "estado": "BLOQUEADO",
+      "descricao": "DACL efetiva, ensaios entre contas, políticas e homologação financeira privada não realizados nem liberados."
+    }
+  ]
+}
