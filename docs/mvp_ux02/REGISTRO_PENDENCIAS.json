@@ -1,0 +1,56 @@
+{
+  "AUD_CPF_02": "BLOQUEADA_NAO_REABERTA",
+  "DACL_efetiva": "NAO_VALIDADO",
+  "P1B_P2_P3": "BLOQUEADOS",
+  "Windows": "NAO_EXECUTADO; uma sessão normal no roteiro posterior",
+  "autoriza_cobranca": false,
+  "backend_modificado": false,
+  "base": "1520e794ff9de4c364eb95d619f95bfa1986ccd2",
+  "branch": "feat/mvp-ux02-identificacao-revisao-cadastral",
+  "browser": "40 cenários UX02 + 3 MVPVAL em Linux; modelos de rede/DOM rotulados, fontes REAL01 inteiramente sintéticas",
+  "contas_ACLs_privilegios_politicas_alterados": false,
+  "dados_reais_utilizados": false,
+  "data": "2026-12-03",
+  "dominio_regras_cadastro_readers_escritor_enderecos_DACL_dependencias": "INALTERADOS",
+  "estado_MVPVAL": "Semântica/estados/contadores/bloqueios preservados; função renderValidation byte a byte igual",
+  "filelock_3_20_0": "RISCO_HERDADO_NAO_CORRIGIDO",
+  "homologacao_producao": false,
+  "instrucao_sha256": "d2a5ba3ade1114c566619a1c20b84337117d8c9331f27104714f4b7bdb56f53f",
+  "limites": [
+    {
+      "id": "L01",
+      "tema": "Revisão sem ID inequívoco de unidade/torre não permite inferir estado financeiro; UI mostra contexto documental sem correspondência nominal."
+    },
+    {
+      "id": "L02",
+      "tema": "Guardas contra duplicação são por página; não idempotência durável entre abas/reloads. POST sem ID recebido exige encerrar sessão antes de novo envio, sem criar endpoint de listagem."
+    },
+    {
+      "id": "L03",
+      "tema": "Mais de 99 motivos distintos usam um grupo residual para limitar DOM; código original permanece por ocorrência; nenhuma decisão de motor alterada."
+    },
+    {
+      "id": "L04",
+      "tema": "Falha de rede pode ocorrer depois da conversão/salvamento/download; consulta explícita usa GET quando há ID. Conteúdo de download já consumido não é recuperado automaticamente."
+    },
+    {
+      "id": "L05",
+      "tema": "Timeout do primeiro harness não tem relatório completo ou causa isoladamente comprovada; preservado, não contado como aprovação. Rodadas finais passaram."
+    }
+  ],
+  "manifesto_base_autenticado_sha256": "a13f44f5e9c7960d93ef997f2a20b4914cc306318b4aaa6e304eacc1b55a43d7",
+  "nova_persistencia_browser_ou_servidor": false,
+  "novos_endpoints": false,
+  "parecer": "MVP-UX-02 PREPARADA — IDENTIFICAÇÃO E REVISÃO CADASTRAL APRIMORADAS; VALIDAÇÃO WINDOWS PENDENTE.",
+  "payloads_pessoais_adicionados": false,
+  "permite_exportacao_operacional": false,
+  "politica_Itajuba": "BLOQUEIO_CADASTRO_IDENTIDADE_NAO_COMPROVADA_PRESERVADO",
+  "ponto_parada": "Publicar exclusivamente a nova branch/ZIP e encerrar para revisão. Sem PR/merge/rebase/main.",
+  "produto_modificado": [
+    "src/conversor/web/static/classico.css",
+    "src/conversor/web/static/classico.html",
+    "src/conversor/web/static/classico.js"
+  ],
+  "quatro_perfis_EXP04_conversoes_reais": "BLOQUEADAS",
+  "vinculos_WIN01_WIN19": "PROVISORIO_SEM_FONTE"
+}

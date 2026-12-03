@@ -1,0 +1,76 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "NOVOS_FINAL.log",
+      "original_externo_preservado": true,
+      "original_sha256": "7bbf1f1dbe9d0703de96e9627dd4459ae7e5592fa737f9141e5a9830e87a88ff",
+      "publico_sha256": "894b713c6707543961b303e0887e9c69477dbffa6aa9cbda3633b0e1cf15d911"
+    },
+    {
+      "arquivo": "NOVOS_FINAL.xml",
+      "original_externo_preservado": true,
+      "original_sha256": "244ab9f57ee214a15a6968b73ba8f8fb3100d2e85135735e473c9f1c4976c89a",
+      "publico_sha256": "15ff8ab9ee77c0f98cc6f261f427493e321d747fdea0c85beeb0e28eeba5b165"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.log",
+      "original_externo_preservado": true,
+      "original_sha256": "67e20592a0dd9a6466bfaf8cf251311e46639e7e254ed67d06fd519c8ed1eb45",
+      "publico_sha256": "07fb970eb618ff9dde651994b0e5e331fac4c058b96ee4c4baf50fb80a333200"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.xml",
+      "original_externo_preservado": true,
+      "original_sha256": "0a7397404e17712fdf9cdb3e97e135cd50bc21c5704ffb65031c64bc228250ba",
+      "publico_sha256": "dfab9f0749f75657d75f3a011b82f182e88ff19c70faae53d9f108e17aa20bfa"
+    },
+    {
+      "arquivo": "SEIS_FINAL.log",
+      "original_externo_preservado": true,
+      "original_sha256": "82c480cc88cd63e8976353b2d7674c4aa1e49ecf90e2a5c99bd4b57095eaf50f",
+      "publico_sha256": "3f91629b7aef7b8b52a1e37724230394cb7d79354cd1e382af430e8be5be289c"
+    },
+    {
+      "arquivo": "SEIS_FINAL.xml",
+      "original_externo_preservado": true,
+      "original_sha256": "17ce2baf5f36c2660c0017be655ba76de8d1f674bc562e616d8bfb16679ddf0a",
+      "publico_sha256": "ee98b9b64aa6fb626ad5127e0d00f85be116bac11c4163acbc67f9cded4ef582"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.log",
+      "original_externo_preservado": true,
+      "original_sha256": "cd01457a657054990b46ab3b360b492d126c630a115e1f71017d9703c2728144",
+      "publico_sha256": "331d9e5f1f6c6ca20d485862d9323f9ea2fe2a90418b28c1ca845b59284efe69"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.xml",
+      "original_externo_preservado": true,
+      "original_sha256": "27aeb4b0090289d4703b97c6cad666fa912b2080bccd2298760241db6471f60f",
+      "publico_sha256": "d9edaca5c3a8d38d9d7d84690ee0220ed9533835925787a00b91fe2884024c3a"
+    },
+    {
+      "arquivo": "CHROMIUM_ux02.json",
+      "origem": "Somente fixtures sintéticas; sem dados reais. Relatório público com códigos de caso; capturas inspecionadas.",
+      "original_sha256": "578e3693e2b16d4096178c63eeff670b7e391faeface55a04a23fc90541d6283",
+      "publico_sha256": "578e3693e2b16d4096178c63eeff670b7e391faeface55a04a23fc90541d6283"
+    },
+    {
+      "arquivo": "UX02_desktop.png",
+      "origem": "Somente fixtures sintéticas; sem dados reais. Relatório público com códigos de caso; capturas inspecionadas.",
+      "original_sha256": "9a4384b8b9af593d963b010dd4fe0dcf45749f5f86458fe3c1cc1b5f08a3d6ed",
+      "publico_sha256": "9a4384b8b9af593d963b010dd4fe0dcf45749f5f86458fe3c1cc1b5f08a3d6ed"
+    },
+    {
+      "arquivo": "UX02_mobile.png",
+      "origem": "Somente fixtures sintéticas; sem dados reais. Relatório público com códigos de caso; capturas inspecionadas.",
+      "original_sha256": "fb5fbc06f3c2f8710f0bc127b6dacbc34ec426f93637c34cfc07fd8406c49b61",
+      "publico_sha256": "fb5fbc06f3c2f8710f0bc127b6dacbc34ec426f93637c34cfc07fd8406c49b61"
+    }
+  ],
+  "brutos": "Preservados externamente; cópias públicas não substituem evidência primária. Nenhum anexo de cliente acessado nesta tarefa.",
+  "transformacoes": [
+    "Paths da candidata, evidências e venv substituídos por aliases",
+    "hostname JUnit sanitizado",
+    "SIDs/documentos sintéticos longos omitidos se presentes"
+  ]
+}

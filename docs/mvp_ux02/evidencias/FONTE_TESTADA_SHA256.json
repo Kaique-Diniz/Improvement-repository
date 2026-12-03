@@ -1,0 +1,35 @@
+{
+  "arquivos_congelados_antes_rodadas_finais": [
+    {
+      "arquivo": "src/conversor/web/static/classico.css",
+      "sha256": "89242d66a54449d949527e2e4674a40ed21ae50f8e6e560acaeab7f93d7179c6"
+    },
+    {
+      "arquivo": "src/conversor/web/static/classico.html",
+      "sha256": "aca2b07420d40c97c3309a573af6540e1d3171db8ec6f48d7375a5a1c4432d53"
+    },
+    {
+      "arquivo": "src/conversor/web/static/classico.js",
+      "sha256": "c40d567edd4f414b58f55d7c075a16daa41278ab7a40e63e780ad79f98dde3a7"
+    },
+    {
+      "arquivo": "tests/mvp_ux02/__init__.py",
+      "sha256": "0ae2fa207f7bf00c86724e3f21004ebf8c1f3fac18845c6a962e743eb06b7cec"
+    },
+    {
+      "arquivo": "tests/mvp_ux02/run_browser.py",
+      "sha256": "bf75d9875f2f9dc459489ae4bb0c77767a14f10eb9d924039c325bd940ba6b18"
+    },
+    {
+      "arquivo": "tests/mvp_ux02/test_contracts.py",
+      "sha256": "299431640a15efd2601b5fda1f41b8d78f747225da37da0ae59760d682dfa12e"
+    },
+    {
+      "arquivo": "tests/mvp_ux02/ui_cases.cjs",
+      "sha256": "e71da0388e84d39b93ca3bd01c8a824e4bd74571b6658c88a75126cca5391523"
+    }
+  ],
+  "inalterados_apos_testes": true,
+  "renderValidation_igual_base": true,
+  "renderValidation_sha256": "9b02b434507dd46fc2654d14c64ae039332e092b470a6bc12cca5cca37bed326"
+}
