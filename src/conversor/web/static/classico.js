@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 let csrf='',ctx=null,config=null,current=null,details=null,identifying=null,version=0,expiry=null;
 let proposals=[],visibleBills=100,visiblePreview=50,visibleUnits=100;
+let conferenceRows=[],conferenceById=new Map(),conferencePage=0,conferenceSelection=null,conferenceBillPage=0,previewFocus=null;
 let identityState='aguardando',identifiedFile=null,sessionAvailable=false,converting=false,configBusy=false,reloading=false,downloading=false,uncertainConversion=false;
 let configDirty=false,configConflict=false,reviewRows=[],reviewPage=0,reviewCounts=new Map(),reviewKeys=new Set(),reviewUnitIndex=new Map();
 const messages={CONFIGURACAO_LOCAL_INDISPONIVEL:'A configuração local está indisponível. Confira o diretório configurado antes de continuar.',ENDERECO_LOCAL_NAO_PODE_SER_APAGADO_IMPLICITAMENTE:'Preencha um endereço válido para substituir a configuração local.',EXP04_POLITICA_COBRANCA_NAO_APROVADA:'Este condomínio está em preparação. A política de cobrança ainda precisa ser aprovada antes de gerar a planilha. Nenhuma regra foi aplicada.',EXP04_CADASTRO_IDENTIDADE_NAO_COMPROVADA:'A procedência deste cadastro ainda não está comprovada. Utilize a fonte conferida ou prossiga sem cadastro; o nome do arquivo não comprova o condomínio.',CONTEXTO_INDISPONIVEL:'Identifique novamente o relatório para continuar.',CONFIGURACAO_ALTERADA_RECARREGUE:'A configuração mudou. Clique em Recarregar configuração antes de salvar.',CSRF_INVALIDO:'A sessão precisa ser renovada. Recarregue a página.',SESSAO_ENCERRADA:'Sessão encerrada. Recarregue a página.',DOCUMENTO_ALTERADO_IDENTIFIQUE_NOVAMENTE:'O arquivo mudou. Identifique novamente o relatório.',IDENTIDADE_CONFLITANTE:'A identidade do documento conflita com o condomínio escolhido.',DOCUMENTO_NAO_IDENTIFICADO_COM_SEGURANCA:'Não foi possível comprovar o formato e a identidade. Confira o relatório.',DOCUMENTO_NAO_CONVERTIDO_COM_SEGURANCA:'Documento não convertido. Confira formato, fechamento e evidências.',RESULTADO_INDISPONIVEL:'O resultado expirou, foi descartado ou pertence a outra sessão.',ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA:'O cadastro não tem identidade interna comprovada. Utilize a fonte homologada ou prossiga sem cadastro; nomes de arquivo não comprovam condomínio.',PARAMETROS_INVALIDOS:'Confira os campos e seus formatos antes de salvar.'};
@@ -44,7 +45,7 @@ function clearReview(){reviewRows=[];reviewCounts=new Map();reviewKeys=new Set()
 function clearResult(message='Sua análise aparecerá aqui.'){
   clearTimeout(expiry);expiry=null;current=null;details=null;$('resultado').hidden=true;$('vazio').hidden=false;
   for(const id of ['linhas','previa-linhas','previa-cabecalho','resumo','avisos','detalhes-legiveis','json-detalhes','validacao-estado','validacao-mensagem','validacao-indicadores','validacao-pendencias'])$(id).replaceChildren();
-  clearReview();$('busca').value='';$('filtro').value='todas';$('central-validacao').removeAttribute('data-estado');$('download').disabled=true;
+  clearUnitConference();clearReview();$('busca').value='';$('filtro').value='todas';$('central-validacao').removeAttribute('data-estado');$('download').disabled=true;
   $('detalhes').close();$('contexto').textContent=message;syncControls();
 }
 function showConfig(data){
@@ -62,7 +63,7 @@ function renderUnits(){
 }
 function contextError(e){
   if(['CONTEXTO_INDISPONIVEL','DOCUMENTO_ALTERADO_IDENTIFIQUE_NOVAMENTE','IDENTIDADE_CONFLITANTE'].includes(e.code)){clearContext();setIdentity('nao_identificado',e.message+' Identifique novamente; nenhum documento será reenviado automaticamente.');return true;}
-  if(e.status===401||['SESSAO_ENCERRADA','CSRF_INVALIDO'].includes(e.code)){sessionAvailable=false;clearContext();setIdentity('erro_comunicacao','Sessão indisponível. Encerre ou recarregue a página antes de continuar.');return true;}
+  if(e.status===401||['SESSAO_ENCERRADA','CSRF_INVALIDO'].includes(e.code)){sessionAvailable=false;clearUnitConference();clearContext();setIdentity('erro_comunicacao','Sessão indisponível. Encerre ou recarregue a página antes de continuar.');return true;}
   return false;
 }
 async function identify(choice='auto',confirmation=null){
@@ -156,8 +157,9 @@ function showBill(d){
 }
 function renderPreview(){
   const p=details?.previa_template;if(!p)return;$('previa-cabecalho').replaceChildren();const header=document.createElement('tr');for(const c of ['Situação',...p.colunas])header.append(node('th',c));$('previa-cabecalho').append(header);$('previa-linhas').replaceChildren();
-  for(const line of p.linhas.slice(0,visiblePreview)){const row=document.createElement('tr');row.append(node('td',line.bloqueada?'Retida: '+line.motivos.join(', '):'Apta para diagnóstico'));for(const v of line.valores||Array(30).fill('Indisponível por conflito'))row.append(node('td',v??''));$('previa-linhas').append(row);}
-  $('mais-previa').hidden=p.linhas.length<=visiblePreview;
+  for(const line of (previewFocus?[previewFocus]:p.linhas.slice(0,visiblePreview))){const row=document.createElement('tr');row.append(node('td',line.bloqueada?'Retida: '+line.motivos.join(', '):'Apta para diagnóstico'));for(const v of line.valores||Array(30).fill('Indisponível por conflito'))row.append(node('td',v??''));$('previa-linhas').append(row);}
+  $('mais-previa').hidden=!!previewFocus||p.linhas.length<=visiblePreview;
+  $('previa-geral').hidden=!previewFocus;$('previa-vinculo').textContent=previewFocus?`Prévia vinculada pelos IDs de unidade e lançamento: ${previewFocus.boleto_id}. A situação da linha e a Central continuam independentes.`:'';
 }
 const motivosCadastro={BPQ_TITULAR_SEM_DOCUMENTO_VALIDO_ASSOCIACAO_RETIDA:'Titular sem documento válido; pagador e locatário não substituem titularidade',VERO_RESPONSAVEL_DIVERGENTE_CADASTRO:'Nome financeiro não corresponde a participante cadastrado',VERO_PARTICIPANTES_AMBIGUOS_ASSOCIACAO_RETIDA:'Participantes ambíguos',VERO_RESPONSAVEL_MULTIPLO_DOCUMENTO_RETIDO:'Multiplicidade sem vínculo pessoal comprovado',VERO_DOCUMENTOS_CONFLITANTES_CADASTRO:'Documentos conflitantes',VERO_DOCUMENTO_INVALIDO_ASSOCIACAO_RETIDA:'Documento inválido',VERO_DOCUMENTO_AUSENTE_ASSOCIACAO_RETIDA:'Documento ausente',VERO_CADASTRO_AUSENTE_ASSOCIACAO_RETIDA:'Unidade sem cadastro',OMA_DOCUMENTO_AUSENTE_OU_INVALIDO_ASSOCIACAO_RETIDA:'Documento ausente ou inválido; associação pessoal retida',PASSAREDO_RESPONSAVEL_DIVERGENTE_CADASTRO:'Nomes divergentes',PASSAREDO_RESPONSAVEL_MULTIPLO_DOCUMENTO_RETIDO:'Multiplicidade sem vínculo documental suficiente',PASSAREDO_DOCUMENTOS_CONFLITANTES_CADASTRO:'Documentos conflitantes'};
 function motivoOriginal(item){return typeof item?.motivo==='string'?item.motivo:'MOTIVO_NAO_INFORMADO';}
@@ -203,6 +205,134 @@ function renderReview(){
 $('revisao-motivo').onchange=$('revisao-busca').oninput=()=>{reviewPage=0;renderReview();};
 $('revisao-anterior').onclick=()=>{if(reviewPage>0)--reviewPage;renderReview();$('revisao-contagem').focus();};
 $('revisao-proxima').onclick=()=>{++reviewPage;renderReview();$('revisao-contagem').focus();};
+
+// FUN-01 PROJECAO INICIO: somente estados/identificadores do resultado recebido.
+function buildUnitConference(data, reviews){
+  const groups=new Map(), byBill=new Map();
+  const model={rows:[],unidentifiedDecisions:0,duplicateDecisions:0,conflictingDecisions:0,unlinkedReviews:0};
+  const text=v=>typeof v==='string'&&v.length>0;
+  const canonical=v=>JSON.stringify(v&&typeof v==='object'?Array.isArray(v)?v.map(x=>JSON.parse(canonical(x))):Object.fromEntries(Object.keys(v).sort().map(k=>[k,JSON.parse(canonical(v[k]))])):v);
+  function group(id){
+    if(!groups.has(id))groups.set(id,{id,bloco:null,unidade:null,decisions:[],counts:{analisados:0,incluidos:0,excluidos:0,retidos:0,nao_classificados:0},reviews:0,pendingDocuments:0,labels:new Map()});
+    return groups.get(id);
+  }
+  function label(row,block,unit){if(text(unit)&&typeof block==='string')row.labels.set(JSON.stringify([block,unit]),{bloco:block,unidade:unit});}
+  for(const [id,u] of Object.entries(data?.codificacao_template?.unidades||{})){
+    if(!text(id)||!u||typeof u!=='object')continue;
+    label(group(id),u.bloco_original,u.unidade_original);
+  }
+  for(const d of Array.isArray(data?.decisoes)?data.decisoes:[]){
+    if(!d||!text(d.id)||!text(d.unidade_id)){++model.unidentifiedDecisions;continue;}
+    if(!byBill.has(d.id))byBill.set(d.id,[]);byBill.get(d.id).push(d);
+  }
+  for(const entries of byBill.values()){
+    const d=entries[0];
+    if(entries.length>1&&entries.slice(1).some(other=>canonical(other)!==canonical(d))){model.conflictingDecisions+=entries.length;continue;}
+    model.duplicateDecisions+=entries.length-1;
+    const row=group(d.unidade_id);row.decisions.push(d);label(row,d.bloco,d.unidade);
+    ++row.counts.analisados;
+    const states={elegivel:'incluidos',nao_elegivel:'excluidos',revisao:'retidos'};
+    const state=Object.hasOwn(states,d.situacao)?states[d.situacao]:null;
+    ++row.counts[state||'nao_classificados'];
+    if((Array.isArray(d.pendencias_documentais)&&d.pendencias_documentais.length)||d.contato?.documento==='revisao')++row.pendingDocuments;
+  }
+  const byUnit=new Map(),byPair=new Map();
+  for(const row of groups.values()){
+    row.identityProven=row.labels.size===1;
+    if(row.identityProven){
+      Object.assign(row,[...row.labels.values()][0]);
+      for(const [index,key] of [[byUnit,row.unidade],[byPair,JSON.stringify([row.bloco,row.unidade])]]){
+        if(!index.has(key))index.set(key,[]);index.get(key).push(row);
+      }
+    }
+    delete row.labels;
+    row.mixed=[row.counts.incluidos,row.counts.excluidos,row.counts.retidos].filter(n=>n>0).length>1;
+    model.rows.push(row);
+  }
+  for(const r of Array.isArray(reviews)?reviews:[]){
+    let matches=[];
+    if(r&&text(r.unidade_id)){if(groups.has(r.unidade_id))matches=[groups.get(r.unidade_id)];}
+    else if(r&&text(r.unidade))matches=(typeof r.bloco==='string'?byPair.get(JSON.stringify([r.bloco,r.unidade])):byUnit.get(r.unidade))||[];
+    if(matches.length===1)++matches[0].reviews;else ++model.unlinkedReviews;
+  }
+  return model;
+}
+// FUN-01 PROJECAO FIM
+function clearUnitDetail(){
+  conferenceSelection=null;conferenceBillPage=0;$('unidade-detalhe').hidden=true;
+  for(const id of ['unidade-selecionada','unidade-lancamentos','unidade-lancamentos-contagem'])$(id).replaceChildren();
+  $('unidade-lancamentos-anterior').disabled=$('unidade-lancamentos-proxima').disabled=true;
+}
+function clearUnitConference(){
+  conferenceRows=[];conferenceById=new Map();conferencePage=0;previewFocus=null;
+  $('conferencia-unidades').hidden=true;$('unidade-busca').value='';$('unidade-filtro').value='todas';
+  for(const id of ['conferencia-unidades-lista','unidade-contagem','unidade-limitacoes','previa-vinculo'])$(id).replaceChildren();
+  $('previa-geral').hidden=true;$('unidade-anterior').disabled=$('unidade-proxima').disabled=true;clearUnitDetail();
+}
+function conferenceLabel(row){return row.identityProven?`${row.bloco?'Bloco / torre '+row.bloco+' · ':''}Unidade ${row.unidade}`:'Identificação original não inequívoca';}
+function prepareUnitConference(){
+  clearUnitConference();
+  const model=buildUnitConference(details,reviewRows);conferenceRows=model.rows;conferenceById=new Map(conferenceRows.map(r=>[r.id,r]));
+  const warnings=[];
+  if(model.unidentifiedDecisions)warnings.push(`${model.unidentifiedDecisions} decisão(ões) sem IDs suficientes não agrupada(s).`);
+  if(model.conflictingDecisions)warnings.push(`${model.conflictingDecisions} registro(s) com ID de lançamento conflitante não contado(s); confira a tabela e rastreabilidade originais.`);
+  if(model.duplicateDecisions)warnings.push(`${model.duplicateDecisions} repetição(ões) idêntica(s) de ID contada(s) uma única vez.`);
+  if(model.unlinkedReviews)warnings.push(`${model.unlinkedReviews} ocorrência(s) cadastral(is) sem correspondência inequívoca. Consulte Pendências cadastrais; nenhum vínculo foi presumido.`);
+  if(conferenceRows.some(r=>!r.identityProven))warnings.push('Há IDs com bloco/unidade ausentes ou divergentes. Permanecem separados por ID; nenhuma equivalência textual é presumida.');
+  $('unidade-limitacoes').textContent=warnings.join(' ');$('unidade-limitacoes').hidden=!warnings.length;
+  $('conferencia-unidades').hidden=false;renderUnitConference();
+}
+function renderUnitConference(){
+  const q=$('unidade-busca').value.toLocaleLowerCase('pt-BR'),filter=$('unidade-filtro').value;
+  const filtered=conferenceRows.filter(r=>(!q||`${r.bloco??''} ${r.unidade??''}`.toLocaleLowerCase('pt-BR').includes(q))&&(filter==='todas'||(filter==='mistas'?r.mixed:r.counts[filter]>0)));
+  const pages=Math.max(1,Math.ceil(filtered.length/100));conferencePage=Math.min(conferencePage,pages-1);const start=conferencePage*100;
+  $('conferencia-unidades-lista').replaceChildren();
+  for(const row of filtered.slice(start,start+100)){
+    const tr=node('tr');tr.append(node('td',conferenceLabel(row)));
+    for(const key of ['analisados','incluidos','excluidos','retidos'])tr.append(node('td',row.counts[key]));
+    const notes=[];
+    if(row.mixed)notes.push('Situações financeiras mistas');
+    if(row.counts.nao_classificados)notes.push(`${row.counts.nao_classificados} estado(s) não classificado(s); sem inferência`);
+    if(row.reviews)notes.push(`${row.reviews} ocorrência(s) cadastral(is) vinculada(s)`);
+    if(row.pendingDocuments)notes.push(`${row.pendingDocuments} lançamento(s) com pendência documental explícita`);
+    if(!row.reviews&&!row.pendingDocuments)notes.push('Sem pendência vinculada inequívoca nesta visão; não comprova cadastro');
+    tr.append(node('td',notes.join(' · ')));
+    const cell=node('td'),button=node('button','Ver lançamentos','secundario');button.type='button';button.onclick=()=>{conferenceSelection=row.id;conferenceBillPage=0;renderUnitDetail();$('unidade-selecionada').focus();};cell.append(button);tr.append(cell);$('conferencia-unidades-lista').append(tr);
+  }
+  const shown=Math.min(100,filtered.length-start);
+  $('unidade-contagem').textContent=filtered.length?`${start+1}–${start+shown} de ${filtered.length} unidade(s) no filtro; ${conferenceRows.length} no total.`:`0 de 0 unidade(s) no filtro; ${conferenceRows.length} no total.`;
+  $('unidade-vazia').hidden=filtered.length>0;$('unidade-vazia').textContent=conferenceRows.length?'Nenhuma unidade corresponde à busca e ao filtro.':'Não há unidades identificadas para apresentar nesta análise.';
+  $('unidade-anterior').disabled=conferencePage===0;$('unidade-proxima').disabled=conferencePage>=pages-1;
+}
+function linkedPreview(d){
+  const matches=(details?.previa_template?.linhas||[]).filter(line=>line.tipo==='divida'&&line.boleto_id===d.id&&line.unidade_id===d.unidade_id);
+  return matches.length===1?matches[0]:null;
+}
+function renderUnitDetail(){
+  const row=conferenceById.get(conferenceSelection);if(!row){clearUnitDetail();return;}
+  $('unidade-detalhe').hidden=false;$('unidade-selecionada').textContent=`${conferenceLabel(row)} · ID interno: ${row.id}`;
+  const pages=Math.max(1,Math.ceil(row.decisions.length/100));conferenceBillPage=Math.min(conferenceBillPage,pages-1);const start=conferenceBillPage*100;
+  $('unidade-lancamentos').replaceChildren();
+  for(const d of row.decisions.slice(start,start+100)){
+    const tr=node('tr');
+    for(const value of [d.id,brDate(d.vencimento),d.valor==null?'Não informado':money(d.valor),d.situacao_financeira??'Não informado',d.situacao??'Não informado',[d.motivo_selecao,...(d.motivos||[]),...(d.pendencias_documentais||[]),...(d.alertas_cadastrais||[])].filter(Boolean).join(' · ')||'Sem motivo informado'])tr.append(node('td',value));
+    const cell=node('td'),detail=node('button','Detalhes do boleto','secundario');detail.type='button';detail.onclick=()=>showBill(d);cell.append(detail);
+    const line=linkedPreview(d);
+    if(line){const preview=node('button','Ver prévia vinculada','secundario');preview.type='button';preview.onclick=()=>{previewFocus=line;renderPreview();$('previa-template').open=true;$('previa-vinculo').focus();};cell.append(preview);}
+    else cell.append(node('p','Sem ligação única comprovada com a prévia.'));
+    tr.append(cell);$('unidade-lancamentos').append(tr);
+  }
+  $('unidade-lancamentos-contagem').textContent=`${Math.min(start+100,row.decisions.length)-start} de ${row.decisions.length} lançamento(s) desta unidade · página ${conferenceBillPage+1} de ${pages}. Valores originais; sem soma ou recálculo.`;
+  $('unidade-lancamentos-anterior').disabled=conferenceBillPage===0;$('unidade-lancamentos-proxima').disabled=conferenceBillPage>=pages-1;
+}
+$('unidade-busca').oninput=$('unidade-filtro').onchange=()=>{conferencePage=0;clearUnitDetail();renderUnitConference();};
+$('unidade-anterior').onclick=()=>{if(conferencePage>0)--conferencePage;clearUnitDetail();renderUnitConference();$('unidade-contagem').focus();};
+$('unidade-proxima').onclick=()=>{++conferencePage;clearUnitDetail();renderUnitConference();$('unidade-contagem').focus();};
+$('unidade-lancamentos-anterior').onclick=()=>{if(conferenceBillPage>0)--conferenceBillPage;renderUnitDetail();$('unidade-lancamentos-contagem').focus();};
+$('unidade-lancamentos-proxima').onclick=()=>{++conferenceBillPage;renderUnitDetail();$('unidade-lancamentos-contagem').focus();};
+$('previa-geral').onclick=()=>{previewFocus=null;renderPreview();};
+window.addEventListener('pagehide',clearUnitConference);
+
 function renderResult(){
 $('resultado').hidden=false;$('contexto').textContent=`${current.administradora} · ${current.condominio} · ${brDate(current.data_ref)} · modo ${current.modo}`;
     $('resumo').replaceChildren();for(const [key,label] of [['unidades','Unidades'],['boletos','Boletos'],['elegiveis_pela_regua','Elegíveis pela régua'],['dividas_efetivamente_geradas','Dívidas no Excel']]){const card=node('div','', 'indicador');card.append(node('strong',current.resumo[key]),node('span',label));$('resumo').append(card);}
@@ -216,7 +346,7 @@ $('resultado').hidden=false;$('contexto').textContent=`${current.administradora}
     if(cadastroAtual?.emails_rejeitados_no_cadastro)$('avisos').textContent+=` ${cadastroAtual.emails_rejeitados_no_cadastro} campos de e-mail inválidos não foram atribuídos; a evidência original permanece temporária.`;
     if(cadastroAtual?.datas_emissao_cadastro?.length)$('avisos').textContent+=` Cadastro emitido em ${cadastroAtual.datas_emissao_cadastro.map(brDate).join(', ')}; documentos e contatos exigem comprovação da identidade atual.`;
     if(cadastroAtual?.restricoes_por_codigo)for(const [code,count] of Object.entries(cadastroAtual.restricoes_por_codigo))$('avisos').textContent+=` No cadastro histórico completo, ${count} registro(s): ${restricoesCadastrais[code]||'restrição cadastral'}. Revisão humana; nenhuma ação de contato autorizada.`;
-    prepareReview(revisaoAtual);
+    prepareReview(revisaoAtual);prepareUnitConference();
     visibleBills=100;visiblePreview=50;renderBills();renderPreview();renderValidation();
 
 }
@@ -260,6 +390,6 @@ $('download').onclick=async()=>{
   catch(e){error(e);$('contexto').textContent='Não foi possível confirmar o download. Consulte o estado do resultado antes de tentar outra operação; nenhum download será repetido automaticamente.';}
   finally{downloading=false;syncControls();}
 };
-$('sair').onclick=async()=>{try{await api('/api/sessao',{method:'DELETE'});location.reload();}catch(e){error(e);}};
+$('sair').onclick=async()=>{try{await api('/api/sessao',{method:'DELETE'});clearUnitConference();location.reload();}catch(e){error(e);}};
 setIdentity('aguardando','Aguardando arquivo. O condomínio será identificado pelo documento, não pelo nome do arquivo.');
 const sessionReady=(async()=>{try{const r=await(await api('/api/sessao')).json();csrf=r.csrf;sessionAvailable=typeof csrf==='string'&&csrf.length>0;if(!sessionAvailable)throw safeError('AUTENTICACAO_NECESSARIA',401);}catch(e){setIdentity('erro_comunicacao','Erro de comunicação ou sessão. Recarregue a página quando a sessão estiver disponível.');error(e);}finally{syncControls();}})();

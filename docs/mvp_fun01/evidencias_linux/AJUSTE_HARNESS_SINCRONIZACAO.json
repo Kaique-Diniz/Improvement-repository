@@ -1,0 +1,6 @@
+{
+  "arquivo": "tests/mvp_fun01/ui_cases.cjs",
+  "sha256_antes": "afd70e5fcd4e293d964dd02534797c75d48c6be0d5c97fadc0930c879e4dc728",
+  "sha256_depois": "0c97de9595620cc00f3fb15d158f8ad372ec003e76ebeb1df4495ae44982f9d3",
+  "mudanca": "Harness REAL02 aguarda modo e término de conversão antes de conferir DOM, evitando ler transição A/B. Produção e testes pytest inalterados. Revalidar harness Chromium integral após ajuste."
+}

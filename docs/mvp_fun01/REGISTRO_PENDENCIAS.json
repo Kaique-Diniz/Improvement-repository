@@ -1,0 +1,44 @@
+{
+  "data": "2026-12-04",
+  "Windows_nativo": "NAO_EXECUTADO",
+  "DACL": "NAO_VALIDADO",
+  "conversoes_operacionais": "BLOQUEADAS",
+  "quatro_novos_perfis_EXP04": "BLOQUEADOS",
+  "pendencias": [
+    {
+      "id": "FUN-P01",
+      "estado": "PENDENTE",
+      "descricao": "Executar roteiro Windows local com Python3.12 existente, sem instalar/alterar políticas."
+    },
+    {
+      "id": "FUN-P02",
+      "estado": "LIMITACAO",
+      "descricao": "Original cadastral sem ID ou referência literal única não é ligado. A lista cadastral anterior conserva ocorrência."
+    },
+    {
+      "id": "FUN-P03",
+      "estado": "LIMITACAO",
+      "descricao": "Incluídos representam seleção/plano; Central pode bloquear arquivo/download. Não é segunda validação XLSX."
+    },
+    {
+      "id": "FUN-P04",
+      "estado": "LIMITACAO",
+      "descricao": "Dados de IDs conflitantes/ausentes ou estados desconhecidos ficam explícitos e não recebem decisão inferida."
+    },
+    {
+      "id": "FUN-P05",
+      "estado": "LIMITACAO",
+      "descricao": "Perda de resposta/download segue UX02; confirmação de consumo exige consulta, sem retry automático."
+    },
+    {
+      "id": "FUN-P06",
+      "estado": "FORA_ESCOPO",
+      "descricao": "Limites RAM, TOCTOU hostil, syscalls/cleanup Windows, filelock3.20.0 e DACL mantêm limitações da ROB01; nenhum mecanismo alterado."
+    },
+    {
+      "id": "FUN-P07",
+      "estado": "BLOQUEADO",
+      "descricao": "Sem homologação financeira histórica, custódias privadas, operação de cobrança/CRM ou ensaio DACL/P1B."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "data": "2026-12-04",
+  "base": "9a0b4dbfdf520fd1cf8ed6d12a2068fb298f61be",
+  "branch": "feat/mvp-fun01-conferencia-por-unidade",
+  "finais": [
+    {
+      "rodada": "NOVOS_FINAL",
+      "sistema": "Linux",
+      "python": "3.12.14",
+      "pytest": "8.4.2",
+      "coletados": 43,
+      "aprovados": 43,
+      "falhas": 0,
+      "erros": 0,
+      "skips": 0,
+      "avisos": 1,
+      "duracao_segundos": 27.289,
+      "comando": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. python -B -m pytest tests/mvp_fun01 -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/NOVOS_FINAL.xml",
+      "junit": "evidencias_linux/NOVOS_FINAL.xml",
+      "log": "evidencias_linux/NOVOS_FINAL.log"
+    },
+    {
+      "rodada": "FOCADOS_FINAL",
+      "sistema": "Linux",
+      "python": "3.12.14",
+      "pytest": "8.4.2",
+      "coletados": 594,
+      "aprovados": 594,
+      "falhas": 0,
+      "erros": 0,
+      "skips": 0,
+      "avisos": 1,
+      "duracao_segundos": 129.156,
+      "comando": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. python -B -m pytest tests/mvp_fun01 tests/mvp_rob01 tests/mvp_ux02 tests/mvp_val01 tests/test_conversion_validation.py tests/web tests/mvp_f1 tests/test_private_permissions_regression.py tests/integrated_processing/test_security.py -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/FOCADOS_FINAL.xml",
+      "junit": "evidencias_linux/FOCADOS_FINAL.xml",
+      "log": "evidencias_linux/FOCADOS_FINAL.log"
+    },
+    {
+      "rodada": "SEIS_FINAL",
+      "sistema": "Linux",
+      "python": "3.12.14",
+      "pytest": "8.4.2",
+      "coletados": 649,
+      "aprovados": 649,
+      "falhas": 0,
+      "erros": 0,
+      "skips": 0,
+      "avisos": 1,
+      "duracao_segundos": 126.523,
+      "comando": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. python -B -m pytest tests/passaredo tests/oma tests/vero tests/itajuba tests/beach_parque tests/int02 -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/SEIS_FINAL.xml",
+      "junit": "evidencias_linux/SEIS_FINAL.xml",
+      "log": "evidencias_linux/SEIS_FINAL.log"
+    },
+    {
+      "rodada": "SUITE_COMPLETA",
+      "sistema": "Linux",
+      "python": "3.12.14",
+      "pytest": "8.4.2",
+      "coletados": 3236,
+      "aprovados": 3236,
+      "falhas": 0,
+      "erros": 0,
+      "skips": 0,
+      "avisos": 1,
+      "duracao_segundos": 298.483,
+      "comando": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. python -B -m pytest tests -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/SUITE_COMPLETA.xml",
+      "junit": "evidencias_linux/SUITE_COMPLETA.xml",
+      "log": "evidencias_linux/SUITE_COMPLETA.log"
+    }
+  ],
+  "subgrupos_no_focado": {
+    "mvp_fun01": 43,
+    "mvp_rob01": 37,
+    "mvp_ux02": 18,
+    "mvp_val01": 80
+  },
+  "nao_somar": "Rodadas sobrepostas. Suíte única final: 3236 casos, incluindo os 43 novos; browser é execução separada.",
+  "codigo_validado": "evidencias_linux/CODIGO_VALIDADO.json",
+  "producao_apos_suite_inalterada": true,
+  "browser_finais": {
+    "FUN01": {
+      "casos": 54,
+      "aprovados": 54,
+      "falhas": 0,
+      "viewports": [
+        1440,
+        390
+      ]
+    },
+    "UX02": {
+      "casos": 40,
+      "aprovados": 40,
+      "falhas": 0
+    },
+    "VAL01": {
+      "cenarios": 3,
+      "aprovados": 3,
+      "falhas": 0
+    },
+    "sistema": "Linux/Chromium155",
+    "Windows": "NAO_EXECUTADO",
+    "harnesses_anteriores_inalterados": true
+  },
+  "comparacao_A_B": {
+    "cenarios": 12,
+    "iguais_base_candidata": true,
+    "contrato": "células/cabeçalho e resumos/cadastro/revisões, mesma referência/endereço/fixtures; nenhum documento real, sem comparar bytes ZIP"
+  },
+  "intermediarias": [
+    {
+      "rodada": "DESENVOLVIMENTO",
+      "aprovados": 43,
+      "falhas": 0,
+      "skips": 0
+    },
+    {
+      "rodada": "FUN01_INTERMEDIARIA_1",
+      "aprovados": 52,
+      "falhas": 2,
+      "causa": "GET final do harness sem CSRF; HTTP403 correto, não defeito da aplicação."
+    },
+    {
+      "rodada": "F19_DIAGNOSTICO_403",
+      "aprovados": 0,
+      "falhas": 2,
+      "observado": 403,
+      "esperado_incorreto": 404
+    },
+    {
+      "rodada": "FUN01_INTERMEDIARIA_2",
+      "aprovados": 53,
+      "falhas": 1,
+      "causa": "Harness REAL02 lia DOM durante transição A/B; aguarda conclusão/mode antes de afirmar."
+    },
+    {
+      "rodada": "UX02_VAL01_primeira_tentativa",
+      "estado": "BLOQUEADO_INICIALIZACAO",
+      "causa": "Servidor não ficou pronto no prazo do harness sob carga simultânea; log de servidor vazio. Repetidos com menor concorrência, sem modificar harness antigo ou produto."
+    }
+  ],
+  "aviso_conhecido": "Um DeprecationWarning de Starlette/anyio.abc.BlockingPortal por rodada pytest final.",
+  "Windows_nativo": "NAO_EXECUTADO",
+  "DACL": "NAO_VALIDADO",
+  "conversoes_operacionais": "BLOQUEADAS"
+}

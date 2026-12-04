@@ -1,0 +1,68 @@
+[
+  {
+    "cenario": "normal",
+    "sistema": "Linux",
+    "navegador": "155.0.8059.79",
+    "estado": "conforme",
+    "desktop": true,
+    "mobile_390": true,
+    "sem_overflow": true,
+    "campos_indicadores": 6,
+    "download_coerente": true,
+    "bloqueio_HTTP_critico": "NAO_APLICAVEL",
+    "XSS_textContent_recusado": true,
+    "armazenamento_browser": {
+      "local": 0,
+      "session": 0
+    },
+    "descarte_confirmado": true,
+    "sem_arquivo_conferido": true,
+    "expiracao_timer_UI_conferida": true,
+    "page_errors": 0,
+    "resultado": "APROVADO_SINTETICO"
+  },
+  {
+    "cenario": "ressalva",
+    "sistema": "Linux",
+    "navegador": "155.0.8059.79",
+    "estado": "conforme_com_ressalvas",
+    "desktop": true,
+    "mobile_390": true,
+    "sem_overflow": true,
+    "campos_indicadores": 6,
+    "download_coerente": true,
+    "bloqueio_HTTP_critico": "NAO_APLICAVEL",
+    "XSS_textContent_recusado": true,
+    "armazenamento_browser": {
+      "local": 0,
+      "session": 0
+    },
+    "descarte_confirmado": true,
+    "sem_arquivo_conferido": false,
+    "expiracao_timer_UI_conferida": false,
+    "page_errors": 0,
+    "resultado": "APROVADO_SINTETICO"
+  },
+  {
+    "cenario": "critico",
+    "sistema": "Linux",
+    "navegador": "155.0.8059.79",
+    "estado": "erro_critico",
+    "desktop": true,
+    "mobile_390": true,
+    "sem_overflow": true,
+    "campos_indicadores": 6,
+    "download_coerente": true,
+    "bloqueio_HTTP_critico": "409_CONFIRMADO",
+    "XSS_textContent_recusado": true,
+    "armazenamento_browser": {
+      "local": 0,
+      "session": 0
+    },
+    "descarte_confirmado": true,
+    "sem_arquivo_conferido": false,
+    "expiracao_timer_UI_conferida": false,
+    "page_errors": 0,
+    "resultado": "APROVADO_SINTETICO"
+  }
+]

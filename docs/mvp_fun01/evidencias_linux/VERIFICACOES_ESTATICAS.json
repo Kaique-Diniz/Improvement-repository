@@ -1,0 +1,28 @@
+{
+  "python": "3.12.14",
+  "versoes": {
+    "pytest": "8.4.2",
+    "fastapi": "0.121.0",
+    "httpx": "0.28.1",
+    "openpyxl": "3.1.5",
+    "filelock": "3.20.0",
+    "pydantic": "2.13.4",
+    "pypdf": "6.21.1",
+    "uvicorn": "0.38.0",
+    "python-multipart": "0.0.22"
+  },
+  "Node": "v24.22.1",
+  "Chromium": "155.0.8059.79",
+  "AST_arquivos": 375,
+  "node_check": "classico.js e ui_cases.cjs: retorno 0",
+  "DOM_ids_unicos": 101,
+  "pip_check": "No broken requirements found.",
+  "base_arquivos_inalterados": 850,
+  "producao_alterada": [
+    "src/conversor/web/static/classico.css",
+    "src/conversor/web/static/classico.html",
+    "src/conversor/web/static/classico.js"
+  ],
+  "backend_payload_endpoints_dependencias_inalterados": true,
+  "nenhum_teste_anterior_alterado": true
+}
