@@ -1,0 +1,176 @@
+{
+  "PowerShell": "PREPARADO_NAO_EXECUTADO_NAO_PARSEADO_NATIVAMENTE",
+  "Windows_nativo": "NAO_EXECUTADO",
+  "ajustes_desenvolvimento": "20 falhas da primeira montagem API eram formulário urlencoded em vez de multipart da UI; duas expectativas de CPF na linha B AUTO GESTÃO precisaram respeitar o contrato conservador existente. Nenhum teste anterior ou código financeiro foi alterado. Harness Chromium inicial/diagnóstico parou em espera incorreta de visibilidade do elemento já oculto; corrigida a espera do teste e repetidos todos os cenários com sucesso. Brutos preservados externamente.",
+  "aviso_conhecido": "Um DeprecationWarning de Starlette/anyio.abc.BlockingPortal em cada rodada pytest final.",
+  "browser": {
+    "cenarios": [
+      {
+        "XSS_textContent_recusado": true,
+        "armazenamento_browser": {
+          "local": 0,
+          "session": 0
+        },
+        "bloqueio_HTTP_critico": "NAO_APLICAVEL",
+        "campos_indicadores": 6,
+        "cenario": "normal",
+        "descarte_confirmado": true,
+        "desktop": true,
+        "download_coerente": true,
+        "estado": "conforme",
+        "expiracao_timer_UI_conferida": true,
+        "mobile_390": true,
+        "navegador": "155.0.8059.79",
+        "page_errors": 0,
+        "resultado": "APROVADO_SINTETICO",
+        "sem_arquivo_conferido": true,
+        "sem_overflow": true,
+        "sistema": "Linux"
+      },
+      {
+        "XSS_textContent_recusado": true,
+        "armazenamento_browser": {
+          "local": 0,
+          "session": 0
+        },
+        "bloqueio_HTTP_critico": "NAO_APLICAVEL",
+        "campos_indicadores": 6,
+        "cenario": "ressalva",
+        "descarte_confirmado": true,
+        "desktop": true,
+        "download_coerente": true,
+        "estado": "conforme_com_ressalvas",
+        "expiracao_timer_UI_conferida": false,
+        "mobile_390": true,
+        "navegador": "155.0.8059.79",
+        "page_errors": 0,
+        "resultado": "APROVADO_SINTETICO",
+        "sem_arquivo_conferido": false,
+        "sem_overflow": true,
+        "sistema": "Linux"
+      },
+      {
+        "XSS_textContent_recusado": true,
+        "armazenamento_browser": {
+          "local": 0,
+          "session": 0
+        },
+        "bloqueio_HTTP_critico": "409_CONFIRMADO",
+        "campos_indicadores": 6,
+        "cenario": "critico",
+        "descarte_confirmado": true,
+        "desktop": true,
+        "download_coerente": true,
+        "estado": "erro_critico",
+        "expiracao_timer_UI_conferida": false,
+        "mobile_390": true,
+        "navegador": "155.0.8059.79",
+        "page_errors": 0,
+        "resultado": "APROVADO_SINTETICO",
+        "sem_arquivo_conferido": false,
+        "sem_overflow": true,
+        "sistema": "Linux"
+      }
+    ],
+    "comando": "python -B -m tests.mvp_val01.run_browser --evidencias <DIRETORIO_NOVO_FORA_GIT>",
+    "driver": "Playwright Node já instalado",
+    "escopo": "UI real/HTTP local em Chromium Linux com demo sintética; ressalva por entrada artificial do conferidor e crítico por hook de escritor somente em tests; não é homologação financeira.",
+    "estados_cobertos": [
+      "conforme",
+      "conforme_com_ressalvas",
+      "erro_critico",
+      "sem_arquivo"
+    ],
+    "instalacoes": false
+  },
+  "homologacao_producao": false,
+  "intermediarias": [
+    {
+      "aprovados": 59,
+      "coletados": 81,
+      "erros": 0,
+      "falhas": 22,
+      "rodada": "DESENVOLVIMENTO",
+      "skips": 0
+    },
+    {
+      "aprovados": 137,
+      "coletados": 137,
+      "erros": 0,
+      "falhas": 0,
+      "rodada": "DESENVOLVIMENTO_2",
+      "skips": 0
+    }
+  ],
+  "rodadas_finais": [
+    {
+      "aprovados": 80,
+      "avisos": 1,
+      "comando": "python -B -m pytest tests/mvp_val01 -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/NOVOS_FINAL.xml",
+      "duracao_segundos": "9.766",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "NOVOS_FINAL",
+      "sistema": "Linux",
+      "skips": 0,
+      "variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      }
+    },
+    {
+      "aprovados": 649,
+      "avisos": 1,
+      "comando": "python -B -m pytest tests/passaredo tests/oma tests/vero tests/itajuba tests/beach_parque tests/int02 -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/SEIS_FINAL.xml",
+      "duracao_segundos": "144.811",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "SEIS_FINAL",
+      "sistema": "Linux",
+      "skips": 0,
+      "variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      }
+    },
+    {
+      "aprovados": 496,
+      "avisos": 1,
+      "comando": "python -B -m pytest tests/mvp_val01 tests/test_conversion_validation.py tests/web tests/mvp_f1 tests/test_private_permissions_regression.py tests/integrated_processing/test_security.py -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/FOCADOS_FINAL.xml",
+      "duracao_segundos": "132.418",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "FOCADOS_FINAL",
+      "sistema": "Linux",
+      "skips": 0,
+      "variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      }
+    },
+    {
+      "aprovados": 3138,
+      "avisos": 1,
+      "comando": "python -B -m pytest tests -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/SUITE_COMPLETA.xml",
+      "duracao_segundos": "289.231",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "SUITE_COMPLETA",
+      "sistema": "Linux",
+      "skips": 0,
+      "variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      }
+    }
+  ],
+  "rodadas_sobrepostas_nao_somar": true
+}

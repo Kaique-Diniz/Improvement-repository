@@ -1,0 +1,40 @@
+{
+  "ambiente": "Windows real; Python 3.12.10",
+  "base": "9cd6fc2b8fe484ef436f576a99b2ffeaf985ea12",
+  "diagnostico": [
+    {
+      "classe": 20,
+      "com_buffer_4_bytes": {
+        "comprimento": 4,
+        "sucesso": true
+      },
+      "nome": "TokenElevation",
+      "sem_buffer": {
+        "comprimento": 4,
+        "sucesso": false,
+        "win32": 24
+      }
+    },
+    {
+      "classe": 8,
+      "com_buffer_4_bytes": {
+        "comprimento": 4,
+        "sucesso": true
+      },
+      "nome": "TokenType",
+      "sem_buffer": {
+        "comprimento": 4,
+        "sucesso": false,
+        "win32": 122
+      }
+    }
+  ],
+  "execucao_windows_codex": false,
+  "proveniencia": "Relato fornecido pelo usuário na instrução AUD-CPF-03-DACL-01-FIX-TOKEN",
+  "revalidacao_fix_windows": "NAO_VALIDADO",
+  "traceback_linhas": [
+    89,
+    148
+  ],
+  "xml_windows_novo_recuperado": false
+}

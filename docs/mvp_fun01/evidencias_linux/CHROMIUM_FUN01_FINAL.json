@@ -1,0 +1,281 @@
+{
+  "sistema": "Linux",
+  "navegador": "Chromium instalado",
+  "cenario": "fun01",
+  "casos": [
+    {
+      "caso": "F01_resultado_real_demo_conserva_estados",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F02_nenhuma_unidade",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F03_uma_unidade_mista_contagens_independentes",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F04_blocos_distintos_e_revisao_ambigua",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F05_mesmos_rotulos_ids_distintos",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F06_divida_incluida_cadastro_retido",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F07_repeticao_identica_e_conflito_sem_dupla_contagem",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F08_milhares_paginacao_com_DOM_limitado",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F09_filtros_incluido_excluido_retido_misto",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F10_busca_bloco_e_unidade_vazia_sem_resquicios",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F11_detalhes_reusa_boleto_sem_recalculo_monetario",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F12_previa_link_exato_sem_renderizar_colecao_inteira",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F13_previa_ambigua_ou_cadastral_nao_recebe_link",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F14_modo_B_nao_conta_linha_cadastral",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F15_HTML_hostil_e_sintetico_apenas_texto",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F16_sem_novas_requisicoes_ou_persistencia",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F17_descarte_limpa_refs_e_DOM",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F18_expiracao_limpa_refs_e_DOM",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F19_download_consumido_e_sessao_isolada",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F20_logout_e_reinicio_sem_memoria_nova",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F21_troca_resultado_remove_dados_anteriores",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F22_lancamentos_da_unidade_tambem_paginados",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F23_sem_overflow_e_foco_teclado",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F24_restricao_cadastral_nao_libera_critico",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F25_pagehide_remove_novas_refs",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F26_perda_sessao_remove_painel_novo",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "REAL02_passaredo_documental_e_AB_com_HTTP_real",
+      "viewport": 1440,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F01_resultado_real_demo_conserva_estados",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F02_nenhuma_unidade",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F03_uma_unidade_mista_contagens_independentes",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F04_blocos_distintos_e_revisao_ambigua",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F05_mesmos_rotulos_ids_distintos",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F06_divida_incluida_cadastro_retido",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F07_repeticao_identica_e_conflito_sem_dupla_contagem",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F08_milhares_paginacao_com_DOM_limitado",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F09_filtros_incluido_excluido_retido_misto",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F10_busca_bloco_e_unidade_vazia_sem_resquicios",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F11_detalhes_reusa_boleto_sem_recalculo_monetario",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F12_previa_link_exato_sem_renderizar_colecao_inteira",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F13_previa_ambigua_ou_cadastral_nao_recebe_link",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F14_modo_B_nao_conta_linha_cadastral",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F15_HTML_hostil_e_sintetico_apenas_texto",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F16_sem_novas_requisicoes_ou_persistencia",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F17_descarte_limpa_refs_e_DOM",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F18_expiracao_limpa_refs_e_DOM",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F19_download_consumido_e_sessao_isolada",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F20_logout_e_reinicio_sem_memoria_nova",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F21_troca_resultado_remove_dados_anteriores",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F22_lancamentos_da_unidade_tambem_paginados",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F23_sem_overflow_e_foco_teclado",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F24_restricao_cadastral_nao_libera_critico",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F25_pagehide_remove_novas_refs",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "F26_perda_sessao_remove_painel_novo",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    },
+    {
+      "caso": "REAL02_passaredo_documental_e_AB_com_HTTP_real",
+      "viewport": 390,
+      "resultado": "APROVADO_SINTETICO"
+    }
+  ],
+  "aprovados": 54,
+  "falhas": 0,
+  "limites": "F02-F18/F21-F26 usam injeções exclusivamente sintéticas na página. F01/F19/F20 e REAL02 incluem HTTP local real. Não é prova Windows/DACL nem financeira privada.",
+  "resultado": "APROVADO_SINTETICO"
+}

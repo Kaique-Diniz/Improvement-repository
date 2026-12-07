@@ -1,0 +1,55 @@
+{
+  "brutos_preservados_fora_git": true,
+  "copias": [
+    {
+      "arquivo": "REPRODUCAO_BASE_MODELO.log",
+      "sha256_bruto_local": "5f5d2a95eacc784dce5b1ad120222e9ce0ecc13e7da0cad79034d6ac68214006",
+      "sha256_copia_publica": "7603022c115ff19e68c45766fbcb905593caa7369a4fc18162a352bc6df3a4b8",
+      "tamanho_copia_publica": 916
+    },
+    {
+      "arquivo": "REPRODUCAO_BASE_MODELO.xml",
+      "sha256_bruto_local": "3691e8550b5bd78e0c5811e7c8cdd35e1daab98bfb2951e7d949d253527a2724",
+      "sha256_copia_publica": "a2a85596d3549197eaf243e11bbd5aab771645f9a67c404b8b686bdc8ad569c2",
+      "tamanho_copia_publica": 874
+    },
+    {
+      "arquivo": "TOKEN_FINAL.log",
+      "sha256_bruto_local": "dd53809149f30c073ec3f3c543d2bf48d6575ad3fe23dabf7e2f3b993b719892",
+      "sha256_copia_publica": "ace18a9cb7bc7e0dd6baff377b502ebaa1e67e0af9f219034b48ae2b72ff5f88",
+      "tamanho_copia_publica": 152
+    },
+    {
+      "arquivo": "TOKEN_FINAL.xml",
+      "sha256_bruto_local": "d65c32a1b42922b9538f149f74d7152a2169fe11b40d33ac476c9181f56d71e7",
+      "sha256_copia_publica": "7255c1f02ecf429789e068b56a63025e771c4cda6fb74280b583b58b82f1db70",
+      "tamanho_copia_publica": 9388
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.log",
+      "sha256_bruto_local": "b8f0182b3ad12dbf9f844b2d6c1fe068425d3bf83f0ee7379069e5996268fba6",
+      "sha256_copia_publica": "c0b0070a762c90e8a8c8dcf40456e8fb1f60c0b10ff67683d823bf4e0e8099d9",
+      "tamanho_copia_publica": 927
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.xml",
+      "sha256_bruto_local": "d7d418427ea32096a50ae002efec13928994f401fd24585a513e03626dab4c36",
+      "sha256_copia_publica": "637c94907f5e3b2b96e3282c41d49b351ee8773ef3834eccd7950ecd6c27d070",
+      "tamanho_copia_publica": 38613
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.log",
+      "sha256_bruto_local": "57e89d7e689aadeffe80312ee1ad12a7d7ef5ae80b8a1953a59463ec51d9cea4",
+      "sha256_copia_publica": "3367fa6a983fabdad2ddb2c6fa6fd9e6d976fe3bac8b695d1653e50299a6a9a5",
+      "tamanho_copia_publica": 4047
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.xml",
+      "sha256_bruto_local": "9f70e2da1186616f05ee3c006a468115f41ee86970e7bf50d8322518e1e23fd4",
+      "sha256_copia_publica": "8b9117b081761cc74c38ea9f8b24b91dddd9988a4cf95fbae4501ce1551bf248",
+      "tamanho_copia_publica": 452109
+    }
+  ],
+  "origem": "Execuções sintéticas/Linux desta correção",
+  "transformacoes": "Aliases de caminhos do executor, hostname XML e supressão preventiva de SIDs/documentos numéricos. Nenhum resultado foi alterado."
+}

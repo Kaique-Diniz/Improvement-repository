@@ -1,0 +1,58 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "src/conversor/web/ephemeral.py",
+      "sha256": "38066a52a7af98d6cdc2ffe9b1a9c40ef82250d4903d5c54df9a4d84bfc65a2a"
+    },
+    {
+      "arquivo": "src/conversor/web/static/classico.css",
+      "sha256": "f83a25514ba7ae5ecebab424b3193e2d9cd81857fd229613fdc08bf2d42b1862"
+    },
+    {
+      "arquivo": "src/conversor/web/static/classico.html",
+      "sha256": "5826a8b91fa5bd3cf4083c5f3fb4b6f32bd7b1ec50b7c9e3e75f379695b81f8b"
+    },
+    {
+      "arquivo": "src/conversor/web/static/classico.js",
+      "sha256": "2b42aa7b5b9df2bcde3ea30f34e503179a4bb89e09121e9752cf542c8012f808"
+    },
+    {
+      "arquivo": "src/conversor/web/validation_view.py",
+      "sha256": "7fb93dfc40548dc41d990d920c69536d085766f7fe3a1a053a8bbc0a53157c27"
+    },
+    {
+      "arquivo": "tests/mvp_val01/__init__.py",
+      "sha256": "4201f6002e22bb93ed5626115f58f41256b5e124d7d4133e96f049a9f47e4733"
+    },
+    {
+      "arquivo": "tests/mvp_val01/browser_app.py",
+      "sha256": "0b2bdf6a3ae7e258630f69134c4fda4dfd09a0cf6d8bf0f794724b5dc0393a11"
+    },
+    {
+      "arquivo": "tests/mvp_val01/browser_validation.cjs",
+      "sha256": "aa6e71f055ecf4cb70798cbee5f38d07b7db32cc70a8edb401aa6394c73777ed"
+    },
+    {
+      "arquivo": "tests/mvp_val01/run_browser.py",
+      "sha256": "1676ad601e0eb19711925d3e872297abc9acf54cdc0ab04a2bca4b3b4af5a88c"
+    },
+    {
+      "arquivo": "tests/mvp_val01/test_classic_contract.py",
+      "sha256": "380f31dadc5d9e081eeb527b87056d5c3bcf915a96f73a0d6cace8a6f6d87d8f"
+    },
+    {
+      "arquivo": "tests/mvp_val01/test_panel_api.py",
+      "sha256": "68d293e60da8ddbd4aa964e9e6035845ad8dd34802581d911a41f5a14abff1ef"
+    },
+    {
+      "arquivo": "tests/mvp_val01/test_projection.py",
+      "sha256": "8e379b8f5078d29d30ce94ac6cc2f1d7fa718b3ead4121af359c4e498e375a4f"
+    },
+    {
+      "arquivo": "tests/mvp_val01/test_six_profiles.py",
+      "sha256": "793581fddafe76d7ca748506c3c3a1b388dac5ae37bc4e0b6cd123c6b88211b6"
+    }
+  ],
+  "codigo_congelado_antes_rodadas_finais": true,
+  "inalterado_apos_suite": true
+}

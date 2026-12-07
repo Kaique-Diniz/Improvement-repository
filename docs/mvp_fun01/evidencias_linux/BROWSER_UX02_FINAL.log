@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "[CANDIDATA]/tests/mvp_ux02/run_browser.py", line 78, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "[CANDIDATA]/tests/mvp_ux02/run_browser.py", line 60, in main
+    if not ready: raise RuntimeError('SERVIDOR_SINTETICO_NAO_INICIOU')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: SERVIDOR_SINTETICO_NAO_INICIOU

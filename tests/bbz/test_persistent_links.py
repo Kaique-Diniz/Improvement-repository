@@ -1,4 +1,5 @@
 """Todos os nomes/documentos são fictícios; aprovações só de fixtures sintéticas."""
+from tests.windows_support import criar_symlink
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from hashlib import sha256
@@ -180,17 +181,18 @@ def test_corrupcao_nao_reinicializa_nem_aprova_e_mantem_financeiro_visivel(tmp_p
 @pytest.mark.parametrize('caminho',['registro.json','chave.bin','escrita.lock','evidencias','cabecas'])
 def test_symlinks_rejeitados_sem_escrever_no_destino(tmp_path,caminho):
     r=repo(tmp_path);target=tmp_path/'externo';target.write_text('SENTINELA FICTICIA')
-    (r.raiz/caminho).symlink_to(target)
+    criar_symlink(r.raiz/caminho, target)
     with pytest.raises(ErroLeitura):r.consultar()
     assert target.read_text()=='SENTINELA FICTICIA'
 
 
 def test_raiz_link_ancestral_e_git_recusados(tmp_path):
-    root=tmp_path/'origem';root.mkdir(mode=0o700);link=tmp_path/'link';link.symlink_to(root,target_is_directory=True)
+    # Git é independente da capacidade de symlink; executar antes do eventual skip.
+    with pytest.raises(ErroLeitura):RepositorioVinculosJSON(Path(__file__).resolve().parents[2])
+    root=tmp_path/'origem';root.mkdir(mode=0o700);link=tmp_path/'link';criar_symlink(link, root, target_is_directory=True)
     with pytest.raises(ErroLeitura):RepositorioVinculosJSON(link/'interno')
     with pytest.raises(RuntimeError,match='AREA_PRIVADA_NAO_PODE_SER_LINK'):criar_app(link/'antes_de_gravar',acesso=KEY)
     assert not(root/'antes_de_gravar').exists()
-    with pytest.raises(ErroLeitura):RepositorioVinculosJSON(Path(__file__).resolve().parents[2])
 
 
 def test_concorrencia_aprovacao_cas_apenas_uma_acao_e_aceita(tmp_path):
@@ -336,7 +338,7 @@ def test_falha_atomica_preserva_json_anterior_e_retem_revisao_parcial(tmp_path,m
 
 def test_fonte_em_link_com_mesmos_bytes_tambem_e_recusada(tmp_path):
     r=repo(tmp_path);iniciar(tmp_path,r);fonte=next(r.fontes.iterdir());outside=tmp_path/'fonte_externa'
-    outside.write_bytes(fonte.read_bytes());outside.chmod(0o600);fonte.unlink();fonte.symlink_to(outside)
+    outside.write_bytes(fonte.read_bytes());outside.chmod(0o600);fonte.unlink();criar_symlink(fonte, outside)
     with pytest.raises(ErroLeitura):r.consultar()
 
 

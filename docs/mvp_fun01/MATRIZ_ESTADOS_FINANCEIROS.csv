@@ -1,0 +1,15 @@
+id,situacao_efetiva,contexto,projecao,incluidos,excluidos,retidos,limite
+S01,elegivel,elegivel_na_simulacao,incluidos,1,0,0,Não comprova arquivo nem cadastro
+S02,nao_elegivel,excluido,excluidos,0,1,0,Sem reaplicar prazo ou veto
+S03,revisao,elegivel_na_simulacao,retidos,0,0,1,Elegibilidade não desfaz retenção efetiva
+S04,revisao,excluido,retidos,0,0,1,Contagem efetiva não confunde exclusão perante régua
+S05,elegivel,elegivel_na_simulacao + documento retido,incluidos + pendência independente,1,0,0,Nenhuma promoção de documento
+S06,elegivel / nao_elegivel,mesma unidade_id,mista,1,1,0,Duas decisões distintas; estados coexistem
+S07,elegivel / revisao,mesma unidade_id,mista,1,0,1,Não cancelar inclusão pela existência de outro retido
+S08,ausente/desconhecido,qualquer,nao_classificados,0,0,0,Anunciar sem inventar estado
+S09,nenhuma decisão,metadados unidade + linha cadastral B,zero financeiro,0,0,0,Modo B não cria dívida
+S10,ID lançamento repetido idêntico,JSON igual,contar uma vez,,,,Aviso e preservação do original
+S11,ID lançamento conflitante,conteúdo divergente,não agrupar,,,,Não escolher vencedor
+S12,IDs unidade distintos,mesmo rótulo original,grupos distintos,,,,Sem união por texto/CPF/nome
+S13,ID/unidade insuficientes,sem identidade,limitação,,,,Não inferir vínculo
+S14,elegivel,Central erro crítico,plano incluído; download bloqueado,1,0,0,Central intacta; sem liberação operacional

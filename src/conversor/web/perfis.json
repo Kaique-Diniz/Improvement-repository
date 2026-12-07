@@ -233,5 +233,364 @@
       "Sem prova de pertencimento, preservar leitura e elegibilidade financeira, reter cadastro e ambas as modalidades de linhas. Referência opcional para leitura, necessária ao escopo enquanto não houver outra evidência aprovada.",
       "A/AJ/J/AE e centavo não herdam vetos TREE. Original zero é preservado em auditoria, sem dívida; Cadastro não cria boletos nem inclui todas as suas unidades. Nenhum plano real aprovado ou ativado."
     ]
-  }
+  },
+{
+  "id": "passaredo",
+  "condominio_id": "condominio_passaredo",
+  "administradora_id": "auto_gestao",
+  "nome": "CONDOMÍNIO PASSAREDO",
+  "administradora": "AUTO GESTÃO",
+  "familia": "passaredo",
+  "configuracao_versao": "1.0.0",
+  "aliases": [
+    "CONDOMINIO PASSAREDO",
+    "PASSAREDO"
+  ],
+  "vigente_de": null,
+  "vigente_ate": null,
+  "exclusoes": [],
+  "regra_prazo": "passaredo_prazo_60",
+  "dias": 60,
+  "prioridade_exclusao": 1,
+  "prioridade_prazo": 0,
+  "codigo_easycollector": "1030",
+  "informar_ausencia_cadastro": true,
+  "fontes_homologacao_sha256": {
+    "inadimplencia": "a4e5718ba758f8aeb0a0299d8a041c5469d682e43028b6a0b54542c881abc1c6",
+    "cadastro": "9f4a8be5fced3b6131fd2089699a55d74fbdb59a37afd2649628be47a1b94d00"
+  },
+  "origem_regua": {
+    "arquivo_id": "regua_atualizada_20261104",
+    "sha256": "c29d7fc13a662a434ba82ba6d62e04e25f56563d3a0d5221b601dd1b407e3c65",
+    "leitor_versao": "vinculacao_documental_regua@1",
+    "identificador": "aba_REGUA_DE_COBRANCA_E193_extrajudicial",
+    "linha": 193
+  },
+  "ressalvas": [
+    "Somente diagnóstico: dias corridos estritamente superiores a 60, calculados pela data de referência menos o vencimento. O campo DIAS da fonte não decide a seleção.",
+    "Judicial, acordos, honorários e correção permanecem evidências; não criam filtros ou cálculos e não alteram o original exportado.",
+    "Responsável preservado por lançamento. Documento e contato cadastrais exigem unidade textual e nome concordantes; divergências ficam em revisão sem associação presumida.",
+    "O destino 1030 e a apresentação de quatro dígitos estão documentados no template de homologação. O nome do arquivo 1028 não comprova esse código.",
+    "XLSX sem identidade interna exige seleção explícita do Passaredo, inclusive quando seus bytes são conhecidos. A seleção não dispensa a validação estrutural nem comprova autorização operacional; os hashes reais continuam preservados como evidência."
+  ]
+},
+{
+  "id": "forest_hill",
+  "condominio_id": "condominio_forest_hill",
+  "administradora_id": "auto_gestao",
+  "nome": "CONDOMÍNIO RESIDENCIAL FOREST HILL",
+  "administradora": "AUTO GESTÃO",
+  "familia": "forest_hill",
+  "configuracao_versao": "1.0.0",
+  "aliases": [
+    "CONDOMINIO RESIDENCIAL FOREST HILL",
+    "FOREST HILL"
+  ],
+  "vigente_de": null,
+  "vigente_ate": null,
+  "exclusoes": [],
+  "regra_prazo": "forest_hill_prazo_30_provisorio",
+  "dias": 30,
+  "prioridade_exclusao": 1,
+  "prioridade_prazo": 0,
+  "informar_ausencia_cadastro": true,
+  "fontes_homologacao_sha256": {
+    "inadimplencia": "755d816df57cc7d8bdc198289f0a91ad7d0574b95b09a83d9b09ff6633beace6",
+    "cadastro": "5287a0873c454ba3d40a979ba3044e513c48106879e63395009b57ed258790cf"
+  },
+  "origem_regua": {
+    "arquivo_id": "regua_atualizada_20261104",
+    "sha256": "c29d7fc13a662a434ba82ba6d62e04e25f56563d3a0d5221b601dd1b407e3c65",
+    "leitor_versao": "vinculacao_documental_regua@1",
+    "identificador": "aba_REGUA_DE_COBRANCA_E144_extrajudicial",
+    "linha": 144
+  },
+  "ressalvas": [
+    "Somente diagnóstico: atraso > 30 dias corridos é hipótese provisória autorizada. Inclusividade do limite exato de 30 dias e vigência operacional pendentes. DIAS da fonte não decide a seleção.",
+    "Prazo judicial de 60 dias não é filtro adicional. Acordos, juros, multa, correção, honorários e atualizado são evidência; não recalcular original.",
+    "Layout compartilhado exige seleção explícita do Forest Hill e gramática documental de unidade. Nome de arquivo não comprova condomínio.",
+    "Cadastro opcional: documentos e contatos exigem nome e unidade concordantes, com validações A1. Divergência e multiplicidade retêm a associação, sem excluir dívidas elegíveis.",
+    "Mês/ano em rótulos comprovados é apresentação do vencimento, sem atribuição de competência. Sem exportação operacional ou vínculos permanentes."
+  ]
+},
+{
+  "id": "parque_santa_monica",
+  "condominio_id": "condominio_parque_santa_monica",
+  "administradora_id": "oma",
+  "nome": "PARQUE SANTA MONICA",
+  "administradora": "OMA",
+  "familia": "oma",
+  "configuracao_versao": "1.0.0",
+  "aliases": [
+    "PARQUE SANTA MONICA",
+    "COND. EDIF. PQ RESIDENCIAL SANTA MONICA"
+  ],
+  "vigente_de": null,
+  "vigente_ate": null,
+  "exclusoes": [],
+  "regra_prazo": "oma_prazo_60_provisorio",
+  "dias": 60,
+  "prioridade_exclusao": 1,
+  "prioridade_prazo": 0,
+  "informar_ausencia_cadastro": true,
+  "fontes_homologacao_sha256": {
+    "inadimplencia": "24a37c493aad7ffc3929970689e6e2238c5be12796913992b9db2b15117efce7",
+    "cadastro": "4ce1de1d299af6e608d671ba471ea89243de695fbe16a83d5cf2425a90e03c2d"
+  },
+  "origem_regua": {
+    "arquivo_id": "regua_atualizada_20261104",
+    "sha256": "c29d7fc13a662a434ba82ba6d62e04e25f56563d3a0d5221b601dd1b407e3c65",
+    "leitor_versao": "vinculacao_documental_regua@1",
+    "identificador": "aba_REGUA_DE_COBRANCA_linha242_extrajudicial",
+    "linha": 242
+  },
+  "ressalvas": [
+    "Somente diagnóstico. Atraso > 60 dias corridos é provisório; inclusividade e vigência operacional pendentes. Judicial 90 dias não acrescenta filtro.",
+    "3067 no nome de arquivo e 0566 no cadastro são códigos de origem distintos, não códigos de destino.",
+    "Modo B mantém no máximo uma linha cadastral adicional por unidade; não reproduz duplicações históricas.",
+    "Mês/ano do rótulo é apresentação do vencimento, sem competência inferida. Cadastro antigo exige nome/unidade e documentos validados."
+  ]
+},
+{
+  "id": "vero_encanto",
+  "condominio_id": "condominio_vero_encanto",
+  "administradora_id": "lello_2",
+  "nome": "PROJETO IMOBILIARIO DI 31 I – VERO ENCANTO",
+  "administradora": "LELLO_2",
+  "familia": "lello_vero",
+  "configuracao_versao": "1.0.0",
+  "aliases": [
+    "VERO ENCANTO",
+    "PROJETO IMOBILIARIO DI 31 I VERO ENCANTO"
+  ],
+  "vigente_de": null,
+  "vigente_ate": null,
+  "exclusoes": [],
+  "regra_prazo": "vero_prazo_30_provisorio",
+  "dias": 30,
+  "prioridade_exclusao": 1,
+  "prioridade_prazo": 0,
+  "informar_ausencia_cadastro": true,
+  "fontes_homologacao_sha256": {
+    "inadimplencia": "0a442fdb3580ef9fb3b867dcc45a879ceaf0937a65196bf4241670eddf8fa70e",
+    "cadastro": "0f5b196f8ad81182e218a88f3258130e60b074fd4c965a12a0138286692bbefc"
+  },
+  "origem_regua": {
+    "arquivo_id": "regua_atualizada_20261104",
+    "sha256": "c29d7fc13a662a434ba82ba6d62e04e25f56563d3a0d5221b601dd1b407e3c65",
+    "leitor_versao": "vinculacao_documental_regua@1",
+    "identificador": "aba_REGUA_DE_COBRANCA_E586_extrajudicial",
+    "linha": 586
+  },
+  "ressalvas": [
+    "Somente diagnóstico: 31 dias completos equivale a atraso > 30 dias corridos. Inclusividade e vigência operacional pendentes; referência explícita, sem presumir data de extração.",
+    "Judicial 90 dias não acrescenta filtro. Multa e correção/juros são evidência; original e componentes preservados, sem recalcular encargos.",
+    "10888 na inadimplência, 10888-10 no cadastro e 3286 no nome do arquivo são referências distintas; nenhum é presumido como código de integração.",
+    "Cadastro opcional por participante: nome e torre/unidade concordantes, documento válido e ausência de conflito. Percentual de participação não define titular; não escolher o primeiro coproprietário.",
+    "Mês/ano é apresentação do vencimento, sem competência contábil inferida. Modo B segue contrato universal, sem duplicações históricas. Exportação operacional indisponível."
+  ]
+},
+{
+  "id": "itajuba",
+  "condominio_id": "condominio_itajuba",
+  "administradora_id": "bn_planner",
+  "nome": "CONDOMINIO ITAJUBA",
+  "administradora": "BN PLANNER",
+  "familia": "bn_planner",
+  "configuracao_versao": "1.0.0",
+  "aliases": [
+    "CONDOMINIO ITAJUBA"
+  ],
+  "vigente_de": null,
+  "vigente_ate": null,
+  "exclusoes": [],
+  "regra_prazo": "itajuba_prazo_30_provisorio",
+  "dias": 30,
+  "prioridade_exclusao": 1,
+  "prioridade_prazo": 0,
+  "informar_ausencia_cadastro": true,
+  "fontes_homologacao_sha256": {
+    "inadimplencia": "9a53a4bacc31c07bcfb60745789183f759dbde4e29aa65036058076dbd89346e",
+    "cadastro": "969989cd7072baf839d95499abe0cadf1ef0cd2a5d1b2bc3c9ff471f891613fc"
+  },
+  "origem_regua": {
+    "arquivo_id": "regua_atualizada_20261104",
+    "sha256": "c29d7fc13a662a434ba82ba6d62e04e25f56563d3a0d5221b601dd1b407e3c65",
+    "leitor_versao": "vinculacao_documental_regua@1",
+    "identificador": "aba_REGUA_DE_COBRANCA_E438_extrajudicial",
+    "linha": 438
+  },
+  "ressalvas": [
+    "Somente diagnóstico: atraso estritamente superior a 30 dias corridos. Inclusividade e vigência operacional pendentes. Judicial suspenso; não criar fluxo judicial.",
+    "Escopo documental a partir de dezembro/2023: vencimentos anteriores exigem revisão e não são encaminhados silenciosamente. Competência e responsabilidade da garantidora não são inferidas.",
+    "Cada linha e cada ocorrência são preservadas, inclusive documentos repetidos e multiplicidades financeiras. Total original é Tx Cond + Outros, sem encargos externos.",
+    "Cadastro opcional por responsável de cada lançamento, com política A1. Inquilino e marcador de acordo são evidências distintas; não presumem titularidade nem exclusão financeira.",
+    "Cadastro XLSX sem nome interno exige hash homologado; seleção ou nome de arquivo não comprovam identidade. Inad Prop não gera boletos. Exportação operacional indisponível."
+  ]
+},
+{
+  "id": "terraco_beach_parque",
+  "condominio_id": "condominio_terraco_beach_parque",
+  "administradora_id": "habitacional",
+  "nome": "TERRAÇO BEACH PARQUE",
+  "administradora": "HABITACIONAL",
+  "familia": "habitacional_beach",
+  "configuracao_versao": "1.0.0",
+  "aliases": [
+    "TERRAÇO BEACH PARQUE"
+  ],
+  "vigente_de": null,
+  "vigente_ate": null,
+  "exclusoes": [],
+  "regra_prazo": "bpq_prazo_30_provisorio",
+  "dias": 30,
+  "prioridade_exclusao": 1,
+  "prioridade_prazo": 0,
+  "informar_ausencia_cadastro": true,
+  "fontes_homologacao_sha256": {
+    "inadimplencia": "7624f6d8371b83d71ea876fa53c25583c2060e3196dcfe1fd5199d378c50a4b0",
+    "cadastro": "48ce080932e90bba989bcb1e9539a54c2c14b9874fa719fcf932ad24de9f855a"
+  },
+  "origem_regua": {
+    "arquivo_id": "regua_atualizada_20261104",
+    "sha256": "c29d7fc13a662a434ba82ba6d62e04e25f56563d3a0d5221b601dd1b407e3c65",
+    "leitor_versao": "vinculacao_documental_regua@1",
+    "identificador": "aba_REGUA_DE_COBRANCA_linha570_extrajudicial",
+    "linha": 570
+  },
+  "ressalvas": [
+    "Diagnóstico provisório: atraso > 30 dias corridos. Inclusividade e vigência operacional pendentes. Judicial 60 dias não acrescenta filtro; não enviar cartas.",
+    "3075 interno e 2811 no nome de arquivo não comprovam equivalência nem código de destino.",
+    "Cadastro de 2025 exige nome/unidade e documento válido do titular; pagador e locatário não comprovam titularidade. Restrições exigem revisão humana, sem ação de contato.",
+    "Mês/ano nos rótulos documentados é apresentação, sem competência inferida. Sem persistência pessoal ou exportação operacional."
+  ]
+},
+{
+  "id": "on_brooklin",
+  "etapa": "EXP04",
+  "condominio_id": "cond_exp04_on_brooklin",
+  "administradora_id": "adm_bbz",
+  "nome": "CONDOMINIO ON BROOKLIN",
+  "administradora": "BBZ (evidencia historica)",
+  "familia": "bbz_exp04",
+  "aliases": [
+    "CONDOMINIO ON BROOKLIN",
+    "ON BROOKLIN"
+  ],
+  "codigo_origem_documentado": "1343",
+  "configuracao_versao": "preparacao-1",
+  "vigente_de": null,
+  "vigente_ate": null,
+  "dias": null,
+  "regra_prazo": null,
+  "exclusoes": [],
+  "prioridade_exclusao": 1,
+  "prioridade_prazo": 0,
+  "politica_cobranca_status": "PENDENTE_APROVACAO",
+  "integracao_status": "PENDENTE_COMPROVACAO",
+  "fontes_homologacao_sha256": {
+    "inadimplencia": "b5ff3104f3afae92e7b7622efa6cc3e61b3008540a156253cf87903bf1d42e5b",
+    "cadastro": "5d462d8ace9b160defb64bc50cfb45aba2ab3e534fa999d9d064e11526d58f3c"
+  },
+  "ressalvas": [
+    "Formato e hash comprovam fonte conhecida; nao aprovam regua, administradora atual ou vinculo operacional.",
+    "Sem politica aprovada: leitura e pre-analise comparativa disponiveis; geracao MVP bloqueada."
+  ]
+},
+{
+  "id": "citzy_paulista",
+  "etapa": "EXP04",
+  "condominio_id": "cond_exp04_citzy_paulista",
+  "administradora_id": "adm_bbz",
+  "nome": "CONDOMINIO CITZY PAULISTA",
+  "administradora": "BBZ (evidencia historica)",
+  "familia": "bbz_exp04",
+  "aliases": [
+    "CONDOMINIO CITZY PAULISTA",
+    "CITZY PAULISTA"
+  ],
+  "codigo_origem_documentado": "1704",
+  "configuracao_versao": "preparacao-1",
+  "vigente_de": null,
+  "vigente_ate": null,
+  "dias": null,
+  "regra_prazo": null,
+  "exclusoes": [],
+  "prioridade_exclusao": 1,
+  "prioridade_prazo": 0,
+  "politica_cobranca_status": "PENDENTE_APROVACAO",
+  "integracao_status": "PENDENTE_COMPROVACAO",
+  "fontes_homologacao_sha256": {
+    "inadimplencia": "e340751ef75c56cb1ad21af3386cbaf5d06ee1fbde495ede5ec3ad315df7fb3e",
+    "cadastro": "39dfd124a53ef698f65a8537a5d2bb94d782466b0c7ecd93160d462c6950d95c"
+  },
+  "ressalvas": [
+    "Formato e hash comprovam fonte conhecida; nao aprovam regua, administradora atual ou vinculo operacional.",
+    "Sem politica aprovada: leitura e pre-analise comparativa disponiveis; geracao MVP bloqueada."
+  ]
+},
+{
+  "id": "panorama_diadema_club",
+  "etapa": "EXP04",
+  "condominio_id": "cond_exp04_panorama_diadema_club",
+  "administradora_id": "adm_exp04_pendente_panorama_diadema_club",
+  "nome": "PANORAMA DIADEMA CONDOMINIO CLUBE",
+  "administradora": "Administradora nao comprovada",
+  "familia": "bbz_exp04",
+  "aliases": [
+    "PANORAMA DIADEMA CONDOMINIO CLUBE",
+    "COND. PANORAMA DIADEMA CLUB"
+  ],
+  "codigo_origem_documentado": "1991",
+  "configuracao_versao": "preparacao-1",
+  "vigente_de": null,
+  "vigente_ate": null,
+  "dias": null,
+  "regra_prazo": null,
+  "exclusoes": [],
+  "prioridade_exclusao": 1,
+  "prioridade_prazo": 0,
+  "politica_cobranca_status": "PENDENTE_APROVACAO",
+  "integracao_status": "PENDENTE_COMPROVACAO",
+  "fontes_homologacao_sha256": {
+    "inadimplencia": "086f755d5a3c43626a7f19efe9662ecc50397bc1bf117ac85392aa834ffac841",
+    "cadastro": "82f4c7a86230491168e9d38e97511dd9cf196514fc5c7de2347e79566e52d62f"
+  },
+  "ressalvas": [
+    "Formato e hash comprovam fonte conhecida; nao aprovam regua, administradora atual ou vinculo operacional.",
+    "Sem politica aprovada: leitura e pre-analise comparativa disponiveis; geracao MVP bloqueada."
+  ]
+},
+{
+  "id": "do_it_pinheiros",
+  "etapa": "EXP04",
+  "condominio_id": "cond_exp04_do_it_pinheiros",
+  "administradora_id": "adm_exp04_pendente_do_it_pinheiros",
+  "nome": "CONDOMINIO DO IT PINHEIROS",
+  "administradora": "Administradora nao comprovada",
+  "familia": "do_it_exp04",
+  "aliases": [
+    "DO IT PINHEIROS",
+    "CONDOMINIO DO IT PINHEIROS"
+  ],
+  "codigo_origem_documentado": null,
+  "configuracao_versao": "preparacao-1",
+  "vigente_de": null,
+  "vigente_ate": null,
+  "dias": null,
+  "regra_prazo": null,
+  "exclusoes": [],
+  "prioridade_exclusao": 1,
+  "prioridade_prazo": 0,
+  "politica_cobranca_status": "PENDENTE_APROVACAO",
+  "integracao_status": "PENDENTE_COMPROVACAO",
+  "fontes_homologacao_sha256": {
+    "inadimplencia": "ca4d769532b9a37ead4c64c3342021fe28e12680cf4aeab7420edaeb2d74f1f8",
+    "cadastro": "ca142e16ea08176049e74207311446682f6be9caaaa0317da8886f78e7a130f0"
+  },
+  "ressalvas": [
+    "Formato e hash comprovam fonte conhecida; nao aprovam regua, administradora atual ou vinculo operacional.",
+    "Sem politica aprovada: leitura e pre-analise comparativa disponiveis; geracao MVP bloqueada."
+  ]
+}
 ]

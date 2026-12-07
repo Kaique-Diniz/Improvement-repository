@@ -1,0 +1,47 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___ test_mesmo_perfil_independe_do_timestamp_de_geracao[timestamp-crescente] ___
+tests/mvp_cpf/test_fixture_timestamps.py:45: in test_mesmo_perfil_independe_do_timestamp_de_geracao
+    revisao.test_perfil_cadastral_nao_se_transfere_por_unidade(
+tests/mvp_cpf/test_revisao.py:73: in test_perfil_cadastral_nao_se_transfere_por_unidade
+    assert executar(tmp_path, c, modo='B')['resumo']['cadastros_adicionais'] == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/int02/test_integracao.py:20: in executar
+    return analisar(c.financeiro,PedidoDiagnostico(data_ref=ref or c.ref,modo=modo,condominio=c.perfil),
+src/conversor/web/service.py:489: in analisar
+    pc, cc, lc = reconhecer(cadastro, cadastro=True,
+src/conversor/web/service.py:157: in reconhecer
+    return reconhecer_itajuba(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/conversor/readers/itajuba_identity.py:23: in reconhecer_itajuba
+    if cadastro and not known:raise ErroLeitura('ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   conversor.readers.text_support.ErroLeitura: ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA
+__ test_mesmo_perfil_independe_do_timestamp_de_geracao[timestamp-decrescente] __
+tests/mvp_cpf/test_fixture_timestamps.py:45: in test_mesmo_perfil_independe_do_timestamp_de_geracao
+    revisao.test_perfil_cadastral_nao_se_transfere_por_unidade(
+tests/mvp_cpf/test_revisao.py:73: in test_perfil_cadastral_nao_se_transfere_por_unidade
+    assert executar(tmp_path, c, modo='B')['resumo']['cadastros_adicionais'] == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/int02/test_integracao.py:20: in executar
+    return analisar(c.financeiro,PedidoDiagnostico(data_ref=ref or c.ref,modo=modo,condominio=c.perfil),
+src/conversor/web/service.py:489: in analisar
+    pc, cc, lc = reconhecer(cadastro, cadastro=True,
+src/conversor/web/service.py:157: in reconhecer
+    return reconhecer_itajuba(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/conversor/readers/itajuba_identity.py:23: in reconhecer_itajuba
+    if cadastro and not known:raise ErroLeitura('ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   conversor.readers.text_support.ErroLeitura: ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA
+=============================== warnings summary ===============================
+../../win01a-venv/lib/python3.12/site-packages/starlette/testclient.py:51
+  /workspace/work/win01a-venv/lib/python3.12/site-packages/starlette/testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /workspace/work/AUD-CPF-03-FIX-FIXTURE/evidencias/ANTES.xml -
+=========================== short test summary info ============================
+FAILED tests/mvp_cpf/test_fixture_timestamps.py::test_mesmo_perfil_independe_do_timestamp_de_geracao[timestamp-crescente]
+FAILED tests/mvp_cpf/test_fixture_timestamps.py::test_mesmo_perfil_independe_do_timestamp_de_geracao[timestamp-decrescente]
+2 failed, 1 warning in 2.03s

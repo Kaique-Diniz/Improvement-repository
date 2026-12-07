@@ -1,0 +1,11 @@
+{
+  "metodo": "AST de todos os .py em src; nao detecta chamadas dinamicas por alias/string",
+  "chamadas_encontradas": [
+    {
+      "arquivo": "src/conversor/adapters/windows_acl_evidence.py",
+      "linha": 310,
+      "chamada": "mesmas_regras_diagnostico"
+    }
+  ],
+  "nao_comprova_integracao_em_todos_leitores": true
+}

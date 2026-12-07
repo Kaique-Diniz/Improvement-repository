@@ -1,0 +1,37 @@
+{
+  "brutos_preservados_fora_git": true,
+  "copias": [
+    {
+      "arquivo": "P1A_FINAL.log",
+      "sha256_bruto_local": "bdb56eb6fe5d28621f114e8f3ce985dc60534cbc7b05137cdff9252a5ac54395",
+      "sha256_copia_publica": "a732e131db0b54e95d5c71adb9910b7c17c187d827646fbf9e7999963e8c1532"
+    },
+    {
+      "arquivo": "P1A_FINAL.xml",
+      "sha256_bruto_local": "17eabe0425dec75bc862d3b89099053c428495b681371d1cc503908c43bfb14e",
+      "sha256_copia_publica": "a3b81f9ab1c99fef26e60adcee19658916591185ea762d661cea3c4c5d36e5ed"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.log",
+      "sha256_bruto_local": "d42b5b3e6ec1777e0a8939ab7243e2c5896dff087a8cd2e6b039567abd26951b",
+      "sha256_copia_publica": "a152a4c87cd301e84bdba44202e417025d3d9f68832baadd7e1048027de0021d"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.xml",
+      "sha256_bruto_local": "765ec4e4d13f46b5a60a0ec06c635048c6556d6241a251be23009892486e7e2c",
+      "sha256_copia_publica": "d6dc4b1afe4f0072e4e6969fc2233c246ab1195247655271a021e28789cd156a"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.log",
+      "sha256_bruto_local": "d3f97dbbe8c730b2ce8386f2d33a21c74e85e752e1b9183990aad1e2d973fe34",
+      "sha256_copia_publica": "f75d250c59b7bd01547394aba0272d9d197241a8d8af2c5ae81f9fe7afefdc4a"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.xml",
+      "sha256_bruto_local": "d63fe863f6a06b90b0c7430988ee43ed15a0858e0c3d406a5579759030f1a52d",
+      "sha256_copia_publica": "14eaf6333bfc38c33f73cfb2627df1c5e7c89b847c21890e38b1eb43761af91f"
+    }
+  ],
+  "intermediarios": "P1A_INICIAL e SUITE_REVISAO_ANTERIOR preservados localmente; a suite integral foi repetida apos a revisao final. Rodadas sobrepostas nao sao somadas.",
+  "transformacoes": "Aliases de caminhos do executor, hostname XML e supressao preventiva de SID/documentos numericos; resultados preservados."
+}

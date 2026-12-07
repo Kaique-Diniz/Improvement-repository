@@ -1,0 +1,175 @@
+{
+  "parecer": "CORREÇÃO PREPARADA — VALIDAÇÃO NATIVA WINDOWS PENDENTE",
+  "Windows_real_no_executor": false,
+  "nova_sonda_testada_em_Windows": false,
+  "20_skips_desta_rodada_Linux": [
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_1500_irmaos_niveis_arquivos",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_arquivo_aberto_outro_processo_share3_falha32",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_delete_pendente_share7_confirma_apos_ultimo_close",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_diretorio_fica_nao_vazio_nao_apaga_nova_entrada",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_readonly_falha_sem_alterar_atributos",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_reparse_nunca_percorre_destino[junction]",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_reparse_nunca_percorre_destino[symlink]",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_interrupcao_percurso_fecha_pins",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_injecao_api_preserva_codigo_e_nega_sucesso[CreateFileW-32]",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_injecao_api_preserva_codigo_e_nega_sucesso[SetFileInformationByHandle-5]",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_injecao_api_preserva_codigo_e_nega_sucesso[CloseHandle-6]",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_substituicao_entre_snapshot_e_pin_nao_exclui_terceiro",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_cleanup_windows::test_windows_pin_share3_impede_rename_e_delete_concorrente",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_nativo::test_ordinal_nativo_case_insensitive_sem_casefold",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_nativo::test_ordinal_nativo_preserva_sufixo_apos_nao_BMP",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_nativo::test_alias_8_3_real_e_arquivo_diferente",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_nativo::test_caminhos_distintos_nao_equivalem_por_conteudo",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_nativo::test_hardlink_rejeitado_no_contrato_diagnostico",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_nativo::test_junction_externa_recusada_pelo_leitor_producao",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO",
+      "comprova_Windows_nativo": false
+    },
+    {
+      "teste": "tools.exp04_win.test_nativo::test_inventario_ntfs_da_escrita_preserva_pendencia",
+      "ambiente": "Linux/Python 3.12.14",
+      "resultado": "NÃO_VALIDADO",
+      "evidencia": "evidencias/FOCADOS_FINAL.xml",
+      "justificativa_skip_bloqueio": "WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO",
+      "comprova_Windows_nativo": false
+    }
+  ],
+  "symlinks_usuario": "NÃO_VALIDADO por WinError 1314 conforme relato; nao foi novo resultado desta execucao Linux",
+  "DACL_efetiva": "NÃO_VALIDADO",
+  "acesso_efetivo_entre_contas": "NÃO_VALIDADO",
+  "contrato_ACE": "Somente subconjunto simples, completo e sem projecao ambigua; fora dele EvidenciaInsuficiente.",
+  "deadline_nativo": "Sem deadline interrompivel para chamadas locais sincronas do SO; timeout do subprocesso antigo nao se aplica.",
+  "limpeza_temporarios_do_roteiro": "Basetemp novo por rodada; preservar residuos sinteticos sem limpeza recursiva generica.",
+  "filelock_3_20_0": "Risco conhecido preservado, sem atualizacao",
+  "restricoes_operacionais": "CONVERSOES_OPERACIONAIS_BLOQUEADAS; SEM_HOMOLOGACAO_DACL; SEM_INTEGRACAO_MAIN"
+}

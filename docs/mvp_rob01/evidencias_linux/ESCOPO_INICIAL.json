@@ -1,0 +1,20 @@
+{
+  "base": "2bce5d781806c7f4828d56cfabd4afca5ea0af45",
+  "branch": "feat/mvp-rob01-ciclo-efemero",
+  "manifesto_base_sha256": "47c67e38ab3f416d5d633b8d85b403d38f95aa8fdfa21143f91cc1dad1cb8cf9",
+  "hashes_base_conferidos": 799,
+  "arquivos_base": 800,
+  "instrucao_sha256": "ae3fd49b534ed64d4be893225f761dbbb6cf9742177e3707c892af6a389cf4a0",
+  "escopo": "Robustez efemera: diagnostico reproduzivel antes de corrigir; ephemeral.py, testes de ciclo diretamente afetados, docs/mvp_rob01. local_context.py apenas se defeito comprovado exigir. Sem negocio/UX/projecao/DACL/dependencias.",
+  "proibidos": [
+    "financeiro",
+    "reconhecimento",
+    "cadastro",
+    "enderecos",
+    "escritor XLSX",
+    "Central MVP-VAL-01",
+    "DACL",
+    "privilegios",
+    "main/PR/merge/rebase"
+  ]
+}

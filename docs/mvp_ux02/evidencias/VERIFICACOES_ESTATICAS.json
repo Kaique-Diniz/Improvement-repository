@@ -1,0 +1,12 @@
+{
+  "PowerShell_Windows": "NAO_EXECUTADO_NAO_PARSEADO_NATIVAMENTE",
+  "Python_AST": 3,
+  "Python_roteiro_AST_sem_execucao": 3,
+  "browser_automacao": "Linux somente nesta entrega; roteiro Windows é futuro e manual.",
+  "inspecao_visual": "Capturas desktop/mobile sintéticas revisadas; sem overflow no ensaio; campos privados novos ausentes.",
+  "node_check": true,
+  "pip_check": {
+    "retorno": 0,
+    "saida": "No broken requirements found."
+  }
+}

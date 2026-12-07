@@ -1,0 +1,12 @@
+........................................................................ [ 26%]
+........................................................................ [ 52%]
+........................................................................ [ 78%]
+..........................................................               [100%]
+=============================== warnings summary ===============================
+tools/exp04_win/test_compatibilidade.py::test_raiz_git_recusada_sem_depender_de_symlink
+  [PYTHON_TESTES]/lib/python3.12/site-packages/starlette/testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: [EVIDENCIAS]/FOCADOS_FINAL.xml -
+274 passed, 1 warning in 1.60s

@@ -1,0 +1,31 @@
+{
+  "AUD_CPF_02": "BLOQUEADA",
+  "DACL_efetiva": "NAO_VALIDADO",
+  "P0": "PREPARADA_PARA_REVISAO",
+  "P1": "BLOQUEADO_NAO_AUTORIZADO",
+  "P2": "PLANEJADO_SEM_BACKEND_ATIVO",
+  "P3": "PLANEJADO_SEM_BACKEND_ATIVO",
+  "VM": "NAO_AUTORIZADA",
+  "Windows_P0": "NAO_EXECUTADO_NO_CODEX",
+  "agente_token_nativo_P0": "NAO_IMPLEMENTADO; reutilizar coletor aprovado e revisar extensoes futuras",
+  "backend_real": "INDISPONIVEL_P0",
+  "coleta_sessao_AuthenticationId_privilegios_habilitados": "SOMENTE_MODELADA",
+  "contas_ACLs_privilegios_politicas_alterados": false,
+  "conversoes_operacionais": "BLOQUEADAS",
+  "coordenacao_transporte_autenticado_custodia_antirreplay_duravel": "NAO_IMPLEMENTADO",
+  "escritores_DACL": "BLOQUEADO",
+  "estabilidade_janela_concorrente_FileID": "PENDENTE_DE_PROTOCOLO_NATIVO",
+  "filelock_3_20_0": "RISCO_HERDADO_PRESERVADO; dependencia nao atualizada",
+  "parecer": "DACL-02/P0 PREPARADA — ENSAIO REAL ENTRE CONTAS PENDENTE",
+  "politica": "PROPOSTA_NAO_APROVADA_NAO_APLICADA",
+  "politica_A_DELIBERAR": [
+    "proprietario e demais identidades",
+    "direitos ancestrais e travessia",
+    "metadados",
+    "WRITE_DAC",
+    "rename/delete",
+    "provisionamento de laboratorio e custodia"
+  ],
+  "segunda_identidade_real_verificada_por_P0": false,
+  "symlinks_nativos": "NAO_VALIDADO; WinError 1314 sem alteracao de privilegios"
+}

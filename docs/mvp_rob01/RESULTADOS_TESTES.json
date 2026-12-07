@@ -1,0 +1,138 @@
+{
+  "data": "2026-12-03",
+  "base": "2bce5d781806c7f4828d56cfabd4afca5ea0af45",
+  "branch": "feat/mvp-rob01-ciclo-efemero",
+  "codigo_congelado": "evidencias_linux/CODIGO_CONGELADO.json",
+  "finais": [
+    {
+      "rodada": "NOVOS_FINAL",
+      "sistema": "Linux",
+      "python": "3.12.14",
+      "pytest": "8.4.2",
+      "coletados": 37,
+      "aprovados": 37,
+      "falhas": 0,
+      "erros": 0,
+      "skips": 0,
+      "avisos": 1,
+      "duracao_segundos": 13.716,
+      "comando": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. python -B -m pytest tests/mvp_rob01 -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/NOVOS_FINAL.xml",
+      "junit": "evidencias_linux/NOVOS_FINAL.xml",
+      "log": "evidencias_linux/NOVOS_FINAL.log"
+    },
+    {
+      "rodada": "FOCADOS_FINAL",
+      "sistema": "Linux",
+      "python": "3.12.14",
+      "pytest": "8.4.2",
+      "coletados": 551,
+      "aprovados": 551,
+      "falhas": 0,
+      "erros": 0,
+      "skips": 0,
+      "avisos": 1,
+      "duracao_segundos": 107.494,
+      "comando": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. python -B -m pytest tests/mvp_rob01 tests/mvp_ux02 tests/mvp_val01 tests/test_conversion_validation.py tests/web tests/mvp_f1 tests/test_private_permissions_regression.py tests/integrated_processing/test_security.py -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/FOCADOS_FINAL.xml",
+      "junit": "evidencias_linux/FOCADOS_FINAL.xml",
+      "log": "evidencias_linux/FOCADOS_FINAL.log"
+    },
+    {
+      "rodada": "SEIS_FINAL",
+      "sistema": "Linux",
+      "python": "3.12.14",
+      "pytest": "8.4.2",
+      "coletados": 649,
+      "aprovados": 649,
+      "falhas": 0,
+      "erros": 0,
+      "skips": 0,
+      "avisos": 1,
+      "duracao_segundos": 106.315,
+      "comando": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. python -B -m pytest tests/passaredo tests/oma tests/vero tests/itajuba tests/beach_parque tests/int02 -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/SEIS_FINAL.xml",
+      "junit": "evidencias_linux/SEIS_FINAL.xml",
+      "log": "evidencias_linux/SEIS_FINAL.log"
+    },
+    {
+      "rodada": "SUITE_COMPLETA",
+      "sistema": "Linux",
+      "python": "3.12.14",
+      "pytest": "8.4.2",
+      "coletados": 3193,
+      "aprovados": 3193,
+      "falhas": 0,
+      "erros": 0,
+      "skips": 0,
+      "avisos": 1,
+      "duracao_segundos": 264.868,
+      "comando": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. python -B -m pytest tests -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/SUITE_COMPLETA.xml",
+      "junit": "evidencias_linux/SUITE_COMPLETA.xml",
+      "log": "evidencias_linux/SUITE_COMPLETA.log"
+    }
+  ],
+  "nao_somar": "Rodadas sobrepostas; suíte única final é 3193 casos, incluindo os 37 novos. Browser é execução separada.",
+  "intermediarias": [
+    {
+      "rodada": "DIAGNOSTICO_BASE",
+      "tests": 5,
+      "falhas": 5,
+      "skips": 0,
+      "classificacao": "DIAGNOSTICO_BASE_SEM_CORRECAO"
+    },
+    {
+      "rodada": "DIAGNOSTICO_BASE_2",
+      "tests": 6,
+      "falhas": 6,
+      "skips": 0,
+      "classificacao": "DIAGNOSTICO_BASE_SEM_CORRECAO"
+    },
+    {
+      "rodada": "REPRODUCOES_CANDIDATA",
+      "tests": 6,
+      "falhas": 0,
+      "skips": 0,
+      "classificacao": "DESENVOLVIMENTO_NAO_SOMAR_A_SUITE_FINAL"
+    },
+    {
+      "rodada": "FOCO_DESENVOLVIMENTO",
+      "tests": 51,
+      "falhas": 0,
+      "skips": 0,
+      "classificacao": "DESENVOLVIMENTO_NAO_SOMAR_A_SUITE_FINAL"
+    },
+    {
+      "rodada": "DESENVOLVIMENTO_2",
+      "tests": 89,
+      "falhas": 0,
+      "skips": 0,
+      "classificacao": "DESENVOLVIMENTO_NAO_SOMAR_A_SUITE_FINAL"
+    },
+    {
+      "rodada": "NOVOS_DESENVOLVIMENTO",
+      "tests": 37,
+      "falhas": 0,
+      "skips": 0,
+      "classificacao": "DESENVOLVIMENTO_NAO_SOMAR_A_SUITE_FINAL"
+    }
+  ],
+  "browser": {
+    "UX02_casos_aprovados": 40,
+    "VAL01_cenarios_aprovados": 3,
+    "sistema": "Linux/Chromium155",
+    "Windows_nativo": "NAO_EXECUTADO",
+    "harnesses_originais_inalterados": true
+  },
+  "comparacao_celulas": {
+    "cenarios": 12,
+    "iguais_base_candidata": true,
+    "fonte": "Somente fixtures sintéticas; não prova financeira privada"
+  },
+  "memoria": "evidencias_linux/MEDICAO_MEMORIA.json",
+  "aviso_conhecido": "Um DeprecationWarning de Starlette/anyio.abc.BlockingPortal por rodada pytest final.",
+  "ensaios_intermediarios_fora_pytest": [
+    "Destinos relativos com candidata/.. recusados pela guarda externa. Repetidos com destino absoluto sem alterar guardas.",
+    "Primeiro stress tracemalloc ultrapassou também limite de detalhes e não satisfez expectativa do harness. Ajustado tamanho da injeção levando em conta cópia na prévia; produção e limites inalterados."
+  ],
+  "Windows_nativo": "NAO_EXECUTADO",
+  "DACL": "NAO_VALIDADO",
+  "operacional": "BLOQUEADO"
+}

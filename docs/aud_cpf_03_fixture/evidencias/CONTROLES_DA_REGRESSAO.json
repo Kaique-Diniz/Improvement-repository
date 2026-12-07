@@ -1,0 +1,14 @@
+{
+  "combinacoes_originais_aprovadas": 16,
+  "mesmo_perfil": 4,
+  "cruzamentos_distintos": 12,
+  "regressoes_timestamps_aprovadas": 2,
+  "conteudo_descompactado_igual_exigido": true,
+  "bytes_e_hash_distintos_exigidos": true,
+  "dois_sentidos_de_timestamp": [
+    0,
+    2
+  ],
+  "funcoes_producao_e_homologar_sem_modificacao": true,
+  "assercoes_originais_da_condicao_inalteradas_por_AST": true
+}

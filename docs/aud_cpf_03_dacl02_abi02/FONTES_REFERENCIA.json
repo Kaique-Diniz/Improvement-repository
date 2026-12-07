@@ -1,0 +1,47 @@
+{
+  "CPython_3_12_10": {
+    "linha_GetLastError": 479,
+    "sha256": "e0db1242e78267cba0124ee9fe5963b72d1c8a1832bb51a88abcf012a9cbce76",
+    "tamanho": 18210,
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/ctypes/__init__.py"
+  },
+  "Microsoft_SDK": {
+    "arquivos": [
+      {
+        "nome": "fileapi.h",
+        "sha256": "db5daf52bf5517858d6f68165b2a9ab86e84b4675aac38d6b09a334c88bf56d0",
+        "tamanho_bytes": 38835,
+        "url": "https://raw.githubusercontent.com/microsoft/win32metadata/a40ed3186943620f304649a077b78f8271034736/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h"
+      },
+      {
+        "nome": "winnt.h",
+        "sha256": "d66df443218279ed2ffe7718b5347e64bf712dbfa5d25a3b0692787169405c69",
+        "tamanho_bytes": 876163,
+        "url": "https://raw.githubusercontent.com/microsoft/win32metadata/a40ed3186943620f304649a077b78f8271034736/generation/WinSDK/RecompiledIdlHeaders/um/winnt.h"
+      },
+      {
+        "nome": "minwinbase.h",
+        "sha256": "22126bf6a3de1023936c5e17098aad374e8f49d7c88c2907e800dd0b28c5e637",
+        "tamanho_bytes": 13500,
+        "url": "https://raw.githubusercontent.com/microsoft/win32metadata/a40ed3186943620f304649a077b78f8271034736/generation/WinSDK/RecompiledIdlHeaders/um/minwinbase.h"
+      },
+      {
+        "nome": "basetsd.h",
+        "sha256": "4b6d9d403a220079f55b76b5f6b0822a5a7fc0893a73fb47c15c9618e6676982",
+        "tamanho_bytes": 11443,
+        "url": "https://raw.githubusercontent.com/microsoft/win32metadata/a40ed3186943620f304649a077b78f8271034736/generation/WinSDK/RecompiledIdlHeaders/shared/basetsd.h"
+      },
+      {
+        "nome": "WinBase.h",
+        "sha256": "c0ac06ea6b2335bd085af0e3071f9dd099bf9bd4c2f79ba2034b4813636cd7c1",
+        "tamanho_bytes": 262806,
+        "url": "https://raw.githubusercontent.com/microsoft/win32metadata/a40ed3186943620f304649a077b78f8271034736/generation/WinSDK/RecompiledIdlHeaders/um/WinBase.h"
+      }
+    ],
+    "commit": "a40ed3186943620f304649a077b78f8271034736"
+  },
+  "data_revisao": "2026-12-02",
+  "dialeto": "ctypes CPython 3.12; Windows AMD64; layouts SDK; sem _pack_ artificial",
+  "referencia_herdada": "docs/aud_cpf_03_dacl02_p1pr/FONTES_OFICIAIS.json",
+  "uso": "Somente declarações/layouts e distinção da inicialização ctypes. Nenhuma API operacional exercitada. Arquivos brutos públicos preservados fora do Git."
+}

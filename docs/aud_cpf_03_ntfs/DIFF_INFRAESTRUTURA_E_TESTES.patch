@@ -1,0 +1,764 @@
+diff --git a/tools/exp04_win/ntfs.py b/tools/exp04_win/ntfs.py
+index 90e8d61..7f28397 100644
+--- a/tools/exp04_win/ntfs.py
++++ b/tools/exp04_win/ntfs.py
+@@ -2 +1,0 @@
+-import json
+@@ -4,2 +3,2 @@ import os
+-from pathlib import Path
+-import subprocess
++
++from tools.exp04_win import ntfs_native
+@@ -16,9 +15,3 @@ def inventariar(arquivo):
+-        p = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-File',
+-                            str(Path(__file__).with_name('inventario_ntfs.ps1')),
+-                            '-Arquivo', str(arquivo)], capture_output=True, text=True,
+-                           encoding='utf-8', errors='strict', timeout=30, check=False)
+-        if p.returncode:
+-            raise EvidenciaInsuficiente('SONDA_NTFS_INDISPONIVEL')
+-        obj = json.loads(p.stdout)
+-    except EvidenciaInsuficiente:
+-        raise
++        obj = ntfs_native.coletar(arquivo)
++    except ntfs_native.FalhaNativa as error:
++        raise EvidenciaInsuficiente(str(error)) from None
+diff --git a/tools/exp04_win/test_compatibilidade.py b/tools/exp04_win/test_compatibilidade.py
+index 9b05a43..2e98c25 100644
+--- a/tools/exp04_win/test_compatibilidade.py
++++ b/tools/exp04_win/test_compatibilidade.py
+@@ -9 +9 @@ from tests import windows_support as suporte
+-from tools.exp04_win import ntfs
++from tools.exp04_win import ntfs, ntfs_native
+@@ -43,2 +43,2 @@ def test_sonda_nao_windows_nao_simula_aprovacao(monkeypatch):
+-    ('{"caminho":"SENTINELA_PRIVADA"}', 'SONDA_RESULTADO_INVALIDO'),
+-    ('NAO_JSON', 'SONDA_NTFS_INDISPONIVEL'),
++    ({'caminho': 'SENTINELA_PRIVADA'}, 'SONDA_RESULTADO_INVALIDO'),
++    ('NAO_JSON', 'SONDA_RESULTADO_INVALIDO'),
+@@ -48 +48 @@ def test_sonda_recusa_saida_nao_sanitizada(monkeypatch, saida, codigo):
+-    monkeypatch.setattr(ntfs.subprocess, 'run', lambda *a, **k: SimpleNamespace(returncode=0, stdout=saida))
++    monkeypatch.setattr(ntfs_native, 'coletar', lambda *a, **k: saida)
+@@ -58 +58 @@ def test_sonda_timeout_nao_expoe_caminho(monkeypatch):
+-    monkeypatch.setattr(ntfs.subprocess, 'run', falhar)
++    monkeypatch.setattr(ntfs_native, 'coletar', falhar)
+diff --git a/tools/exp04_win/ntfs_native.py b/tools/exp04_win/ntfs_native.py
+new file mode 100644
+index 0000000..e4b1718
+--- /dev/null
++++ b/tools/exp04_win/ntfs_native.py
+@@ -0,0 +1,257 @@
++"""Consultas Win32 limitadas à sonda sintética. Nunca altera segurança.
++
++O chamador fornece um arquivo sintético descartável. Só arquivo/pasta têm
++DACL consultada; os ancestrais são fixados por handles para recusar reparse.
++Não lê conteúdo, nomes de contas, SDDL ou texto de SIDs para o relatório.
++"""
++import ctypes as C
++import ntpath
++import os
++import re
++import struct
++import sys
++
++U32 = C.c_uint32
++U16 = C.c_uint16
++PTR = C.c_void_p
++BOOL = C.c_int32
++MAX_SD = 131072
++BROAD_TYPES = (1, 17, 27, 28, 13)  # tipos WELL_KNOWN_SID_TYPE do contrato
++
++
++class FalhaNativa(Exception):
++    """Somente etapa técnica constante e código numérico; nunca caminho."""
++    def __init__(self, etapa, erro=0):
++        if not re.fullmatch('[A-Z_]+', etapa) or type(erro) is not int or erro < 0:
++            etapa, erro = 'INTERPRETACAO', 0
++        super().__init__(f'SONDA_NTFS_INDISPONIVEL; etapa={etapa}; win32={erro}')
++
++
++class FileInfo(C.Structure):
++    _fields_ = [('attrs', U32), ('creation', U32 * 2), ('access', U32 * 2),
++                ('write', U32 * 2), ('volume', U32), ('size_high', U32),
++                ('size_low', U32), ('links', U32), ('index_high', U32), ('index_low', U32)]
++
++
++class AclSize(C.Structure):
++    _fields_ = [('count', U32), ('used', U32), ('free', U32)]
++
++
++def _windows():
++    return os.name == 'nt' and sys.platform == 'win32'
++
++
++def _caminhos(arquivo):
++    value = os.fspath(arquivo)
++    if not isinstance(value, str) or '\0' in value:
++        raise FalhaNativa('CAMINHO')
++    value = value.replace('/', '\\')
++    drive, tail = ntpath.splitdrive(value)
++    if not re.fullmatch('[A-Za-z]:', drive) or not tail.startswith('\\'):
++        raise FalhaNativa('CAMINHO')
++    parts = tail[1:].split('\\')
++    if len(parts) < 2 or any(not p or p in ('.', '..') or p[-1] in ' .'
++            or any(ord(c) < 32 or c in '<>:"|?*' for c in p)
++            or re.fullmatch(r'(?i)(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\..*)?', p)
++            for p in parts):
++        raise FalhaNativa('CAMINHO')
++    paths = [drive + '\\']
++    for part in parts:
++        paths.append(ntpath.join(paths[-1], part))
++    return paths
++
++
++class Api:
++    def __init__(self):
++        kernel = C.WinDLL('kernel32', use_last_error=True)
++        security = C.WinDLL('advapi32', use_last_error=True)
++        def bind(dll, name, result, *args):
++            fn = getattr(dll, name)
++            fn.argtypes, fn.restype = list(args), result
++            return fn
++        self.open = bind(kernel, 'CreateFileW', PTR, C.c_wchar_p, U32, U32, PTR, U32, U32, PTR)
++        self.info = bind(kernel, 'GetFileInformationByHandle', BOOL, PTR, C.POINTER(FileInfo))
++        self.kind = bind(kernel, 'GetFileType', U32, PTR)
++        self.drive = bind(kernel, 'GetDriveTypeW', U32, C.c_wchar_p)
++        self.final = bind(kernel, 'GetFinalPathNameByHandleW', U32, PTR, C.c_wchar_p, U32, U32)
++        self.close = bind(kernel, 'CloseHandle', BOOL, PTR)
++        self.free = bind(kernel, 'LocalFree', PTR, PTR)
++        self.volume = bind(kernel, 'GetVolumeInformationByHandleW', BOOL, PTR, C.c_wchar_p,
++                           U32, C.POINTER(U32), C.POINTER(U32), C.POINTER(U32), C.c_wchar_p, U32)
++        self.security = bind(security, 'GetSecurityInfo', U32, PTR, C.c_int32, U32,
++                             C.POINTER(PTR), C.POINTER(PTR), C.POINTER(PTR),
++                             C.POINTER(PTR), C.POINTER(PTR))
++        self.valid_sd = bind(security, 'IsValidSecurityDescriptor', BOOL, PTR)
++        self.length_sd = bind(security, 'GetSecurityDescriptorLength', U32, PTR)
++        self.control = bind(security, 'GetSecurityDescriptorControl', BOOL, PTR,
++                            C.POINTER(U16), C.POINTER(U32))
++        self.dacl = bind(security, 'GetSecurityDescriptorDacl', BOOL, PTR,
++                         C.POINTER(BOOL), C.POINTER(PTR), C.POINTER(BOOL))
++        self.valid_acl = bind(security, 'IsValidAcl', BOOL, PTR)
++        self.acl_info = bind(security, 'GetAclInformation', BOOL, PTR, C.POINTER(AclSize), U32, C.c_int32)
++        self.ace = bind(security, 'GetAce', BOOL, PTR, U32, C.POINTER(PTR))
++        self.valid_sid = bind(security, 'IsValidSid', BOOL, PTR)
++        self.length_sid = bind(security, 'GetLengthSid', U32, PTR)
++        self.well_known = bind(security, 'IsWellKnownSid', BOOL, PTR, C.c_int32)
++
++    @staticmethod
++    def exigir(ok, etapa):
++        if not ok:
++            error = C.get_last_error()  # imediatamente após a API que falhou
++            raise FalhaNativa(etapa, error)
++
++    def metadados(self, handle, *, diretorio):
++        info = FileInfo()
++        self.exigir(self.info(handle, C.byref(info)), 'METADADOS')
++        if (info.attrs & 0x400 or bool(info.attrs & 0x10) != diretorio
++                or not (info.index_high or info.index_low) or not info.links
++                or (not diretorio and info.links != 1)):
++            raise FalhaNativa('TIPO_OU_REDIRECIONAMENTO')
++        kind = self.kind(handle)
++        if kind != 1:  # FILE_TYPE_DISK
++            error = C.get_last_error() if kind == 0 else 0
++            raise FalhaNativa('TIPO_DISCO', error)
++        return (info.volume, info.index_high, info.index_low, info.attrs,
++                info.links, info.size_high, info.size_low, tuple(info.write))
++
++    def sistema_arquivos(self, handle):
++        name = C.create_unicode_buffer(32)
++        self.exigir(self.volume(handle, None, 0, None, None, None, name, len(name)), 'VOLUME')
++        if name.value not in ('NTFS', 'ReFS', 'FAT', 'FAT32', 'exFAT'):
++            raise FalhaNativa('VOLUME_TIPO')
++        return name.value
++
++    def regras(self, handle, *, diretorio):
++        sd, returned = PTR(), PTR()
++        try:
++            error = int(self.security(handle, 1, 4, None, None, C.byref(returned), None, C.byref(sd)))
++            if error:
++                raise FalhaNativa('LEITURA_DACL', error)  # API retorna o erro diretamente
++            if not sd.value or not returned.value or not self.valid_sd(sd):
++                raise FalhaNativa('DESCRITOR_INVALIDO')
++            length = int(self.length_sd(sd))
++            if not 20 <= length <= MAX_SD:
++                raise FalhaNativa('DESCRITOR_TAMANHO')
++            control, revision = U16(), U32()
++            self.exigir(self.control(sd, C.byref(control), C.byref(revision)), 'CONTROLE_DACL')
++            if revision.value != 1 or control.value & 0x8004 != 0x8004:
++                raise FalhaNativa('CONTROLE_DACL_INVALIDO')
++            present, defaulted, acl = BOOL(), BOOL(), PTR()
++            self.exigir(self.dacl(sd, C.byref(present), C.byref(acl), C.byref(defaulted)), 'OBTER_DACL')
++            if not present.value or not acl.value or acl.value != returned.value:
++                raise FalhaNativa('DACL_AUSENTE')
++            start, end = sd.value, sd.value + length
++            if not start + 20 <= acl.value <= end - 8:
++                raise FalhaNativa('DACL_LIMITES')
++            header = C.string_at(acl.value, 8)
++            rev, reserved, size, count, reserved2 = struct.unpack('<BBHHH', header)
++            if rev not in (2, 4) or reserved or reserved2 or not 8 <= size <= end - acl.value:
++                raise FalhaNativa('DACL_ESTRUTURA')
++            if not self.valid_acl(acl):
++                raise FalhaNativa('DACL_INVALIDA')
++            sizes = AclSize()
++            self.exigir(self.acl_info(acl, C.byref(sizes), C.sizeof(sizes), 2), 'DACL_INFORMACOES')
++            if (sizes.count != count or not 8 <= sizes.used <= size
++                    or sizes.used + sizes.free != size):
++                raise FalhaNativa('DACL_ESTRUTURA')
++            if count > (sizes.used - 8) // 16:
++                raise FalhaNativa('DACL_ESTRUTURA')
++            broad, seen, offset = 0, set(), 8
++            for index in range(count):
++                pointer = PTR()
++                self.exigir(self.ace(acl, index, C.byref(pointer)), 'OBTER_ACE')
++                if pointer.value != acl.value + offset or offset + 8 > sizes.used:
++                    raise FalhaNativa('ACE_LIMITES')
++                kind, flags, ace_size, mask = struct.unpack('<BBHI', C.string_at(pointer.value, 8))
++                # Somente ACEs Allow/Deny simples e não ambíguas. Não omitir
++                # Object/callback/condições que não possam ser interpretadas.
++                if (kind not in (0, 1) or flags & ~0x1F or not mask or ace_size % 4
++                        or ace_size < 16 or offset + ace_size > sizes.used
++                        or (not diretorio and flags & 0x0F)
++                        or (flags & 0x0C and not flags & 0x03)):
++                    raise FalhaNativa('ACE_NAO_INTERPRETAVEL')
++                sid = pointer.value + 8
++                sid_header = C.string_at(sid, 8)
++                subcount = sid_header[1]
++                sid_size = 8 + 4 * subcount
++                if sid_header[0] != 1 or subcount > 15 or sid_size != ace_size - 8:
++                    raise FalhaNativa('IDENTIDADE_NAO_RESOLVIDA')
++                if not self.valid_sid(sid) or self.length_sid(sid) != sid_size:
++                    raise FalhaNativa('IDENTIDADE_NAO_RESOLVIDA')
++                identity = C.string_at(sid, sid_size)
++                key = (kind, identity)
++                # Evitar contar uma projeção bruta que o .NET possa compactar.
++                if key in seen:
++                    raise FalhaNativa('ACE_PROJECAO_AMBIGUA')
++                seen.add(key)
++                if kind == 0 and mask & 1 and any(self.well_known(sid, t) for t in BROAD_TYPES):
++                    broad += 1
++                offset += ace_size
++            if offset != sizes.used:
++                raise FalhaNativa('DACL_ESTRUTURA')
++            # Todas as identidades foram obtidas como SIDs binários válidos.
++            # SID sem nome de conta continua SID resolvido (como Translate(SID)).
++            # Se a identidade não pôde ser obtida, não retorna zero: lança acima.
++            return not bool(control.value & 0x1000), count, broad, 0
++        finally:
++            if sd.value and self.free(sd):
++                error = C.get_last_error()
++                raise FalhaNativa('LIBERAR_DESCRITOR', error)
++
++
++def coletar(arquivo):
++    if not _windows():
++        raise FalhaNativa('WINDOWS_INDISPONIVEL')
++    paths = _caminhos(arquivo)
++    api, handles = Api(), []
++    try:
++        if api.drive(paths[0]) != 3:  # DRIVE_FIXED; nunca consultar mapeamento remoto
++            raise FalhaNativa('VOLUME_NAO_LOCAL_FIXO')
++        snapshots = []
++        for index, path in enumerate(paths):
++            directory = index != len(paths) - 1
++            access = 0x80 | (0x20000 if index >= len(paths) - 2 else 0)
++            handle = api.open(path, access, 3, None, 3, 0x02200000, None)
++            if handle in (None, PTR(-1).value):
++                error = C.get_last_error()
++                raise FalhaNativa('ABERTURA', error)
++            handles.append(handle)
++            snapshots.append(api.metadados(handle, diretorio=directory))
++            if index == 0:
++                root = C.create_unicode_buffer(32768)
++                size = api.final(handle, root, len(root), 0)
++                if not size:
++                    error = C.get_last_error()
++                    raise FalhaNativa('RAIZ_FINAL', error)
++                if size >= len(root) or root.value.upper() != ('\\\\?\\' + paths[0]).upper():
++                    raise FalhaNativa('RAIZ_REDIRECIONADA')
++        if any(snapshot[0] != snapshots[0][0] for snapshot in snapshots):
++            raise FalhaNativa('VOLUME_DIVERGENTE')
++        system = api.sistema_arquivos(handles[-1])
++        if api.sistema_arquivos(handles[-2]) != system:
++            raise FalhaNativa('VOLUME_DIVERGENTE')
++        inherited, count, broad, unresolved = api.regras(handles[-1], diretorio=False)
++        parent_inherited, _, _, _ = api.regras(handles[-2], diretorio=True)
++        for i, handle in enumerate(handles):
++            directory = i != len(handles) - 1
++            observed = api.metadados(handle, diretorio=directory)
++            # Diretórios podem receber entradas alheias durante a consulta;
++            # sua identidade/tipo devem permanecer, sem exigir mtime global.
++            if observed[:5] != snapshots[i][:5] or (not directory and observed != snapshots[i]):
++                raise FalhaNativa('METADADOS_DIVERGENTES')
++        return {'schema': 'EXP04_WIN_NTFS@1', 'sistema_arquivos': system,
++                'arquivo_herda_dacl': inherited, 'pasta_herda_dacl': parent_inherited,
++                'quantidade_regras': count, 'regras_amplas_permitindo_leitura': broad,
++                'regras_nao_resolvidas': unresolved, 'acesso_outro_usuario_testado': False,
++                'dacl_efetiva_homologada': False, 'politica_integrada_ao_escritor': False,
++                'codigo': 'DACL_WINDOWS_NAO_VALIDADA'}
++    finally:
++        failure = None
++        for handle in reversed(handles):
++            try:
++                api.exigir(api.close(handle), 'FECHAR_HANDLE')
++            except Exception as error:
++                if failure is None:
++                    failure = error
++        if failure is not None:
++            raise failure
+diff --git a/tools/exp04_win/test_ntfs_native.py b/tools/exp04_win/test_ntfs_native.py
+new file mode 100644
+index 0000000..72946ff
+--- /dev/null
++++ b/tools/exp04_win/test_ntfs_native.py
+@@ -0,0 +1,453 @@
++"""Modelo Win32 em memória: não é execução nativa nem evidência DACL."""
++import ctypes as C
++from pathlib import Path
++from types import SimpleNamespace
++import struct
++
++import pytest
++
++from tools.exp04_win import ntfs, ntfs_native as native
++
++
++class Fn:
++    def __init__(self, function):
++        self.function = function
++    def __call__(self, *args):
++        return self.function(*args)
++
++
++def number(value):
++    return value.value if hasattr(value, 'value') else value
++
++
++def put(pointer, kind, value):
++    C.cast(pointer, C.POINTER(kind))[0] = value
++
++
++def sid(tag):
++    # Identificadores exclusivamente do modelo, sem nomes/contas reais.
++    return bytes([1, 1]) + b'\0' * 6 + struct.pack('<I', tag)
++
++
++def ace(tag=100, *, mask=1, kind=0, flags=0):
++    ident = sid(tag)
++    return struct.pack('<BBHI', kind, flags, 8 + len(ident), mask) + ident
++
++
++def descriptor(rules, control=0x8004):
++    body = b''.join(rules)
++    acl = struct.pack('<BBHHH', 2, 0, 8 + len(body), len(rules), 0) + body
++    return struct.pack('<BBHIIII', 1, 0, control, 0, 0, 0, 20) + acl
++
++
++class Modelo:
++    def __init__(self):
++        self.calls, self.handles, self.closed, self.buffers, self.freed = [], {}, [], {}, []
++        self.error = 5
++        self.fail = None
++        self.fail_path = None
++        self.change_error_on_close = None
++        self.rules = [ace(100), ace(101, kind=1)]
++        self.control_file = self.control_parent = 0x8004
++        self.fs = 'NTFS'
++        self.drive_type = 3
++        self.redirected = False
++        self.mutation = None
++        self.reparse_at = self.kind_at = self.hardlink_at = None
++        self.metadata_reads = {}
++        self.changed = False
++        self.other_volume = None
++        self.kernel = SimpleNamespace(**{n: Fn(lambda *a, name=n: self.dispatch(name, *a)) for n in
++            ['CreateFileW', 'GetFileInformationByHandle', 'GetFileType', 'GetDriveTypeW', 'GetFinalPathNameByHandleW', 'CloseHandle',
++             'LocalFree', 'GetVolumeInformationByHandleW']})
++        self.security = SimpleNamespace(**{n: Fn(lambda *a, name=n: self.dispatch(name, *a)) for n in
++            ['GetSecurityInfo', 'IsValidSecurityDescriptor', 'GetSecurityDescriptorLength',
++             'GetSecurityDescriptorControl', 'GetSecurityDescriptorDacl', 'IsValidAcl',
++             'GetAclInformation', 'GetAce', 'IsValidSid', 'GetLengthSid', 'IsWellKnownSid']})
++
++    def load(self, name, **kwargs):
++        assert kwargs == {'use_last_error': True}
++        return {'kernel32': self.kernel, 'advapi32': self.security}[name]
++
++    def dispatch(self, name, *a):
++        self.calls.append((name, a))
++        if (name == self.fail and name not in ('GetSecurityInfo', 'CloseHandle', 'LocalFree')
++                and (self.fail_path is None or a[0] == self.fail_path)):
++            if name == 'CreateFileW':
++                return C.c_void_p(-1).value
++            return 0
++        if name == 'CreateFileW':
++            path, access, share, security, disposition, flags, template = a
++            assert access in (0x80, 0x20080) and share == 3 and disposition == 3
++            assert flags == 0x02200000 and security is None and template is None
++            h = len(self.handles) + 10
++            self.handles[h] = path
++            return h
++        if name == 'GetFileInformationByHandle':
++            h, target = a
++            info = native.FileInfo()
++            path = self.handles[h]
++            directory = not path.endswith('arquivo.json')
++            info.attrs = 0x10 if directory else 0x80
++            if path == self.reparse_at:
++                info.attrs |= 0x400
++            if path == self.kind_at:
++                info.attrs ^= 0x10
++            info.volume, info.index_low, info.links = (8 if path == self.other_volume else 7), h, 1
++            if path == self.hardlink_at:
++                info.links = 2
++            self.metadata_reads[h] = self.metadata_reads.get(h, 0) + 1
++            if self.changed and self.metadata_reads[h] > 1:
++                info.index_low += 1
++            C.memmove(target, C.byref(info), C.sizeof(info))
++            return 1
++        if name == 'GetFileType':
++            return 1
++        if name == 'GetDriveTypeW':
++            return self.drive_type
++        if name == 'GetFinalPathNameByHandleW':
++            value = '\\\\?\\' + (r'C:\redirecionado' if self.redirected else self.handles[a[0]])
++            a[1].value = value
++            return len(value)
++        if name == 'CloseHandle':
++            self.closed.append(a[0])
++            if self.change_error_on_close is not None:
++                self.error = self.change_error_on_close
++            return 0 if name == self.fail else 1
++        if name == 'GetVolumeInformationByHandleW':
++            a[-2].value = self.fs
++            return 1
++        if name == 'GetSecurityInfo':
++            h = a[0]
++            assert a[1:3] == (1, 4) and a[3] is a[4] is a[6] is None
++            control = self.control_file if self.handles[h].endswith('arquivo.json') else self.control_parent
++            buf = C.create_string_buffer(descriptor(self.rules, control))
++            address = C.addressof(buf)
++            self.buffers[address] = buf
++            put(a[-1], C.c_void_p, address)
++            put(a[5], C.c_void_p, address + 20)
++            if self.mutation:
++                self.mutation(buf)
++            return 5 if name == self.fail else 0
++        if name == 'LocalFree':
++            address = number(a[0]);self.freed.append(address)
++            return address if self.fail == name else None
++        if name == 'IsValidSecurityDescriptor':
++            return 1
++        if name == 'GetSecurityDescriptorLength':
++            return C.sizeof(self.buffers[number(a[0])]) - 1
++        if name == 'GetSecurityDescriptorControl':
++            raw = C.string_at(number(a[0]), 20)
++            put(a[1], native.U16, struct.unpack_from('<H', raw, 2)[0]);put(a[2], native.U32, 1)
++            return 1
++        if name == 'GetSecurityDescriptorDacl':
++            put(a[1], native.BOOL, 1);put(a[2], C.c_void_p, number(a[0]) + 20);put(a[3], native.BOOL, 0)
++            return 1
++        if name == 'IsValidAcl':
++            return 1
++        if name == 'GetAclInformation':
++            header = C.string_at(number(a[0]), 8)
++            info = native.AclSize()
++            info.count = struct.unpack_from('<H', header, 4)[0]
++            info.used = struct.unpack_from('<H', header, 2)[0]
++            C.memmove(a[1], C.byref(info), C.sizeof(info))
++            return 1
++        if name == 'GetAce':
++            offset = 8
++            for _ in range(a[1]):
++                offset += int.from_bytes(C.string_at(number(a[0]) + offset + 2, 2), 'little')
++            put(a[2], C.c_void_p, number(a[0]) + offset)
++            return 1
++        if name == 'IsValidSid':
++            return 1
++        if name == 'GetLengthSid':
++            return 12
++        if name == 'IsWellKnownSid':
++            return int(int.from_bytes(C.string_at(number(a[0]) + 8, 4), 'little') == a[1])
++        raise AssertionError('API_NAO_PREVISTA_NO_MODELO')
++
++
++@pytest.fixture
++def modelo(monkeypatch):
++    m = Modelo()
++    monkeypatch.setattr(native, '_windows', lambda: True)
++    monkeypatch.setattr(ntfs, 'os', SimpleNamespace(name='nt'))
++    monkeypatch.setattr(C, 'WinDLL', m.load, raising=False)
++    monkeypatch.setattr(C, 'get_last_error', lambda: m.error, raising=False)
++    return m
++
++
++FILE = r'C:\sintetico\arquivo.json'
++
++
++def assert_closed(m):
++    assert sorted(m.closed) == sorted(m.handles)
++    assert sorted(m.freed) == sorted(m.buffers)
++
++
++def test_contrato_sem_subprocesso_nem_politica(modelo, monkeypatch):
++    import subprocess
++    monkeypatch.setattr(subprocess, 'run', lambda *a, **k: pytest.fail('SUBPROCESSO_PROIBIDO'))
++    r = ntfs.inventariar(FILE)
++    assert r == {'schema': 'EXP04_WIN_NTFS@1', 'sistema_arquivos': 'NTFS',
++        'arquivo_herda_dacl': True, 'pasta_herda_dacl': True, 'quantidade_regras': 2,
++        'regras_amplas_permitindo_leitura': 0, 'regras_nao_resolvidas': 0,
++        'acesso_outro_usuario_testado': False, 'dacl_efetiva_homologada': False,
++        'politica_integrada_ao_escritor': False, 'codigo': 'DACL_WINDOWS_NAO_VALIDADA'}
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('tipo', native.BROAD_TYPES)
++@pytest.mark.parametrize('mask,kind,count', [(1, 0, 1), (2, 0, 0), (1, 1, 0), (0x80000000, 0, 0)])
++def test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo(modelo, tipo, mask, kind, count):
++    modelo.rules = [ace(tipo, mask=mask, kind=kind)]
++    r = ntfs.inventariar(FILE)
++    assert r['regras_amplas_permitindo_leitura'] == count
++    assert r['quantidade_regras'] == 1 and not r['dacl_efetiva_homologada']
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('file_control,parent_control', [(0x8004, 0x9004), (0x9004, 0x8004), (0x9004, 0x9004)])
++def test_heranca_independente_de_arquivo_e_pasta(modelo, file_control, parent_control):
++    modelo.control_file, modelo.control_parent = file_control, parent_control
++    r = ntfs.inventariar(FILE)
++    assert r['arquivo_herda_dacl'] == (file_control == 0x8004)
++    assert r['pasta_herda_dacl'] == (parent_control == 0x8004)
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('path', ['relativo.json', r'C:relativo.json', r'\\servidor\pasta\arquivo.json',
++    r'\\?\C:\pasta\arquivo.json', r'C:\pasta\..\arquivo.json', r'C:\pasta\arquivo.json:stream',
++    r'C:\pasta\NUL', r'C:\pasta\COM1.txt', 'C:\\pasta\\arquivo. ', 'C:\\pasta\\arquivo\0'])
++def test_caminhos_inadequados_sem_abrir(modelo, path):
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='CAMINHO'):
++        ntfs.inventariar(path)
++    assert not modelo.calls
++
++
++@pytest.mark.parametrize('field,path', [('reparse_at', r'C:\sintetico'), ('reparse_at', FILE),
++    ('kind_at', FILE), ('kind_at', r'C:\sintetico'), ('hardlink_at', FILE)])
++def test_nao_regular_hardlink_symlink_junction_e_ancestrais_fecham(modelo, field, path):
++    setattr(modelo, field, path)
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='TIPO_OU_REDIRECIONAMENTO'):
++        ntfs.inventariar(FILE)
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('api', ['CreateFileW', 'GetFileInformationByHandle', 'GetFileType',
++    'GetDriveTypeW', 'GetFinalPathNameByHandleW', 'GetVolumeInformationByHandleW', 'GetSecurityInfo', 'IsValidSecurityDescriptor',
++    'GetSecurityDescriptorControl', 'GetSecurityDescriptorDacl', 'IsValidAcl',
++    'GetSecurityDescriptorLength', 'GetAclInformation', 'GetAce', 'IsValidSid', 'GetLengthSid', 'CloseHandle', 'LocalFree'])
++def test_falhas_nativas_nao_geram_contadores_nem_vazam_dados(modelo, api):
++    modelo.fail = api
++    with pytest.raises(ntfs.EvidenciaInsuficiente) as e:
++        ntfs.inventariar(FILE)
++    assert 'C:' not in str(e.value) and 'sintetico' not in str(e.value)
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('offset,value', [(2, b'\0\0'), (20, b'\x01'), (22, b'\xff\xff'),
++    (24, b'\xff\xff'), (28, b'\x05'), (30, b'\x04\0'), (37, b'\xff')])
++def test_estruturas_invalidas_nao_sao_interpretadas(modelo, offset, value):
++    def mutate(buf):
++        C.memmove(C.addressof(buf) + offset, value, len(value))
++    modelo.mutation = mutate
++    with pytest.raises(ntfs.EvidenciaInsuficiente):
++        ntfs.inventariar(FILE)
++    assert_closed(modelo)
++
++
++def test_ace_duplicada_nao_inventa_contagem_da_projecao_dotnet(modelo):
++    modelo.rules = [ace(100), ace(100, mask=2)]
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='PROJECAO_AMBIGUA'):
++        ntfs.inventariar(FILE)
++    assert_closed(modelo)
++
++
++def test_dacl_vazia_confirmada_nao_autoriza_isolamento(modelo):
++    modelo.rules = []
++    r = ntfs.inventariar(FILE)
++    assert r['quantidade_regras'] == r['regras_amplas_permitindo_leitura'] == 0
++    assert r['dacl_efetiva_homologada'] is False
++    assert_closed(modelo)
++
++
++def test_substituicao_concorrente_falha_sem_aprovar(modelo):
++    modelo.changed = True
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='METADADOS_DIVERGENTES'):
++        ntfs.inventariar(FILE)
++    assert_closed(modelo)
++
++
++def test_consulta_nao_escreve_nem_altera_descritoress(modelo, tmp_path):
++    arquivo = tmp_path/'somente_sintetico.json';arquivo.write_bytes(b'{"documento_real":false}')
++    antes = arquivo.read_bytes()
++    ntfs.inventariar(FILE)
++    assert arquivo.read_bytes() == antes
++    assert all(not name.startswith(('Set', 'Write', 'Delete')) for name, _ in modelo.calls)
++    for buf in modelo.buffers.values():
++        assert C.string_at(C.addressof(buf), C.sizeof(buf) - 1) == descriptor(modelo.rules)
++    assert_closed(modelo)
++
++
++def test_windows_indisponivel_nao_carrega_api(monkeypatch):
++    monkeypatch.setattr(native, '_windows', lambda: False)
++    monkeypatch.setattr(native, 'Api', lambda: pytest.fail('NAO_CARREGAR_API'))
++    with pytest.raises(native.FalhaNativa, match='WINDOWS_INDISPONIVEL'):
++        native.coletar(FILE)
++
++
++def test_arquivo_inexistente_erro_capturado_antes_da_limpeza(modelo):
++    modelo.fail, modelo.fail_path, modelo.error = 'CreateFileW', FILE, 2
++    modelo.change_error_on_close = 123
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='etapa=ABERTURA; win32=2'):
++        ntfs.inventariar(FILE)
++    assert len(modelo.handles) == 2
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('missing', ['presenca', 'ponteiro'])
++def test_dacl_ausente_ou_nula_nao_vira_zero(modelo, missing):
++    fn = modelo.security.GetSecurityDescriptorDacl.function
++    def dacl(*args):
++        result = fn(*args)
++        if missing == 'presenca':
++            put(args[1], native.BOOL, 0)
++        else:
++            put(args[2], C.c_void_p, None)
++        return result
++    modelo.security.GetSecurityDescriptorDacl.function = dacl
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='DACL_AUSENTE'):
++        ntfs.inventariar(FILE)
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('offset', [0, 1, 65536])
++def test_ponteiro_ace_incompleto_ou_fora_do_descritor(modelo, offset):
++    def invalid(acl, index, out):
++        put(out, C.c_void_p, number(acl) + offset)
++        return 1
++    modelo.security.GetAce.function = invalid
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='ACE_LIMITES'):
++        ntfs.inventariar(FILE)
++    assert_closed(modelo)
++
++
++def test_campo_sid_resolvido_nao_depende_de_nome_de_conta(modelo):
++    modelo.rules = [ace(40000)]
++    r = ntfs.inventariar(FILE)
++    assert r['quantidade_regras'] == 1
++    assert r['regras_nao_resolvidas'] == r['regras_amplas_permitindo_leitura'] == 0
++    assert not any('LookupAccount' in name for name, _ in modelo.calls)
++    assert_closed(modelo)
++
++
++def test_todas_as_regras_amplas_sao_contadas_sem_coalescer(modelo):
++    modelo.rules = [ace(tipo) for tipo in native.BROAD_TYPES]
++    r = ntfs.inventariar(FILE)
++    assert r['regras_amplas_permitindo_leitura'] == r['quantidade_regras'] == 5
++    assert r['acesso_outro_usuario_testado'] is False
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('flags', [1, 2, 4, 8, 0x80])
++def test_flags_nao_interpretaveis_em_arquivo_nao_aprovam(modelo, flags):
++    modelo.rules = [ace(100, flags=flags)]
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='ACE_NAO_INTERPRETAVEL'):
++        ntfs.inventariar(FILE)
++    assert_closed(modelo)
++
++
++def test_api_ausente_nao_expoe_mensagem_arbitraria(modelo, monkeypatch):
++    def missing(*args, **kwargs):
++        raise AttributeError('SENTINELA_PRIVADA_NAO_EXIBIR')
++    monkeypatch.setattr(C, 'WinDLL', missing)
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='SONDA_NTFS_INDISPONIVEL') as e:
++        ntfs.inventariar(FILE)
++    assert 'SENTINELA' not in str(e.value) and not modelo.calls
++
++
++def test_estruturas_e_assinaturas_nativas_tem_larguras_win32(modelo):
++    api = native.Api()
++    assert C.sizeof(native.FileInfo) == 52 and C.sizeof(native.AclSize) == 12
++    assert api.open.restype is C.c_void_p
++    assert api.security.restype is C.c_uint32
++    assert api.control.argtypes[-2] == C.POINTER(C.c_uint16)
++    assert api.close.restype is C.c_int32
++    assert set(native.BROAD_TYPES) == {1, 17, 27, 28, 13}
++
++
++def test_so_arquivo_e_pasta_sao_consultados_com_leitura_controle(modelo):
++    ntfs.inventariar(FILE)
++    opened = [(a[0], a[1]) for name, a in modelo.calls if name == 'CreateFileW']
++    assert opened == [('C:\\', 0x80), (r'C:\sintetico', 0x20080), (FILE, 0x20080)]
++    security_handles = [a[0] for name, a in modelo.calls if name == 'GetSecurityInfo']
++    assert [modelo.handles[h] for h in security_handles] == [FILE, r'C:\sintetico']
++    assert modelo.closed == list(reversed(modelo.handles))
++
++
++def test_falha_no_descritor_da_pasta_libera_ambos_e_todos_handles(modelo):
++    original = modelo.security.GetSecurityInfo.function
++    count = 0
++    def falhar_segundo(*args):
++        nonlocal count
++        result = original(*args);count += 1
++        return 5 if count == 2 else result
++    modelo.security.GetSecurityInfo.function = falhar_segundo
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='LEITURA_DACL; win32=5'):
++        ntfs.inventariar(FILE)
++    assert len(modelo.buffers) == 2
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('key,value', [('acesso_outro_usuario_testado', True),
++    ('dacl_efetiva_homologada', True), ('politica_integrada_ao_escritor', True),
++    ('quantidade_regras', -1), ('regras_nao_resolvidas', -1),
++    ('regras_amplas_permitindo_leitura', True), ('arquivo_herda_dacl', 1),
++    ('schema', 'NAO_AUTORIZADO'), ('codigo', 'APROVADO'), ('sistema_arquivos', 'DESCONHECIDO')])
++def test_wrapper_mantem_rejeicao_de_contrato_incorreto(modelo, monkeypatch, key, value):
++    obj = ntfs.inventariar(FILE)
++    obj[key] = value
++    monkeypatch.setattr(native, 'coletar', lambda _: obj)
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='SONDA_RESULTADO_INVALIDO'):
++        ntfs.inventariar(FILE)
++
++
++def test_wrapper_preserva_campo_nao_resolvidas_sem_reduzir_a_zero(modelo, monkeypatch):
++    obj = ntfs.inventariar(FILE)
++    obj['regras_nao_resolvidas'] = 1
++    monkeypatch.setattr(native, 'coletar', lambda _: obj)
++    r = ntfs.inventariar(FILE)
++    assert r['regras_nao_resolvidas'] == 1 and r['dacl_efetiva_homologada'] is False
++
++
++def test_tipo_sistema_arquivos_desconhecido_nao_aprova(modelo):
++    modelo.fs = 'SISTEMA_NAO_RECONHECIDO'
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='VOLUME_TIPO'):
++        ntfs.inventariar(FILE)
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('drive', [0, 1, 2, 4, 5, 6])
++def test_unidade_nao_local_fixa_nao_abre_entrada(modelo, drive):
++    modelo.drive_type = drive
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='VOLUME_NAO_LOCAL_FIXO'):
++        ntfs.inventariar(FILE)
++    assert not modelo.handles and not modelo.buffers
++
++
++def test_raiz_dos_redirecionada_falha_sem_ler_dacl(modelo):
++    modelo.redirected = True
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='RAIZ_REDIRECIONADA'):
++        ntfs.inventariar(FILE)
++    assert not modelo.buffers
++    assert_closed(modelo)
++
++
++@pytest.mark.parametrize('path', [r'C:\sintetico', FILE])
++def test_volume_divergente_dos_handles_nao_aprova(modelo, path):
++    modelo.other_volume = path
++    with pytest.raises(ntfs.EvidenciaInsuficiente, match='VOLUME_DIVERGENTE'):
++        ntfs.inventariar(FILE)
++    assert not modelo.buffers
++    assert_closed(modelo)

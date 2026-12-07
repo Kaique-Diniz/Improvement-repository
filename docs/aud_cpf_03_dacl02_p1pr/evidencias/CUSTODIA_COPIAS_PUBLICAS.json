@@ -1,0 +1,58 @@
+{
+  "brutos_preservados_fora_git": true,
+  "copias": [
+    {
+      "arquivo": "P1PR_FINAL.log",
+      "sha256_bruto_local": "d5f2def8407dccedd81ad4416064f2ac5f8cfc1ac39dedbdf726e18c1b69fd4c",
+      "sha256_copia_publica": "3aaed51b1a93bf9901856829dfdfca0ba30b74237442db41561891b1499c0f58"
+    },
+    {
+      "arquivo": "P1PR_FINAL.xml",
+      "sha256_bruto_local": "8b144b6972f056609dcbfc7861a0f8924461c1d0f6ba46a6e2d9ea0be7600a16",
+      "sha256_copia_publica": "3286f57d5c7b8548fea99c5a61b494b82d0a7e7dcffff2dca802d9523ea7d654"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.log",
+      "sha256_bruto_local": "d3ed7df9c2e7e7861538b24d078d91358f543e2376531f5c2e782d888da24d37",
+      "sha256_copia_publica": "1d7c9aca5241addc6e974cfbf2176dda95da8ce7389110930387f7d2734e6722"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.xml",
+      "sha256_bruto_local": "4bafbe3bd1714b6eb50e8c1c9c80ea4b94c815892dceaf9b2dd2e69764022387",
+      "sha256_copia_publica": "1b7afff7a367048b832ac681fd2997f0977b365e9bc36b9f7a7c7452e9baa032"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.log",
+      "sha256_bruto_local": "8f4e8add84152f26c558f07b2a67720225af157a52ceee838fd51db2cc304a4e",
+      "sha256_copia_publica": "80847982791d70c664e113a2417b1910a475f0e4a6f6a8239a242a82070f8886"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.xml",
+      "sha256_bruto_local": "63f20e6ccc063aee8696db1a62cccf3d328f14c9b43433e325d9e41329d58ab7",
+      "sha256_copia_publica": "4164fa8bd37719fd8bf4f45b2ddca9f352c2f54e680af40aa880fb755fd2cd87"
+    }
+  ],
+  "rodadas_intermediarias": [
+    {
+      "errors": "0",
+      "estado": "REGISTRO_LOCAL_PRESERVADO; NAO_SOMAR_COM_FINAIS",
+      "failures": "0",
+      "rodada": "P1PR_INICIAL",
+      "sha256_junit_bruto": "8decb31da39bd0f7702411f06c420fb1b230c97a05c302dc5746f925f23234b9",
+      "skipped": "0",
+      "tests": "109",
+      "time": "0.182"
+    },
+    {
+      "errors": "0",
+      "estado": "REGISTRO_LOCAL_PRESERVADO; NAO_SOMAR_COM_FINAIS",
+      "failures": "0",
+      "rodada": "P1PR_REVISAO",
+      "sha256_junit_bruto": "3b5947079dce46833a0d264aea0013836c2c989bb957dadd033f94d4b0d672ff",
+      "skipped": "0",
+      "tests": "110",
+      "time": "0.183"
+    }
+  ],
+  "transformacoes": "Aliases do executor, hostname XML e supressao preventiva de SIDs/documentos; resultados mantidos."
+}

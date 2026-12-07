@@ -1,0 +1,916 @@
+diff --git a/tools/aud_cpf_03_dacl02/__init__.py b/tools/aud_cpf_03_dacl02/__init__.py
+new file mode 100644
+index 0000000..8041c9c
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl02/__init__.py
+@@ -0,0 +1 @@
++"""DACL-02/P0: contratos e coordenação exclusivamente em memória sintética."""
+diff --git a/tools/aud_cpf_03_dacl02/__main__.py b/tools/aud_cpf_03_dacl02/__main__.py
+new file mode 100644
+index 0000000..9f6996a
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl02/__main__.py
+@@ -0,0 +1,30 @@
++"""CLI P0 sem backend real, configuração de laboratório ou acesso a arquivos."""
++import argparse
++import json
++import secrets
++
++from .contratos import Codigo, Estado
++from .coordenador import CoordenadorModelo, resultado
++from .exemplo import exemplo
++
++
++class Argumentos(argparse.ArgumentParser):
++    def error(self, message):
++        raise ValueError('ARGUMENTOS_INVALIDOS')
++
++
++def main(argv=None):
++    try:
++        parser = Argumentos(description=__doc__)
++        parser.add_argument('--modelo-sintetico', action='store_true', help='Avalia somente exemplo artificial em memória.')
++        args = parser.parse_args(argv)
++        out = (CoordenadorModelo().executar(*exemplo(secrets.token_hex(16))) if args.modelo_sintetico
++               else resultado(Codigo.AMBIENTE, Estado.BLOQUEADO))
++    except Exception:
++        out = resultado(Codigo.CONTRATO, Estado.BLOQUEADO)
++    print(json.dumps(out, ensure_ascii=True, sort_keys=True))
++    return 2  # Nunca aprova execução nativa, política ou homologação DACL.
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/tools/aud_cpf_03_dacl02/acesso.py b/tools/aud_cpf_03_dacl02/acesso.py
+new file mode 100644
+index 0000000..b8893d0
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl02/acesso.py
+@@ -0,0 +1,61 @@
++"""Interfaces de observação e recursos simulados; nenhuma chamada de SO."""
++from contextlib import contextmanager
++from enum import Enum
++from typing import Protocol
++
++from .contratos import Codigo, Falha, ObservacaoModelo, PedidoModelo, exigir
++
++
++class InterfaceAgenteAcesso(Protocol):
++    def observar(self, pedido: PedidoModelo):
++        """Contexto de observação; contrato, não autorização para backend real."""
++        ...
++
++
++class EtapaModelo(str, Enum):
++    ABRIR = 'ABRIR'
++    OBSERVAR = 'OBSERVAR'
++    FECHAR = 'FECHAR'
++
++
++class BackendRealIndisponivel:
++    def __init__(self, *args, **kwargs):
++        raise Falha(Codigo.NATIVO)
++
++
++class BackendModelo:
++    def __init__(self, observacoes, *, falha_em=None):
++        exigir(type(observacoes) is tuple and len(observacoes) <= 64)
++        exigir(all(type(o) is ObservacaoModelo for o in observacoes))
++        exigir(falha_em is None or type(falha_em) is EtapaModelo)
++        self.observacoes = observacoes
++        self.falha_em = falha_em
++        self.indice = 0
++        self.abertos = 0
++        self.fechamentos_tentados = 0
++        self.fechados = 0
++
++    @contextmanager
++    def observar(self, pedido):
++        exigir(type(pedido) is PedidoModelo)
++        exigir(self.falha_em != EtapaModelo.ABRIR, Codigo.RECURSO)
++        self.abertos += 1
++        try:
++            exigir(self.falha_em != EtapaModelo.OBSERVAR, Codigo.RECURSO)
++            exigir(self.indice < len(self.observacoes), Codigo.NAO_EXECUTADO)
++            result = self.observacoes[self.indice]
++            self.indice += 1
++            # O coordenador valida todos os campos, incluindo run/role/rights.
++            yield result
++        finally:
++            self.fechamentos_tentados += 1
++            exigir(self.falha_em != EtapaModelo.FECHAR, Codigo.FECHAMENTO)
++            self.fechados += 1
++
++    def resumo(self):
++        if any(type(v) is not int or not 0 <= v <= 64 for v in
++               (self.abertos, self.fechamentos_tentados, self.fechados)):
++            return {'contadores_modelo_inconsistentes': True}
++        return {'aberturas_modelo': self.abertos,
++                'fechamentos_tentados_modelo': self.fechamentos_tentados,
++                'fechamentos_concluidos_modelo': self.fechados}
+diff --git a/tools/aud_cpf_03_dacl02/contratos.py b/tools/aud_cpf_03_dacl02/contratos.py
+new file mode 100644
+index 0000000..23b2e90
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl02/contratos.py
+@@ -0,0 +1,173 @@
++"""DTOs privados de MODELO; nunca serializar os objetos com asdict/repr."""
++from dataclasses import dataclass
++from enum import Enum
++
++from tools.aud_cpf_03_dacl01.tokens import Identidade
++
++
++class Estado(str, Enum):
++    APROVADO = 'APROVADO'  # Reservado ao futuro ensaio real; inalcançável em P0.
++    REPROVADO = 'REPROVADO'
++    NAO_VALIDADO = 'NAO_VALIDADO'
++    BLOQUEADO = 'BLOQUEADO'
++    INCONCLUSIVO = 'INCONCLUSIVO'
++
++
++class Operacao(str, Enum):
++    ABRIR_EXISTENTE = 'ABRIR_EXISTENTE'
++    LER_CONTEUDO = 'LER_CONTEUDO'
++    LER_ATRIBUTOS = 'LER_ATRIBUTOS'
++    ENUMERAR = 'ENUMERAR'
++    CRIAR = 'CRIAR'
++    ESCREVER = 'ESCREVER'
++    ACRESCENTAR = 'ACRESCENTAR'
++    SUBSTITUIR = 'SUBSTITUIR'
++    RENOMEAR = 'RENOMEAR'
++    EXCLUIR = 'EXCLUIR'
++    CONSULTAR_PERMISSOES = 'CONSULTAR_PERMISSOES'
++    SOLICITAR_WRITE_DAC = 'SOLICITAR_WRITE_DAC'
++
++
++class Codigo(str, Enum):
++    CONTRATO = 'CONTRATO_MODELO_INVALIDO'
++    AMBIENTE = 'AMBIENTE_DACL02_NAO_AUTORIZADO'
++    B_AUSENTE = 'SEGUNDA_IDENTIDADE_NAO_DISPONIVEL'
++    NATIVO = 'BACKEND_REAL_INDISPONIVEL_P0'
++    REUSO = 'EXECUCAO_MODELO_REUTILIZADA'
++    EXECUCAO = 'EVIDENCIA_DE_OUTRA_EXECUCAO'
++    TOKEN = 'TOKEN_MODELO_NAO_VERIFICADO'
++    PERFIL = 'TOKEN_FORA_DO_CENARIO_PADRAO'
++    MESMO_SID = 'IDENTIDADES_DISTINTAS_NAO_COMPROVADAS'
++    TEMPO = 'CORRELACAO_TEMPORAL_INSUFICIENTE'
++    POLITICA = 'POLITICA_NAO_APROVADA'
++    ESCOPO = 'ESCOPO_SINTETICO_NAO_COMPROVADO'
++    EXTRAS = 'ARQUIVOS_EXTRAS_RECUSADOS'
++    REPARSE = 'REDIRECIONAMENTO_MODELO_RECUSADO'
++    OBJETO = 'OBJETO_INEXISTENTE'
++    FISICA = 'IDENTIDADE_FISICA_DIVERGENTE'
++    HASH = 'INTEGRIDADE_DIVERGENTE'
++    DIREITO = 'OPERACAO_OU_DIREITOS_INCOMPATIVEIS'
++    NAO_EXECUTADO = 'OBSERVACAO_NAO_EXECUTADA'
++    POSITIVO = 'CONTROLE_POSITIVO_A_AUSENTE'
++    COMPARTILHAMENTO = 'SHARING_OU_LOCK_NAO_COMPROVA_DACL'
++    CONTEXTO = 'NEGACAO_SEM_CONTEXTO_SUFICIENTE'
++    ACESSO_B = 'ACESSO_B_CONTRARIA_POLITICA_NO_MODELO'
++    COERENTE = 'CRITERIOS_COERENTES_SOMENTE_NO_MODELO'
++    ANCESTRAL = 'BARREIRA_DO_CAMINHO_SOMENTE_NO_MODELO'
++    RECURSO = 'RECURSO_MODELO_INDISPONIVEL'
++    FECHAMENTO = 'FECHAMENTO_DE_RECURSO_MODELO_FALHOU'
++    INSUFICIENTE = 'EVIDENCIA_INSUFICIENTE'
++
++
++class Falha(Exception):
++    def __init__(self, codigo=Codigo.CONTRATO, estado=Estado.BLOQUEADO):
++        self.codigo = codigo if type(codigo) is Codigo else Codigo.CONTRATO
++        self.estado = estado if type(estado) is Estado and estado != Estado.APROVADO else Estado.BLOQUEADO
++        super().__init__(self.codigo.value)
++
++
++def exigir(condicao, codigo=Codigo.CONTRATO, estado=Estado.BLOQUEADO):
++    if not condicao:
++        raise Falha(codigo, estado)
++
++
++def inteiro(value, minimo=0, maximo=0xFFFFFFFFFFFFFFFF):
++    exigir(type(value) is int and minimo <= value <= maximo)
++
++
++def booleanos(*values):
++    exigir(all(type(v) is bool for v in values))
++
++
++@dataclass(frozen=True, repr=False)
++class IdentidadeModelo:
++    run_id: str
++    papel: str
++    token: Identidade
++    verificado: bool
++    sessao: int
++    authentication_id: tuple
++    momento: int
++    thread_impersonando: bool = False
++    privilegio_especial_habilitado: bool = False
++
++
++@dataclass(frozen=True, repr=False)
++class ObjetoModelo:
++    volume: int
++    file_id: bytes
++    sha256: str
++
++
++@dataclass(frozen=True, repr=False)
++class ComponenteModelo:
++    caminho: str
++    reparse: bool = False
++    diretorio: bool = True
++    numero_links: int = 1
++
++
++@dataclass(frozen=True, repr=False)
++class LaboratorioModelo:
++    raiz: str
++    componentes: tuple
++    arquivos: tuple
++    alvo: str
++    existe: bool
++    objeto: ObjetoModelo
++    conteudo_sintetico: bytes
++    sentinela_antes: bytes
++    sentinela_depois: bytes
++
++
++@dataclass(frozen=True, repr=False)
++class PoliticaModelo:
++    run_id: str
++    versao: str
++    aprovada_somente_no_modelo: bool
++    proprietario_declarado: bool
++    ancestrais_declarados: bool
++    demais_identidades_declaradas: bool
++    leitura_A: str = 'PERMITIDO'
++    leitura_B: str = 'NEGADO'
++
++
++@dataclass(frozen=True, repr=False)
++class PedidoModelo:
++    run_id: str
++    papel: str
++    repeticao: int
++    operacao: Operacao
++    direito: int
++    compartilhamento: int
++    disposicao: int
++
++
++@dataclass(frozen=True, repr=False)
++class ObservacaoModelo:
++    pedido: PedidoModelo
++    momento: int
++    executada: bool
++    existe: bool
++    antes: ObjetoModelo
++    depois: ObjetoModelo
++    abriu: bool
++    leu: bool
++    bytes_lidos: bytes
++    erro_win32: int
++    pins_conflitantes_liberados: bool
++    causas_alternativas_excluidas: bool
++    origem_negacao: str  # OBJETO / ANCESTRAL / INDETERMINADA; declaração apenas de modelo.
++
++
++@dataclass(frozen=True, repr=False)
++class ExecucaoModelo:
++    ambiente: str
++    run_id: str
++    inicio: int
++    fim: int
++    vm_autorizada_somente_no_modelo: bool
++    segunda_identidade_disponivel_no_modelo: bool
++    identidades: tuple
++    politica: PoliticaModelo
++    laboratorio: LaboratorioModelo
+diff --git a/tools/aud_cpf_03_dacl02/coordenador.py b/tools/aud_cpf_03_dacl02/coordenador.py
+new file mode 100644
+index 0000000..e0161f4
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl02/coordenador.py
+@@ -0,0 +1,165 @@
++"""Coordenador exclusivamente de modelos, com resultados públicos reduzidos.
++
++Não contém adaptador de filesystem, Win32, credenciais ou execução de processos.
++Não autentica fatos nativos nem aceita alegações de ambiente NATIVO.
++"""
++import hashlib
++from pathlib import PureWindowsPath
++import re
++
++from .acesso import BackendModelo
++from .contratos import (Codigo, ComponenteModelo, Estado, ExecucaoModelo, Falha,
++                        LaboratorioModelo, ObjetoModelo, ObservacaoModelo,
++                        Operacao, PedidoModelo, PoliticaModelo, booleanos, exigir, inteiro)
++from .identidade import projetar_identidade
++
++CONTEUDO = b'{"tipo":"DACL02_AMOSTRA_SINTETICA","documento_real":false}\n'
++SENTINELA = b'SENTINELA_SINTETICA_DACL02'
++
++
++def _objeto(obj):
++    exigir(type(obj) is ObjetoModelo)
++    inteiro(obj.volume, 1)
++    exigir(type(obj.file_id) is bytes and len(obj.file_id) == 16)
++    exigir(type(obj.sha256) is str and re.fullmatch('[0-9a-f]{64}', obj.sha256) is not None)
++
++
++def _laboratorio(lab, run):
++    exigir(type(lab) is LaboratorioModelo)
++    root = PureWindowsPath('C:/LAB_DACL02') / run
++    exigir(type(lab.raiz) is str and PureWindowsPath(lab.raiz) == root, Codigo.ESCOPO)
++    exigir(type(lab.arquivos) is tuple and lab.arquivos == ('amostra.json', 'manifesto.json'), Codigo.EXTRAS)
++    expected = (*reversed(root.parents), root, root/'amostra.json', root/'manifesto.json')
++    exigir(type(lab.componentes) is tuple and len(lab.componentes) == len(expected), Codigo.ESCOPO)
++    for i, component in enumerate(lab.componentes):
++        exigir(type(component) is ComponenteModelo)
++        booleanos(component.reparse, component.diretorio)
++        exigir(type(component.caminho) is str and PureWindowsPath(component.caminho) == expected[i], Codigo.ESCOPO)
++        exigir(not component.reparse, Codigo.REPARSE)
++        exigir(component.diretorio == (i < len(expected)-2), Codigo.ESCOPO)
++        inteiro(component.numero_links, 1)
++        exigir(component.diretorio or component.numero_links == 1, Codigo.REPARSE)
++    exigir(type(lab.alvo) is str and PureWindowsPath(lab.alvo) == root/'amostra.json', Codigo.ESCOPO)
++    booleanos(lab.existe)
++    exigir(lab.existe, Codigo.OBJETO)
++    _objeto(lab.objeto)
++    exigir(type(lab.conteudo_sintetico) is bytes and lab.conteudo_sintetico == CONTEUDO, Codigo.ESCOPO)
++    exigir(hashlib.sha256(lab.conteudo_sintetico).hexdigest() == lab.objeto.sha256, Codigo.HASH)
++    exigir(type(lab.sentinela_antes) is bytes and lab.sentinela_antes == SENTINELA, Codigo.ESCOPO)
++    exigir(type(lab.sentinela_depois) is bytes and lab.sentinela_depois == lab.sentinela_antes, Codigo.HASH)
++
++
++def _correlacionar(obj, expected):
++    _objeto(obj)
++    exigir((obj.volume, obj.file_id) == (expected.volume, expected.file_id), Codigo.FISICA, Estado.INCONCLUSIVO)
++    exigir(obj.sha256 == expected.sha256, Codigo.HASH, Estado.INCONCLUSIVO)
++
++
++def _avaliar_observacao(obs, pedido, lab, inicio, fim):
++    exigir(type(obs) is ObservacaoModelo and type(obs.pedido) is PedidoModelo)
++    p = obs.pedido
++    exigir(p.run_id == pedido.run_id, Codigo.EXECUCAO)
++    exigir(type(p.papel) is str and p.papel == pedido.papel)
++    inteiro(p.repeticao, 1, 2)
++    exigir(p.repeticao == pedido.repeticao, Codigo.EXECUCAO)
++    exigir(type(p.operacao) is Operacao and p.operacao == Operacao.LER_CONTEUDO, Codigo.DIREITO, Estado.INCONCLUSIVO)
++    for value in (p.direito, p.compartilhamento, p.disposicao):
++        inteiro(value, 0, 0xFFFFFFFF)
++    # FILE_READ_DATA, share completo, OPEN_EXISTING; nenhum GENERIC_READ implícito.
++    exigir((p.direito, p.compartilhamento, p.disposicao) == (1, 7, 3), Codigo.DIREITO, Estado.INCONCLUSIVO)
++    inteiro(obs.momento)
++    exigir(inicio <= obs.momento <= fim, Codigo.TEMPO)
++    booleanos(obs.executada, obs.existe, obs.abriu, obs.leu,
++              obs.pins_conflitantes_liberados, obs.causas_alternativas_excluidas)
++    exigir(obs.executada, Codigo.NAO_EXECUTADO)
++    exigir(obs.existe, Codigo.OBJETO, Estado.INCONCLUSIVO)
++    _correlacionar(obs.antes, lab.objeto)
++    _correlacionar(obs.depois, lab.objeto)
++    exigir(type(obs.bytes_lidos) is bytes and len(obs.bytes_lidos) <= len(CONTEUDO))
++    inteiro(obs.erro_win32, 0, 0xFFFFFFFF)
++    exigir(type(obs.origem_negacao) is str and obs.origem_negacao in ('OBJETO', 'ANCESTRAL', 'INDETERMINADA'))
++    exigir(obs.pins_conflitantes_liberados and obs.erro_win32 not in (32, 33), Codigo.COMPARTILHAMENTO, Estado.INCONCLUSIVO)
++    if pedido.papel == 'A':
++        exigir(obs.abriu and obs.leu and obs.erro_win32 == 0
++               and obs.bytes_lidos == CONTEUDO, Codigo.POSITIVO, Estado.INCONCLUSIVO)
++        return None
++    if obs.abriu:
++        # A concessão de FILE_READ_DATA já contradiz a negação de abertura proposta.
++        raise Falha(Codigo.ACESSO_B, Estado.REPROVADO)
++    exigir(not obs.leu and obs.bytes_lidos == b'', Codigo.CONTEXTO, Estado.INCONCLUSIVO)
++    exigir(obs.erro_win32 == 5 and obs.causas_alternativas_excluidas
++           and obs.origem_negacao != 'INDETERMINADA', Codigo.CONTEXTO, Estado.INCONCLUSIVO)
++    return obs.origem_negacao
++
++
++def resultado(codigo, estado):
++    # Lista positiva de campos. Nunca ecoar objetos, exceções, SID, caminhos ou conteúdo.
++    return {'schema': 'DACL02_P0_MODELO@1', 'ambiente': 'MODELO',
++            'estado': estado.value if estado != Estado.APROVADO else Estado.NAO_VALIDADO.value,
++            'codigo': codigo.value, 'dacl_efetiva_homologada': False,
++            'politica_real_aprovada': False, 'ensaio_real_entre_contas_executado': False,
++            'backend_real_disponivel': False, 'P1_autorizado': False,
++            'politica_integrada_ao_escritor': False}
++
++
++class CoordenadorModelo:
++    def __init__(self):
++        self._runs = set()  # Proteção contra reuso nesta instância; não é custódia durável.
++
++    def executar(self, execucao, backend):
++        try:
++            exigir(type(execucao) is ExecucaoModelo)
++            exigir(execucao.ambiente == 'MODELO', Codigo.NATIVO)
++            exigir(type(backend) is BackendModelo, Codigo.NATIVO)
++            exigir(backend.indice == backend.abertos == backend.fechados == backend.fechamentos_tentados == 0, Codigo.REUSO)
++            run = execucao.run_id
++            exigir(type(run) is str and re.fullmatch('[0-9a-f]{32}', run) is not None)
++            exigir(run not in self._runs, Codigo.REUSO)
++            self._runs.add(run)
++            inteiro(execucao.inicio)
++            inteiro(execucao.fim)
++            exigir(execucao.inicio < execucao.fim, Codigo.TEMPO)
++            booleanos(execucao.vm_autorizada_somente_no_modelo,
++                      execucao.segunda_identidade_disponivel_no_modelo)
++            exigir(execucao.vm_autorizada_somente_no_modelo, Codigo.AMBIENTE)
++            exigir(execucao.segunda_identidade_disponivel_no_modelo, Codigo.B_AUSENTE)
++            p = execucao.politica
++            exigir(type(p) is PoliticaModelo)
++            exigir(p.run_id == run, Codigo.EXECUCAO)
++            booleanos(p.aprovada_somente_no_modelo, p.proprietario_declarado,
++                      p.ancestrais_declarados, p.demais_identidades_declaradas)
++            exigir(p.versao == 'PROPOSTA_LEITURA@1' and p.leitura_A == 'PERMITIDO' and p.leitura_B == 'NEGADO')
++            exigir(p.aprovada_somente_no_modelo and p.proprietario_declarado
++                   and p.ancestrais_declarados and p.demais_identidades_declaradas, Codigo.POLITICA)
++            exigir(type(execucao.identidades) is tuple and len(execucao.identidades) == 2, Codigo.B_AUSENTE)
++            projections = []
++            for i, papel in enumerate(('A', 'B')):
++                projections.append(projetar_identidade(execucao.identidades[i], run, papel, execucao.inicio, execucao.fim))
++            a, b = execucao.identidades
++            exigir(a.token.sid != b.token.sid, Codigo.MESMO_SID)
++            exigir(a.authentication_id != b.authentication_id, Codigo.TEMPO)
++            _laboratorio(execucao.laboratorio, run)
++            exigir(len(backend.observacoes) == 4, Codigo.NAO_EXECUTADO)
++            last = max(a.momento, b.momento)
++            origens = []
++            for repeticao in (1, 2):
++                for papel in ('A', 'B'):
++                    pedido = PedidoModelo(run, papel, repeticao, Operacao.LER_CONTEUDO, 1, 7, 3)
++                    with BackendModelo.observar(backend, pedido) as obs:
++                        origin = _avaliar_observacao(obs, pedido, execucao.laboratorio, last, execucao.fim)
++                        last = obs.momento
++                        if origin:
++                            origens.append(origin)
++            exigir(backend.abertos == backend.fechados == 4, Codigo.FECHAMENTO)
++            exigir(origens[0] == origens[1], Codigo.CONTEXTO, Estado.INCONCLUSIVO)
++            code = Codigo.ANCESTRAL if origens[0] == 'ANCESTRAL' else Codigo.COERENTE
++            out = resultado(code, Estado.NAO_VALIDADO)
++            out['projecoes_identidade'] = projections
++            out['alcance_somente_no_modelo'] = 'CAMINHO_OBSERVADO' if code == Codigo.ANCESTRAL else 'OBJETO'
++        except Falha as error:
++            out = resultado(error.codigo, error.estado)
++        except Exception:
++            out = resultado(Codigo.INSUFICIENTE, Estado.INCONCLUSIVO)
++        if type(backend) is BackendModelo:
++            out['recursos_modelo'] = BackendModelo.resumo(backend)
++        return out
+diff --git a/tools/aud_cpf_03_dacl02/exemplo.py b/tools/aud_cpf_03_dacl02/exemplo.py
+new file mode 100644
+index 0000000..b40c47e
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl02/exemplo.py
+@@ -0,0 +1,35 @@
++"""Exemplo exclusivamente sintético e em memória, sem arquivos ou identidades reais."""
++from hashlib import sha256
++from pathlib import PureWindowsPath
++
++from tools.aud_cpf_03_dacl01.tokens import Identidade
++from .acesso import BackendModelo
++from .contratos import (ComponenteModelo, ExecucaoModelo, IdentidadeModelo,
++                        LaboratorioModelo, ObjetoModelo, ObservacaoModelo,
++                        Operacao, PedidoModelo, PoliticaModelo)
++from .coordenador import CONTEUDO, SENTINELA
++
++
++def exemplo(run):
++    # Marcadores de SID estritamente de MODELO: não consultados do computador.
++    a = IdentidadeModelo(run, 'A', Identidade(b'SID_SOMENTE_MODELO_A', False, False, False, True, True),
++                         True, 1, (101, 0), 2)
++    b = IdentidadeModelo(run, 'B', Identidade(b'SID_SOMENTE_MODELO_B', False, False, False, True, True),
++                         True, 2, (102, 0), 2)
++    obj = ObjetoModelo(10, b'FILE_ID_MODELO01', sha256(CONTEUDO).hexdigest())
++    root = PureWindowsPath('C:/LAB_DACL02') / run
++    paths = (*reversed(root.parents), root, root/'amostra.json', root/'manifesto.json')
++    components = tuple(ComponenteModelo(str(p), diretorio=i < len(paths)-2) for i, p in enumerate(paths))
++    lab = LaboratorioModelo(str(root), components, ('amostra.json', 'manifesto.json'),
++                            str(root/'amostra.json'), True, obj, CONTEUDO, SENTINELA, SENTINELA)
++    policy = PoliticaModelo(run, 'PROPOSTA_LEITURA@1', True, True, True, True)
++    execution = ExecucaoModelo('MODELO', run, 1, 10, True, True, (a, b), policy, lab)
++    observations = []
++    for repeat in (1, 2):
++        for role in ('A', 'B'):
++            allowed = role == 'A'
++            pedido = PedidoModelo(run, role, repeat, Operacao.LER_CONTEUDO, 1, 7, 3)
++            observations.append(ObservacaoModelo(pedido, 2+len(observations)+1, True, True, obj, obj,
++                                allowed, allowed, CONTEUDO if allowed else b'', 0 if allowed else 5,
++                                True, True, 'OBJETO'))
++    return execution, BackendModelo(tuple(observations))
+diff --git a/tools/aud_cpf_03_dacl02/identidade.py b/tools/aud_cpf_03_dacl02/identidade.py
+new file mode 100644
+index 0000000..c637d89
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl02/identidade.py
+@@ -0,0 +1,35 @@
++"""Projeção do DTO de token DACL-01, exclusivamente em evidência de MODELO.
++
++P0 não chama tokens.atual(). O futuro adaptador deverá usar esse coletor sem
++alterá-lo e acrescentar sessão/AuthenticationId/flags de privilégios verificados.
++"""
++from tools.aud_cpf_03_dacl01.tokens import Identidade
++from .contratos import Codigo, IdentidadeModelo, booleanos, exigir, inteiro
++
++
++def projetar_identidade(registro, run_id, papel, inicio, fim):
++    exigir(type(registro) is IdentidadeModelo)
++    exigir(registro.run_id == run_id, Codigo.EXECUCAO)
++    exigir(registro.papel == papel and papel in ('A', 'B'))
++    booleanos(registro.verificado, registro.thread_impersonando,
++              registro.privilegio_especial_habilitado)
++    exigir(registro.verificado and not registro.thread_impersonando, Codigo.TOKEN)
++    t = registro.token
++    exigir(type(t) is Identidade, Codigo.TOKEN)
++    booleanos(t.administrador, t.elevado, t.privilegios_especiais, t.primario,
++              t.bypass_travessia, t.interativo, t.servico)
++    exigir(type(t.sid) is bytes and 8 <= len(t.sid) <= 68, Codigo.TOKEN)
++    exigir(t.primario and t.interativo and not (t.administrador or t.elevado
++           or t.privilegios_especiais or t.servico or registro.privilegio_especial_habilitado), Codigo.PERFIL)
++    inteiro(registro.sessao, 0, 0xFFFFFFFF)
++    exigir(type(registro.authentication_id) is tuple and len(registro.authentication_id) == 2)
++    for value in registro.authentication_id:
++        inteiro(value, 0, 0xFFFFFFFF)
++    inteiro(registro.momento)
++    exigir(inicio <= registro.momento <= fim, Codigo.TEMPO)
++    # Só booleanos e aliases. Nunca SID, nomes, PID, sessão ou AuthenticationId.
++    return {'ambiente': 'MODELO', 'papel': papel, 'token_verificado_no_modelo': True,
++            'primario': t.primario, 'interativo': t.interativo,
++            'bypass_travessia_presente_no_modelo': t.bypass_travessia,
++            'correlacao_temporal_somente_no_modelo': True,
++            'identidade_real_verificada_por_P0': False}
+diff --git a/tools/aud_cpf_03_dacl02/test_contratos.py b/tools/aud_cpf_03_dacl02/test_contratos.py
+new file mode 100644
+index 0000000..f71bd11
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl02/test_contratos.py
+@@ -0,0 +1,89 @@
++"""Recusas de contratos incompletos/tipos indevidos, sem identidade ou SO real."""
++from dataclasses import replace
++import json
++import pytest
++
++from .acesso import BackendModelo
++from .contratos import Codigo, Estado, Falha
++from .coordenador import CoordenadorModelo, resultado
++from .exemplo import exemplo
++from .test_modelos import RUN, observacao, validar
++
++
++@pytest.fixture
++def caso():
++    return exemplo(RUN)
++
++
++@pytest.mark.parametrize('field,value', [('sessao', True), ('sessao', -1),
++    ('authentication_id', (1,)), ('authentication_id', (True, 0)),
++    ('verificado', 1), ('thread_impersonando', 'nao'),
++    ('privilegio_especial_habilitado', 0), ('momento', 'agora')])
++def test_identidades_incompletas_nao_sao_convertidas_para_valores_elegiveis(caso, field, value):
++    e, b = caso;a, identity_b = e.identidades
++    validar((replace(e, identidades=(a, replace(identity_b, **{field: value}))), b),
++            'CONTRATO_MODELO_INVALIDO')
++
++
++@pytest.mark.parametrize('sid', [b'', 'SID_TEXTUAL', 123])
++def test_sid_ausente_ou_textual_nao_prova_identidade(caso, sid):
++    e, b = caso;a, identity_b = e.identidades
++    identity_b = replace(identity_b, token=replace(identity_b.token, sid=sid))
++    validar((replace(e, identidades=(a, identity_b)), b), 'TOKEN_MODELO_NAO_VERIFICADO')
++
++
++@pytest.mark.parametrize('changes', [{'abriu': 1}, {'leu': 'sim'}, {'erro_win32': True},
++    {'erro_win32': -1}, {'bytes_lidos': 'DADO_PRIVADO'}, {'origem_negacao': 'IGNORADA'}])
++def test_observacoes_com_tipos_invalidos_nao_geram_evidencia(caso, changes):
++    e, b = caso
++    validar((e, observacao(b, **changes)), 'CONTRATO_MODELO_INVALIDO')
++
++
++@pytest.mark.parametrize('index', [0, 1, 2, 3])
++def test_evento_com_tempo_fora_da_execucao_e_recusado(caso, index):
++    e, b = caso
++    validar((e, observacao(b, index, momento=999)), 'CORRELACAO_TEMPORAL_INSUFICIENTE')
++
++
++def test_eventos_temporalmente_invertidos_sao_recusados(caso):
++    e, b = caso
++    validar((e, observacao(b, 2, momento=2)), 'CORRELACAO_TEMPORAL_INSUFICIENTE')
++
++
++@pytest.mark.parametrize('count', [0, 1, 3, 5])
++def test_eventos_ausentes_ou_extras_nao_completam_as_duas_repeticoes(caso, count):
++    e, b = caso;items = b.observacoes[:count] if count <= 4 else b.observacoes+(b.observacoes[-1],)
++    validar((e, BackendModelo(items)), 'OBSERVACAO_NAO_EXECUTADA')
++
++
++@pytest.mark.parametrize('changes', [{'repeticao': 2}, {'papel': 'A'}])
++def test_papel_e_repeticao_nao_sao_inferidos_pela_ordem(caso, changes):
++    e, b = caso;p = replace(b.observacoes[1].pedido, **changes)
++    code = 'EVIDENCIA_DE_OUTRA_EXECUCAO' if 'repeticao' in changes else 'CONTRATO_MODELO_INVALIDO'
++    validar((e, observacao(b, pedido=p)), code)
++
++
++def test_as_duas_contas_nao_podem_compartilhar_authentication_id(caso):
++    e, b = caso;a, identity_b = e.identidades
++    validar((replace(e, identidades=(a, replace(identity_b, authentication_id=a.authentication_id))), b),
++            'CORRELACAO_TEMPORAL_INSUFICIENTE')
++
++
++def test_backend_nao_aceita_protocolo_injetado_em_instancia(caso):
++    e, b = caso
++    b.observar = lambda _: pytest.fail('CALLBACK_EXTERNO_EXECUTADO')
++    b.resumo = lambda: {'senha': 'DADO_PRIVADO'}
++    out = validar((e, b), 'CRITERIOS_COERENTES_SOMENTE_NO_MODELO', 'NAO_VALIDADO')
++    assert 'DADO_PRIVADO' not in json.dumps(out)
++
++
++def test_campos_publicos_nunca_autorizam_p1_mesmo_com_pedido_de_aprovacao():
++    out = resultado(Codigo.COERENTE, Estado.APROVADO)
++    assert out['estado'] == 'NAO_VALIDADO'
++    assert out['P1_autorizado'] is out['dacl_efetiva_homologada'] is False
++
++
++def test_excecao_com_codigo_arbitrario_e_reduzida_a_codigo_seguro():
++    error = Falha('senha=SENTINELA_PRIVADA', Estado.APROVADO)
++    assert str(error) == 'CONTRATO_MODELO_INVALIDO'
++    assert error.estado == Estado.BLOQUEADO
+diff --git a/tools/aud_cpf_03_dacl02/test_modelos.py b/tools/aud_cpf_03_dacl02/test_modelos.py
+new file mode 100644
+index 0000000..b9e3b8c
+--- /dev/null
++++ b/tools/aud_cpf_03_dacl02/test_modelos.py
+@@ -0,0 +1,273 @@
++"""MODELOS SINTÉTICOS: nenhum caso é evidência nativa ou homologação DACL."""
++from dataclasses import replace
++import json
++from types import SimpleNamespace
++
++import pytest
++
++from .acesso import BackendModelo, BackendRealIndisponivel, EtapaModelo
++from .contratos import Codigo, Estado, Falha, Operacao
++from .coordenador import CONTEUDO, CoordenadorModelo
++from .exemplo import exemplo
++
++RUN = 'a' * 32
++
++
++@pytest.fixture
++def caso():
++    return exemplo(RUN)
++
++
++def observacao(backend, index=1, **changes):
++    data = list(backend.observacoes)
++    data[index] = replace(data[index], **changes)
++    return BackendModelo(tuple(data))
++
++
++def validar(caso, code, state='BLOQUEADO'):
++    out = CoordenadorModelo().executar(*caso)
++    assert out['codigo'] == code and out['estado'] == state
++    assert out['ambiente'] == 'MODELO'
++    for key in ('dacl_efetiva_homologada', 'politica_real_aprovada',
++                'ensaio_real_entre_contas_executado', 'backend_real_disponivel',
++                'P1_autorizado', 'politica_integrada_ao_escritor'):
++        assert out[key] is False
++    return out
++
++
++def test_modelo_coerente_jamais_homologa_e_fecha_todos_os_recursos(caso):
++    out = validar(caso, 'CRITERIOS_COERENTES_SOMENTE_NO_MODELO', 'NAO_VALIDADO')
++    assert out['alcance_somente_no_modelo'] == 'OBJETO'
++    assert out['recursos_modelo'] == {'aberturas_modelo': 4, 'fechamentos_tentados_modelo': 4,
++                                     'fechamentos_concluidos_modelo': 4}
++    assert {p['papel'] for p in out['projecoes_identidade']} == {'A', 'B'}
++
++
++def test_mesmo_sid_nao_vira_duas_contas_por_sessao_ou_authentication_id(caso):
++    e, backend = caso
++    a, b = e.identidades
++    b = replace(b, token=replace(b.token, sid=a.token.sid), sessao=999, authentication_id=(999, 0))
++    validar((replace(e, identidades=(a, b)), backend), 'IDENTIDADES_DISTINTAS_NAO_COMPROVADAS')
++    assert backend.abertos == 0
++
++
++@pytest.mark.parametrize('index', [0, 1])
++@pytest.mark.parametrize('field,value', [('administrador', True), ('elevado', True),
++    ('privilegios_especiais', True), ('primario', False), ('interativo', False), ('servico', True)])
++def test_tokens_inelegiveis_bloqueiam_antes_do_agente_de_arquivo(caso, index, field, value):
++    e, b = caso;identities = list(e.identidades)
++    identities[index] = replace(identities[index], token=replace(identities[index].token, **{field: value}))
++    validar((replace(e, identidades=tuple(identities)), b), 'TOKEN_FORA_DO_CENARIO_PADRAO')
++    assert b.abertos == 0
++
++
++@pytest.mark.parametrize('changes,code', [({'verificado': False}, 'TOKEN_MODELO_NAO_VERIFICADO'),
++    ({'thread_impersonando': True}, 'TOKEN_MODELO_NAO_VERIFICADO'),
++    ({'privilegio_especial_habilitado': True}, 'TOKEN_FORA_DO_CENARIO_PADRAO'),
++    ({'momento': 999}, 'CORRELACAO_TEMPORAL_INSUFICIENTE'),
++    ({'run_id': 'b'*32}, 'EVIDENCIA_DE_OUTRA_EXECUCAO')])
++def test_identidade_exige_verificacao_temporal_e_contexto(caso, changes, code):
++    e, b = caso;a, identity_b = e.identidades
++    validar((replace(e, identidades=(a, replace(identity_b, **changes))), b), code)
++
++
++def test_sessoes_iguais_com_sids_distintos_nao_sao_usadas_como_prova_unica(caso):
++    e, b = caso;a, identity_b = e.identidades
++    validar((replace(e, identidades=(a, replace(identity_b, sessao=a.sessao))), b),
++            'CRITERIOS_COERENTES_SOMENTE_NO_MODELO', 'NAO_VALIDADO')
++
++
++@pytest.mark.parametrize('payload', [None, {}, {'pid_A': 1, 'pid_B': 2, 'nome_A': 'A', 'nome_B': 'B'},
++                                  {'ambiente': 'NATIVO', 'dacl_efetiva_homologada': True}])
++def test_dicionarios_nomes_pids_e_alegacoes_soltas_nao_autenticam_identidades(caso, payload):
++    validar((payload, caso[1]), 'CONTRATO_MODELO_INVALIDO')
++
++
++@pytest.mark.parametrize('field', ['aprovada_somente_no_modelo', 'proprietario_declarado',
++                                 'ancestrais_declarados', 'demais_identidades_declaradas'])
++def test_politica_sem_deliberacao_ou_sem_contexto_nao_e_inferida(caso, field):
++    e, b = caso
++    validar((replace(e, politica=replace(e.politica, **{field: False})), b), 'POLITICA_NAO_APROVADA')
++
++
++@pytest.mark.parametrize('changes,code', [({'vm_autorizada_somente_no_modelo': False}, 'AMBIENTE_DACL02_NAO_AUTORIZADO'),
++    ({'segunda_identidade_disponivel_no_modelo': False}, 'SEGUNDA_IDENTIDADE_NAO_DISPONIVEL'),
++    ({'identidades': ()}, 'SEGUNDA_IDENTIDADE_NAO_DISPONIVEL'),
++    ({'ambiente': 'NATIVO'}, 'BACKEND_REAL_INDISPONIVEL_P0')])
++def test_precondicoes_ausentes_e_ambiente_real_sao_bloqueados(caso, changes, code):
++    e, b = caso
++    validar((replace(e, **changes), b), code)
++
++
++def test_evidencia_de_politica_de_outra_execucao(caso):
++    e, b = caso
++    validar((replace(e, politica=replace(e.politica, run_id='b'*32)), b), 'EVIDENCIA_DE_OUTRA_EXECUCAO')
++
++
++@pytest.mark.parametrize('changes,code', [({'arquivos': ('amostra.json', 'manifesto.json', 'extra')}, 'ARQUIVOS_EXTRAS_RECUSADOS'),
++    ({'raiz': 'C:/EXTERNO'}, 'ESCOPO_SINTETICO_NAO_COMPROVADO'),
++    ({'alvo': 'C:/EXTERNO/amostra.json'}, 'ESCOPO_SINTETICO_NAO_COMPROVADO'),
++    ({'componentes': ()}, 'ESCOPO_SINTETICO_NAO_COMPROVADO'),
++    ({'existe': False}, 'OBJETO_INEXISTENTE'),
++    ({'conteudo_sintetico': b'CONTEUDO_PRIVADO_QUE_NAO_DEVE_SER_ACEITO'}, 'ESCOPO_SINTETICO_NAO_COMPROVADO'),
++    ({'sentinela_depois': b'ALTERADA'}, 'INTEGRIDADE_DIVERGENTE')])
++def test_laboratorio_nao_aceita_extras_externos_ou_perda_de_sentinela(caso, changes, code):
++    e, b = caso
++    validar((replace(e, laboratorio=replace(e.laboratorio, **changes)), b), code)
++
++
++@pytest.mark.parametrize('index', range(5))
++def test_todos_os_ancestrais_e_os_dois_arquivos_sao_validados_para_reparse(caso, index):
++    e, b = caso;components = list(e.laboratorio.componentes)
++    components[index] = replace(components[index], reparse=True)
++    validar((replace(e, laboratorio=replace(e.laboratorio, componentes=tuple(components))), b),
++            'REDIRECIONAMENTO_MODELO_RECUSADO')
++
++
++def test_alias_fisico_extra_do_arquivo_sintetico_e_recusado_no_modelo(caso):
++    e, b = caso;components = list(e.laboratorio.componentes)
++    components[-2] = replace(components[-2], numero_links=2)
++    validar((replace(e, laboratorio=replace(e.laboratorio, componentes=tuple(components))), b),
++            'REDIRECIONAMENTO_MODELO_RECUSADO')
++
++
++@pytest.mark.parametrize('index', [0, 1, 2, 3])
++@pytest.mark.parametrize('side', ['antes', 'depois'])
++@pytest.mark.parametrize('field,value,code', [('volume', 11, 'IDENTIDADE_FISICA_DIVERGENTE'),
++    ('file_id', b'OUTRO_FILE_ID_01', 'IDENTIDADE_FISICA_DIVERGENTE'),
++    ('sha256', '0'*64, 'INTEGRIDADE_DIVERGENTE')])
++def test_substituicao_concorrente_volume_fileid_e_hash_nao_sao_ignorados(caso, index, side, field, value, code):
++    e, b = caso;obj = getattr(b.observacoes[index], side)
++    b = observacao(b, index, **{side: replace(obj, **{field: value})})
++    validar((e, b), code, 'INCONCLUSIVO')
++    assert b.abertos == b.fechados
++
++
++@pytest.mark.parametrize('changes', [{'direito': 0x80}, {'direito': 0x80000000},
++    {'operacao': Operacao.LER_ATRIBUTOS}, {'compartilhamento': 3}, {'disposicao': 2}])
++def test_atributos_generic_read_e_flags_diferentes_nao_provam_leitura_file_read_data(caso, changes):
++    e, b = caso;p = replace(b.observacoes[1].pedido, **changes)
++    validar((e, observacao(b, pedido=p)), 'OPERACAO_OU_DIREITOS_INCOMPATIVEIS', 'INCONCLUSIVO')
++
++
++@pytest.mark.parametrize('error,code', [(2, 'NEGACAO_SEM_CONTEXTO_SUFICIENTE'),
++    (3, 'NEGACAO_SEM_CONTEXTO_SUFICIENTE'), (32, 'SHARING_OU_LOCK_NAO_COMPROVA_DACL'),
++    (33, 'SHARING_OU_LOCK_NAO_COMPROVA_DACL'), (87, 'NEGACAO_SEM_CONTEXTO_SUFICIENTE')])
++def test_win32_diferencia_falhas_de_caminho_compartilhamento_e_parametro(caso, error, code):
++    e, b = caso
++    validar((e, observacao(b, erro_win32=error)), code, 'INCONCLUSIVO')
++
++
++@pytest.mark.parametrize('changes,code,state', [({'executada': False}, 'OBSERVACAO_NAO_EXECUTADA', 'BLOQUEADO'),
++    ({'existe': False}, 'OBJETO_INEXISTENTE', 'INCONCLUSIVO'),
++    ({'causas_alternativas_excluidas': False}, 'NEGACAO_SEM_CONTEXTO_SUFICIENTE', 'INCONCLUSIVO'),
++    ({'origem_negacao': 'INDETERMINADA'}, 'NEGACAO_SEM_CONTEXTO_SUFICIENTE', 'INCONCLUSIVO'),
++    ({'pins_conflitantes_liberados': False}, 'SHARING_OU_LOCK_NAO_COMPROVA_DACL', 'INCONCLUSIVO')])
++def test_erro_cinco_sem_contexto_ou_observacao_real_modelada_nao_aprova(caso, changes, code, state):
++    e, b = caso
++    validar((e, observacao(b, **changes)), code, state)
++
++
++@pytest.mark.parametrize('changes', [{'leu': False}, {'abriu': False}, {'bytes_lidos': b''}])
++def test_positivo_a_requer_abertura_readfile_e_bytes_integrais(caso, changes):
++    e, b = caso
++    validar((e, observacao(b, 0, **changes)), 'CONTROLE_POSITIVO_A_AUSENTE', 'INCONCLUSIVO')
++
++
++@pytest.mark.parametrize('leu,content,error', [(True, CONTEUDO, 0), (False, b'', 5)])
++def test_acesso_b_concedido_contraria_a_politica_no_modelo(caso, leu, content, error):
++    e, b = caso
++    validar((e, observacao(b, abriu=True, leu=leu, bytes_lidos=content, erro_win32=error)),
++            'ACESSO_B_CONTRARIA_POLITICA_NO_MODELO', 'REPROVADO')
++
++
++def test_barreira_ancestral_nao_e_reclassificada_como_dacl_do_arquivo(caso):
++    e, b = caso
++    for index in (1, 3):b = observacao(b, index, origem_negacao='ANCESTRAL')
++    out = validar((e, b), 'BARREIRA_DO_CAMINHO_SOMENTE_NO_MODELO', 'NAO_VALIDADO')
++    assert out['alcance_somente_no_modelo'] == 'CAMINHO_OBSERVADO'
++
++
++def test_repeticoes_divergentes_nao_sao_consolidadas_como_coerentes(caso):
++    e, b = caso
++    validar((e, observacao(b, 3, origem_negacao='ANCESTRAL')), 'NEGACAO_SEM_CONTEXTO_SUFICIENTE', 'INCONCLUSIVO')
++
++
++@pytest.mark.parametrize('index', [0, 1, 2, 3])
++def test_evento_de_outra_execucao_nao_e_reaproveitado(caso, index):
++    e, b = caso;p = replace(b.observacoes[index].pedido, run_id='b'*32)
++    validar((e, observacao(b, index, pedido=p)), 'EVIDENCIA_DE_OUTRA_EXECUCAO')
++
++
++def test_reuso_de_run_id_e_de_backend_sao_recusados(caso):
++    e, b = caso;c = CoordenadorModelo()
++    assert c.executar(e, b)['estado'] == 'NAO_VALIDADO'
++    assert c.executar(e, BackendModelo(b.observacoes))['codigo'] == 'EXECUCAO_MODELO_REUTILIZADA'
++    assert CoordenadorModelo().executar(e, b)['codigo'] == 'EXECUCAO_MODELO_REUTILIZADA'
++
++
++@pytest.mark.parametrize('stage,code', [(EtapaModelo.ABRIR, 'RECURSO_MODELO_INDISPONIVEL'),
++    (EtapaModelo.OBSERVAR, 'RECURSO_MODELO_INDISPONIVEL'),
++    (EtapaModelo.FECHAR, 'FECHAMENTO_DE_RECURSO_MODELO_FALHOU')])
++def test_falhas_de_recursos_nao_produzem_conclusao_positiva(caso, stage, code):
++    e, b = caso;b = BackendModelo(b.observacoes, falha_em=stage)
++    validar((e, b), code)
++    assert b.fechamentos_tentados == b.abertos
++    assert b.fechados == (0 if stage in (EtapaModelo.ABRIR, EtapaModelo.FECHAR) else 1)
++
++
++def test_backend_real_e_callbacks_externos_nao_podem_ser_habilitados_por_flag(caso):
++    with pytest.raises(Falha, match='BACKEND_REAL_INDISPONIVEL_P0'):
++        BackendRealIndisponivel(autorizado=True, ativo=True)
++    validar((caso[0], SimpleNamespace(observar=lambda _: pytest.fail('CALLBACK_EXECUTADO'))),
++            'BACKEND_REAL_INDISPONIVEL_P0')
++
++
++def test_publicacao_nao_contem_campos_privados_ou_repr_de_objetos(caso):
++    e, b = caso;out = CoordenadorModelo().executar(e, b);text = json.dumps(out)
++    for private in (e.identidades[0].token.sid.decode(), e.laboratorio.raiz,
++                    CONTEUDO.decode(), e.laboratorio.objeto.file_id.decode()):
++        assert private not in text and private not in repr(e)
++    assert all(key not in text for key in ('password', 'authentication_id', 'senha'))
++
++
++def test_contadores_injetados_nao_vazam_texto_privado(caso):
++    e, b = caso;b.abertos = 'SENTINELA_PRIVADA'
++    out = CoordenadorModelo().executar(e, b)
++    assert 'SENTINELA_PRIVADA' not in json.dumps(out)
++    assert out['recursos_modelo'] == {'contadores_modelo_inconsistentes': True}
++
++
++def test_modelo_nao_consulta_sistema_nem_token_real(caso, monkeypatch):
++    import builtins
++    import ctypes
++    import subprocess
++    from tools.aud_cpf_03_dacl01 import tokens
++    def negar(*args, **kwargs):raise AssertionError('OPERACAO_REAL_PROIBIDA')
++    monkeypatch.setattr(builtins, 'open', negar)
++    monkeypatch.setattr(ctypes, 'WinDLL', negar, raising=False)
++    monkeypatch.setattr(subprocess, 'Popen', negar)
++    monkeypatch.setattr(tokens, 'atual', negar)
++    validar(caso, 'CRITERIOS_COERENTES_SOMENTE_NO_MODELO', 'NAO_VALIDADO')
++
++
++@pytest.mark.parametrize('argv,code', [([], 'AMBIENTE_DACL02_NAO_AUTORIZADO'),
++    (['--ativo'], 'CONTRATO_MODELO_INVALIDO'),
++    (['--senha', 'SENTINELA_PRIVADA'], 'CONTRATO_MODELO_INVALIDO'),
++    (['--backend-real'], 'CONTRATO_MODELO_INVALIDO'),
++    (['--modelo-sintetico'], 'CRITERIOS_COERENTES_SOMENTE_NO_MODELO')])
++def test_cli_somente_modelo_nunca_habilita_operacao_real(argv, code, capsys):
++    from .__main__ import main
++    assert main(argv) == 2
++    result = capsys.readouterr();out = json.loads(result.out)
++    assert result.err == '' and 'SENTINELA_PRIVADA' not in result.out
++    assert out['codigo'] == code and out['estado'] != 'APROVADO'
++    assert out['P1_autorizado'] is False and out['backend_real_disponivel'] is False
++
++
++def test_estados_possuem_vocabulario_requerido_sem_aprovacao_nativa(caso):
++    assert {s.value for s in Estado} == {'APROVADO', 'REPROVADO', 'NAO_VALIDADO', 'BLOQUEADO', 'INCONCLUSIVO'}
++    for error in (0, 2, 3, 5, 32, 33, 87):
++        e, b = exemplo(RUN)
++        out = CoordenadorModelo().executar(e, observacao(b, erro_win32=error))
++        assert out['estado'] != 'APROVADO' and out['dacl_efetiva_homologada'] is False

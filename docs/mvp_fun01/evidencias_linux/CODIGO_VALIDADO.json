@@ -1,0 +1,53 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "src/conversor/web/static/classico.js",
+      "sha256": "fd37038d704b0d03a7198e38f38407ca6d0a04b325a0bf90e119e2174dde8713",
+      "tamanho_bytes": 47044
+    },
+    {
+      "arquivo": "src/conversor/web/static/classico.html",
+      "sha256": "0041bac006545d73c88d0e421ab8f44156ea89110fade2128bd3a9659340fe80",
+      "tamanho_bytes": 14589
+    },
+    {
+      "arquivo": "src/conversor/web/static/classico.css",
+      "sha256": "3dfa52d7894bd618da59efb79bc67a76bfb4e703b4740544afcc30b28b8c527d",
+      "tamanho_bytes": 5822
+    },
+    {
+      "arquivo": "tests/mvp_fun01/__init__.py",
+      "sha256": "00ff37e2ebb6062f26ea116323def771aedd17fb198c6ba81f4cd786ab6d2bab",
+      "tamanho_bytes": 79
+    },
+    {
+      "arquivo": "tests/mvp_fun01/run_browser.py",
+      "sha256": "70f8b5a25d4932cac1a045f1dd18030e8340c7840680bb1db28664ced6a99f18",
+      "tamanho_bytes": 4072
+    },
+    {
+      "arquivo": "tests/mvp_fun01/test_projection.py",
+      "sha256": "ad1ad1f9f5d052a33941e52b0a639743d8bcebfe1de92b2b39e8fd411cc32110",
+      "tamanho_bytes": 6032
+    },
+    {
+      "arquivo": "tests/mvp_fun01/test_six_profiles.py",
+      "sha256": "c1c6c3d6140e5758d9c96190c24fba4fae701264cb99411ab7c6914b58bc8d44",
+      "tamanho_bytes": 2020
+    },
+    {
+      "arquivo": "tests/mvp_fun01/ui_cases.cjs",
+      "sha256": "0c97de9595620cc00f3fb15d158f8ad372ec003e76ebeb1df4495ae44982f9d3",
+      "tamanho_bytes": 17061
+    }
+  ],
+  "producao_inalterada_apos_congelamento": true,
+  "pytest_py_inalterado": true,
+  "ajuste_harness_cjs": {
+    "arquivo": "tests/mvp_fun01/ui_cases.cjs",
+    "sha256_antes": "afd70e5fcd4e293d964dd02534797c75d48c6be0d5c97fadc0930c879e4dc728",
+    "sha256_depois": "0c97de9595620cc00f3fb15d158f8ad372ec003e76ebeb1df4495ae44982f9d3",
+    "mudanca": "Harness REAL02 aguarda modo e término de conversão antes de conferir DOM, evitando ler transição A/B. Produção e testes pytest inalterados. Revalidar harness Chromium integral após ajuste."
+  },
+  "observacao": "Harness CJS ajustado apenas na espera de término/mode do caso REAL02; versão final executada nos 54 cenários Chromium. Nenhuma mudança em produção ou testes pytest."
+}

@@ -1,0 +1,22 @@
+{
+  "ABI_interoperabilidade_Windows": "NAO_VALIDADO",
+  "AUD_CPF_02": "BLOQUEADA",
+  "DACL_efetiva": "NAO_VALIDADO",
+  "P1B": "BLOQUEADO_NAO_AUTORIZADO",
+  "P2_P3": "BLOQUEADOS",
+  "ambiente_para_P1B": "NAO_DEFINIDO_NAO_AUTORIZADO; RAM insuficiente para VM proposta",
+  "autenticidade_antirreplay_custodia_duravel": "NAO_IMPLEMENTADOS",
+  "backend_real": "NAO_ATIVADO; nenhum loader WinDLL",
+  "coletor_token_aprovado": "PRESERVADO",
+  "concorrencia_reparse_estabilidade_janela": "PROTOCOLO_REAL_PENDENTE; snapshots e share7 nao bastam",
+  "conversoes_operacionais": "BLOQUEADAS",
+  "extensao_real_SessionId_AuthenticationId_privilegios": "INTERFACE; NAO_COLETADO",
+  "filelock_3_20_0": "RISCO_HERDADO; sem atualizacao",
+  "integracao_escritores": "BLOQUEADO",
+  "metadata_com_handle_FILE_READ_DATA": "VALIDAR_CAPACIDADE_E_OBSERVADOR_SEPARADO_ANTES_DE_ATIVACAO",
+  "normalizacao_Unicode_8_3": "COMPARACAO_LITERAL_CONSERVADORA; alias legitimo pode bloquear",
+  "parecer": "DACL-02/P1-A PREPARADA — AGENTE NATIVO NÃO ATIVADO",
+  "roteiro_Windows_passivo": "PREPARADO_NAO_EXECUTADO",
+  "symlinks_nativos": "NAO_VALIDADO; WinError1314 preservado",
+  "virtualizacao_instalacoes_contas_ACLs_privilegios_alterados": false
+}

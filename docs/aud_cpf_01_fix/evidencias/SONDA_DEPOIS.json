@@ -1,0 +1,34 @@
+[
+  {
+    "literal_numerico_OOXML_sintetico": "191",
+    "origem_inteira_exata": true,
+    "valor_carregado_tipo": "int",
+    "valor_carregado_repr": "191",
+    "documento_aceito": true,
+    "violacao_fracionario": false
+  },
+  {
+    "literal_numerico_OOXML_sintetico": "191.25",
+    "origem_inteira_exata": false,
+    "valor_carregado_tipo": "float",
+    "valor_carregado_repr": "191.25",
+    "documento_aceito": false,
+    "violacao_fracionario": false
+  },
+  {
+    "literal_numerico_OOXML_sintetico": "191.00000000000001",
+    "origem_inteira_exata": false,
+    "valor_carregado_tipo": "float",
+    "valor_carregado_repr": "191.0",
+    "documento_aceito": false,
+    "violacao_fracionario": false
+  },
+  {
+    "literal_numerico_OOXML_sintetico": "191.0000000000000000001",
+    "origem_inteira_exata": false,
+    "valor_carregado_tipo": "float",
+    "valor_carregado_repr": "191.0",
+    "documento_aceito": false,
+    "violacao_fracionario": false
+  }
+]

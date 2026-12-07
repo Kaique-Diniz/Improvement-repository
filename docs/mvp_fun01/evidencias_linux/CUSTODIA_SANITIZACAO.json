@@ -1,0 +1,237 @@
+{
+  "metodo": "Cópias textuais com caminhos/hostname/SID removidos; brutos e snapshot privado de worktrees fora do Git. Somente fixtures sintéticas. Sem fontes XLSX/PDF, cookies, credenciais ou tokens publicados.",
+  "arquivos": [
+    {
+      "arquivo": "DESENVOLVIMENTO.xml",
+      "sha256_bruto": "a81b3306eb89af91fd74a9429315343e0084b750a44184321f30c283f9891bb8",
+      "sha256_publico": "b3494fbbc5db72670569308a80a0e3292f260e496d64e3ccbff57bf873c8556b",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "DESENVOLVIMENTO.log",
+      "sha256_bruto": "a8aef1d296f822fc99499d36cddf4e4c690abd3e76dd8ce9fe4a4fc7628073ea",
+      "sha256_publico": "8c4d4bd1a6f9f159446323c7707e94eab6cc766eb9bda7d65956e34ed96ae71d",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "NOVOS_FINAL.xml",
+      "sha256_bruto": "9d9b50b77ee0b01e77d781ab334e47b9c48120ffc60402fbb988c09f3158b9aa",
+      "sha256_publico": "58b5f7ac7542add58e23ee57df00862b147375849b37e3af315539af6668ced9",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "NOVOS_FINAL.log",
+      "sha256_bruto": "5b5c8438b8102d6c73ac9d5f75d301ad5264a30d9fc9e808985440f37dac71d2",
+      "sha256_publico": "8b7c0c307a22fa83154390c1bbf3be6ce6339db53b2052e60d9af2b937ea9a3f",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.xml",
+      "sha256_bruto": "f0f35e859e7a1d3ebabd777a0b141bd6a3f266f5a024089ab668f0c2d22224f2",
+      "sha256_publico": "c31045d68462aaef051a0300a22113a8d9eb895c7d830c89c407701398e2fc08",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.log",
+      "sha256_bruto": "eeb1d7c7705947b601de91ba6b9c62de5d12488a4ee088d828146e8ba7c867b4",
+      "sha256_publico": "ed1ce648d16b6af195028caf976766e2d37b7c3c6dd213b9cf1232c611cb9c90",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "SEIS_FINAL.xml",
+      "sha256_bruto": "ac172dc8d434ba7b84fe1f5a2a8c0080cbedeca73f82db590643de5c85198544",
+      "sha256_publico": "78c231a45a425ce9720b2aa8fd0f7e710b75dc0b2e4a245ce868cc2f2968449a",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "SEIS_FINAL.log",
+      "sha256_bruto": "50ffab18efa883ecceae34978aae366b55001dd86db695b95559a666a34987a2",
+      "sha256_publico": "ea61bddcee0dc04c57ee7b1a0c3774cc09d5a2a2b3e6530b7c7e755f1972ced3",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.xml",
+      "sha256_bruto": "e4911afb703b42fcb282f34610af1f7419d6edfc6d3215097cbfa18cf6a1bf39",
+      "sha256_publico": "957098a01aa7cc1ac7d0be5f28a5d751949f494c2a726f07c771ac5f1cd8333a",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.log",
+      "sha256_bruto": "1c22bdfb010e6fb53e789db438ff014cd1eb9617286355377465da71f10229ed",
+      "sha256_publico": "af8b2873ecd2eea042fcf1b15e12475f874dcb81ba72e05274ee762c1cf3f0ca",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "ESCOPO_INICIAL.json",
+      "sha256_bruto": "f4e94caa1222d04cc4a152637398cd11d02ffe7046c4d3582f986b184b9b3cdd",
+      "sha256_publico": "f4e94caa1222d04cc4a152637398cd11d02ffe7046c4d3582f986b184b9b3cdd",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "CODIGO_CONGELADO.json",
+      "sha256_bruto": "64b9ebe66a033f258474864ca29e346a9ae8306d0207c21b56534e7cdde9a176",
+      "sha256_publico": "64b9ebe66a033f258474864ca29e346a9ae8306d0207c21b56534e7cdde9a176",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "CODIGO_VALIDADO.json",
+      "sha256_bruto": "3c794335a0036c1d9505480f4d02fa97f7dea9de955617382c388b3828260809",
+      "sha256_publico": "3c794335a0036c1d9505480f4d02fa97f7dea9de955617382c388b3828260809",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "AJUSTE_HARNESS_SINCRONIZACAO.json",
+      "sha256_bruto": "b7c21a8677c555f46ea8582944981dcb31099239c0e64993306c08a40a6af5fc",
+      "sha256_publico": "b7c21a8677c555f46ea8582944981dcb31099239c0e64993306c08a40a6af5fc",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "VERIFICACOES_ESTATICAS.json",
+      "sha256_bruto": "b3191d87a7ea4465b1a5961701e3cee7e3bdb3855b93b740385dc992e958fbac",
+      "sha256_publico": "b3191d87a7ea4465b1a5961701e3cee7e3bdb3855b93b740385dc992e958fbac",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "PRESERVACAO_CONFERIDA.json",
+      "sha256_bruto": "0e920f1e0d78f0e9aad5045c77c3bb170fd13223aceb8f96fbf57a42e693947a",
+      "sha256_publico": "0e920f1e0d78f0e9aad5045c77c3bb170fd13223aceb8f96fbf57a42e693947a",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "COMPARACAO_BASE.json",
+      "sha256_bruto": "0a0d9b1300eb007e921d72077816de09d3514d229d2ae1e9302570f7af7ea545",
+      "sha256_publico": "0a0d9b1300eb007e921d72077816de09d3514d229d2ae1e9302570f7af7ea545",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "COMPARACAO_FUN01.json",
+      "sha256_bruto": "0a0d9b1300eb007e921d72077816de09d3514d229d2ae1e9302570f7af7ea545",
+      "sha256_publico": "0a0d9b1300eb007e921d72077816de09d3514d229d2ae1e9302570f7af7ea545",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "COMPARACAO_CELULAS.json",
+      "sha256_bruto": "629df0e75cba2e7ffe2c6b474a23d7fd89b6748690e333c690cbba42e3c78cd4",
+      "sha256_publico": "629df0e75cba2e7ffe2c6b474a23d7fd89b6748690e333c690cbba42e3c78cd4",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "RODADAS_BROWSER_FINAIS.json",
+      "sha256_bruto": "4b9b660c4b1a6c8c4e78b5a027edfd412661d10dd32d12e21c9580ba8a0c37c5",
+      "sha256_publico": "4b9b660c4b1a6c8c4e78b5a027edfd412661d10dd32d12e21c9580ba8a0c37c5",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "BROWSER_FUN01_VALIDADO.log",
+      "sha256_bruto": "cfae274c38f5ce1711ba364f3afac58fe1ca29ca3380cf6f95c176f4efd242d3",
+      "sha256_publico": "cfae274c38f5ce1711ba364f3afac58fe1ca29ca3380cf6f95c176f4efd242d3",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "BROWSER_UX02_VALIDADO.log",
+      "sha256_bruto": "cfae274c38f5ce1711ba364f3afac58fe1ca29ca3380cf6f95c176f4efd242d3",
+      "sha256_publico": "cfae274c38f5ce1711ba364f3afac58fe1ca29ca3380cf6f95c176f4efd242d3",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "BROWSER_VAL01_VALIDADO.log",
+      "sha256_bruto": "2350fb69aeea184b4750dcecf45a1988fec528098f3ddafd6c657c8e73701910",
+      "sha256_publico": "2350fb69aeea184b4750dcecf45a1988fec528098f3ddafd6c657c8e73701910",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "BROWSER_DESENVOLVIMENTO.log",
+      "sha256_bruto": "7fba2773c029dc7a6cb2c2e6046ad0c4fc86cffdc50f7fea5acfc6e9dde2dce5",
+      "sha256_publico": "728178d1ae245b1b72f87bb02bd8345e8c66b4c3200e5e00fb8734944d1673ac",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "BROWSER_F19_DIAGNOSTICO.log",
+      "sha256_bruto": "7fba2773c029dc7a6cb2c2e6046ad0c4fc86cffdc50f7fea5acfc6e9dde2dce5",
+      "sha256_publico": "728178d1ae245b1b72f87bb02bd8345e8c66b4c3200e5e00fb8734944d1673ac",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "BROWSER_FUN01_FINAL.log",
+      "sha256_bruto": "7fba2773c029dc7a6cb2c2e6046ad0c4fc86cffdc50f7fea5acfc6e9dde2dce5",
+      "sha256_publico": "728178d1ae245b1b72f87bb02bd8345e8c66b4c3200e5e00fb8734944d1673ac",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "BROWSER_UX02_FINAL.log",
+      "sha256_bruto": "5b29afb881912218fb5019279d3937ccd03e1a436b705c34d13dfdaf697fed00",
+      "sha256_publico": "2040c31aaa469654a9790506511dfb0fc0f4bf67bfc8a7b4e26b0e9c794e07c6",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "BROWSER_VAL01_FINAL.log",
+      "sha256_bruto": "3b10129c7ef1042ae1cb2e272c1d999fa466f7852a9ec62ce65a3b5ee0650082",
+      "sha256_publico": "8c7bd4018169e9c8625271fc94b34c060f032d59e69fd6dcdfbf5492636f3f43",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "FUN01_INTERMEDIARIA_1.json",
+      "sha256_bruto": "7170b1323f61e3ca6a6dc68654550572ba562b0a32d64548b9ec4acb3f9b67c8",
+      "sha256_publico": "8295d92ed66a35e732d4521def4785010c23b3b2a74f0baf3e6f1821d0f8551d",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "F19_DIAGNOSTICO_403.json",
+      "sha256_bruto": "8da8fe2404c338b95b9ec9730d106a1806f7620d22e486dc61602de40559bd2d",
+      "sha256_publico": "cd5359f334d78832c833612f2f78bc9203b5dba941191a4036e5bc8bb7560127",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "FUN01_INTERMEDIARIA_2.json",
+      "sha256_bruto": "7e1f53af4d4c524e2588064d0c6c13fbfcbb6973af5926163733ae6ca352a7b1",
+      "sha256_publico": "a7649cfb14d40d5e38a646b5600bc11dff4bdfaf3433aaaab7e7451ef417317a",
+      "sanitizado": true
+    },
+    {
+      "arquivo": "CHROMIUM_FUN01_FINAL.json",
+      "sha256_bruto": "5bde08861c41f68b41236b80ebecad1b8e9c06759acd3343d049195472582bac",
+      "sha256_publico": "5bde08861c41f68b41236b80ebecad1b8e9c06759acd3343d049195472582bac",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "CHROMIUM_UX02_FINAL.json",
+      "sha256_bruto": "1aa7423399926110394cbfaf11321e3a9d25639acb910260c1ca9018154643d3",
+      "sha256_publico": "1aa7423399926110394cbfaf11321e3a9d25639acb910260c1ca9018154643d3",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "CHROMIUM_VAL01_FINAL.json",
+      "sha256_bruto": "b3cbfe6a65f2060306f7fd5becacadb1871559b8a7742f42a2417f8b440c62b6",
+      "sha256_publico": "b3cbfe6a65f2060306f7fd5becacadb1871559b8a7742f42a2417f8b440c62b6",
+      "sanitizado": false
+    },
+    {
+      "arquivo": "FUN01_REAL_A_1440.png",
+      "sha256_bruto": "f77db4d5e149e42704c7f55939dad8a60fd4c00a3f0a0d5309ef7c65147f1607",
+      "sha256_publico": "f77db4d5e149e42704c7f55939dad8a60fd4c00a3f0a0d5309ef7c65147f1607",
+      "sanitizado": false,
+      "conteudo": "Captura de HTTP real com fontes INT02 integralmente sintéticas; não são documentos reais."
+    },
+    {
+      "arquivo": "FUN01_REAL_B_1440.png",
+      "sha256_bruto": "44f901293b0bf8dc960ac6a4a59d842860cd03bb52e0cf179ce999dbcd132acc",
+      "sha256_publico": "44f901293b0bf8dc960ac6a4a59d842860cd03bb52e0cf179ce999dbcd132acc",
+      "sanitizado": false,
+      "conteudo": "Captura de HTTP real com fontes INT02 integralmente sintéticas; não são documentos reais."
+    },
+    {
+      "arquivo": "FUN01_REAL_A_390.png",
+      "sha256_bruto": "cfc17f630f016825d48303221e3c6e615e3327601e3de5cf8de1c3d5aff017f1",
+      "sha256_publico": "cfc17f630f016825d48303221e3c6e615e3327601e3de5cf8de1c3d5aff017f1",
+      "sanitizado": false,
+      "conteudo": "Captura de HTTP real com fontes INT02 integralmente sintéticas; não são documentos reais."
+    },
+    {
+      "arquivo": "FUN01_REAL_B_390.png",
+      "sha256_bruto": "63642a4f9214e1302fc65f077d594c65d7cd32ec251e257c2fd5e4ebc4b55436",
+      "sha256_publico": "63642a4f9214e1302fc65f077d594c65d7cd32ec251e257c2fd5e4ebc4b55436",
+      "sanitizado": false,
+      "conteudo": "Captura de HTTP real com fontes INT02 integralmente sintéticas; não são documentos reais."
+    }
+  ]
+}

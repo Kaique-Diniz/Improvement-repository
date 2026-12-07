@@ -1,0 +1,88 @@
+{
+  "parecer": "DACL-01 PREPARADA — EXECUÇÃO NATIVA ENTRE CONTAS PENDENTE",
+  "portao_A": "PREPARADO_PARA_REVISAO",
+  "portao_B": "BLOQUEADO_NAO_AUTORIZADO",
+  "portao_C": "BLOQUEADO_NAO_AUTORIZADO",
+  "DACL_efetiva": "NAO_VALIDADO",
+  "integracao_escritor": "NAO_VALIDADO",
+  "segunda_identidade": "SEGUNDA_IDENTIDADE_NAO_DISPONIVEL",
+  "executor_entre_contas": "NAO_IMPLEMENTADO; somente desenho textual e modelo sem aprovacao",
+  "native_token_preflight_novo": "NAO_VALIDADO_NO_WINDOWS",
+  "symlinks": "WIN01_SYMLINK_SEM_PRIVILEGIO_1314; NAO_VALIDADO conforme relato historico",
+  "filelock_3_20_0": "RISCO_CONHECIDO_PRESERVADO_SEM_ATUALIZACAO",
+  "AUD_CPF_02": "BLOQUEADO_SEM_REABERTURA",
+  "conversoes_operacionais": "BLOQUEADAS",
+  "riscos": [
+    {
+      "id": "R01",
+      "tema": "DACL nos gates POSIX no Windows",
+      "classe": "ALTA_LACUNA_GARANTIA",
+      "ensaio_efetivo_realizado": false,
+      "correcao_produto_aplicada": false
+    },
+    {
+      "id": "R02",
+      "tema": "DACL do temporario/replace/final",
+      "classe": "ALTA_LIFECYCLE_NAO_VALIDADO",
+      "ensaio_efetivo_realizado": false,
+      "correcao_produto_aplicada": false
+    },
+    {
+      "id": "R03",
+      "tema": "Sigilo de chave/recibo/lock",
+      "classe": "ALTA_DEPENDE_AMBIENTE",
+      "ensaio_efetivo_realizado": false,
+      "correcao_produto_aplicada": false
+    },
+    {
+      "id": "R04",
+      "tema": "Ligacao do comparador exato ao fluxo",
+      "classe": "ALTA_INTEGRACAO_NAO_DEMONSTRADA",
+      "ensaio_efetivo_realizado": false,
+      "correcao_produto_aplicada": false
+    },
+    {
+      "id": "R05",
+      "tema": "Residuos/limpeza",
+      "classe": "RELEVANTE",
+      "ensaio_efetivo_realizado": false,
+      "correcao_produto_aplicada": false
+    },
+    {
+      "id": "R06",
+      "tema": "TOCTOU e filelock 3.20.0",
+      "classe": "RELEVANTE_HERDADO",
+      "ensaio_efetivo_realizado": false,
+      "correcao_produto_aplicada": false
+    },
+    {
+      "id": "R07",
+      "tema": "Symlink Windows 1314",
+      "classe": "NAO_VALIDADO",
+      "ensaio_efetivo_realizado": false,
+      "correcao_produto_aplicada": false
+    },
+    {
+      "id": "R08",
+      "tema": "Evidencias de negacao incompletas",
+      "classe": "BLOQUEANTE_ACEITE",
+      "ensaio_efetivo_realizado": false,
+      "correcao_produto_aplicada": false
+    },
+    {
+      "id": "R09",
+      "tema": "Politica e autorizacao B/C",
+      "classe": "BLOQUEANTE_PORTAO",
+      "ensaio_efetivo_realizado": false,
+      "correcao_produto_aplicada": false
+    }
+  ],
+  "aprovacoes_futuras_exigidas": [
+    "ambiente Windows descartavel",
+    "duas contas existentes elegiveis",
+    "politica por papel/objeto/operacao",
+    "criacoes e operacoes destrutivas sinteticas",
+    "coordenacao/custodia/recuperacao",
+    "qualquer futura integracao DACL ao produto"
+  ]
+}

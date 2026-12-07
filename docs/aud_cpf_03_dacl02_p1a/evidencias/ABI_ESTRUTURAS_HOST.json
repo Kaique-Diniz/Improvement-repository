@@ -1,0 +1,65 @@
+{
+  "Windows_interoperabilidade": "NAO_VALIDADO",
+  "estruturas": {
+    "FILE_BASIC_INFO": {
+      "offsets_host": {
+        "ChangeTime": 24,
+        "CreationTime": 0,
+        "FileAttributes": 32,
+        "LastAccessTime": 8,
+        "LastWriteTime": 16
+      },
+      "tamanho_host": 40
+    },
+    "FILE_ID_128": {
+      "offsets_host": {
+        "Identifier": 0
+      },
+      "tamanho_host": 16
+    },
+    "FILE_ID_INFO": {
+      "offsets_host": {
+        "FileId": 8,
+        "VolumeSerialNumber": 0
+      },
+      "tamanho_host": 24
+    },
+    "FILE_STANDARD_INFO": {
+      "offsets_host": {
+        "AllocationSize": 0,
+        "DeletePending": 20,
+        "Directory": 21,
+        "EndOfFile": 8,
+        "NumberOfLinks": 16
+      },
+      "tamanho_host": 24
+    },
+    "LUID": {
+      "offsets_host": {
+        "HighPart": 4,
+        "LowPart": 0
+      },
+      "tamanho_host": 8
+    },
+    "TOKEN_STATISTICS": {
+      "offsets_host": {
+        "AuthenticationId": 8,
+        "DynamicAvailable": 36,
+        "DynamicCharged": 32,
+        "ExpirationTime": 16,
+        "GroupCount": 40,
+        "ImpersonationLevel": 28,
+        "ModifiedId": 48,
+        "PrivilegeCount": 44,
+        "TokenId": 0,
+        "TokenType": 24
+      },
+      "tamanho_host": 56
+    }
+  },
+  "origem": "Memoria ctypes Linux; NAO e validacao Win32 nativa",
+  "sizeof_BOOL": 4,
+  "sizeof_DWORD": 4,
+  "sizeof_pointer_host": 8,
+  "sizeof_wchar_host": 4
+}

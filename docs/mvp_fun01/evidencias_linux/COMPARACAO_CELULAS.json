@@ -1,0 +1,6 @@
+{
+  "base": "9a0b4dbfdf520fd1cf8ed6d12a2068fb298f61be",
+  "cenarios": 12,
+  "iguais": true,
+  "metodo": "Mesmas fixtures sintéticas/ref/modo/endereço nos seis perfis; compara SHA256 de todas as células/cabeçalho, resumos e cadastro/revisões; sem comparar bytes ZIP."
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "[CANDIDATA]/tests/mvp_rob01/measure_memory.py", line 71, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "[CANDIDATA]/tests/mvp_rob01/measure_memory.py", line 63, in main
+    records.append(medir(ep.MAX_CACHE,'descarte'))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[CANDIDATA]/tests/mvp_rob01/measure_memory.py", line 44, in medir
+    else:assert status==503 and response.json()['detail']=='LIMITE_DE_RESULTADOS_APAGUE_OU_AGUARDE'
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

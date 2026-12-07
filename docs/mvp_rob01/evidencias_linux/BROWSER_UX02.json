@@ -1,0 +1,173 @@
+[
+  {
+    "sistema": "Linux",
+    "navegador": "Chromium instalado",
+    "cenario": "ux02",
+    "casos": [
+      {
+        "caso": "I01_aguardando_bloqueia_analise",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I02_reconhecido_mostra_so_identificacao_valida_e_foco",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I03_multiplos_candidatos_exigem_acao_humana",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I04_confirmacao_antiga_nao_pode_ser_reusada",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I05_resposta_antiga_depois_da_nova_ignorada",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I06_conflitante_nao_oferece_forcar_leitor",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I07_nao_identificado_com_seguranca",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I08_rede_sanitizada_sem_retry_automatico",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I09_sem_confirmacao_nenhum_POST_conversao",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I10_duplo_envio_mantem_um_POST",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I11_contexto_expirado",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I12_arquivo_alterado",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I13_sessao_indisponivel_nao_e_identidade",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "R01_sem_ocorrencias_mensagem_e_zero",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "R02_uma_ocorrencia_e_contexto_existente",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "R03_milhares_em_lotes_limitados_100",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "R04_agrupamento_motivo_busca_somente_unidade",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "R05_HTML_malicioso_apenas_texto",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "R06_motivos_multiplos_tambem_têm_DOM_limitado",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "R07_vinculo_ambiguo_nao_inventa_elegibilidade",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "R08_elegivel_e_bloqueado_nao_se_anulam",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "R09_critico_Excel_nao_vira_ressalva_cadastral",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "C01_conflito_preserva_rascunho_exige_escolha",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "C02_resposta_config_antiga_nao_troca_condominio",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "C03_salvamento_incerto_nao_reenvia_automaticamente",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "E01_falha_PREVIA_recupera_id_sem_novo_POST",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "E02_POST_incerto_bloqueia_duplicacao",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "E03_mensagem_arbitraria_de_servidor_nao_exposta",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "E04_Itajuba_nao_tem_opcao_de_desbloqueio",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "L01_descarte_limpa_filtros_e_contexto",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "L02_expiracao_limpa_revisao",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "L03_download_unico_descarta_contexto",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "L04_download_perdido_consulta_sem_repetir",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "L05_sem_storage_ou_botoes_de_aprovacao",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I14_erro_antigo_nao_invalida_identificacao_nova",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "I15_dupla_confirmacao_tem_uma_requisicao",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "C04_endereco_recebido_salvo_so_e_mostrado",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "L06_troca_arquivo_descarta_resultado_anterior",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "A01_teclado_confirma_sem_selecao_automatica",
+        "resultado": "APROVADO_SINTETICO"
+      },
+      {
+        "caso": "REAL01_cadastro_retido_preserva_Excel_e_UI_mobile",
+        "resultado": "APROVADO_SINTETICO"
+      }
+    ],
+    "aprovados": 40,
+    "falhas": 0,
+    "resultado": "APROVADO_SINTETICO",
+    "limites": "Cenários I/R/C/E incluem respostas/DOM sintéticos controlados pelo teste; REAL01 e ciclo L usam HTTP real local. Não são execução Windows ou homologação financeira."
+  }
+]

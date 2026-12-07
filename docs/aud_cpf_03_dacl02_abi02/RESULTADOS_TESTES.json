@@ -1,0 +1,70 @@
+{
+  "PowerShell_51": "NAO_EXECUTADO",
+  "Windows_nativo": "NAO_EXECUTADO",
+  "aviso_conhecido": "Um DeprecationWarning Starlette/anyio.abc.BlockingPortal nos focados e na suite completa.",
+  "codigo_apos_suite_final": "INALTERADO",
+  "intermediaria": {
+    "erros": 0,
+    "falhas": 0,
+    "skips": 0,
+    "testes": 47,
+    "uso": "Anterior aos três últimos testes; não substitui rodada final de 50."
+  },
+  "novos_no_foco": 50,
+  "regressoes_no_foco": 600,
+  "rodadas_finais": [
+    {
+      "ambiente_variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      },
+      "aprovados": 50,
+      "avisos": 0,
+      "comando": "python -B -m pytest tools/aud_cpf_03_dacl02_abi02 -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/ABI02_FINAL.xml",
+      "duracao_segundos": "0.098",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "ABI02_FINAL",
+      "sistema": "Linux",
+      "skips": 0
+    },
+    {
+      "ambiente_variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      },
+      "aprovados": 650,
+      "avisos": 1,
+      "comando": "python -B -m pytest tools/aud_cpf_03_dacl02_abi02 tools/aud_cpf_03_dacl02_p1pr tools/aud_cpf_03_dacl02_p1a tools/aud_cpf_03_dacl02 tools/aud_cpf_03_dacl01 tests/test_private_permissions_regression.py tests/test_acl_evidence.py tools/exp04_win/test_ntfs_native.py tools/exp04_win/test_compatibilidade.py -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/FOCADOS_FINAL.xml",
+      "duracao_segundos": "2.175",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "FOCADOS_FINAL",
+      "sistema": "Linux",
+      "skips": 0
+    },
+    {
+      "ambiente_variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      },
+      "aprovados": 3058,
+      "avisos": 1,
+      "comando": "python -B -m pytest tests -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/SUITE_COMPLETA.xml",
+      "duracao_segundos": "215.995",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "SUITE_COMPLETA",
+      "sistema": "Linux",
+      "skips": 0
+    }
+  ],
+  "rodadas_sobrepostas_nao_somar": true,
+  "suite_tests_nao_coleta_tools_automaticamente": true
+}

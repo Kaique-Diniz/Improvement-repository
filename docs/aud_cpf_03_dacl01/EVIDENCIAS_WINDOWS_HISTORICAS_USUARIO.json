@@ -1,0 +1,26 @@
+{
+  "origem": "EVIDENCIA_HISTORICA_FORNECIDA_PELO_USUARIO; NAO_EXECUTADA_NESTA_ENTREGA",
+  "instrucao_sha256": "8d81c855b59d9fecb19fcce47a147710d6c435f0c7a847cefebc2e55139144ee",
+  "candidata_base": "53944be459438986d0c48a5350f980bc15156c93",
+  "suite_funcional_anterior": {
+    "aprovados": 3037,
+    "skips": 18,
+    "desselecionados": 3,
+    "falhas": 0
+  },
+  "NTFS_integrado": {
+    "aprovados": 1,
+    "hashes_conferidos": 552
+  },
+  "suite_nativa": {
+    "aprovados": 225,
+    "skips": 8,
+    "falhas": 0,
+    "exitcode": 0
+  },
+  "Share3_hardlink": "evidencias positivas relatadas",
+  "symlinks": "limitados por WinError 1314",
+  "DACL_efetiva_entre_contas": "NAO_VALIDADO",
+  "politica_integrada_escritor": "NAO_VALIDADO",
+  "JUnit_bruto_novo_recuperado": false
+}

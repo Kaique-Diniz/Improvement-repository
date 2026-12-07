@@ -1,0 +1,85 @@
+[
+  {
+    "argumentos": [],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "P1_autorizado": false,
+      "ambiente": "MODELO",
+      "backend_real_disponivel": false,
+      "codigo": "AMBIENTE_DACL02_NAO_AUTORIZADO",
+      "dacl_efetiva_homologada": false,
+      "ensaio_real_entre_contas_executado": false,
+      "estado": "BLOQUEADO",
+      "politica_integrada_ao_escritor": false,
+      "politica_real_aprovada": false,
+      "schema": "DACL02_P0_MODELO@1"
+    }
+  },
+  {
+    "argumentos": [
+      "--modelo-sintetico"
+    ],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "P1_autorizado": false,
+      "alcance_somente_no_modelo": "OBJETO",
+      "ambiente": "MODELO",
+      "backend_real_disponivel": false,
+      "codigo": "CRITERIOS_COERENTES_SOMENTE_NO_MODELO",
+      "dacl_efetiva_homologada": false,
+      "ensaio_real_entre_contas_executado": false,
+      "estado": "NAO_VALIDADO",
+      "politica_integrada_ao_escritor": false,
+      "politica_real_aprovada": false,
+      "projecoes_identidade": [
+        {
+          "ambiente": "MODELO",
+          "bypass_travessia_presente_no_modelo": true,
+          "correlacao_temporal_somente_no_modelo": true,
+          "identidade_real_verificada_por_P0": false,
+          "interativo": true,
+          "papel": "A",
+          "primario": true,
+          "token_verificado_no_modelo": true
+        },
+        {
+          "ambiente": "MODELO",
+          "bypass_travessia_presente_no_modelo": true,
+          "correlacao_temporal_somente_no_modelo": true,
+          "identidade_real_verificada_por_P0": false,
+          "interativo": true,
+          "papel": "B",
+          "primario": true,
+          "token_verificado_no_modelo": true
+        }
+      ],
+      "recursos_modelo": {
+        "aberturas_modelo": 4,
+        "fechamentos_concluidos_modelo": 4,
+        "fechamentos_tentados_modelo": 4
+      },
+      "schema": "DACL02_P0_MODELO@1"
+    }
+  },
+  {
+    "argumentos": [
+      "--ativo"
+    ],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "P1_autorizado": false,
+      "ambiente": "MODELO",
+      "backend_real_disponivel": false,
+      "codigo": "CONTRATO_MODELO_INVALIDO",
+      "dacl_efetiva_homologada": false,
+      "ensaio_real_entre_contas_executado": false,
+      "estado": "BLOQUEADO",
+      "politica_integrada_ao_escritor": false,
+      "politica_real_aprovada": false,
+      "schema": "DACL02_P0_MODELO@1"
+    }
+  }
+]

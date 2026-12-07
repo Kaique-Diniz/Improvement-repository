@@ -1,0 +1,9 @@
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.104" timestamp="2026-12-01T19:36:04.006164+00:00" hostname="HOST_MODELO_LINUX"><testcase classname="tools.aud_cpf_03_dacl01.test_tokens" name="test_token_atual_so_query_sem_sid_no_resumo" time="0.002"><failure message="tools.aud_cpf_03_dacl01.tokens.TokenIndisponivel: TOKEN_ATUAL_NAO_VERIFICADO">tools/aud_cpf_03_dacl01/test_tokens.py:91: in test_token_atual_so_query_sem_sid_no_resumo
+    t=tokens.atual()
+      ^^^^^^^^^^^^^^
+tools/aud_cpf_03_dacl01/tokens.py:148: in atual
+    elevation, token_type = info(20), info(8)
+                            ^^^^^^^^
+tools/aud_cpf_03_dacl01/tokens.py:89: in info
+    raise TokenIndisponivel()
+E   tools.aud_cpf_03_dacl01.tokens.TokenIndisponivel: TOKEN_ATUAL_NAO_VERIFICADO</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,125 @@
+{
+  "PowerShell": "PREPARADO_NAO_EXECUTADO_NAO_PARSEADO_NATIVAMENTE",
+  "Windows_nativo": "NAO_EXECUTADO",
+  "ajustes_harness": "Cada caso final encerra sua própria sessão e registra parcial sanitizado. Não foram aumentados limites de sessões/resultados do produto. Não há prova suficiente para atribuir isoladamente a causa do timeout inicial.",
+  "aviso_conhecido": "Um DeprecationWarning Starlette/anyio.abc.BlockingPortal por rodada pytest final.",
+  "browser_MVPVAL_regressao": {
+    "aprovados": true,
+    "cenarios": 3,
+    "estados": 4,
+    "relatorio": "evidencias/REGRESSAO_BROWSER_MVPVAL.json"
+  },
+  "browser_UX02": {
+    "aprovados": 40,
+    "casos": 40,
+    "comando": "python -B -m tests.mvp_ux02.run_browser --evidencias <DIRETORIO_NOVO_FORA_GIT>",
+    "desktop_mobile": "1440 e 390 px; sem overflow; foco/teclado/textContent/storage conferidos",
+    "driver": "Node/Playwright e Chromium 155.0.8059.79 já instalados",
+    "falhas": 0,
+    "origem": "I/R/C/E incluem interceptações de respostas ou DOM sintéticos, sem novo endpoint; REAL01 usa HTTP real/fixtures INT02. Ciclo L usa HTTP local; sem aprovação financeira ou DACL.",
+    "relatorio": "evidencias/CHROMIUM_ux02.json",
+    "sistema": "Linux"
+  },
+  "homologacao_producao": false,
+  "instalacoes_atualizacoes": false,
+  "intermediarias_browser": [
+    {
+      "nao_classificar_como_aprovada": true,
+      "resultado": "INTERROMPIDA_TIMEOUT_120S_SEM_RELATORIO_COMPLETO",
+      "rodada": "browser-inicial"
+    },
+    {
+      "aprovados": 35,
+      "falhas": 0,
+      "rodada": "browser-diagnostico",
+      "uso": "Anterior aos cinco últimos casos de regressão; não somar com final de 40"
+    }
+  ],
+  "intermediarias_pytest": [
+    {
+      "coletados": 136,
+      "erros": 0,
+      "falhas": 0,
+      "rodada": "BASE_DESENVOLVIMENTO",
+      "skips": 0
+    },
+    {
+      "coletados": 18,
+      "erros": 0,
+      "falhas": 0,
+      "rodada": "NOVOS_DESENVOLVIMENTO",
+      "skips": 0
+    }
+  ],
+  "rodadas_finais": [
+    {
+      "aprovados": 18,
+      "avisos": 1,
+      "comando": "python -B -m pytest tests/mvp_ux02 -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/NOVOS_FINAL.xml",
+      "duracao_segundos": "21.202",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "NOVOS_FINAL",
+      "sistema": "Linux",
+      "skips": 0,
+      "variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      }
+    },
+    {
+      "aprovados": 514,
+      "avisos": 1,
+      "comando": "python -B -m pytest tests/mvp_ux02 tests/mvp_val01 tests/test_conversion_validation.py tests/web tests/mvp_f1 tests/test_private_permissions_regression.py tests/integrated_processing/test_security.py -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/FOCADOS_FINAL.xml",
+      "duracao_segundos": "109.052",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "FOCADOS_FINAL",
+      "sistema": "Linux",
+      "skips": 0,
+      "variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      }
+    },
+    {
+      "aprovados": 649,
+      "avisos": 1,
+      "comando": "python -B -m pytest tests/passaredo tests/oma tests/vero tests/itajuba tests/beach_parque tests/int02 -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/SEIS_FINAL.xml",
+      "duracao_segundos": "114.293",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "SEIS_FINAL",
+      "sistema": "Linux",
+      "skips": 0,
+      "variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      }
+    },
+    {
+      "aprovados": 3156,
+      "avisos": 1,
+      "comando": "python -B -m pytest tests -q -p no:cacheprovider --tb=short --junitxml=<EVIDENCIAS>/SUITE_COMPLETA.xml",
+      "duracao_segundos": "245.630",
+      "erros": 0,
+      "falhas": 0,
+      "pytest": "8.4.2",
+      "python": "3.12.14",
+      "rodada": "SUITE_COMPLETA",
+      "sistema": "Linux",
+      "skips": 0,
+      "variaveis": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src:."
+      }
+    }
+  ],
+  "rodadas_sobrepostas_nao_somar": true
+}

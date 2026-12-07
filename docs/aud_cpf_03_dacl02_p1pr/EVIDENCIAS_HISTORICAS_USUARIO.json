@@ -1,0 +1,30 @@
+{
+  "JUnit_Windows_novo_recuperado": false,
+  "P1A_Linux_anterior": {
+    "completa": 3058,
+    "falhas": 0,
+    "focados": 489,
+    "novos": 73
+  },
+  "P1A_Windows_passivo": {
+    "backend_real_ativado": false,
+    "hashes_finais": 659,
+    "head_e_worktree_corretos_relato": true,
+    "modelo_A_bytes": 59,
+    "modelo_B_erro_simulado": 5,
+    "padrao": "BLOQUEADO/2",
+    "sintetico": "NAO_VALIDADO/2"
+  },
+  "P1PR_Windows": "NAO_EXECUTADO",
+  "fonte": "Instrução AUD-CPF-03-DACL-02/P1-PR fornecida pelo usuário",
+  "isolation_AB": "NAO_VALIDADO",
+  "maquina_trabalho_relato": {
+    "RAM_disponivel_GB_historica_aproximada": 0.8,
+    "RAM_total_GB_aproximada": 7.5,
+    "VM_disponivel": false,
+    "Windows": "11 Pro",
+    "novo_diagnostico_executado": false,
+    "segunda_identidade_autorizada": false
+  },
+  "sha256_instrucao": "4636cbf25f6e1ef883cf60ec9d793ee1d6b3790b17b073d324e9a9dc0d3a754c"
+}

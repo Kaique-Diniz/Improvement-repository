@@ -1,0 +1,37 @@
+{
+  "sistema": "Linux",
+  "navegador": "Chromium instalado",
+  "cenario": "fun01",
+  "casos": [
+    {
+      "caso": "F19_download_consumido_e_sessao_isolada",
+      "viewport": 1440,
+      "resultado": "FALHOU",
+      "erro": "AssertionError",
+      "observado": 403,
+      "esperado": 404,
+      "frames": [
+        "    at [CANDIDATA]/tests/mvp_fun01/ui_cases.cjs:35:539",
+        "    at async check ([CANDIDATA]/tests/mvp_fun01/ui_cases.cjs:11:84)",
+        "    at async [CANDIDATA]/tests/mvp_fun01/ui_cases.cjs:45:189"
+      ]
+    },
+    {
+      "caso": "F19_download_consumido_e_sessao_isolada",
+      "viewport": 390,
+      "resultado": "FALHOU",
+      "erro": "AssertionError",
+      "observado": 403,
+      "esperado": 404,
+      "frames": [
+        "    at [CANDIDATA]/tests/mvp_fun01/ui_cases.cjs:35:539",
+        "    at async check ([CANDIDATA]/tests/mvp_fun01/ui_cases.cjs:11:84)",
+        "    at async [CANDIDATA]/tests/mvp_fun01/ui_cases.cjs:45:189"
+      ]
+    }
+  ],
+  "aprovados": 0,
+  "falhas": 2,
+  "limites": "F02-F18/F21-F26 usam injeções exclusivamente sintéticas na página. F01/F19/F20 e REAL02 incluem HTTP local real. Não é prova Windows/DACL nem financeira privada.",
+  "resultado": "FALHOU"
+}

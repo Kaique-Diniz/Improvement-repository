@@ -1,0 +1,36 @@
+id,cenario,esperado_logica_modelo,teste_associado,casos_localizados,resultado_unitario_Linux,interoperabilidade_Windows,DACL_efetiva,P1B
+A01,Larguras incompatíveis,Recusa,test_larguras,6,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A02,Tamanho/alinhamento/BOOLEAN vs BOOL,Recusa,test_tamanho_alinhamento,5,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A03,Offset divergente,Recusa,test_offset,3,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A04,File ID 128 incorreto,Recusa,test_tamanho_alinhamento,5,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A05,Assinatura/convenção incorreta,Recusa,test_assinatura,8,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A06,Ponteiro/overflow/saída incompleta,Recusa sem dereferenciar,test_ponteiro,10,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A07,Unicode/ponteiro saída,PWSTR UTF16 explícito,test_unicode,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A08,Metadados indisponíveis com direito mínimo,Não equivale a conteúdo negado,test_basic_metadata,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A09,Não ampliar B para GENERIC_READ/atributos,Recusa,test_nao_amplia,3,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A10,Handle observador separado,Positivo coerente somente modelo,test_observador_autorizado,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A11,File ID/volume na janela,Recusa divergência,test_fileid_volume_da_janela,2,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A12,Guarda de importação ctypes Windows,Bloqueado sem iniciar importação,test_sonda_bloqueia,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+A13,Nenhuma DLL chamada pela sonda,Somente medição host,test_sonda_estrutural_host,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+I01,SID A igual B/sessões distintas,Recusa,test_sid_igual,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+I02,AuthenticationId inconsistente,Recusa,test_authentication_id,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+I03,Elevado/admin deny-only/privilégio especial/impersonação,Recusa,test_perfil_de_token,8,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+I04,Token modificado,Recusa,test_token_modificado,4,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+I05,Janela incompatível,Recusa,test_token_fora_da_janela,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+I06,Tipo inválido/ausente,Recusa,test_dados_de_identidade,5,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+I07,Presentes/habilitados/removidos,Indicadores distintos,test_privilegios_presentes,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C01,Run/nonce reusados em memória,Recusa sem promessa durável,test_run_reutilizado,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C02,Outro run/exec nonce,Recusa,test_evento_de_outra,2,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C03,Nonce evento repetido,Recusa,test_nonce_evento_repetido,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C04,Hash divergente,Recusa,test_hash_declarado,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C05,Evento duplicado,Recusa,test_evento_duplicado,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C06,Fora de ordem/janela,Recusa,test_evento_fora_de_ordem,2,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C07,Hash recalculado sem origem,Recusa,test_recalcular_hash,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C08,Atestado de payload anterior,Recusa,test_atestado_antigo,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C09,Modelo promovido/alegação nativa,Recusa,test_modelo_ou_alegacao,2,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C10,Evento contraditório,Recusa,test_eventos_contraditorios,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+C11,Campos privados,Não publicar,test_projecao_publica,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+B01,Backend real/path/contas por flags,Recusa,test_cli_nao_ativa,5,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+B02,DLL/token/arquivos/processos reais,Nenhuma chamada,test_modelo_nao_consulta,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+B03,B permitido,Contrário à política somente modelo,test_b_com_acesso,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO
+B04,Nome/PID/assinatura declarada,Não autentica,test_identidade_por_pid,1,APROVADO,NAO_VALIDADO,NAO_VALIDADO,BLOQUEADO

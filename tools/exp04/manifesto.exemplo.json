@@ -1,0 +1,11 @@
+{
+  "schema": "EXP04_PRIVADO@1",
+  "exemplo": true,
+  "raizes": {"privada": "SUBSTITUIR_POR_DIRETORIO_PRIVADO_FORA_DO_GIT"},
+  "perfis": [
+    {"perfil": "on_brooklin", "financeiro": {"raiz": "privada", "arquivo": "OnBrooklin/financeiro.xlsx", "sha256": "SUBSTITUIR"}, "cadastro": {"raiz": "privada", "arquivo": "OnBrooklin/cadastro.pdf", "sha256": "SUBSTITUIR"}, "template": {"raiz": "privada", "arquivo": "OnBrooklin/template.xlsx", "sha256": "SUBSTITUIR"}},
+    {"perfil": "citzy_paulista", "financeiro": {"raiz": "privada", "arquivo": "Citzy/financeiro.xlsx", "sha256": "SUBSTITUIR"}, "cadastro": {"raiz": "privada", "arquivo": "Citzy/cadastro.pdf", "sha256": "SUBSTITUIR"}, "template": {"raiz": "privada", "arquivo": "Citzy/template.xlsx", "sha256": "SUBSTITUIR"}, "comparacoes_historicas": [{"referencia": "2026-10-14", "prazo": 30}]},
+    {"perfil": "panorama_diadema_club", "financeiro": {"raiz": "privada", "arquivo": "Panorama/financeiro.xlsx", "sha256": "SUBSTITUIR"}, "cadastro": {"raiz": "privada", "arquivo": "Panorama/cadastro.pdf", "sha256": "SUBSTITUIR"}, "template": {"raiz": "privada", "arquivo": "Panorama/template.xlsx", "sha256": "SUBSTITUIR"}, "comparacoes_historicas": [{"referencia": "2026-10-08", "prazo": 30}]},
+    {"perfil": "do_it_pinheiros", "financeiro": {"raiz": "privada", "arquivo": "DoIt/financeiro.xlsx", "sha256": "SUBSTITUIR"}, "cadastro": {"raiz": "privada", "arquivo": "DoIt/cadastro.xlsx", "sha256": "SUBSTITUIR"}, "template": {"raiz": "privada", "arquivo": "DoIt/template.xlsx", "sha256": "SUBSTITUIR"}}
+  ]
+}

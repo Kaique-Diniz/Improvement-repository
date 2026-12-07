@@ -1,0 +1,21 @@
+{
+  "APIs_operacionais": "NAO_EXERCITADAS",
+  "AUD_CPF_02": "BLOQUEADA",
+  "DACL_efetiva_homologada": false,
+  "DLLs_do_processo": "NAO_INVENTARIADAS; sem promessa de ausência global de DLLs",
+  "P1B_P2_P3": "BLOQUEADOS",
+  "P1B_autorizado": false,
+  "P1PR_guarda": "INALTERADA; não contornada",
+  "contas_DACLs_privilegios_politicas_modificados": false,
+  "conversoes_operacionais": "BLOQUEADAS",
+  "ctypes_padrao": "Inicialização explícita permitida somente na nova sonda; referência GetLastError normal da biblioteca distinta de bindings operacionais manuais.",
+  "ensaio_real_AB_executado": false,
+  "filelock_3_20_0": "RISCO_HERDADO_NAO_CORRIGIDO",
+  "integracao_escritores": "BLOQUEADA",
+  "interoperabilidade_API_comprovada": false,
+  "parecer": "ABI-02 PREPARADA — SONDA ESTRUTURAL WINDOWS AGUARDANDO VALIDAÇÃO.",
+  "sonda_Windows": "PREPARADA_NAO_EXECUTADA; revisão/autorização separadas",
+  "symlinks_nativos": "NAO_VALIDADO; limitações históricas preservadas",
+  "valores_layout": "Correspondência estrutural somente; não autentica identidade, chamada, marshalling, isolamento ou frescor.",
+  "vinculos_WIN01_WIN19": "PROVISORIO_SEM_FONTE"
+}

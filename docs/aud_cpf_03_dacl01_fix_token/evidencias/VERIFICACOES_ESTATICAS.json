@@ -1,0 +1,11 @@
+{
+  "alteracoes_dependencias": false,
+  "ferramenta": "ast.parse Python 3.12.14",
+  "pip_check": {
+    "retorno": 0,
+    "saida": "No broken requirements found."
+  },
+  "powershell_51_nativo": "NAO_EXECUTADO",
+  "python_arquivos_alterados_sintaxe_valida": 2,
+  "snippets_python_roteiro_sintaxe_valida_sem_execucao": 2
+}

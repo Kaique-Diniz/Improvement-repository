@@ -1,0 +1,38 @@
+{
+  "perfil": "itajuba",
+  "referencia": {
+    "sha256_esperado": "969989cd7072baf839d95499abe0cadf1ef0cd2a5d1b2bc3c9ff471f891613fc",
+    "arquivo": "src/conversor/web/perfis.json",
+    "campo": "itajuba.fontes_homologacao_sha256.cadastro",
+    "linha_catalogo_atual": 414,
+    "commit_introducao": "35f57d98fd0fca18b045b03fa4850835a92488cd",
+    "commit_base_770": "770d062d29c4361d6932592883df9339bb4089bc",
+    "referencia_quantitativa": "docs/ITAJUBA.md:75",
+    "registros_documentados_historicos": 115,
+    "catalogo_sha256_antes_e_depois": "22dda84412f5d828de3189a3893837789e77d053f27284833811d413cf28fc95"
+  },
+  "recebido": {
+    "nome": "itajuba-cadastro.xlsx",
+    "sha256_observado": "87720bcffc28c7bf9f4954124339532d490ebe8adeb7a62534572b04fe82172d",
+    "bytes": 5060,
+    "copias_recebidas_identicas": 2,
+    "abas": [
+      "Sheet1"
+    ],
+    "colunas": 8,
+    "titulo_conforme": true,
+    "cabecalho_conforme": true,
+    "registros_observados": 1,
+    "formulas": 0,
+    "tipo_documento_celula": "texto",
+    "formato_documento_celula": "General"
+  },
+  "identico_a_fonte_homologada": false,
+  "estrutura_compativel": true,
+  "origem_independente_comprovada": false,
+  "bloqueio_preservado": "ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA",
+  "leitura_realizada": "SOMENTE_DIAGNOSTICA_ISOLADA_CONTEXTO_DECLARADO_SEM_PROMOCAO_DE_CONFIANCA",
+  "nova_homologacao_criada": false,
+  "configuracao_modificada": false,
+  "conclusao": "CONTEUDO_DIFERENTE_DA_FONTE_HOMOLOGADA_AMOSTRA_NAO_AUTENTICADA_COMO_VERSAO_LEGITIMA"
+}

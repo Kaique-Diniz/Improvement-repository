@@ -1,0 +1,20 @@
+{
+  "candidatas_originais_preservadas": true,
+  "auditoria_39_hashes_preservados": true,
+  "hash_itajuba_homologado": "969989cd7072baf839d95499abe0cadf1ef0cd2a5d1b2bc3c9ff471f891613fc",
+  "hash_itajuba_observado": "87720bcffc28c7bf9f4954124339532d490ebe8adeb7a62534572b04fe82172d",
+  "politicas_financeiras_e_proveniencia_inalteradas": true,
+  "producao_alterada_somente": [
+    "src/conversor/readers/itajuba_cadastro.py",
+    "src/conversor/readers/passaredo_cadastro.py"
+  ],
+  "dependencias_alteradas": false,
+  "Windows_DACL": "NAO_VALIDADO",
+  "conversoes_reais": "BLOQUEADAS",
+  "excecao_sonda_float_sem_lexico": {
+    "autorizada_em_conversa": true,
+    "alteracao": "191.0 sem prova passa de aceito para rejeitado; original preservado",
+    "outros_45_casos": "sem alteracao"
+  },
+  "entrada_instrucao_sha256": "0a53e5deb8d463dd443a9d01c390adfca27f573b9ae55d29e7901a3b16d06469"
+}

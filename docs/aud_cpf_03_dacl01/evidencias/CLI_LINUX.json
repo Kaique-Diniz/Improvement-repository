@@ -1,0 +1,44 @@
+[
+  {
+    "argumentos": [],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "ambiente": "OBSERVACAO_LOCAL",
+      "codigo": "WINDOWS_REAL_NAO_DISPONIVEL",
+      "dacl_efetiva_homologada": false,
+      "ensaio_entre_contas_executado": false,
+      "estado": "BLOQUEADO",
+      "modo_ativo_habilitado": false,
+      "politica_integrada_ao_escritor": false,
+      "portao_B_autorizado": false,
+      "pre_requisitos_locais_conferidos": false,
+      "schema": "DACL01_PREFLIGHT@1",
+      "segunda_identidade_disponivel": false,
+      "somente_leitura": true
+    }
+  },
+  {
+    "argumentos": [
+      "--ativo",
+      "--area",
+      "NAO_ABRIR"
+    ],
+    "codigo_saida": 2,
+    "stderr_vazio": true,
+    "stdout_json": {
+      "ambiente": "OBSERVACAO_LOCAL",
+      "codigo": "MODO_ATIVO_NAO_AUTORIZADO",
+      "dacl_efetiva_homologada": false,
+      "ensaio_entre_contas_executado": false,
+      "estado": "BLOQUEADO",
+      "modo_ativo_habilitado": false,
+      "politica_integrada_ao_escritor": false,
+      "portao_B_autorizado": false,
+      "pre_requisitos_locais_conferidos": false,
+      "schema": "DACL01_PREFLIGHT@1",
+      "segunda_identidade_disponivel": false,
+      "somente_leitura": true
+    }
+  }
+]

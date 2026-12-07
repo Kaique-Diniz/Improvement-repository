@@ -1,0 +1,20 @@
+{
+  "base": "9a0b4dbfdf520fd1cf8ed6d12a2068fb298f61be",
+  "branch": "feat/mvp-fun01-conferencia-por-unidade",
+  "manifesto_base_sha256": "98f3f82e17a04b1a76a3f7ab7b6850c963538473347dd9c24a747950de89c7ad",
+  "hashes_base_conferidos": 852,
+  "arquivos_base": 853,
+  "instrucao_sha256": "49396a5dbd4860f32a895bf313ef9e6067ac032302f67407ff7319990134d3f5",
+  "escopo": "Conferencia financeira por unidade: somente classico.html/css/js, testes/mvp_fun01 e docs/mvp_fun01. Sem backend/payloads/endpoints/regras/cadastro/VAL01/ROB01/DACL/dependencias.",
+  "proibidos": [
+    "financeiro",
+    "reconhecimento",
+    "cadastro",
+    "enderecos",
+    "escritor XLSX",
+    "Central MVP-VAL-01",
+    "DACL",
+    "privilegios",
+    "main/PR/merge/rebase"
+  ]
+}

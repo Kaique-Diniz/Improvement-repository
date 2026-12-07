@@ -236,5 +236,153 @@
         "escopo": "Somente vínculos individuais com nome e recibo/data/original únicos; mapa privado versionado por execução."
       }
     }
+  },
+{
+  "id": "passaredo_unidade_documentada",
+  "versao": "1.0.0",
+  "uso": "diagnostico_nao_operacional",
+  "administradora_id": "auto_gestao",
+  "condominio_id": "condominio_passaredo",
+  "nome_cedente": "AUTO GESTAO",
+  "produto": "CONDOMINIO PASSAREDO",
+  "largura_unidade": 4,
+  "torres": {},
+  "codificador": "unidade_sufixo",
+  "sufixo_cedente": "1030",
+  "evidencia": {
+    "arquivo": "referencia_documental_passaredo_template",
+    "sha256": "0f4e850d0cdc1620bf57a4ea79268a3c8c9d64b11afe64521619b28af73ed8a0",
+    "aba": "Dados",
+    "celulas": {
+      "cedente": "A2:A2155",
+      "unidade_e_destino": "B2:B2155",
+      "complemento": "G2:G2155",
+      "contrato": "Y2:Y2155",
+      "produto": "Z2:Z2155"
+    }
   }
+},
+{
+  "id": "forest_hill_unidade_documentada",
+  "versao": "1.0.0",
+  "uso": "diagnostico_nao_operacional",
+  "administradora_id": "auto_gestao",
+  "condominio_id": "condominio_forest_hill",
+  "nome_cedente": "AUTO GESTAO",
+  "produto": "CONDOMINIO RESIDENCIAL FOREST HILL",
+  "largura_unidade": 4,
+  "torres": {},
+  "codificador": "forest_hill_documental",
+  "sufixo_cedente": "CONDOMINIO RESIDENCIAL FOREST HILL",
+  "evidencia": {
+    "arquivo": "referencia_documental_forest_hill_template",
+    "sha256": "5fc5872efcb3c470a2c955f852dd6ef75d3c62526ceca0c80125f7a30ed82d0a",
+    "aba": "Dados",
+    "celulas": {
+      "cedente": "A2:A1626",
+      "unidade_e_sufixo": "B2:B1626",
+      "complemento": "G2:G1626",
+      "contrato": "Y2:Y1626",
+      "produto": "Z2:Z1626",
+      "rotulos": "AA2:AB1626; descrição e parcela; mês/ano do vencimento nos padrões documentados."
+    }
+  }
+},
+{
+  "id": "oma_parque_santa_monica_documental",
+  "versao": "1.0.0",
+  "uso": "diagnostico_nao_operacional",
+  "administradora_id": "oma",
+  "condominio_id": "condominio_parque_santa_monica",
+  "nome_cedente": "OMA",
+  "produto": "PARQUE SANTA MONICA",
+  "largura_unidade": 4,
+  "torres": {},
+  "codificador": "oma_documental",
+  "sufixo_cedente": "PARQUE SANTA MONICA",
+  "rotulo_divida": "vencimento_apresentacao",
+  "evidencia": {
+    "arquivo": "referencia_documental_parque_santa_monica_template",
+    "sha256": "bbdf44bb9bd6ece2c271e15e9562f8c284dce600794eb8ef7a4c5ff4d73d7476",
+    "aba": "Dados",
+    "celulas": {
+      "identidade": "A2:B2641; G2:G2641; Y2:Z2641",
+      "dividas": "AA2:AD2641; apresentação do vencimento, parcela e valor original"
+    }
+  }
+},
+{
+  "id": "vero_encanto_documental",
+  "versao": "1.0.0",
+  "uso": "diagnostico_nao_operacional",
+  "administradora_id": "lello_2",
+  "condominio_id": "condominio_vero_encanto",
+  "nome_cedente": "LELLO_2",
+  "produto": "COND PROJETO IMOBILIARIO DI 31 I – VERO ENCANTO",
+  "largura_unidade": 4,
+  "torres": {},
+  "codificador": "vero_documental",
+  "sufixo_cedente": "DI 31 I – VERO ENCANTO",
+  "rotulo_divida": "vencimento_apresentacao",
+  "evidencia": {
+    "arquivo": "referencia_documental_vero_encanto_template",
+    "sha256": "a45ea9ab7c48f81c02652bdc8846c5b75b3096789542a34f75da7e9048c35f01",
+    "aba": "Dados",
+    "celulas": {
+      "identidade": "A2:B446; G2:G446; Y2:Z446",
+      "dividas": "AA2:AD446; apresentação do vencimento, parcela e original"
+    }
+  }
+},
+{
+  "id": "itajuba_unidade_documentada",
+  "versao": "1.0.0",
+  "uso": "diagnostico_nao_operacional",
+  "administradora_id": "bn_planner",
+  "condominio_id": "condominio_itajuba",
+  "nome_cedente": "BN PLANNER",
+  "produto": "CONDOMINIO ITAJUBA",
+  "largura_unidade": 4,
+  "torres": {
+    "T-01": "T01",
+    "T-02": "T02",
+    "T-03": "T03",
+    "T-04": "T04",
+    "T-05": "T05"
+  },
+  "codificador": "itajuba_documental",
+  "sufixo_cedente": "CONDOMINIO ITAJUBA",
+  "evidencia": {
+    "arquivo": "referencia_documental_itajuba_template",
+    "sha256": "7d07b9b4b73495428c1df32b3460002e78c6e1cb394be9b7275f88e9086fd5c3",
+    "aba": "Dados",
+    "celulas": {
+      "identidade": "A2:B3785; G2:G3785; Y2:Z3785",
+      "descricao_parcela": "AA2:AB3785; classificação documental e parcela, sem corrigir a fonte pelo histórico",
+      "financeiro": "AC2:AD3785; vencimento e total original"
+    }
+  }
+},
+{
+  "id": "beach_parque_documental",
+  "versao": "1.0.0",
+  "uso": "diagnostico_nao_operacional",
+  "administradora_id": "habitacional",
+  "condominio_id": "condominio_terraco_beach_parque",
+  "nome_cedente": "HABITACIONAL",
+  "produto": "TERRAÇO BEACH PARQUE",
+  "largura_unidade": 5,
+  "torres": {},
+  "codificador": "beach_parque_documental",
+  "sufixo_cedente": "TERRAÇO BEACH PARQUE",
+  "evidencia": {
+    "arquivo": "referencia_documental_beach_parque_template",
+    "sha256": "028e987ef0e657a75cf7e40a2096e2d8e5971377189c3186c3c2b5f76fef1a52",
+    "aba": "Dados",
+    "celulas": {
+      "identidade": "A2:B851; G2:G851; Y2:Z851",
+      "descricao": "AA2:AB851; histórico e apresentação documentada do vencimento"
+    }
+  }
+}
 ]

@@ -1,6 +1,7 @@
 """Cadastro privado de endereços: histórico, concorrência e substituição atômica."""
 from datetime import datetime, timezone
 from hashlib import sha256
+import json
 from pathlib import Path
 from typing import Literal
 
@@ -50,8 +51,9 @@ class AcervoEnderecos(Modelo):
 
 
 class RepositorioEnderecos:
-    def __init__(self, raiz: Path):
+    def __init__(self, raiz: Path, *, limite_bytes: int | None = None):
         self.raiz = Path(raiz)
+        self.limite_bytes = limite_bytes
         _area_fora_do_git(self.raiz)
         self.caminho = self.raiz / 'enderecos_condominios.json'
         self.trava = self.raiz / '.enderecos_condominios.lock'
@@ -64,7 +66,11 @@ class RepositorioEnderecos:
         if not self.caminho.exists():
             return AcervoEnderecos()
         try:
-            return AcervoEnderecos.model_validate_json(self.caminho.read_bytes())
+            with self.caminho.open('rb') as arquivo:
+                raw = arquivo.read(self.limite_bytes + 1) if self.limite_bytes else arquivo.read()
+            if self.limite_bytes and len(raw) > self.limite_bytes:
+                raise ErroLeitura('CADASTRO_ENDERECOS_LIMITE_EXCEDIDO')
+            return AcervoEnderecos.model_validate_json(raw)
         except (ValidationError, OSError):
             raise ErroLeitura('CADASTRO_ENDERECOS_INVALIDO') from None
 
@@ -74,6 +80,9 @@ class RepositorioEnderecos:
             acervo = self._carregar()
         return next((r.padrao for r in reversed(acervo.registros)
             if (r.administradora_id, r.condominio_id) == (administradora_id, condominio_id)), None)
+
+    def _serializar(self, acervo):
+        return acervo.model_dump(mode='json')
 
     def salvar(self, administradora_id, condominio_id, endereco: Endereco, *, versao_esperada, sessao_sha256):
         self._conferir_caminhos()
@@ -89,5 +98,9 @@ class RepositorioEnderecos:
                     registro_id=identidade(administradora_id, condominio_id), versao=versao+1,
                     registrado_em=datetime.now(timezone.utc), sessao_sha256=sessao_sha256)))
             novo = AcervoEnderecos(registros=(*acervo.registros, registro))
-            escrever_json(self.caminho, novo.model_dump(mode='json'))
+            dados = self._serializar(novo)
+            if self.limite_bytes and len((json.dumps(dados, ensure_ascii=False,
+                    sort_keys=True, indent=2, allow_nan=False) + '\n').encode('utf-8')) > self.limite_bytes:
+                raise ErroLeitura('CADASTRO_ENDERECOS_LIMITE_EXCEDIDO')
+            escrever_json(self.caminho, dados)
             return registro.padrao

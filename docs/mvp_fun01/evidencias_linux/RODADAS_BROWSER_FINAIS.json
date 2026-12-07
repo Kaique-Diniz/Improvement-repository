@@ -1,0 +1,17 @@
+[
+  {
+    "harness": "FUN01",
+    "retorno": 0,
+    "diretorio": "browser-fun01-validado"
+  },
+  {
+    "harness": "UX02",
+    "retorno": 0,
+    "diretorio": "browser-ux02-final"
+  },
+  {
+    "harness": "VAL01",
+    "retorno": 0,
+    "diretorio": "browser-val01-final"
+  }
+]

@@ -1,0 +1,236 @@
+teste,ambiente,resultado,evidencia,justificativa_skip_bloqueio,comprova_Windows_nativo
+tools.exp04_win.test_cleanup_modelo::test_modelo_1500_irmaos_delete_pendente,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_multiplos_niveis_arquivos_e_delete_pendente,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_algoritmo_anterior_falha145_com_delete_pendente,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_erros_originais_capturados_antes_de_close[create-32-CreateFileW],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_erros_originais_capturados_antes_de_close[info-87-GetFileInformationByHandleEx:Tag],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_erros_originais_capturados_antes_de_close[set-5-SetFileInformationByHandle],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_erros_originais_capturados_antes_de_close[close-6-CloseHandle],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_falha_primaria_nao_perdida_com_close_secundario,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_ausencia_nao_comprovada_falha_limitada[5],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_ausencia_nao_comprovada_falha_limitada[32],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_ausencia_nao_comprovada_falha_limitada[303],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_ausencia_nao_comprovada_falha_limitada[123],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_orcamento_total_limita_esperas,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_arquivo_substituido_entre_snapshot_e_pin_nao_apaga_terceiro,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_identidade128_nao_truncada,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_nao_remove_substituto_criado_apos_close,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_diretorio_nao_vazio_nao_reescaneia,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_interrupcao_fecha_handles_sem_continuar_remocao,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_modelo_pin_bloqueia_delete_query_nao_remove_protecao,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_modelo::test_diagnostico_oserror_nao_copia_mensagem_caminho_ou_token,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_regressoes::test_estresse_real_1500_irmaos_e_multiplos_niveis,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_regressoes::test_erro_limpeza_preserva_relatorio_parcial_junit_e_diagnostico,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_regressoes::test_checkpoint_existe_antes_de_iniciar_limpeza,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_regressoes::test_falha_gravacao_final_preserva_checkpoint_e_sinaliza,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_regressoes::test_interrupcao_posix_gera_falha_publica_e_fecha_recursos,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_regressoes::test_posix_errno_remocao_preservado_antes_fechamentos,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_cleanup_windows::test_windows_1500_irmaos_niveis_arquivos,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_arquivo_aberto_outro_processo_share3_falha32,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_delete_pendente_share7_confirma_apos_ultimo_close,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_diretorio_fica_nao_vazio_nao_apaga_nova_entrada,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_readonly_falha_sem_alterar_atributos,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_reparse_nunca_percorre_destino[junction],Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_reparse_nunca_percorre_destino[symlink],Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_interrupcao_percurso_fecha_pins,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_injecao_api_preserva_codigo_e_nega_sucesso[CreateFileW-32],Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_injecao_api_preserva_codigo_e_nega_sucesso[SetFileInformationByHandle-5],Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_injecao_api_preserva_codigo_e_nega_sucesso[CloseHandle-6],Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_substituicao_entre_snapshot_e_pin_nao_exclui_terceiro,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_cleanup_windows::test_windows_pin_share3_impede_rename_e_delete_concorrente,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA,False
+tools.exp04_win.test_compatibilidade::test_1314_so_no_windows_produz_skip_explicito,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_outros_erros_nao_viram_skip[False-1314],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_outros_erros_nao_viram_skip[True-5],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_outros_erros_nao_viram_skip[True-183],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_sonda_nao_windows_nao_simula_aprovacao,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_sonda_recusa_saida_nao_sanitizada[saida0-SONDA_RESULTADO_INVALIDO],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_sonda_recusa_saida_nao_sanitizada[NAO_JSON-SONDA_RESULTADO_INVALIDO],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_sonda_timeout_nao_expoe_caminho,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_junit_skip_nunca_significa_controle_aprovado,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_evidencias_git_mesmo_com_metadata_danificada_bloqueiam[normal],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_evidencias_git_mesmo_com_metadata_danificada_bloqueiam[danificado],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_evidencias_git_mesmo_com_metadata_danificada_bloqueiam[bare],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_raiz_git_recusada_sem_depender_de_symlink,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_compatibilidade::test_sanitizacao_junit_preserva_XML_e_codifica_caminhos,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_nativo::test_ordinal_nativo_case_insensitive_sem_casefold,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO,False
+tools.exp04_win.test_nativo::test_ordinal_nativo_preserva_sufixo_apos_nao_BMP,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO,False
+tools.exp04_win.test_nativo::test_alias_8_3_real_e_arquivo_diferente,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO,False
+tools.exp04_win.test_nativo::test_caminhos_distintos_nao_equivalem_por_conteudo,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO,False
+tools.exp04_win.test_nativo::test_hardlink_rejeitado_no_contrato_diagnostico,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO,False
+tools.exp04_win.test_nativo::test_junction_externa_recusada_pelo_leitor_producao,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO,False
+tools.exp04_win.test_nativo::test_inventario_ntfs_da_escrita_preserva_pendencia,Linux/Python 3.12.14,NÃO_VALIDADO,evidencias/FOCADOS_FINAL.xml,WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO,False
+tools.exp04_win.test_ntfs_native::test_contrato_sem_subprocesso_nem_politica,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[1-0-1-1],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[1-0-1-17],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[1-0-1-27],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[1-0-1-28],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[1-0-1-13],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[2-0-0-1],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[2-0-0-17],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[2-0-0-27],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[2-0-0-28],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[2-0-0-13],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[1-1-0-1],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[1-1-0-17],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[1-1-0-27],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[1-1-0-28],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[1-1-0-13],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[2147483648-0-0-1],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[2147483648-0-0-17],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[2147483648-0-0-27],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[2147483648-0-0-28],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_grupos_amplos_por_sid_sem_inferir_acesso_efetivo[2147483648-0-0-13],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_heranca_independente_de_arquivo_e_pasta[32772-36868],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_heranca_independente_de_arquivo_e_pasta[36868-32772],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_heranca_independente_de_arquivo_e_pasta[36868-36868],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_caminhos_inadequados_sem_abrir[relativo.json],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_caminhos_inadequados_sem_abrir[C:relativo.json],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_caminhos_inadequados_sem_abrir[\\\\servidor\\pasta\\arquivo.json],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_caminhos_inadequados_sem_abrir[\\\\?\\C:\\pasta\\arquivo.json],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_caminhos_inadequados_sem_abrir[C:\\pasta\\..\\arquivo.json],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_caminhos_inadequados_sem_abrir[C:\\pasta\\arquivo.json:stream],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_caminhos_inadequados_sem_abrir[C:\\pasta\\NUL],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_caminhos_inadequados_sem_abrir[C:\\pasta\\COM1.txt],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_caminhos_inadequados_sem_abrir[C:\\pasta\\arquivo. ],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_caminhos_inadequados_sem_abrir[C:\\pasta\\arquivo\x00],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_nao_regular_hardlink_symlink_junction_e_ancestrais_fecham[reparse_at-C:\\sintetico],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_nao_regular_hardlink_symlink_junction_e_ancestrais_fecham[reparse_at-C:\\sintetico\\arquivo.json],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_nao_regular_hardlink_symlink_junction_e_ancestrais_fecham[kind_at-C:\\sintetico\\arquivo.json],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_nao_regular_hardlink_symlink_junction_e_ancestrais_fecham[kind_at-C:\\sintetico],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_nao_regular_hardlink_symlink_junction_e_ancestrais_fecham[hardlink_at-C:\\sintetico\\arquivo.json],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[CreateFileW],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetFileInformationByHandle],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetFileType],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetDriveTypeW],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetFinalPathNameByHandleW],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetVolumeInformationByHandleW],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetSecurityInfo],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[IsValidSecurityDescriptor],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetSecurityDescriptorControl],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetSecurityDescriptorDacl],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[IsValidAcl],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetSecurityDescriptorLength],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetAclInformation],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetAce],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[IsValidSid],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[GetLengthSid],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[CloseHandle],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falhas_nativas_nao_geram_contadores_nem_vazam_dados[LocalFree],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_estruturas_invalidas_nao_sao_interpretadas[2-\x00\x00],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_estruturas_invalidas_nao_sao_interpretadas[20-\x01],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_estruturas_invalidas_nao_sao_interpretadas[22-\xff\xff],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_estruturas_invalidas_nao_sao_interpretadas[24-\xff\xff],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_estruturas_invalidas_nao_sao_interpretadas[28-\x05],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_estruturas_invalidas_nao_sao_interpretadas[30-\x04\x00],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_estruturas_invalidas_nao_sao_interpretadas[37-\xff],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_ace_duplicada_nao_inventa_contagem_da_projecao_dotnet,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_dacl_vazia_confirmada_nao_autoriza_isolamento,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_substituicao_concorrente_falha_sem_aprovar,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_consulta_nao_escreve_nem_altera_descritoress,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_windows_indisponivel_nao_carrega_api,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_arquivo_inexistente_erro_capturado_antes_da_limpeza,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_dacl_ausente_ou_nula_nao_vira_zero[presenca],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_dacl_ausente_ou_nula_nao_vira_zero[ponteiro],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_ponteiro_ace_incompleto_ou_fora_do_descritor[0],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_ponteiro_ace_incompleto_ou_fora_do_descritor[1],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_ponteiro_ace_incompleto_ou_fora_do_descritor[65536],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_campo_sid_resolvido_nao_depende_de_nome_de_conta,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_todas_as_regras_amplas_sao_contadas_sem_coalescer,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_flags_nao_interpretaveis_em_arquivo_nao_aprovam[1],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_flags_nao_interpretaveis_em_arquivo_nao_aprovam[2],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_flags_nao_interpretaveis_em_arquivo_nao_aprovam[4],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_flags_nao_interpretaveis_em_arquivo_nao_aprovam[8],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_flags_nao_interpretaveis_em_arquivo_nao_aprovam[128],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_api_ausente_nao_expoe_mensagem_arbitraria,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_estruturas_e_assinaturas_nativas_tem_larguras_win32,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_so_arquivo_e_pasta_sao_consultados_com_leitura_controle,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_falha_no_descritor_da_pasta_libera_ambos_e_todos_handles,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_mantem_rejeicao_de_contrato_incorreto[acesso_outro_usuario_testado-True],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_mantem_rejeicao_de_contrato_incorreto[dacl_efetiva_homologada-True],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_mantem_rejeicao_de_contrato_incorreto[politica_integrada_ao_escritor-True],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_mantem_rejeicao_de_contrato_incorreto[quantidade_regras--1],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_mantem_rejeicao_de_contrato_incorreto[regras_nao_resolvidas--1],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_mantem_rejeicao_de_contrato_incorreto[regras_amplas_permitindo_leitura-True],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_mantem_rejeicao_de_contrato_incorreto[arquivo_herda_dacl-1],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_mantem_rejeicao_de_contrato_incorreto[schema-NAO_AUTORIZADO],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_mantem_rejeicao_de_contrato_incorreto[codigo-APROVADO],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_mantem_rejeicao_de_contrato_incorreto[sistema_arquivos-DESCONHECIDO],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_wrapper_preserva_campo_nao_resolvidas_sem_reduzir_a_zero,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_tipo_sistema_arquivos_desconhecido_nao_aprova,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_unidade_nao_local_fixa_nao_abre_entrada[0],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_unidade_nao_local_fixa_nao_abre_entrada[1],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_unidade_nao_local_fixa_nao_abre_entrada[2],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_unidade_nao_local_fixa_nao_abre_entrada[4],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_unidade_nao_local_fixa_nao_abre_entrada[5],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_unidade_nao_local_fixa_nao_abre_entrada[6],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_raiz_dos_redirecionada_falha_sem_ler_dacl,Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_volume_divergente_dos_handles_nao_aprova[C:\\sintetico],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ntfs_native::test_volume_divergente_dos_handles_nao_aprova[C:\\sintetico\\arquivo.json],Linux/Python 3.12.14,APROVADO_UNITARIO_MODELO,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_assinatura_nativa_e_retorno_ordinal[1--1],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_assinatura_nativa_e_retorno_ordinal[2-0],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_assinatura_nativa_e_retorno_ordinal[3-1],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_comprimento_nativo_em_unidades_utf16[-0],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_comprimento_nativo_em_unidades_utf16[a\xe7\xe3o-4],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_comprimento_nativo_em_unidades_utf16[\u6f22\u5b57-2],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_comprimento_nativo_em_unidades_utf16[a\U0001f600x-4],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_comprimento_nativo_em_unidades_utf16[\ud83d\ude00-2],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_comprimento_nativo_em_unidades_utf16[\ud800-1],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_comparacao_unicode_sem_truncar_sufixo[a\xe7\xe3o.txt-A\xc7\xc3O.TXT-True],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_comparacao_unicode_sem_truncar_sufixo[a\U0001f600x-a\U0001f600y-False],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_comparacao_unicode_sem_truncar_sufixo[a\U0001f600x-a\U0001f600x-True],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_comparacao_unicode_sem_truncar_sufixo[--True],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_nul_nao_pode_ser_truncado_ou_considerado_igual[a\x00x-a],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_nul_nao_pode_ser_truncado_ou_considerado_igual[a-a\x00x],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_nul_nao_pode_ser_truncado_ou_considerado_igual[a\x00x-a\x00x],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_erro_nativo_nunca_indica_igualdade[0],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_erro_nativo_nunca_indica_igualdade[-1],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_erro_nativo_nunca_indica_igualdade[4],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_api_indisponivel_nao_usa_casefold[dll],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_api_indisponivel_nao_usa_casefold[simbolo],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_ordinal::test_api_indisponivel_nao_usa_casefold[chamada],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_planejamento_windows_curto_absoluto_sem_evidencias,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_planejamento_windows_recusa_caminho_inadequado[relativo],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_planejamento_windows_recusa_caminho_inadequado[C:relativo],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_planejamento_windows_recusa_caminho_inadequado[\\\\servidor\\privado],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_planejamento_windows_recusa_caminho_inadequado[\\\\?\\C:\\privado],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_planejamento_windows_recusa_caminho_inadequado[C:\\area\\..\\Documentos],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_raiz_windows_longa_bloqueia_em_vez_de_aceitar_win206,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_padrao_real_do_sistema_cria_e_limpa,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_unicidade_escopos_execucoes_e_filho_pytest_ausente,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_destino_existente_nunca_e_reutilizado_ou_excluido[diretorio],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_destino_existente_nunca_e_reutilizado_ou_excluido[arquivo],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_destino_existente_nunca_e_reutilizado_ou_excluido[symlink],Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_area_protegida_documentos_e_git_recusados,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_pai_simbolico_nao_e_seguido,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_limpeza_remove_alias_sem_apagar_destino,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_marcador_alterado_impede_limpeza_recursiva,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_raiz_substituida_ou_bloqueada_nao_apaga_terceiros,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_limpeza_repetida_nao_remove_novo_diretorio_de_terceiro,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_descritor_ausente_nunca_utiliza_cwd,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_executor_preserva_evidencia_integridade_e_bloqueios,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_falha_pytest_mantem_evidencias_e_retorno_2,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_erro_pytest_ainda_limpa_e_registra_sem_expor,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_erro_criacao_bloqueia_e_preserva_evidencias,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_erro_limpeza_nao_vira_sucesso,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_rollback_de_criacao_sem_descritor_nao_remove_cwd,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_falha_criando_marcador_faz_rollback_so_da_pasta_propria,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_marcador_preinserido_nao_autoriza_limpeza_de_terceiro,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_colisao_evidencias_nao_sobrescreve_arquivo_preexistente,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_codigos_windows_3_e_falha_2_preservados,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_limpeza_windows_reparse_nao_enumera_destino,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_falha_fechando_handles_fica_registrada,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tools.exp04_win.test_temporarios::test_marcador_e_lido_pelo_descritor_original_sem_reabrir_caminho,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_modulo_declar_diagnostico_no_cabecalho,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_evidencia_sempre_hardcoded_false,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_comparacao_5x7_ignora_group_conforme_owner_dacl_identicos,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_comparacao_5x7_detecta_divergencia_real_de_owner,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_comparacao_5x7_detecta_divergencia_real_de_dacl,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_normalizacao_8_3_expande_nome_curto,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_comparacao_de_caminho_e_case_insensitive_ordinal,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_hardlink_e_rejeitado_na_comparacao_de_caminho,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_symlink_reparse_point_e_rejeitado,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_diagnostico_marca_artefato_de_heranca_sem_autorizar,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_diagnostico_aponta_divergencia_real_de_sid,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+tests.test_acl_evidence::test_evidencia_com_baseline_registra_artefato_mas_nao_autoriza,Linux/Python 3.12.14,APROVADO_LINUX,evidencias/FOCADOS_FINAL.xml,,False
+Suíte completa do projeto,Linux/Python 3.12.14,3058 APROVADOS; 0 FALHAS; 0 SKIPS,evidencias/SUITE_COMPLETA.xml,"Novos testes da sonda ficam em tools, fora de testpaths=tests, e foram executados separadamente.",False
+Nova sonda: teste NTFS isolado + grupo pertinente Windows,Windows real indisponível no Codex,NÃO_EXECUTADO / NÃO_VALIDADO,ROTEIRO_WINDOWS.md,Execução posterior pelo usuário; não transferir aprovação dos mocks.,False

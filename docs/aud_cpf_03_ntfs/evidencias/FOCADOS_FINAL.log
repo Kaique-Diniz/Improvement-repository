@@ -1,0 +1,30 @@
+..........................sssssssssssss..............sssssss............ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 92%]
+.................                                                        [100%]
+=============================== warnings summary ===============================
+tools/exp04_win/test_compatibilidade.py::test_raiz_git_recusada_sem_depender_de_symlink
+  [PYTHON_TESTES]/lib/python3.12/site-packages/starlette/testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: [EVIDENCIAS]/FOCADOS_FINAL.xml -
+=========================== short test summary info ============================
+SKIPPED [1] tools/exp04_win/test_cleanup_windows.py:47: WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA
+SKIPPED [1] tools/exp04_win/test_cleanup_windows.py:105: WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA
+SKIPPED [1] tools/exp04_win/test_cleanup_windows.py:151: WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA
+SKIPPED [1] tools/exp04_win/test_cleanup_windows.py:181: WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA
+SKIPPED [1] tools/exp04_win/test_cleanup_windows.py:197: WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA
+SKIPPED [2] tools/exp04_win/test_cleanup_windows.py:215: WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA
+SKIPPED [1] tools/exp04_win/test_cleanup_windows.py:235: WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA
+SKIPPED [3] tools/exp04_win/test_cleanup_windows.py:258: WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA
+SKIPPED [1] tools/exp04_win/test_cleanup_windows.py:293: WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA
+SKIPPED [1] tools/exp04_win/test_cleanup_windows.py:313: WINDOWS_REAL_NAO_DISPONIVEL; LIMPEZA_NATIVA_NAO_VALIDADA
+SKIPPED [1] tools/exp04_win/test_nativo.py:21: WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO
+SKIPPED [1] tools/exp04_win/test_nativo.py:28: WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO
+SKIPPED [1] tools/exp04_win/test_nativo.py:33: WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO
+SKIPPED [1] tools/exp04_win/test_nativo.py:53: WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO
+SKIPPED [1] tools/exp04_win/test_nativo.py:60: WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO
+SKIPPED [1] tools/exp04_win/test_nativo.py:71: WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO
+SKIPPED [1] tools/exp04_win/test_nativo.py:93: WINDOWS_REAL_NAO_DISPONIVEL; NAO_VALIDADO
+213 passed, 20 skipped, 1 warning in 3.35s

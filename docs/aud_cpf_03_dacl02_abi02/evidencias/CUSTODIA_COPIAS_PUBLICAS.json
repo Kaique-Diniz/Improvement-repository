@@ -1,0 +1,52 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "ABI02_FINAL.xml",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "c4807b62035fc2503226dc252258171ceb54c865ce04aa4e1d4afe4a0c82e8ac",
+      "publico_sha256": "86af78195be7db6ab7c8bcc5cf220d567407615d2ef9f75651167081138762e6"
+    },
+    {
+      "arquivo": "ABI02_FINAL.log",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "785c437d3e79fc441773303bcec8ebfdf387d62ab0ebb77079dc59184cd63b68",
+      "publico_sha256": "44e637179f5900d0080a352511b05c7ae3824425792720111299078e89512992"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.xml",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "cb7c2bce9c37da8e734a124856a88d2ac4a800ae1df14b67bb92023b6859fa96",
+      "publico_sha256": "2ca05d41893c79958615eb3796393c0622076bfae18c4474eed99e7b795d5c87"
+    },
+    {
+      "arquivo": "FOCADOS_FINAL.log",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "12f59e07829a762bef0026f64b8447070b6756895d79814c79172175cd74446a",
+      "publico_sha256": "6b85887263ef916c028c8f601a10580f44806014ad18f8870dd836c3e5ce743e"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.xml",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "2f82d1c52eec68241b330e76a3b3a1f6569cbcb11c0adec37d4e9800d2757d12",
+      "publico_sha256": "b3280d0652a185d9ca5b38c527345633d064c08dc25b2a271f93c9c1c6de00fb"
+    },
+    {
+      "arquivo": "SUITE_COMPLETA.log",
+      "copia_publica_sanitizada": true,
+      "original_preservado_externo_Git": true,
+      "original_sha256": "58ee17bc9c4c4f98fdf93558aafb7051f4633f04eba7110209106c821f0c9b58",
+      "publico_sha256": "17fa9fa3c85e499828b6e5900d40e9d93e3e02599652432c08db9f61ba0f9d3f"
+    }
+  ],
+  "limite": "Cópias sanitizadas não substituem bytes originais privados; contagens e resultados preservados.",
+  "transformacoes": [
+    "Caminhos de execução e venv substituídos por aliases",
+    "hostname JUnit sanitizado",
+    "SIDs e sequências documentais sintéticas longas omitidas se presentes"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "src/conversor/web/ephemeral.py",
+      "sha256": "a5b21f2823a4f840642f4ae0565079cccf6135a0fbeae5f0b023e56c59b06e2e",
+      "tamanho_bytes": 39619
+    },
+    {
+      "arquivo": "tests/web/test_ephemeral.py",
+      "sha256": "e3f51886cc16d3bc1abe0d27648ca4778d2649162da12e6974782bb0cc138ef0",
+      "tamanho_bytes": 19017
+    },
+    {
+      "arquivo": "tests/mvp_rob01/__init__.py",
+      "sha256": "369c3bdb9041d7671921c2c2339d05fc14cc221f754d716884c688f147d49d69",
+      "tamanho_bytes": 78
+    },
+    {
+      "arquivo": "tests/mvp_rob01/compare_baseline.py",
+      "sha256": "c414d1cf9f0ecb6593eb21fa7bca38f46c4c89304285f1d38ab4a00a7da2f8ce",
+      "tamanho_bytes": 3256
+    },
+    {
+      "arquivo": "tests/mvp_rob01/measure_memory.py",
+      "sha256": "87a540b9e1db466918a05a00df69ae346f714edfd6b3d3a11e7faba69580bdc9",
+      "tamanho_bytes": 4245
+    },
+    {
+      "arquivo": "tests/mvp_rob01/test_cancellation.py",
+      "sha256": "f4fbcd1db8270b27de2c7c3d6e4a1a9b0510acfa2f3ebd4dd237f90bb6554611",
+      "tamanho_bytes": 10190
+    },
+    {
+      "arquivo": "tests/mvp_rob01/test_cleanup_budget.py",
+      "sha256": "39c681a78b09e16a8ed909487f8b09c4b4892d1435863b85fcdf053a2f33b6c1",
+      "tamanho_bytes": 6789
+    },
+    {
+      "arquivo": "tests/mvp_rob01/test_completion.py",
+      "sha256": "3d6db44c5e2c2c1ac272873fcd2e9b917ae0731d9393db18938767fe1a514c94",
+      "tamanho_bytes": 4719
+    },
+    {
+      "arquivo": "tests/mvp_rob01/test_reproductions.py",
+      "sha256": "fa96efd57f47e680c5863f16114b5f0a302f5d6fcd8d05e2e058e14abc1cdde5",
+      "tamanho_bytes": 6279
+    }
+  ],
+  "observacao": "Conteudo de producao/testes congelado antes das rodadas finais; docs posteriores."
+}

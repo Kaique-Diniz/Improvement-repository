@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "[CANDIDATA]/tests/mvp_fun01/run_browser.py", line 78, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "[CANDIDATA]/tests/mvp_fun01/run_browser.py", line 65, in main
+    if run.returncode: raise RuntimeError('BROWSER_SINTETICO_FALHOU_' + scenario)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: BROWSER_SINTETICO_FALHOU_fun01

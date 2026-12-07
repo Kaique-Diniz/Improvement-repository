@@ -1,0 +1,22 @@
+{
+  "python": "3.12.14",
+  "versoes": {
+    "pytest": "8.4.2",
+    "fastapi": "0.121.0",
+    "httpx": "0.28.1",
+    "openpyxl": "3.1.5",
+    "filelock": "3.20.0",
+    "pydantic": "2.13.4",
+    "pypdf": "6.21.1",
+    "uvicorn": "0.38.0",
+    "python-multipart": "0.0.22"
+  },
+  "AST_arquivos": 371,
+  "bytecode_gerado": false,
+  "pip_check": "No broken requirements found.",
+  "prod_alterado": [
+    "src/conversor/web/ephemeral.py"
+  ],
+  "outros_arquivos_base_inalterados": 798,
+  "CODIGO_CONGELADO_conferido": true
+}

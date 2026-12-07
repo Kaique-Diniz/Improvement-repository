@@ -1,0 +1,4013 @@
+{
+  "arquivos": [
+    {
+      "arquivo": ".github/workflows/testes.yml",
+      "sha256": "b8cccaabdfdd9820981aab76825b58889c5c89e88d899d7100804722b97e740a",
+      "tamanho_bytes": 1467
+    },
+    {
+      "arquivo": ".gitignore",
+      "sha256": "95228eaf427e6667077a3be4d2eca9071b5e577101627b60bd98ef301866fe7c",
+      "tamanho_bytes": 586
+    },
+    {
+      "arquivo": "01_PLANO_ETAPAS.md",
+      "sha256": "f25edc864c502a2666bf035ddd7689091b6ac3986991c9fab563568bceac8911",
+      "tamanho_bytes": 15991
+    },
+    {
+      "arquivo": "02_ESPECIFICACAO_PRODUTO.md",
+      "sha256": "4fd2b4b719014e5e0f4361467c4f86e55ad9af3e9fc571978d018945273c5220",
+      "tamanho_bytes": 19953
+    },
+    {
+      "arquivo": "03_MODELO_DADOS_JSON.md",
+      "sha256": "11dc7b3ed21c64319f73da7cccca764808bdd8bd34c38e00ba67bfe07b66f611",
+      "tamanho_bytes": 7090
+    },
+    {
+      "arquivo": "04_DICIONARIO_TEMPLATE.md",
+      "sha256": "7b8fb9b6271d177c85981ef46950db7a17359142997ad796980f46fdbeceb68c",
+      "tamanho_bytes": 9607
+    },
+    {
+      "arquivo": "05_PENDENCIAS_TESTES_ACEITE.md",
+      "sha256": "ccc2e5ef5a30de7f5a0ae4dcfd70cac999e8d2a4c3cf1847161e79e247cd1089",
+      "tamanho_bytes": 13507
+    },
+    {
+      "arquivo": "06_PROMPT_INICIAL_CODEX.md",
+      "sha256": "36af89e37c43b85c45eb47faf9f54c95ff6e385dc2633b71b55cd58378a76713",
+      "tamanho_bytes": 3273
+    },
+    {
+      "arquivo": "AGENTS.md",
+      "sha256": "bbb2913c215a76591e32b4b30432196d19d2b6184f33ae8b159ce718d82f59ec",
+      "tamanho_bytes": 5515
+    },
+    {
+      "arquivo": "FONTES_E_IMPORTACAO.md",
+      "sha256": "7853d59a37b8f722b6f3d6a44146f24a1fe4ee210702d5680eb9e9236491c2b7",
+      "tamanho_bytes": 6273
+    },
+    {
+      "arquivo": "README.md",
+      "sha256": "d033bc54f478a3afb72f5f82b5a937617eb0a9bd59b62c5612d907b05d57e4af",
+      "tamanho_bytes": 54682
+    },
+    {
+      "arquivo": "config_exemplos/README.md",
+      "sha256": "1f0fdf43551e726154089abb6ce07399fd6cd5a48d6413c2e0eaa5a48a118f57",
+      "tamanho_bytes": 1190
+    },
+    {
+      "arquivo": "config_exemplos/administradoras.exemplo.json",
+      "sha256": "8a58a547bf2dbe108ff451da2900a6762fc25d91e5f4271ef1baaba7bd7ff074",
+      "tamanho_bytes": 223
+    },
+    {
+      "arquivo": "config_exemplos/condominios.exemplo.json",
+      "sha256": "21fdc908bddce128b943631803c0b8e13346741171eec354b1a7cd0f734ef3b6",
+      "tamanho_bytes": 750
+    },
+    {
+      "arquivo": "config_exemplos/fase3_validacao_privada.exemplo.json",
+      "sha256": "33386d255da1c4c52c36521dfded9a26dff94d8ba9678ed0e7116f9c35be1a6a",
+      "tamanho_bytes": 2093
+    },
+    {
+      "arquivo": "config_exemplos/formatos.exemplo.json",
+      "sha256": "b1bc04551fc7a271efb299f07cc07ff279610902804d38d2857dc0666323b6a0",
+      "tamanho_bytes": 569
+    },
+    {
+      "arquivo": "config_exemplos/laboratorio_pacote.json",
+      "sha256": "f929cd92c1eb3803cbe6d8c9c60aaffcb267d72a8fa0321bf0693113b5917528",
+      "tamanho_bytes": 1841
+    },
+    {
+      "arquivo": "config_exemplos/regras.exemplo.json",
+      "sha256": "23e78fc3b44f5df356950efcadb64e1997a990c7f55eb843debeae58c8aa192d",
+      "tamanho_bytes": 863
+    },
+    {
+      "arquivo": "config_exemplos/templates.exemplo.json",
+      "sha256": "428da72939439409556de38c40159df5a51fa2091caf6f824ec4b63707c886d6",
+      "tamanho_bytes": 849
+    },
+    {
+      "arquivo": "docs/ACEITE_TECNICO_FASE3.md",
+      "sha256": "86308efd33b46e82171d698d64c7d2144ebbbab643e83dc8244b9368f0ecae59",
+      "tamanho_bytes": 10990
+    },
+    {
+      "arquivo": "docs/ARQUITETURA_FASE1.md",
+      "sha256": "922bdb19e045b3cc102f320d5718b2d1aadf2eb49467f321e2b18bf3024998b4",
+      "tamanho_bytes": 8878
+    },
+    {
+      "arquivo": "docs/ARQUITETURA_MOTOR_FASE4.md",
+      "sha256": "f9b38573eae453f7c1263006a9f3883e0b1b1e6bd64db78f210d1adfdb453d97",
+      "tamanho_bytes": 16286
+    },
+    {
+      "arquivo": "docs/ATESTO_HUMANO_FONTES_FASE4_3B.md",
+      "sha256": "18df1c007c5e2e78c7caffce7c79e8261a6369ba6c3227b8aee98df52c77f0c7",
+      "tamanho_bytes": 16386
+    },
+    {
+      "arquivo": "docs/ATUALIZACAO_REQUISITOS_EXTRAJUDICIAL_FASE4_3B.md",
+      "sha256": "9b538871dc365b167600423c37a1a248e9cf55f39ea23186262040c72e03ac26",
+      "tamanho_bytes": 11300
+    },
+    {
+      "arquivo": "docs/BBZ_ABROLHOS.md",
+      "sha256": "0dd4e731df52134eb4c56942bdc79b541f0676a8b62d733b7d1d41fdf68f4519",
+      "tamanho_bytes": 11976
+    },
+    {
+      "arquivo": "docs/BBZ_EDIFICIO_WIN.md",
+      "sha256": "c2796401f4dee94606f0ffbc6b1feb5edb78bc96c22f147dffd35e089292c670",
+      "tamanho_bytes": 8787
+    },
+    {
+      "arquivo": "docs/BBZ_INNOVA_BLUE.md",
+      "sha256": "0b636a93064efd48fc630b6344a8f269fd75a34d1692a09dfd3a910ea443d2d9",
+      "tamanho_bytes": 9662
+    },
+    {
+      "arquivo": "docs/BBZ_NOVA_REBOUCAS.md",
+      "sha256": "e82d0a48961f36bf091e41b33b3f42db0686f24787d5ce85a6c9ce69c7c196ba",
+      "tamanho_bytes": 8279
+    },
+    {
+      "arquivo": "docs/BEACH_PARQUE.md",
+      "sha256": "c54747c1525337d29eaab4dac8489be1969e60e3b5059049964f89cba426f475",
+      "tamanho_bytes": 15491
+    },
+    {
+      "arquivo": "docs/BPQ_01_ESCLARECIMENTO_CADASTRAL.md",
+      "sha256": "604b3359c75acd8b2d8e69b9eb93d231bd7392ce894a11109a9b6ea373620858",
+      "tamanho_bytes": 12707
+    },
+    {
+      "arquivo": "docs/BPQ_02_CONTATOS_CADASTRAIS.md",
+      "sha256": "39d964089e8375fc328ebe611144f719cb47de4d4c5d40172d5322131a8782c1",
+      "tamanho_bytes": 17422
+    },
+    {
+      "arquivo": "docs/BPQ_03_MODO_B_CADASTRAL.md",
+      "sha256": "76fc2053ab7c4b753001b75abdba91d2a23fdcb696a41ce3815762849d256432",
+      "tamanho_bytes": 17692
+    },
+    {
+      "arquivo": "docs/BPQ_04_IDENTIDADE_CADASTRAL.md",
+      "sha256": "1423d3f7507e9dc3e13d60f787e191db3e1d286e3f00d17fe70428bec97eda96",
+      "tamanho_bytes": 17369
+    },
+    {
+      "arquivo": "docs/CADASTRO_GERAL_BBZ.md",
+      "sha256": "f0f5d5fae2e822691cc3ff854e7047fcf9936fc30c10b483186cb9863d1e7fb2",
+      "tamanho_bytes": 6910
+    },
+    {
+      "arquivo": "docs/CENTRAL_VALIDACAO_CONVERSOES.md",
+      "sha256": "2f07af5f1a3eeb345c5012451847a94865bbb8bb5b2a6eddf46b73ef2e31b9f8",
+      "tamanho_bytes": 4249
+    },
+    {
+      "arquivo": "docs/COBERTURA_APONTAMENTOS_FICHAS_TREE_4_3B.md",
+      "sha256": "c7f64f355e2402054418544be69985a77b79c5f84d63cbeba85e7110fe203d05",
+      "tamanho_bytes": 11468
+    },
+    {
+      "arquivo": "docs/CORRECAO_HIERARQUIA_TREE_MVP.md",
+      "sha256": "d31490542ff282aa283748ea73f1d8e7ed40a80394f559e826a65b1b79cb762b",
+      "tamanho_bytes": 14463
+    },
+    {
+      "arquivo": "docs/CORRECAO_IDENTIDADES_AUDITORIA_4_3A.md",
+      "sha256": "d5961cc6f6c437a17614350846822685ada9dc8731f55b42b3da4ab03ddbb5bf",
+      "tamanho_bytes": 12548
+    },
+    {
+      "arquivo": "docs/CORRECOES_LEITORES_REAIS_FASE3.md",
+      "sha256": "ef1aed8b9fbd3e7efd3c9344e491d12317c6308f891e900efa688f8eb533e95e",
+      "tamanho_bytes": 9174
+    },
+    {
+      "arquivo": "docs/DECISOES_E_HOMOLOGACAO.md",
+      "sha256": "bf45d5fc43454093eeb43ac77e8b956ea5d47f337543fc843bdd887452d55568",
+      "tamanho_bytes": 6201
+    },
+    {
+      "arquivo": "docs/DECISOES_PENDENTES_HOMOLOGACAO_REGRAS.md",
+      "sha256": "8d034ffb1dd62affa08ecb520614be8379121a60c91b08b5300ea79740bfda30",
+      "tamanho_bytes": 19795
+    },
+    {
+      "arquivo": "docs/DIAGNOSTICO_PROGRESSO.md",
+      "sha256": "e55277d970caa33ff9acd8c4aac8f445b2ae250a23040a427424095664594192",
+      "tamanho_bytes": 14318
+    },
+    {
+      "arquivo": "docs/DOCUMENTOS_CPF_CNPJ.md",
+      "sha256": "3a53b02b2f9c842a29c5857edc64c68d18ea2e35b92528cc9ac64434abf18801",
+      "tamanho_bytes": 7313
+    },
+    {
+      "arquivo": "docs/ENVIO_GITHUB.md",
+      "sha256": "485df9422e880b6f8348efcb0f258af701030d4bf617691456be6f0ed85eac88",
+      "tamanho_bytes": 4524
+    },
+    {
+      "arquivo": "docs/EXPANSAO_BBZ_NOVA_YORK.md",
+      "sha256": "c63130fd262139455362e22b09e4de99bd5d57046ef590de9df8b04b30140f2d",
+      "tamanho_bytes": 24308
+    },
+    {
+      "arquivo": "docs/EXP_04_ENTREGA.md",
+      "sha256": "820816eff0f289c9279ae9aee69afc3bacd68c6fbfaabf70ca5190a1442143d9",
+      "tamanho_bytes": 3885
+    },
+    {
+      "arquivo": "docs/EXP_04_MATRIZ_LEITORES.md",
+      "sha256": "de9c221906b7a4b91817c973c1b171fb27ce71a2cdefb57576ce53ed216e4064",
+      "tamanho_bytes": 3465
+    },
+    {
+      "arquivo": "docs/EXP_04_PREPARACAO.md",
+      "sha256": "c04f2c9bf81acf837bdcd2d7f5353def1fc8cd0381e287d59e75f54e62f34f0a",
+      "tamanho_bytes": 6149
+    },
+    {
+      "arquivo": "docs/EXP_04_PRE_RECONCILIACAO.md",
+      "sha256": "0922d8c31c478a846ae5374c3866ad5c210c76509db28559e49d5cc927a50ec0",
+      "tamanho_bytes": 3950
+    },
+    {
+      "arquivo": "docs/EXP_04_WINDOWS.md",
+      "sha256": "bb7c71ddd00903d09d5f1420c3a7a6589d8ce72d29e2491f269c2fbbc4a92995",
+      "tamanho_bytes": 6579
+    },
+    {
+      "arquivo": "docs/EXP_04_WIN_MATRIZ_19.md",
+      "sha256": "ce90dd04d2b03c02a3383cbac4434f276644ee24c5b6b75e3f672b531b5193d1",
+      "tamanho_bytes": 5494
+    },
+    {
+      "arquivo": "docs/EXP_04_WIN_RELATORIO.md",
+      "sha256": "5c15a1a840c23a8f8a721a816fd1c76f92198f69e850a7c00f010df93afdfb2a",
+      "tamanho_bytes": 7290
+    },
+    {
+      "arquivo": "docs/EXP_04_WIN_TEMP_CLEANUP_RELATORIO.md",
+      "sha256": "dc968e7f2bd3bf27c6ef663951c98b2482ec7cdaad50b3f6848f320638bac14e",
+      "tamanho_bytes": 9616
+    },
+    {
+      "arquivo": "docs/EXP_04_WIN_TEMP_CLEANUP_WINDOWS.md",
+      "sha256": "ec36fe21b42dd882fc5cc0aa0f9fb582c413ee09d8cb48772a01efb527241e29",
+      "tamanho_bytes": 5672
+    },
+    {
+      "arquivo": "docs/EXP_04_WIN_TEMP_RELATORIO.md",
+      "sha256": "cb0a68a2b083cffdb7e48b6959827133fb67fffac7008aff5ee05f4b219e0a7b",
+      "tamanho_bytes": 7374
+    },
+    {
+      "arquivo": "docs/EXP_04_WIN_TEMP_WINDOWS.md",
+      "sha256": "3348a35cabbfc02bcd4193e4b351fe8885d37cbdc462f81135171c463f5d9952",
+      "tamanho_bytes": 5560
+    },
+    {
+      "arquivo": "docs/EXP_04_WIN_WINDOWS.md",
+      "sha256": "fd1cfc2c8d5df0e9c83227b9648d7307aca0c8c66ed24ff86378e97a67398c6c",
+      "tamanho_bytes": 5519
+    },
+    {
+      "arquivo": "docs/FOREST_HILL.md",
+      "sha256": "4a650f5421d25c429cc67c476917ebb9be6f109c7c5ae54118793274b0413734",
+      "tamanho_bytes": 11276
+    },
+    {
+      "arquivo": "docs/INCREMENTO_4_1_PLANOS_E_APROVACOES.md",
+      "sha256": "4229735f15a7b491a8eb94fb002db84fb6e965528250bbaf67ec463687ee660e",
+      "tamanho_bytes": 14685
+    },
+    {
+      "arquivo": "docs/INCREMENTO_4_2_AVALIADOR_DETERMINISTICO.md",
+      "sha256": "1e739cc58e1873382c745e18f67dc4c856cb38547578dcd709beab6d1c0b5123",
+      "tamanho_bytes": 15273
+    },
+    {
+      "arquivo": "docs/INCREMENTO_4_3A_PREPARACAO_HOMOLOGACAO.md",
+      "sha256": "5c23a53ee399ce4ff57f7f84910ff428489ee692d042fdf5ec9b374c4f303c7e",
+      "tamanho_bytes": 21513
+    },
+    {
+      "arquivo": "docs/INCREMENTO_4_3B_1_TREE_SINTETICO.md",
+      "sha256": "b7bde81c704a9044bcad8f8e7be19be28189bb726c75f29e1aaa1a4d3b826ca3",
+      "tamanho_bytes": 12612
+    },
+    {
+      "arquivo": "docs/INCREMENTO_4_3B_2A_INTEGRACAO_SINTETICA.md",
+      "sha256": "b7d8fcf71e49b8262c5bb3c3a872dcdc175ae05d891d5262c74d0bc2c0b1cd61",
+      "tamanho_bytes": 13854
+    },
+    {
+      "arquivo": "docs/INT_01_INTEGRACAO.md",
+      "sha256": "c29d410e6f067d4548f3854fdc21d742af44f0a7cde7fec98fa6472e64c0c15d",
+      "tamanho_bytes": 7683
+    },
+    {
+      "arquivo": "docs/INT_02.md",
+      "sha256": "0ca1aad94a8fd5176a8230d1bb73c84cb2098308dc04322f9a358eee64f4e75c",
+      "tamanho_bytes": 22216
+    },
+    {
+      "arquivo": "docs/ITAJUBA.md",
+      "sha256": "e6454251a8ad7fc4f87827d673fc2346ab139284c3ab5386942ed4d9e7616864",
+      "tamanho_bytes": 12383
+    },
+    {
+      "arquivo": "docs/LEITORES_FASE3.md",
+      "sha256": "118dcadb049b2401479c66b1483bb053631638864bae82e483891660c11e4fa2",
+      "tamanho_bytes": 13835
+    },
+    {
+      "arquivo": "docs/MAPEAMENTO_TECNICO_TREE_PREPARATORIO_4_3B.md",
+      "sha256": "8c9dd8719c5fd866e1b4e0b213d98287894ed447c29aaaa7200473f188f25697",
+      "tamanho_bytes": 13065
+    },
+    {
+      "arquivo": "docs/MATRIZ_NEGOCIO_PRELIMINAR_8_REGRAS.md",
+      "sha256": "fbecff7518c3bafdaee5a0774ea2c25d6a342f43d3072d555d83826c353243b7",
+      "tamanho_bytes": 17160
+    },
+    {
+      "arquivo": "docs/MVP_EFEMERO_LOCAL.md",
+      "sha256": "cfb08f4ed5dcda3af26cab7b3549666b6b5e5b96db8fb72d0ed181b8c1f16b64",
+      "tamanho_bytes": 14104
+    },
+    {
+      "arquivo": "docs/MVP_REVISAO_CPF_CADASTRAL.md",
+      "sha256": "173c457fdfb2520712ba26df769d6668b22f994a95326bddb5e0131de79dbb4d",
+      "tamanho_bytes": 13918
+    },
+    {
+      "arquivo": "docs/MVP_REVISAO_CPF_MANIFESTO_SHA256.json",
+      "sha256": "4aa00a2d7537a028433506803de8a9bb89a461826c03c2364154d314b64036d7",
+      "tamanho_bytes": 81715
+    },
+    {
+      "arquivo": "docs/MVP_REVISAO_CPF_MATRIZ.csv",
+      "sha256": "d30d480ae8d556f1f622e609d31a5f12262e6c66664b14d462992446e8d4f208",
+      "tamanho_bytes": 16203
+    },
+    {
+      "arquivo": "docs/MVP_REVISAO_CPF_PROVENIENCIA.json",
+      "sha256": "d8afe223bdbcc69fcb41320792fe3a61aecd899f09bd0fdee9b9f92c11551002",
+      "tamanho_bytes": 4281
+    },
+    {
+      "arquivo": "docs/PARQUE_SANTA_MONICA.md",
+      "sha256": "eb6d9d68f08ca6b404023dabb9211ec92c20f5b60e21282e588eb93a3b53603d",
+      "tamanho_bytes": 9704
+    },
+    {
+      "arquivo": "docs/PASSAREDO.md",
+      "sha256": "9029de4ba0890ccd9491b0cf3c423d3c70bd44cdd1d188ecdb5df62eb83b2990",
+      "tamanho_bytes": 12902
+    },
+    {
+      "arquivo": "docs/PRONTIDAO_DOCUMENTAL_FASE4_3B.md",
+      "sha256": "0d93421fd8bd46c3d44084fa1fe20aefaa4b52543b805b986b3c651265e24373",
+      "tamanho_bytes": 20405
+    },
+    {
+      "arquivo": "docs/PSM_01_ESCLARECIMENTO_CADASTRAL.md",
+      "sha256": "6a3fef69e53be943f188b764c39b1a38e7efe464f741274fd3f721c051fcc619",
+      "tamanho_bytes": 10328
+    },
+    {
+      "arquivo": "docs/RECONHECIMENTO_FASE2.md",
+      "sha256": "c6aea16d897f79de14b09a8b5001fff2d5b048a0bf98707fe673ec99ec6f2734",
+      "tamanho_bytes": 11650
+    },
+    {
+      "arquivo": "docs/RELATORIO_PACOTE_SINTETICO.md",
+      "sha256": "804b6d0f2a50bf70ec77b1a68d3a79e76972fed692bffd2c3b00bf302d1ba341",
+      "tamanho_bytes": 10726
+    },
+    {
+      "arquivo": "docs/RESUMO_ATESTOS_DECISOES_4_3B.md",
+      "sha256": "0ce780b7071bd742709cb335a9062f7ad5a9843ea28a1c72d2ca16dd3ee307d7",
+      "tamanho_bytes": 6349
+    },
+    {
+      "arquivo": "docs/REVISAO_DIVERGENCIAS_SINTETICAS.md",
+      "sha256": "005cfd5955cd18925c1e41be06eecfa3d5f1ef3af12b1be606d13e6d47d3c9aa",
+      "tamanho_bytes": 7658
+    },
+    {
+      "arquivo": "docs/RUFLO.md",
+      "sha256": "d66e3100297b05d948c7c709607de841fb8acf6cafed1339817b211cd1545596",
+      "tamanho_bytes": 1445
+    },
+    {
+      "arquivo": "docs/UX_01_CLASSICO_LOCAL.md",
+      "sha256": "d88da725d7ffa8ec5f7dc160f1ac4856ae9a97c005a63a81165caf2f86af8628",
+      "tamanho_bytes": 9269
+    },
+    {
+      "arquivo": "docs/VERO_ENCANTO.md",
+      "sha256": "c0c08a66c113c7ba2816205ccddad61d12cf68fee7c5c9f1da22cdcbbf1522a1",
+      "tamanho_bytes": 11109
+    },
+    {
+      "arquivo": "docs/VINCULOS_DOCUMENTAIS_PERSISTENTES.md",
+      "sha256": "1eec189d96c94edc3e78c84efb4e03e51fee019827b57b893629add485637bf1",
+      "tamanho_bytes": 13831
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/AUD_CPF_01_FIX_RELATORIO.md",
+      "sha256": "db8de0d32e80f32615601a02eb5b7e6f45c95828916130422f5cb9c444d94952",
+      "tamanho_bytes": 10855
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/CORRECAO_CODIGO_E_TESTES.patch",
+      "sha256": "e2cd64de6d6744f81fb607205cedcbe92f16abff93d5f7f38212b26bfa98786c",
+      "tamanho_bytes": 16883
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "ae2f90818cb80f82c844f8a58687b53bc75b1a5be098e796f98d8d6013452958",
+      "tamanho_bytes": 2089
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/HASHES_SONDAS_EXTERNAS.json",
+      "sha256": "a79c32a97dd4ab2e399700447a32c996f8d4ea78347ba744141b27e196e9281d",
+      "tamanho_bytes": 652
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/MANIFESTO_CANDIDATA_SHA256.json",
+      "sha256": "47427ea99bb70367fce0002b1a159506e6207d2edbad1f10b7fc7e67e3c8c752",
+      "tamanho_bytes": 86396
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/RESULTADOS.json",
+      "sha256": "d94cba58317068536a5134dfce8110106e92a65428a18895f73af4843f584df8",
+      "tamanho_bytes": 900
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/SONDAS_EXTERNAS.md",
+      "sha256": "382899a8e10fa2f25e9c3e8b64b2d3a54bc271ff3e6738ed830fa26b838fe123",
+      "tamanho_bytes": 1543
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/ACEITE_INDEPENDENTE.log",
+      "sha256": "0b97ad00a3864f3295a76244b044e41d562901041d0bc48d1a104234e1315b72",
+      "tamanho_bytes": 270
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/ACEITE_INDEPENDENTE.xml",
+      "sha256": "7a875749862dc2f7792449e1c93ba639b5b86ead1dd96777058bd9ed189cfc99",
+      "tamanho_bytes": 19406
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/AMBIENTE.json",
+      "sha256": "c5c82330419656580d14318d40c11b0a13d952e6a000997b54dfe634b7707820",
+      "tamanho_bytes": 458
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/ANTES_REPRODUCOES.log",
+      "sha256": "b317fab4ac84f0eb8a7ecab509cd1533cbd25c57e0af86e8fe136069d10971ad",
+      "tamanho_bytes": 2321
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/ANTES_REPRODUCOES.xml",
+      "sha256": "79fb85883300c06110a0bcaef9d1a711fd138b35e3f4d9ae67504a8fc474bb76",
+      "tamanho_bytes": 3354
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/FOCADOS.log",
+      "sha256": "cec061cbf1592b9779a9673d516d6c070495af2b8edfecb30cdd91c24ba54fc4",
+      "tamanho_bytes": 1442
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/FOCADOS.xml",
+      "sha256": "48b560bae9d1d48671a32f65ad376134c1a3b6ac6898e07026834b4cf260f7bd",
+      "tamanho_bytes": 107734
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/INTEGRIDADE_E_ESCOPO.json",
+      "sha256": "a03bd2bb05925f0519220a53b4a6a28b4f7b50358ae71a9e742c4266a1470076",
+      "tamanho_bytes": 889
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/RESULTADO_DIFERENCIAL.json",
+      "sha256": "158b73974f94309e8de890287c688c1c10e4610365b9b61e4dba60d155263a3b",
+      "tamanho_bytes": 82
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/SONDA_ANTES.json",
+      "sha256": "59340ff1cc7f32fc166725c5b43955c21d1338addf9c048b74ac129093a8d8f5",
+      "tamanho_bytes": 952
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/SONDA_DEPOIS.json",
+      "sha256": "964b5d627cfa909da88a0bd5e662f58be355c74d67ee4cb0e8a17eb5a20e77f6",
+      "tamanho_bytes": 956
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/SUITE_COMPLETA.log",
+      "sha256": "55a0901d91447c01bc8ad08c7ff284700f24bd3ebe83d4ec9b34eaf094dfada4",
+      "tamanho_bytes": 4088
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "3fb1976d783b71f0e2c4215115d03c9844c0f75e976ff9fd6373ced85d4be648",
+      "tamanho_bytes": 453530
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/evidencias/VERIFICACOES_ESTATICAS.json",
+      "sha256": "662a0296ca04a236c4dc7e2bc2b4b77cf73127345b0b569eba03fe4406d02313",
+      "tamanho_bytes": 176
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/sondas/comparar_regressao_sintetica.py",
+      "sha256": "8a7f35429410ea6693920fb207dc4f86eb763c4d28c7d524d093d8b69ac1a047",
+      "tamanho_bytes": 2788
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/sondas/reproduzir_precisao_excel.py",
+      "sha256": "45f749069e0abc0f0dbf47d4dc04313662a583cbc64f9cef8b8400b0b5d60212",
+      "tamanho_bytes": 2169
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/sondas/test_auditoria_independente_revisada.py",
+      "sha256": "70c818054b847237909408edff115e1d3eb21e03e882c2ad6f73a5ea2d6e7c55",
+      "tamanho_bytes": 8727
+    },
+    {
+      "arquivo": "docs/aud_cpf_01_fix/sondas/test_bloqueio_exportacao.py",
+      "sha256": "d7ae1040b9c11b7792b344d882affbab356ed7c2dfdc80988ca5a0a04e55d0de",
+      "tamanho_bytes": 1567
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/DIFF_FERRAMENTAS_E_TESTES.patch",
+      "sha256": "ef5d0bdc04f8148f1555db88d75b7a3f1309bc4260c4694cd42add228d7ce0e0",
+      "tamanho_bytes": 45171
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/EVIDENCIAS_WINDOWS_HISTORICAS_USUARIO.json",
+      "sha256": "f28d832e05fc31fc45ff0ef73f7cda69f011941a653dec70af16d1fc792e71cf",
+      "tamanho_bytes": 773
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/MANIFESTO_SHA256_DACL01.json",
+      "sha256": "18ab97d6a530d9b05da377afff5297be819fdb0f208f7a1dba77ae3632403d76",
+      "tamanho_bytes": 107737
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/MAPA_FLUXO_ARQUIVOS.md",
+      "sha256": "c7d00549691fe9f3095bd664c8e0d5d675c89e3e2089c505bd470c9f1b45bf6f",
+      "tamanho_bytes": 7638
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/MATRIZ_ACESSO_ENTRE_CONTAS.csv",
+      "sha256": "3e971fc2644feef497da0f2fdcc78a6bc22455196b48718d9d3d1306865fe6f6",
+      "tamanho_bytes": 2731
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/MODELO_AMEACAS_DACL.md",
+      "sha256": "c17f593787312a2d5c56e0453d362c4bd35803f02fd91c56d4ecc0f1ce6746be",
+      "tamanho_bytes": 5245
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/PLANO_WINDOWS_DACL02.md",
+      "sha256": "4ed68589b4092ce8362de5da3fd77a90de7e7b5945fd4d7efb460d07184adc20",
+      "tamanho_bytes": 12429
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/REGISTRO_PENDENCIAS.json",
+      "sha256": "8754f2f6d613447420a1f22024ab4725ab5e5bb4176058d7a6b22f32072a05f5",
+      "tamanho_bytes": 2841
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/RELATORIO_DACL01.md",
+      "sha256": "e43bb4d21a1d5dc1b80fdf6393fb0d3b996cfa1f1513b72f412cd704c8c4a5eb",
+      "tamanho_bytes": 16034
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/RESULTADOS_TESTES.json",
+      "sha256": "c3c312cfe55fdf561f88d2186bb2baa2d8baea291364fc204cf133a1668506c6",
+      "tamanho_bytes": 7407
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/evidencias/CLI_LINUX.json",
+      "sha256": "7977f1876f22b443b09129b0bedc24ac81af040110a0fed22d07df34fb671daa",
+      "tamanho_bytes": 1239
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/evidencias/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "66d88f0bd8baa20afae605eb5ca6627ebdb5f151a09cef2d0e371785d4ae27c3",
+      "tamanho_bytes": 1730
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/evidencias/FOCADOS_FINAL.log",
+      "sha256": "4cf497066718f918c5e1bf866470e4c8290ce6a913455a2adb0039b32c92fb28",
+      "tamanho_bytes": 927
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/evidencias/FOCADOS_FINAL.xml",
+      "sha256": "d2d96d470b696f9e8002539f73a3946621252cba30d78d4e232dbae63cecff11",
+      "tamanho_bytes": 32268
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/evidencias/MAPA_CODIGO_INSPECIONADO.json",
+      "sha256": "16dbc41016b7d38d38810bf68e70afe8d20709c4ffecb5d4284fe580817d4cdf",
+      "tamanho_bytes": 9200
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/evidencias/PRESERVACAO_PRODUCAO.json",
+      "sha256": "dbda5b153e81ff770b6e196b67212911d147a033e5c16dde92c75f6f909bcdbf",
+      "tamanho_bytes": 102753
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/evidencias/REFERENCIAS_COMPARADORES_ACL.json",
+      "sha256": "a540a885f076c45d493929ce5eaaddb7069bfe3727fccc0f755cbf1f63a0cdc5",
+      "tamanho_bytes": 324
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/evidencias/SUITE_COMPLETA.log",
+      "sha256": "6506710d25647f1b94d6a77a72a5c41d714015a25eeb4de2a4c64fd674075d86",
+      "tamanho_bytes": 4047
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "18820c02b733de5e01abdf8cc04d3abb81d3b7a46dd25c130097a7894fdc40bc",
+      "tamanho_bytes": 452109
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01/evidencias/VERIFICACOES_ESTATICAS.json",
+      "sha256": "14f52a5165ae5d177dbafaa4e4ae8075d854607aa8a5604f56c29cfd7209e3c8",
+      "tamanho_bytes": 233
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/DIFF_TOKEN_E_TESTES.patch",
+      "sha256": "9a38b09bd8bf71588eb7456cd4500a89a71dba0736d163f08208b20e95c005b2",
+      "tamanho_bytes": 8790
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/EVIDENCIA_USUARIO_WINDOWS.json",
+      "sha256": "4ad2bb3ed784e789e3be51c97672192c29249ec63447356d3d151261fdf9850d",
+      "tamanho_bytes": 894
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/MANIFESTO_SHA256_FIX_TOKEN.json",
+      "sha256": "96f862e6f5c04f29eaed845555b17bf2e5e9c07f3a4a6ebfa671ad1e620f42f2",
+      "tamanho_bytes": 111292
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/PRESERVACAO_E_ESCOPO.json",
+      "sha256": "a78d203f36b7f5d09e5f00f7c52f8ff3f20660a5e48675b556a7943202f53dd9",
+      "tamanho_bytes": 180399
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/RELATORIO_CORRECAO_TOKEN.md",
+      "sha256": "59e44c6c8fbf1d2382529bbbb26f710fd8c396235b1190f2901f372ead111cc6",
+      "tamanho_bytes": 7852
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/RESULTADOS_TESTES.json",
+      "sha256": "edfbde6a3cacd2da8488baa4b63b0dae56960ea631c00246308aa99d8674cc73",
+      "tamanho_bytes": 8550
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/ROTEIRO_WINDOWS_TOKEN.md",
+      "sha256": "c0275850af4a2912ff70324090cf6fa8e88e6825612a976e7df2f7db9d4ace70",
+      "tamanho_bytes": 9338
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/evidencias/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "413d0e3185126487aafbc8d3b87f029ce6f0503425d2235dc85b541f5060ffd4",
+      "tamanho_bytes": 2540
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/evidencias/FOCADOS_FINAL.log",
+      "sha256": "c0b0070a762c90e8a8c8dcf40456e8fb1f60c0b10ff67683d823bf4e0e8099d9",
+      "tamanho_bytes": 927
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/evidencias/FOCADOS_FINAL.xml",
+      "sha256": "637c94907f5e3b2b96e3282c41d49b351ee8773ef3834eccd7950ecd6c27d070",
+      "tamanho_bytes": 38613
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/evidencias/REPRODUCAO_BASE_MODELO.log",
+      "sha256": "7603022c115ff19e68c45766fbcb905593caa7369a4fc18162a352bc6df3a4b8",
+      "tamanho_bytes": 916
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/evidencias/REPRODUCAO_BASE_MODELO.xml",
+      "sha256": "a2a85596d3549197eaf243e11bbd5aab771645f9a67c404b8b686bdc8ad569c2",
+      "tamanho_bytes": 874
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/evidencias/SUITE_COMPLETA.log",
+      "sha256": "3367fa6a983fabdad2ddb2c6fa6fd9e6d976fe3bac8b695d1653e50299a6a9a5",
+      "tamanho_bytes": 4047
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "8b9117b081761cc74c38ea9f8b24b91dddd9988a4cf95fbae4501ce1551bf248",
+      "tamanho_bytes": 452109
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/evidencias/TOKEN_FINAL.log",
+      "sha256": "ace18a9cb7bc7e0dd6baff377b502ebaa1e67e0af9f219034b48ae2b72ff5f88",
+      "tamanho_bytes": 152
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/evidencias/TOKEN_FINAL.xml",
+      "sha256": "7255c1f02ecf429789e068b56a63025e771c4cda6fb74280b583b58b82f1db70",
+      "tamanho_bytes": 9388
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl01_fix_token/evidencias/VERIFICACOES_ESTATICAS.json",
+      "sha256": "33ff0c997ad3f7abd44289b029a9cad58945b86c7832d1c8cb1e5a350c1c57a2",
+      "tamanho_bytes": 320
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/CONTRATO_SONDA.md",
+      "sha256": "220697fac24e6735867a9804010e9bedc8de62f2b0b9b5fb704a05f999dd08c7",
+      "tamanho_bytes": 4121
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/DIFF_FERRAMENTAS_E_TESTES.patch",
+      "sha256": "7835ca0b0912e260b08027793fdf161b786bdde5ff762fd62171a95c7688dd6e",
+      "tamanho_bytes": 23970
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/FONTES_REFERENCIA.json",
+      "sha256": "8692b086440327460cc23e863edd5e600a37654cb94d0d4668d7fc1f1a564423",
+      "tamanho_bytes": 2400
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/INDICE_ENTREGA.md",
+      "sha256": "dd403470bee40750d010224d9d21bebb8306150ccd21d13c60bde5c32039038e",
+      "tamanho_bytes": 1716
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/MANIFESTO_SHA256_ABI02.json",
+      "sha256": "398030f0b1cc17a0d8d4c4fa41f6d6b833718739a617470e355d1e13432a8342",
+      "tamanho_bytes": 135489
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/MATRIZ_TESTES_ABI02.csv",
+      "sha256": "d3f1b6ce54d3c7238071705402bf812901de472b4076e19ac5c35dd34685c518",
+      "tamanho_bytes": 2726
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/REGISTRO_PENDENCIAS.json",
+      "sha256": "7c8302ca45b3fe71a3609dfde5b1efab1c64a0f8757c487660139291cbac3447",
+      "tamanho_bytes": 1171
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/RELATORIO_ABI02.md",
+      "sha256": "c7058467134b2947463ed16853cec9a58e1046e29b0dccf730d92209dedd261e",
+      "tamanho_bytes": 7547
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/RESULTADOS_TESTES.json",
+      "sha256": "6bb958c69e492a1f6a80a9f8221a47285183384ea39d16edb8a9abfe9167032a",
+      "tamanho_bytes": 2347
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/REVISAO_CTYPES_E_LIMITES.md",
+      "sha256": "8d63d06506e797ff30c43225c277e988f5f42bafcca4be695be6229012eeba1e",
+      "tamanho_bytes": 3634
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/ROTEIRO_WINDOWS_ESTRUTURAL.md",
+      "sha256": "c712570d7f9de6ec7e6e072d4bd88578abb3025358494b905f628e0415a1585a",
+      "tamanho_bytes": 9757
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/evidencias/ABI02_FINAL.log",
+      "sha256": "44e637179f5900d0080a352511b05c7ae3824425792720111299078e89512992",
+      "tamanho_bytes": 152
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/evidencias/ABI02_FINAL.xml",
+      "sha256": "86af78195be7db6ab7c8bcc5cf220d567407615d2ef9f75651167081138762e6",
+      "tamanho_bytes": 8161
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/evidencias/CLI_LINUX.json",
+      "sha256": "8792072f9ece0dda4449bd25c61b338f4bbcc75e3dcc2829851fceded4851af7",
+      "tamanho_bytes": 5094
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/evidencias/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "bd5660d2a3cb19e112ec9006ca5ed79ca864a96f056e98c3f09bb53acda3f438",
+      "tamanho_bytes": 2267
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/evidencias/FOCADOS_FINAL.log",
+      "sha256": "6b85887263ef916c028c8f601a10580f44806014ad18f8870dd836c3e5ce743e",
+      "tamanho_bytes": 1407
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/evidencias/FOCADOS_FINAL.xml",
+      "sha256": "2ca05d41893c79958615eb3796393c0622076bfae18c4474eed99e7b795d5c87",
+      "tamanho_bytes": 99834
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/evidencias/PRESERVACAO_BASE.json",
+      "sha256": "9d8ad97366530c45629fb3cdd061985b462d51107ee82cd3bc08d9e936f581a3",
+      "tamanho_bytes": 130971
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/evidencias/SUITE_COMPLETA.log",
+      "sha256": "17fa9fa3c85e499828b6e5900d40e9d93e3e02599652432c08db9f61ba0f9d3f",
+      "tamanho_bytes": 4047
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "b3280d0652a185d9ca5b38c527345633d064c08dc25b2a271f93c9c1c6de00fb",
+      "tamanho_bytes": 453551
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_abi02/evidencias/VERIFICACOES_ESTATICAS.json",
+      "sha256": "01a006e4212580eebabfe4e80099f6ca3c604608cf2ca385979aa6c90a5f032b",
+      "tamanho_bytes": 310
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/CONTRATO_EXECUTOR_AB.md",
+      "sha256": "8b6277ec05b0cd84a720e5bf90efc1404d9c6d9454fac06eed68656a4a2f24c8",
+      "tamanho_bytes": 7506
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/DIFF_FERRAMENTAS_E_TESTES.patch",
+      "sha256": "9c571170b97eed5506efa4acae334dce80507ec95d7309c7d13c6fb5f235db7e",
+      "tamanho_bytes": 41716
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/EVIDENCIAS_HISTORICAS_USUARIO.json",
+      "sha256": "415be57cc3dbd23708dfe19bdbd4883fce49a8efc0a14bf83db4b87d69a5f8c2",
+      "tamanho_bytes": 805
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/MANIFESTO_SHA256_DACL02_P0.json",
+      "sha256": "87078ac67862118863958c7df31dd049eca09625a9cb1c1d1a85a653047ec5a0",
+      "tamanho_bytes": 117122
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/MATRIZ_TESTES_DACL02.csv",
+      "sha256": "a06e32b13053879958861f7e0811905141a00c57e218d660519ed4afb1f027b6",
+      "tamanho_bytes": 8462
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/POLITICA_PROPOSTA_DACL02.md",
+      "sha256": "677d56f483e955b0a551ad8c7fc40043d551d0b397f2553bd3a35f7c9884b319",
+      "tamanho_bytes": 3803
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/REGISTRO_PENDENCIAS.json",
+      "sha256": "1b2340e40c4d3e888abe48c6c2fcda6b2145005ac6b35a0b6eb4bd87bcd93ac3",
+      "tamanho_bytes": 1358
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/RELATORIO_DACL02_P0.md",
+      "sha256": "5ea55ffc1f67fcab2469108341b7f653dd2ab77f05d99052e6c18ac278d91f25",
+      "tamanho_bytes": 8785
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/RESULTADOS_TESTES.json",
+      "sha256": "416adff466d66a6050db94cff301d3e87723d9e89eb52bfe5eca0f751474df35",
+      "tamanho_bytes": 7695
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/ROTEIRO_VM_WINDOWS.md",
+      "sha256": "d1dc2e728c72e95444a2cc1d99a40f30d54153baecf3534997ef8cf13df61a5b",
+      "tamanho_bytes": 5951
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/ROTEIRO_WINDOWS_P0.md",
+      "sha256": "b354e22ee8e308f5064ebca14ffceba59c14761f6703c09e44d4c483b405a415",
+      "tamanho_bytes": 8775
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/evidencias/CLI_LINUX.json",
+      "sha256": "4b8d4bfbb2ea0c2b0719b1c8e7a0c43d948f9f7d2895918f4052361e7306d07f",
+      "tamanho_bytes": 2483
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/evidencias/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "2798adb7fd51728ddd387eeac169ea0c1a3103788db1e318ec228eaef6b924ea",
+      "tamanho_bytes": 1830
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/evidencias/FOCADOS_FINAL.log",
+      "sha256": "b5d23abcf4f5aba969e2698f640c6281a84e97539648e52716353f1b0d29553a",
+      "tamanho_bytes": 1087
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/evidencias/FOCADOS_FINAL.xml",
+      "sha256": "a942adfd130c2e8c513f503f50c338fbd28822b20e2528b7ce508d348b2b2b9f",
+      "tamanho_bytes": 63140
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/evidencias/P0_FINAL.log",
+      "sha256": "9d08feaa26f94790d3d02f78b00f2f96eda9250d335f9d7cabf2f623ef5a1bae",
+      "tamanho_bytes": 230
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/evidencias/P0_FINAL.xml",
+      "sha256": "cb915d04a4a282c4784c5e118cfe46dded9173f26ae4511596bd639604109f01",
+      "tamanho_bytes": 24745
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/evidencias/PRESERVACAO_BASE.json",
+      "sha256": "b977662ec98bb6fd4f3907ac985cdb8dcdc7a450e61d468e440e4c4cdbdab520",
+      "tamanho_bytes": 111940
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/evidencias/SUITE_COMPLETA.log",
+      "sha256": "4418fe81d6e7810c6e65fa5eabfcf8ded72c352ed3e66a7db1686e0a99d96cc3",
+      "tamanho_bytes": 4047
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "27b1b0618b3b30a3049ce65f988f4382555b3d5f17d73d27f59247e75a1289cc",
+      "tamanho_bytes": 452110
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p0/evidencias/VERIFICACOES_ESTATICAS.json",
+      "sha256": "b6f1d78d16467f0b6feb962fa673693a4a4b3ad7050d9ce2224a5767fbed9ca1",
+      "tamanho_bytes": 316
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/ARQUITETURA_AGENTE_NATIVO.md",
+      "sha256": "8145109b1d360e734261778d109641088e66ebce5cdba0b7e17fbafbc5f98c46",
+      "tamanho_bytes": 4369
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/CONTRATO_EVIDENCIAS_NATIVAS.md",
+      "sha256": "bfc350c342c4b2dc6fc421a9a9a5ea4c24009b78b2ff1f388aaf2f3fbcbb2c6b",
+      "tamanho_bytes": 4973
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/DIFF_FERRAMENTAS_E_TESTES.patch",
+      "sha256": "095b55b73dbe6655dd5c776e788b5354efa549eebf7a222d9f1cd56d3b0e84fc",
+      "tamanho_bytes": 42135
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/EVIDENCIAS_HISTORICAS_USUARIO.json",
+      "sha256": "80056372ba4fdfb75025c7fb6b35c1e37ddd36540f386665e7007228be4de19d",
+      "tamanho_bytes": 696
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/MANIFESTO_SHA256_P1A.json",
+      "sha256": "33f2c744926736ae3fd4b145c99a15b738e648a9714e69bbab147c18e9f97b31",
+      "tamanho_bytes": 123213
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/MATRIZ_TESTES_P1A.csv",
+      "sha256": "fea12820d5a3278d3652836173fde3ff9b97e5ec038707fcbdd117563d02c7df",
+      "tamanho_bytes": 3913
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/PLANO_ATIVACAO_P1B.md",
+      "sha256": "a2ff3b3d9716045622cabaadd44e01274af02c69b4fdeb60272960b4da47d2ce",
+      "tamanho_bytes": 5078
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/REGISTRO_PENDENCIAS.json",
+      "sha256": "09802534fabe3c0d7d772a2eb74ec93e14cad65ed7af1884bf08995076c5ddd3",
+      "tamanho_bytes": 1220
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/RELATORIO_P1A.md",
+      "sha256": "9944dc34da63ff2b1d219fc97903f7cc039e6b38fb2fe257b2570a5c518d8a5a",
+      "tamanho_bytes": 8468
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/RESULTADOS_TESTES.json",
+      "sha256": "7ebe28b79b28bb66217b25cc21f0a03329bb68d95172ebcefdfba1cc529a82ce",
+      "tamanho_bytes": 7761
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/ROTEIRO_WINDOWS_PASSIVO.md",
+      "sha256": "c6591a9e84cccfa1a75619423434f5df7df29368761628b761cee5f2f112ad75",
+      "tamanho_bytes": 10208
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/ABI_ESTRUTURAS_HOST.json",
+      "sha256": "e82242ff8e0545ec3acfd5986143fe0efe3f1100fcbfdd4f61cb77186e1f7e8a",
+      "tamanho_bytes": 1440
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/CLI_LINUX.json",
+      "sha256": "7eb29695dbb92067a82347dfe78aef6c5ca0b5d12febe7208e7126ee74c01b77",
+      "tamanho_bytes": 3644
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "d8cf64df6a5175d094968e62d1231e6902607a88d2774399e4152f3c9b5e9b55",
+      "tamanho_bytes": 1836
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/FOCADOS_FINAL.log",
+      "sha256": "a152a4c87cd301e84bdba44202e417025d3d9f68832baadd7e1048027de0021d",
+      "tamanho_bytes": 1167
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/FOCADOS_FINAL.xml",
+      "sha256": "d6dc4b1afe4f0072e4e6969fc2233c246ab1195247655271a021e28789cd156a",
+      "tamanho_bytes": 73940
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/P1A_FINAL.log",
+      "sha256": "a732e131db0b54e95d5c71adb9910b7c17c187d827646fbf9e7999963e8c1532",
+      "tamanho_bytes": 230
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/P1A_FINAL.xml",
+      "sha256": "a3b81f9ab1c99fef26e60adcee19658916591185ea762d661cea3c4c5d36e5ed",
+      "tamanho_bytes": 11018
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/PRESERVACAO_BASE.json",
+      "sha256": "badf61fd7f16340350884d77147d364dddf560e1ee62c382f2eab35d4b91f54d",
+      "tamanho_bytes": 117758
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/SUITE_COMPLETA.log",
+      "sha256": "f75d250c59b7bd01547394aba0272d9d197241a8d8af2c5ae81f9fe7afefdc4a",
+      "tamanho_bytes": 4047
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "14eaf6333bfc38c33f73cfb2627df1c5e7c89b847c21890e38b1eb43761af91f",
+      "tamanho_bytes": 452112
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1a/evidencias/VERIFICACOES_ESTATICAS.json",
+      "sha256": "f4bc9065bb1231fbb746daa635a0e44b8aeb75faf8adb5f8c2c9dde765e450cf",
+      "tamanho_bytes": 299
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1b0/MANIFESTO_SHA256_P1B0.json",
+      "sha256": "9168d7b1ef53b0f0867394aa967865c9b0548bbf215db1cf6ae473fe8fcf5257",
+      "tamanho_bytes": 137932
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1b0/MATRIZ_ACEITE_E_REPROVACAO.csv",
+      "sha256": "55395652fe82d931b3b936b9c31c4eea7a92d827ab0427e28c93cfba41914005",
+      "tamanho_bytes": 7598
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1b0/PLANO_INTEROPERABILIDADE_WIN32.md",
+      "sha256": "b3d314c06ea37ddf7b29a162e458fd5474f8769781d95d2e53bc7626a02ced5c",
+      "tamanho_bytes": 11173
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1b0/POLITICA_DACL_PROPOSTA.md",
+      "sha256": "78a4aef9c5cd844a7d1084b1c5a3b408167b4328d10076455929b96636e86237",
+      "tamanho_bytes": 7728
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1b0/PORTOES_AUTORIZACAO.md",
+      "sha256": "c6f0d00dbe8eac75d3d8f27f7d91d96566a2512b8c29ea96690abd2d5f01fb92",
+      "tamanho_bytes": 4682
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1b0/PROTOCOLO_CUSTODIA_NATIVA.md",
+      "sha256": "9623db0a6c64c0314297c1dc4be4311caeb7a4ec59c98b47f216c5b9f5cb27d0",
+      "tamanho_bytes": 8248
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1b0/PROTOCOLO_ENSAIO_AB.md",
+      "sha256": "2f72d9a4735604e4710b6dc5c9c2dcf5f014e1811e2f02814ffd59356014183f",
+      "tamanho_bytes": 9279
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1b0/REGISTRO_PENDENCIAS.json",
+      "sha256": "a04153aaa3fa8133201011032bb80964726932f87bb584ac7a4fd8b488bc6970",
+      "tamanho_bytes": 7470
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1b0/RELATORIO_P1B0.md",
+      "sha256": "c562013d0269f51f2692ccfe16d3fbc9b81a146451186b67649a3dfce34ec243",
+      "tamanho_bytes": 7807
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1b0/REQUISITOS_LABORATORIO.md",
+      "sha256": "0a224ce318af1510b87a51a797f6fb4cb324cff90a4d04a50094919a5067a745",
+      "tamanho_bytes": 5694
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/CONTRATO_IDENTIDADE_SUPLEMENTAR.md",
+      "sha256": "0386955f8aefae3a4f1390a3fcc8fe664f7974fe246f38d2bc628888409d2dbe",
+      "tamanho_bytes": 2943
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/DIFF_FERRAMENTAS_E_TESTES.patch",
+      "sha256": "cbd24544edd1bdc0774b3154fb9ab1db624747373532fd93e55f1635238f9e3a",
+      "tamanho_bytes": 50851
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/EVIDENCIAS_HISTORICAS_USUARIO.json",
+      "sha256": "55a198e19dc327fd7e63a024fb9f937f1f2648fce83ebb5645d95e208c146380",
+      "tamanho_bytes": 905
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/FONTES_OFICIAIS.json",
+      "sha256": "584a62801861b29c7f8f137903a6147b286b273843077bfa3f7136728d7709d8",
+      "tamanho_bytes": 2969
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/MANIFESTO_SHA256_P1PR.json",
+      "sha256": "5502804f547d349fecccdf1fa9f07e239ac625db396ed8f9e88cf77caf66aec9",
+      "tamanho_bytes": 130356
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/MATRIZ_DIREITOS_E_METADADOS.md",
+      "sha256": "0032dada8ea6f6b8ce427f5eb0804a87e9142eccf1bef0d2f76d143bf6fd70c8",
+      "tamanho_bytes": 4143
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/MATRIZ_TESTES_P1PR.csv",
+      "sha256": "cf319d2ddbbeb083d4666cb446e936ca96db288d38833d24dabfd18151298f26",
+      "tamanho_bytes": 4149
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/PROTOCOLO_AUTENTICIDADE_E_CUSTODIA.md",
+      "sha256": "78a4fb794c20eea70d9eb6faeaf6b0da38b710959baca60b8a30cbd242304b27",
+      "tamanho_bytes": 6755
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/REGISTRO_PENDENCIAS.json",
+      "sha256": "87ed6fd8dfc758c5bee539c4e5ea42e1fb3df4552d57b53a3d6e23ebd36751b6",
+      "tamanho_bytes": 1260
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/RELATORIO_P1PR.md",
+      "sha256": "4ab5a2906b9e9aaba426b947a5378068f12aae33843020a84121dd1f658fe269",
+      "tamanho_bytes": 8316
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/REQUISITOS_LABORATORIO_P1B.md",
+      "sha256": "e8d49d40e4449e3285c45ff267282999c71d7278d4e5a7f4452d3a8876e008dc",
+      "tamanho_bytes": 3982
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/RESULTADOS_TESTES.json",
+      "sha256": "c37b0cb17ebe94f2ff9b05f6153101a48306665f7184fd0f9dad491136b63543",
+      "tamanho_bytes": 8673
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/REVISAO_ABI_WINDOWS.md",
+      "sha256": "fe639e221d0706c56746c6c9dd7338086474102c475a88e87ca5994b3639e60b",
+      "tamanho_bytes": 4467
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/ROTEIRO_WINDOWS_ESTRUTURAL.md",
+      "sha256": "ed3e69f14def778d19611c6c93b881e5709a4d78da41a2da19207ab44ac69d77",
+      "tamanho_bytes": 8764
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/ABI_MEDICOES_HOST_LINUX.json",
+      "sha256": "6325c7a31551b38e2284ac0add272c54d3096bdf36a24f585482a031e16ee017",
+      "tamanho_bytes": 3594
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/CLI_LINUX.json",
+      "sha256": "a38e7a791b369b26f5cc6d3dd2f79688592f49cc69b4ce97d34d57d4dc5de652",
+      "tamanho_bytes": 2465
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "cdfbddb402c08addf70be70d5ba16917d782ea7052e7ce09d59903ea4a0abb75",
+      "tamanho_bytes": 2311
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/FOCADOS_FINAL.log",
+      "sha256": "1d7c9aca5241addc6e974cfbf2176dda95da8ce7389110930387f7d2734e6722",
+      "tamanho_bytes": 1327
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/FOCADOS_FINAL.xml",
+      "sha256": "1b7afff7a367048b832ac681fd2997f0977b365e9bc36b9f7a7c7452e9baa032",
+      "tamanho_bytes": 91891
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/P1PR_FINAL.log",
+      "sha256": "3aaed51b1a93bf9901856829dfdfca0ba30b74237442db41561891b1499c0f58",
+      "tamanho_bytes": 232
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/P1PR_FINAL.xml",
+      "sha256": "3286f57d5c7b8548fea99c5a61b494b82d0a7e7dcffff2dca802d9523ea7d654",
+      "tamanho_bytes": 18172
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/PRESERVACAO_BASE.json",
+      "sha256": "4065cd2deedea9cd13fa5f8c3166a9131656354eb09d3966571ae34ef059047c",
+      "tamanho_bytes": 123828
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/SUITE_COMPLETA.log",
+      "sha256": "80847982791d70c664e113a2417b1910a475f0e4a6f6a8239a242a82070f8886",
+      "tamanho_bytes": 4047
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "4164fa8bd37719fd8bf4f45b2ddca9f352c2f54e680af40aa880fb755fd2cd87",
+      "tamanho_bytes": 452110
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_dacl02_p1pr/evidencias/VERIFICACOES_ESTATICAS.json",
+      "sha256": "af2812d1826661f907f985921160a46ec2763651b4daf533edbd3b195fb23ac2",
+      "tamanho_bytes": 299
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/CORRECAO_TESTES.patch",
+      "sha256": "257d67f056b014b7179306182b3a2378586ce75e6c72b5bd413f56b11a2558c7",
+      "tamanho_bytes": 2794
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "d4cd645ea0f2f64f50f229e0b9ee238b29a024294daff8ad9374741fd7894c7a",
+      "tamanho_bytes": 1588
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/MANIFESTO_CANDIDATA_SHA256.json",
+      "sha256": "545f27891c179ca4e42c967846ece5649e54a5ea2df079880e350e3a5b234fcf",
+      "tamanho_bytes": 89222
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/RELATORIO_FIXTURE_TIMESTAMPS.md",
+      "sha256": "6dd16a56f4425b31e907ded22887c977e413cdd616d1a3031f8e11de8b399ee0",
+      "tamanho_bytes": 6760
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/RESULTADOS.json",
+      "sha256": "d03088af93e8508da5136902c91e36fee2575f17fab5a14453b5f332e88264fd",
+      "tamanho_bytes": 711
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/evidencias/AMBIENTE.json",
+      "sha256": "7b04388fbe497d1657c20595b4ee8f34da25b92a0c44ebd6d15b821e9ecb99b6",
+      "tamanho_bytes": 200
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/evidencias/ANTES.log",
+      "sha256": "8bbc61a3bd65f36b5cae69cfd54148b258f62bea1412ee14aae2082e68edc7e0",
+      "tamanho_bytes": 3700
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/evidencias/ANTES.xml",
+      "sha256": "94c6e44ed6abbe5f6d3729baa94b730531bb6dcaf356a52f39ae9a486022f8d6",
+      "tamanho_bytes": 3226
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/evidencias/CONTROLES_DA_REGRESSAO.json",
+      "sha256": "cac578872de69eb116f0f57d635468bbe30d3cd7fb362d73775017c1af18172d",
+      "tamanho_bytes": 398
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/evidencias/ESCOPO_E_PRESERVACAO.json",
+      "sha256": "6a0eb619b2c8b1df5262a6550bd5562ae3d99691e0158beb885a5301b35be532",
+      "tamanho_bytes": 429
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/evidencias/FOCADOS.log",
+      "sha256": "c8fe10872c7ecabe1ca5f57177df49427a7d657bc4d859eb2d6e56684f7c1b6b",
+      "tamanho_bytes": 957
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/evidencias/FOCADOS.xml",
+      "sha256": "e968c7081d90d1690e22741b410249dbf44c29496b9ce6aeb94edee21174e9e1",
+      "tamanho_bytes": 41062
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/evidencias/SUITE_COMPLETA.log",
+      "sha256": "29b52e834e02c93cd6902aab368f7a02d9ee9302efd782ae974ff11dc96d4c43",
+      "tamanho_bytes": 4096
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "4c3505e4fe26634858780523ae25ea6c9a6056f6c953a093d9ff9caa608d6e9b",
+      "tamanho_bytes": 453842
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_fixture/evidencias/VERIFICACAO_AST.json",
+      "sha256": "f7da0a7136f09a5b0d0a2de6ad40d277e78d05f6944bc14b47014a1aba97b4f4",
+      "tamanho_bytes": 198
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/AUD_CPF_03_FIX_NTFS_RELATORIO.md",
+      "sha256": "19518e709576a4126296d42d7b0846359b473fc568da82d83bcd889e167527be",
+      "tamanho_bytes": 15653
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/COMPARACAO_CONTRATO_NTFS.json",
+      "sha256": "82792b4c9bfbcef882ecea4021905e9759c4da9046821e5a7b12445cf949e156",
+      "tamanho_bytes": 3254
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "6e2a93f39d618f5fe95b37e3921129781261df2629d4197a6075e58d1c57dc4c",
+      "tamanho_bytes": 1020
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/DIFF_INFRAESTRUTURA_E_TESTES.patch",
+      "sha256": "f1f6f7a7222ae19f417fa73c8530e2b8b4026e0dcefa6cdbe6edfb30bacd7875",
+      "tamanho_bytes": 35425
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/EVIDENCIAS_WINDOWS_FORNECIDAS_USUARIO.json",
+      "sha256": "8c555734e2255812a5b08f03f7468b2bf27c485be6160608526b84983260a225",
+      "tamanho_bytes": 1422
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/MANIFESTO_SHA256_AUD_CPF_03_FIX_NTFS.json",
+      "sha256": "4373051575402e07120c5d39079cbd4f1029a7ebccd8e3c939aaaeded1d6b514",
+      "tamanho_bytes": 92645
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/MATRIZ_TESTES_NTFS.csv",
+      "sha256": "2ddedfb7755af0a5c132bd13f9e1ce04ae5d5cde078f044944f7b968d6c9cf00",
+      "tamanho_bytes": 41240
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/REGISTRO_BLOQUEIOS_NATIVOS.json",
+      "sha256": "23f518c6f8463db5f0d9410eea4879a43176484df89a0633fb18dabae78fdea0",
+      "tamanho_bytes": 8589
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/RESULTADOS.json",
+      "sha256": "841ff482be322527d9c0d5116018b41bf18c845004dd1cb44b3d2e33847acd45",
+      "tamanho_bytes": 1187
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/ROTEIRO_WINDOWS.md",
+      "sha256": "0c5b4e7f3aac260ac6637eca943c40d1da2cd8a597f6e35ccce237e628ab864f",
+      "tamanho_bytes": 12130
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/evidencias/AMBIENTE.json",
+      "sha256": "d8c04489c4af66fb376e5a5465f82b846d6a6a6480759f2a86c7f56e1c0563e7",
+      "tamanho_bytes": 232
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/evidencias/FOCADOS_FINAL.log",
+      "sha256": "bae0e942cc0b45212811d1e7fce90a315b6468cf7dc683d1b377aca1c84f04a1",
+      "tamanho_bytes": 2782
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/evidencias/FOCADOS_FINAL.xml",
+      "sha256": "e5682f6f4d8aa41c21f214f9d6abcb5c8cd2a5933d29686ebc574e3036a7288f",
+      "tamanho_bytes": 36398
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/evidencias/INTEGRIDADE_ESCOPO_PRESERVADO.json",
+      "sha256": "a5af022dbccd1b9129dedefd5ad616317aa1605434e488ac9fcfe1e1c0a8b09f",
+      "tamanho_bytes": 30014
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/evidencias/SUITE_COMPLETA.log",
+      "sha256": "9a96548257610a38d68a6db74c3c91c3020c045fb9b0a2c6d208c4f50b671d25",
+      "tamanho_bytes": 4047
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "1fdeb30c8c9559784df24215e812d61d5372c877eb1688428cecc36549def8cb",
+      "tamanho_bytes": 453841
+    },
+    {
+      "arquivo": "docs/aud_cpf_03_ntfs/evidencias/VERIFICACOES_ESTATICAS.json",
+      "sha256": "b57997a6d070117ecff90a476061f5e02a963e8bd8ae39c8033681226d27b909",
+      "tamanho_bytes": 375
+    },
+    {
+      "arquivo": "docs/fichas_tree_4_3B/tree_apontamento_a.md",
+      "sha256": "5a034ede1800e7df2db9124686a2e4a36cf52500e869eb9819c3f62610b8eed9",
+      "tamanho_bytes": 5764
+    },
+    {
+      "arquivo": "docs/fichas_tree_4_3B/tree_apontamento_aj.md",
+      "sha256": "69d73933df455ee1c1468d949abcd246200ba43b55cb8cf72ee0e30c3843c62e",
+      "tamanho_bytes": 5764
+    },
+    {
+      "arquivo": "docs/fichas_tree_4_3B/tree_apontamento_j.md",
+      "sha256": "e78432ec224c3fbea4a6e454eeb27f5448531a0eb7386f819f7300bbc5446b80",
+      "tamanho_bytes": 5800
+    },
+    {
+      "arquivo": "docs/fichas_tree_4_3B/tree_centavo.md",
+      "sha256": "534d26448b0a145d89668cfa44b82192462190eeca51737217ce8be765251364",
+      "tamanho_bytes": 5735
+    },
+    {
+      "arquivo": "docs/fichas_tree_4_3B/tree_prazo_30.md",
+      "sha256": "2decac690a3ffbce59852fc088c86d2f15dd3f56b08a6c83f413930834c06e8f",
+      "tamanho_bytes": 5873
+    },
+    {
+      "arquivo": "docs/mvp_cpf/ADENDO_AUDITORIA_ANEXOS.md",
+      "sha256": "f6f2560dc289afcb44a7642fe787a6c97e0df1246f05c2163fbf7b8d7136f1df",
+      "tamanho_bytes": 8428
+    },
+    {
+      "arquivo": "docs/mvp_cpf/ANEXOS_INVENTARIO_HASHES.json",
+      "sha256": "cc1ce32e09730bc1c994afa4c521eeea139cd128d58eb6a428c63f0cc48b2cc7",
+      "tamanho_bytes": 3846
+    },
+    {
+      "arquivo": "docs/mvp_cpf/ANEXOS_MATRIZ_DOCUMENTAL.csv",
+      "sha256": "522c740f25b0bc74a3f9482865090c6b926f6a1afc15914c59185810d1c90bfa",
+      "tamanho_bytes": 1338
+    },
+    {
+      "arquivo": "docs/mvp_cpf/ANEXOS_RESULTADO_AGREGADO.json",
+      "sha256": "48ba1f0813e4f624b3e85dc7a9b73d1be2e5fcc1a584380df649ffaa78241c2f",
+      "tamanho_bytes": 10996
+    },
+    {
+      "arquivo": "docs/mvp_cpf/ITAJUBA_COMPARACAO_FONTE_HOMOLOGADA.json",
+      "sha256": "76e1a52763ecc3ddd39a8462936efc86fbfffe93fe2b80bcf49c788bc7fabf1e",
+      "tamanho_bytes": 1530
+    },
+    {
+      "arquivo": "docs/mvp_cpf/evidencias/ANTES_CORRECAO.log",
+      "sha256": "b52435f90f4ec90f0370b24b251ba5ecb69797c8260c55b0d92e797d094c58f7",
+      "tamanho_bytes": 6492
+    },
+    {
+      "arquivo": "docs/mvp_cpf/evidencias/ANTES_CORRECAO.xml",
+      "sha256": "d6b3408b15112a6e0a49021d3f960e15b18241362b75cfe32da1db361696569b",
+      "tamanho_bytes": 16008
+    },
+    {
+      "arquivo": "docs/mvp_cpf/evidencias/FOCADOS_FINAL.log",
+      "sha256": "97c87a3070849664fbf550e03e5e5b564683dfa4cb78f932f67ebd7a08da8a18",
+      "tamanho_bytes": 1376
+    },
+    {
+      "arquivo": "docs/mvp_cpf/evidencias/FOCADOS_FINAL.xml",
+      "sha256": "50e3f9bc04e2886c5962cd5c6c03950a3a83bfe1936bc58a37b08fc828ee8929",
+      "tamanho_bytes": 93853
+    },
+    {
+      "arquivo": "docs/mvp_cpf/evidencias/SUITE_COMPLETA_FINAL.log",
+      "sha256": "f3b77ceaee9cc973c896fc03fbe8b0156f3bf5bcc1178de637a019f7ec23d36c",
+      "tamanho_bytes": 4025
+    },
+    {
+      "arquivo": "docs/mvp_cpf/evidencias/SUITE_COMPLETA_FINAL.xml",
+      "sha256": "1cf4d317befcaf2140b5af9954a2246769cf8665778f55baa1a8d6ce83f1d6e1",
+      "tamanho_bytes": 439184
+    },
+    {
+      "arquivo": "docs/mvp_ux02/CONTRATO_ESTADOS_IDENTIFICACAO.md",
+      "sha256": "524f6ea7a36c6cb3068bf2784aaadfeb382ae0e8fcd43da461e730abc51a9d78",
+      "tamanho_bytes": 5573
+    },
+    {
+      "arquivo": "docs/mvp_ux02/MATRIZ_REGRESSAO_SEIS_PERFIS.csv",
+      "sha256": "f9b2a016138eebe3c359864ef22f3b7e2d43a4b470b063f5e950f1f79d764141",
+      "tamanho_bytes": 8734
+    },
+    {
+      "arquivo": "docs/mvp_ux02/MATRIZ_REVISAO_CADASTRAL.csv",
+      "sha256": "526c60bba5dbec97d251241d0f8bfa8d42b347b7016c75119c97a61a2be1931d",
+      "tamanho_bytes": 10531
+    },
+    {
+      "arquivo": "docs/mvp_ux02/REGISTRO_PENDENCIAS.json",
+      "sha256": "112a9d6ec075542d79a6bf788bda53bc71b1aa6b65d33da6a5ab497862751ec1",
+      "tamanho_bytes": 2922
+    },
+    {
+      "arquivo": "docs/mvp_ux02/RELATORIO_MVP_UX02.md",
+      "sha256": "9a7aac33be6b9470faff6cdd88f730443e1eebea53a29adbebe4aa0303f5f24f",
+      "tamanho_bytes": 8835
+    },
+    {
+      "arquivo": "docs/mvp_ux02/RESULTADOS_TESTES.json",
+      "sha256": "8489c1ea6fe4538ebd32222c08097f5a0d4dd775156d3c0aeb6a9eb79644a4fd",
+      "tamanho_bytes": 4221
+    },
+    {
+      "arquivo": "docs/mvp_ux02/ROTEIRO_WINDOWS_LOCAL.md",
+      "sha256": "c78d37b73b33131e914dac36bf99320e6b02c83991794e12ac457c2244ca607b",
+      "tamanho_bytes": 17798
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/CHROMIUM_ux02.json",
+      "sha256": "578e3693e2b16d4096178c63eeff670b7e391faeface55a04a23fc90541d6283",
+      "tamanho_bytes": 4788
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "0e6a48082f06f3a4b0dd15d7198d82713bd83509e1019a11d408dbc2bb017168",
+      "tamanho_bytes": 3677
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/DIFF_INTERFACE_E_TESTES.patch",
+      "sha256": "258474f560b3e07235ff694b65fba95a74c0e37a8ed87a6fcf1b5e9c388bde59",
+      "tamanho_bytes": 81915
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/FOCADOS_FINAL.log",
+      "sha256": "07fb970eb618ff9dde651994b0e5e331fac4c058b96ee4c4baf50fb80a333200",
+      "tamanho_bytes": 1247
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/FOCADOS_FINAL.xml",
+      "sha256": "dfab9f0749f75657d75f3a011b82f182e88ff19c70faae53d9f108e17aa20bfa",
+      "tamanho_bytes": 77046
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/FONTE_TESTADA_SHA256.json",
+      "sha256": "11b53472701c0877b554ca84144d7b4ccf0128b7b4d77992193c0d46c6c36410",
+      "tamanho_bytes": 1270
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/NOVOS_FINAL.log",
+      "sha256": "894b713c6707543961b303e0887e9c69477dbffa6aa9cbda3633b0e1cf15d911",
+      "tamanho_bytes": 675
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/NOVOS_FINAL.xml",
+      "sha256": "15ff8ab9ee77c0f98cc6f261f427493e321d747fdea0c85beeb0e28eeba5b165",
+      "tamanho_bytes": 2819
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/PRESERVACAO_BASE.json",
+      "sha256": "a679fa7927dbf09e7b228af14b923a494a0026f8943f63da33e117326a5beb67",
+      "tamanho_bytes": 225586
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/REGRESSAO_BROWSER_MVPVAL.json",
+      "sha256": "55393178cabf1eedbb1dfbf36e86d140c3bf326121031c40d9b1b55600ed69f0",
+      "tamanho_bytes": 1763
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/SEIS_FINAL.log",
+      "sha256": "3f91629b7aef7b8b52a1e37724230394cb7d79354cd1e382af430e8be5be289c",
+      "tamanho_bytes": 1407
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/SEIS_FINAL.xml",
+      "sha256": "ee98b9b64aa6fb626ad5127e0d00f85be116bac11c4163acbc67f9cded4ef582",
+      "tamanho_bytes": 97687
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/SUITE_COMPLETA.log",
+      "sha256": "331d9e5f1f6c6ca20d485862d9323f9ea2fe2a90418b28c1ca845b59284efe69",
+      "tamanho_bytes": 4128
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "d9edaca5c3a8d38d9d7d84690ee0220ed9533835925787a00b91fe2884024c3a",
+      "tamanho_bytes": 467770
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/UX02_desktop.png",
+      "sha256": "9a4384b8b9af593d963b010dd4fe0dcf45749f5f86458fe3c1cc1b5f08a3d6ed",
+      "tamanho_bytes": 328469
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/UX02_mobile.png",
+      "sha256": "fb5fbc06f3c2f8710f0bc127b6dacbc34ec426f93637c34cfc07fd8406c49b61",
+      "tamanho_bytes": 303327
+    },
+    {
+      "arquivo": "docs/mvp_ux02/evidencias/VERIFICACOES_ESTATICAS.json",
+      "sha256": "c29b8c1ff630d9d9dc0a60348f4f40df43d4ca23b5592522538c456bd4779ce7",
+      "tamanho_bytes": 453
+    },
+    {
+      "arquivo": "docs/mvp_val01/CONTRATO_PAINEL_VALIDACAO.md",
+      "sha256": "9bfb5c1c45f19e3803195b187db1a546713968400cb8fa68e46e8ad7da0a317e",
+      "tamanho_bytes": 6075
+    },
+    {
+      "arquivo": "docs/mvp_val01/MANIFESTO_SHA256_MVP_VAL01.json",
+      "sha256": "a13f44f5e9c7960d93ef997f2a20b4914cc306318b4aaa6e304eacc1b55a43d7",
+      "tamanho_bytes": 145290
+    },
+    {
+      "arquivo": "docs/mvp_val01/MATRIZ_REGRESSAO_SEIS_CONDOMINIOS.csv",
+      "sha256": "a54542940e7f9912c6560cef434dcc2a8c426aac40a9ae9e409afb922b6526fe",
+      "tamanho_bytes": 7011
+    },
+    {
+      "arquivo": "docs/mvp_val01/REGISTRO_PENDENCIAS.json",
+      "sha256": "9e21439c149057abf86edbef514e5928997d9b6245411d901a98a48ee4f69bce",
+      "tamanho_bytes": 2978
+    },
+    {
+      "arquivo": "docs/mvp_val01/RELATORIO_MVP_VAL01.md",
+      "sha256": "e5bc946b96acaac7eaa3253a2d06197a8c9de5813e3c930ac1a1db53b3364f78",
+      "tamanho_bytes": 8280
+    },
+    {
+      "arquivo": "docs/mvp_val01/RESULTADOS_TESTES.json",
+      "sha256": "ae77f226426d62bd9c3ef5e6c9d13081e5a0b357396d57b7067a5cff84b22537",
+      "tamanho_bytes": 5864
+    },
+    {
+      "arquivo": "docs/mvp_val01/ROTEIRO_WINDOWS_LOCAL.md",
+      "sha256": "2116fc18eae6026f068cfe5f34052f5f5dd7f874041970296134fdb5d82ebce5",
+      "tamanho_bytes": 14685
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/CHROMIUM_critico.json",
+      "sha256": "a9cdac93b4370230a5bb753e1f72a95e2e2abf8fb9404d40f0254033c2b34939",
+      "tamanho_bytes": 541
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/CHROMIUM_critico_desktop.png",
+      "sha256": "9ec8df83ed15b32a154d9f2a2a8c8f16ac263fbd7572137c812dd2e944879dce",
+      "tamanho_bytes": 237695
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/CHROMIUM_critico_mobile.png",
+      "sha256": "3a1a720846a94a1d51c8c77865f273bdb101b9f4b6c17f97e4d2cfae731fc797",
+      "tamanho_bytes": 213560
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/CHROMIUM_normal.json",
+      "sha256": "5588ad23173e595b2ac6330449ba5ef41089567f4cc375ad6960d3f6501433cd",
+      "tamanho_bytes": 533
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/CHROMIUM_normal_desktop.png",
+      "sha256": "a2b8a630cc8d469fddf94a3756ae7b9c4b53afb53035c9d8f14ce4ceb0976d77",
+      "tamanho_bytes": 230919
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/CHROMIUM_normal_mobile.png",
+      "sha256": "bc3a157e6a83fa8e2199f7ccb75044dd5155c336cec310ca89d3b21bbd588ba5",
+      "tamanho_bytes": 206824
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/CHROMIUM_ressalva.json",
+      "sha256": "31ae9d9728d6f18ac2df426b133786bdc29fa06dd340b6c824218d823b75d5d9",
+      "tamanho_bytes": 551
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/CHROMIUM_ressalva_desktop.png",
+      "sha256": "17e045be780bd95596a3c696bf61a810e0d40bef533970cafcdfd046063e652b",
+      "tamanho_bytes": 239219
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/CHROMIUM_ressalva_mobile.png",
+      "sha256": "5a3b65250fbda1ab6df104f1a2e0c7af8f8f9dc65a1ee961daf3754d9bc630e7",
+      "tamanho_bytes": 216004
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/CUSTODIA_COPIAS_PUBLICAS.json",
+      "sha256": "5803f041fac81d95ed4f213506be4f08929f979dcafaa19cb9e171582d0e73af",
+      "tamanho_bytes": 7539
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/DIFF_IMPLEMENTACAO_E_TESTES.patch",
+      "sha256": "9d61cdabeaf658e04e0132a8070b515671827d53722deab9dea8bbc26d1d6b3a",
+      "tamanho_bytes": 51330
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/FOCADOS_FINAL.log",
+      "sha256": "a78b33060f71078c9896664b16853823ced8cd4276ba1f80cc0c73813fdd9eb8",
+      "tamanho_bytes": 1166
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/FOCADOS_FINAL.xml",
+      "sha256": "f329aaa8ad3d20c9df520f2d14014d269d38b76974ef8a5c3a936a6fb17f4217",
+      "tamanho_bytes": 74486
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/FONTE_TESTADA_SHA256.json",
+      "sha256": "c9e02d8e2fe4020e9685feec8673f436e97e28cdb49a424849608df37b70dc72",
+      "tamanho_bytes": 2071
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/NOVOS_FINAL.log",
+      "sha256": "69dcaa879420b049239b9a7c57edab2531034140179e2900ce8778fa100f4ee7",
+      "tamanho_bytes": 753
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/NOVOS_FINAL.xml",
+      "sha256": "189e4714af94a2bd77db74d9fff64ea11c2f1537820cd2504f702debcbbbe5f5",
+      "tamanho_bytes": 11917
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/PRESERVACAO_BASE.json",
+      "sha256": "a15fe9fc31df67643a1e8bd96af7b13f3ab5eb45fdf01ab161ed078ccd55debf",
+      "tamanho_bytes": 214582
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/RESULTADOS_CHROMIUM.json",
+      "sha256": "b3cbfe6a65f2060306f7fd5becacadb1871559b8a7742f42a2417f8b440c62b6",
+      "tamanho_bytes": 1763
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/SEIS_FINAL.log",
+      "sha256": "788506ee658fd604c50f58b83a0b369df3f03368899070fa41b162568bd65d37",
+      "tamanho_bytes": 1406
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/SEIS_FINAL.xml",
+      "sha256": "0bd28c5c12764a0246dfacbc6d593a8579c3ad0300b1e2ae6b0cb2ee90e28e99",
+      "tamanho_bytes": 97687
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/SUITE_COMPLETA.log",
+      "sha256": "3fe9c077be30702187e27e9ed7e07c3a0110c2d8436c81d4211425abec215223",
+      "tamanho_bytes": 4127
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/SUITE_COMPLETA.xml",
+      "sha256": "596614fd6b2281551566adf17acfaa996689f97300c358a541c32bc309da3b16",
+      "tamanho_bytes": 465210
+    },
+    {
+      "arquivo": "docs/mvp_val01/evidencias/VERIFICACOES_ESTATICAS.json",
+      "sha256": "00cdb43cb01501c9da037a75749ca2b0f0270e4e9534129af3ba5b88ece5cd9d",
+      "tamanho_bytes": 576
+    },
+    {
+      "arquivo": "docs/preparacao_4_3B_2B/APROVACAO_PLAZA.md",
+      "sha256": "0d5db8b4e8b069eabedc294cf8ce69820f99d04f4e755272338a20b87a744c36",
+      "tamanho_bytes": 8688
+    },
+    {
+      "arquivo": "docs/preparacao_4_3B_2B/APROVACAO_TREE.md",
+      "sha256": "c07876dd61aeb65748bf5dafceb2d80d573409cab956c8728f77cd562b040912",
+      "tamanho_bytes": 9916
+    },
+    {
+      "arquivo": "docs/preparacao_4_3B_2B/ATESTOS_CINCO_FONTES.md",
+      "sha256": "a22c651725eee779e0a118b0e14d7b72a8c354b978859ee3970b3e4029cfc567",
+      "tamanho_bytes": 10479
+    },
+    {
+      "arquivo": "docs/preparacao_4_3B_2B/PRECEDENCIAS_PROPOSTAS.md",
+      "sha256": "5f292ed543cca6e685b66959d6d099d0ef2fb09fbaae781406b804c06a02f4c4",
+      "tamanho_bytes": 7003
+    },
+    {
+      "arquivo": "docs/preparacao_4_3B_2B/PRONTIDAO_E_CHECKLIST.md",
+      "sha256": "698bf3ede4a6acb034d6f6592032b6e147d66b9762e18ad58e62e617884dd27c",
+      "tamanho_bytes": 14591
+    },
+    {
+      "arquivo": "docs/preparacao_4_3B_2B/REVISAO_COMMITS_LOCAIS.md",
+      "sha256": "5d2e02a3d74cad40b7e36507f0f23f23f169310faf92882ccbc54e0da5d9edea",
+      "tamanho_bytes": 2870
+    },
+    {
+      "arquivo": "docs/preparacao_4_3B_2B/VERIFICACAO_FINAL_E_DECISOES_HUMANAS.md",
+      "sha256": "03c8c7bcce928af0cc9fcc77b7854e1508513314f0953826edab5d311375a32f",
+      "tamanho_bytes": 14668
+    },
+    {
+      "arquivo": "docs/preparacao_4_3B_2B/VIGENCIA_E_VERSOES.md",
+      "sha256": "14a50e8c3aeda5311a80c98e6cc2df7d07584dfa02355ee3b2d1635fca539814",
+      "tamanho_bytes": 8832
+    },
+    {
+      "arquivo": "examples/documentos/gerar_ensaio_importador.py",
+      "sha256": "33b12b94dae6ed2e8def3745237601d85751b3764fcfe60877842f39b0c71650",
+      "tamanho_bytes": 1716
+    },
+    {
+      "arquivo": "examples/fase1/catalogo.sintetico.json",
+      "sha256": "56670b4a101c9d79be7159bdb57819c3a739f988a1c43b84ff84a29708885ee2",
+      "tamanho_bytes": 1568
+    },
+    {
+      "arquivo": "examples/fase2/assinaturas.sinteticas.json",
+      "sha256": "deba8d1e63a13014efb5888e6a59c57a8edfd6c3a4be132e2de16744e59926bb",
+      "tamanho_bytes": 1676
+    },
+    {
+      "arquivo": "examples/fase2/documentos.sinteticos.json",
+      "sha256": "4eb33223b2dfd4ba45eacc8049c8c85614e99dd5628e9f270e92bb164b2affbd",
+      "tamanho_bytes": 758
+    },
+    {
+      "arquivo": "examples/fase2/gerar_demo.py",
+      "sha256": "e5df9956aa25857c9e92e264cf605dfd963fb0f215d8c4933a26a01395f5b5b2",
+      "tamanho_bytes": 4069
+    },
+    {
+      "arquivo": "examples/fase3/layouts_sinteticos.py",
+      "sha256": "64ab7a4a1aa1bad4ae2e23e30a0524bf225ed2f5d356d9ec8ebcf5a95c21a5a0",
+      "tamanho_bytes": 4190
+    },
+    {
+      "arquivo": "examples/fase4/README.md",
+      "sha256": "52f65fcc59d675c8b09d63e8b3b1cdfc7ccb2a1f08e0160b491a57471890559d",
+      "tamanho_bytes": 2834
+    },
+    {
+      "arquivo": "examples/fase4/gerar_relatorio_4_2.py",
+      "sha256": "232a03fd9bd95bd16e7e7184c67ec17503e329cce7975689aa7ff06fe613bdb2",
+      "tamanho_bytes": 6347
+    },
+    {
+      "arquivo": "examples/fase4/habita_mapeamento_sintetico.py",
+      "sha256": "a86e2eb226b7d21f4cc5675babb9e1fb56d902d13fbcf3e53dda81da3266ea56",
+      "tamanho_bytes": 2491
+    },
+    {
+      "arquivo": "examples/fase4/matriz_preliminar_4_3A.json",
+      "sha256": "d6b6b2abb3f1be5b802b082b79f8a4150fb030bd7e481c2a0669328dc3c43146",
+      "tamanho_bytes": 4627
+    },
+    {
+      "arquivo": "examples/fase4/plano.sintetico.json",
+      "sha256": "be9f8caffd184c857e512f6def12f4a454d20b35cd36cc24539a1261850454b6",
+      "tamanho_bytes": 1174
+    },
+    {
+      "arquivo": "examples/fase4/plano_regras.proposta.json",
+      "sha256": "6ad6ed008c70758668035f62c6b536bf6ead17ca2b9bac5b605b83ff91e3b111",
+      "tamanho_bytes": 2648
+    },
+    {
+      "arquivo": "examples/fase4/proposta_configuracao_4_3B.revisada.json",
+      "sha256": "cefa881e3fcadd51f55d1ccfa512c0e9669c6eb51776f9c8d96c57b5813074f5",
+      "tamanho_bytes": 13630
+    },
+    {
+      "arquivo": "examples/fase4/relatorio_sintetico_4_2.json",
+      "sha256": "49e12ffa02d45c12a43ea448d7d024b033738d49208d07da1c951aa4c2cc02db",
+      "tamanho_bytes": 37620
+    },
+    {
+      "arquivo": "examples/fase4/tree_43b1.sintetico.json",
+      "sha256": "9cf10bdf93fa486f0d610bc4d47b0f059c537d33088e08c94f19ef83eb87c67d",
+      "tamanho_bytes": 4564
+    },
+    {
+      "arquivo": "index.html",
+      "sha256": "429c34578caa0822157c636c289e1d1cce5bdef7c091f6a1993c84dc5b8bce0f",
+      "tamanho_bytes": 226
+    },
+    {
+      "arquivo": "pyproject.toml",
+      "sha256": "9d1c4bad94475fc0077938726480e35b654c404e4be8dc323d404cb027008d3f",
+      "tamanho_bytes": 1084
+    },
+    {
+      "arquivo": "requirements-dev.lock",
+      "sha256": "1d7d46adeabbba7d22462f04c3f1b286da74ed6912a68172394d480407ccba9d",
+      "tamanho_bytes": 805
+    },
+    {
+      "arquivo": "schemas/1.0/canonico.schema.json",
+      "sha256": "e167f773e71eea87d6ed695206e41afd25cde7e5231b331784019cf2de744a0c",
+      "tamanho_bytes": 16871
+    },
+    {
+      "arquivo": "schemas/1.0/catalogo.schema.json",
+      "sha256": "cc2ce0c84d6c04f826d8978d7f3c28bfb9840a605d52d9bf9cf08a659d4cd5bc",
+      "tamanho_bytes": 24610
+    },
+    {
+      "arquivo": "schemas/1.0/classificacao.schema.json",
+      "sha256": "4fdd748a78eba3a54cd03fb2c3b8bd2091005f94c6207978e47ce8f7a0961ca9",
+      "tamanho_bytes": 851
+    },
+    {
+      "arquivo": "schemas/1.0/linha_exportacao.schema.json",
+      "sha256": "b3e9d7944c3e4177206ba4a17cd859bab0003ac295a8ccb510d23ed06e46a59d",
+      "tamanho_bytes": 11914
+    },
+    {
+      "arquivo": "schemas/1.0/manifesto.schema.json",
+      "sha256": "88cf6e89638dc95101fd8769428fae49256875d9ffb0db08a4237e50fa41c07d",
+      "tamanho_bytes": 782
+    },
+    {
+      "arquivo": "schemas/1.0/resolucao_documental.schema.json",
+      "sha256": "067bdc5f1afbb6423f6d6c46b490128f32112441f359414d930300f7ef000ab7",
+      "tamanho_bytes": 4214
+    },
+    {
+      "arquivo": "schemas/1.0/resultado_cobranca.schema.json",
+      "sha256": "2ec4af473abedeb65daef97c0ba0451f9954701830abee2e1d80978fcff457f7",
+      "tamanho_bytes": 7060
+    },
+    {
+      "arquivo": "schemas/auditoria/1.0/preparacao_tecnica.schema.json",
+      "sha256": "b26a81bf985d1a49bc136e6ef3653edf96f41eaf03dbf245ec58dc9e06b65a1a",
+      "tamanho_bytes": 39006
+    },
+    {
+      "arquivo": "schemas/auditoria/1.0/recibo.schema.json",
+      "sha256": "6d8fe0fc60103119629d2f480db96c299ecf1900ba3523503e9e63cb55218023",
+      "tamanho_bytes": 1840
+    },
+    {
+      "arquivo": "schemas/auditoria/1.0/recibo_preparacao_tecnica.schema.json",
+      "sha256": "2a1fbf18b6a3359a34902f2cb1df4577293009eb8360dc33c129d6525124fad8",
+      "tamanho_bytes": 1873
+    },
+    {
+      "arquivo": "schemas/auditoria/1.0/reconciliacao.schema.json",
+      "sha256": "5f61163476ee552aceb42cb0ce044d7217fff98d0e5b68b3412885fc685edb86",
+      "tamanho_bytes": 11531
+    },
+    {
+      "arquivo": "schemas/auditoria/1.0/vinculo.schema.json",
+      "sha256": "a51002c16af607ce9848460498a0ec7537de98407320dcefe57bda10823881ea",
+      "tamanho_bytes": 7541
+    },
+    {
+      "arquivo": "schemas/ensaio-integrado-sintetico/1.0/execucao.schema.json",
+      "sha256": "212ce51a4bc19b12e9800daae39a1d2e25c60b152a15cf8a67e1e35a468b3fb5",
+      "tamanho_bytes": 65988
+    },
+    {
+      "arquivo": "schemas/ensaio-integrado-sintetico/1.0/pedido.schema.json",
+      "sha256": "d19c02e6048a614ad51974888b8cc54e863a6912bb2b13c767c99a9a5da1a264",
+      "tamanho_bytes": 3197
+    },
+    {
+      "arquivo": "schemas/ensaio-integrado-sintetico/1.0/recibo.schema.json",
+      "sha256": "34ed6b8b2c85c02b2f4a4b8bc7b178a7be1b9e44ac837685f7f2f7ad3db8a2ff",
+      "tamanho_bytes": 1864
+    },
+    {
+      "arquivo": "schemas/ensaio-integrado-sintetico/1.0/regua.schema.json",
+      "sha256": "68b238100c1e5f07affe07d4e9deccbfd7122e0afd0c5909ee692d1dbb66c2c4",
+      "tamanho_bytes": 1157
+    },
+    {
+      "arquivo": "schemas/ensaio-integrado-sintetico/1.0/reproducao.schema.json",
+      "sha256": "e399be82cb9e6c548c376adbca611c56fe5680b211c06a44736d5352737b7e87",
+      "tamanho_bytes": 44858
+    },
+    {
+      "arquivo": "schemas/escopo-destino/1.1/escopo.schema.json",
+      "sha256": "04ca10a27f6bcdc8217f87db607ce9b235cc721806e50f49b057ded5d306552a",
+      "tamanho_bytes": 8341
+    },
+    {
+      "arquivo": "schemas/processamento-sintetico/1.0/projecao.schema.json",
+      "sha256": "366f922a75457b2c38720faad9b7618d77a950647b5553c517312b094496725c",
+      "tamanho_bytes": 43361
+    },
+    {
+      "arquivo": "schemas/processamento-sintetico/1.0/solicitacao.schema.json",
+      "sha256": "e3a3b08a85f45df5fad343c28523ff47d0b5ac8c45da51e77c4fa3f000e760b5",
+      "tamanho_bytes": 1378
+    },
+    {
+      "arquivo": "schemas/reconhecimento/1.0/assinaturas.schema.json",
+      "sha256": "3fae95f58a9dac17518ccb5296c99d7bd72f2114a62e648d254a7bf2199370f5",
+      "tamanho_bytes": 6032
+    },
+    {
+      "arquivo": "schemas/reconhecimento/1.0/resultado.schema.json",
+      "sha256": "bd23a581977074a1fe0a2e00ec9ac40c46ab5075f465144cfc61ebee4700ed06",
+      "tamanho_bytes": 8571
+    },
+    {
+      "arquivo": "schemas/regras/1.0/acervo.schema.json",
+      "sha256": "e886845525b36698bb79899e6f6788465b1412ee2e176f3d8117fee12b0872ab",
+      "tamanho_bytes": 28000
+    },
+    {
+      "arquivo": "schemas/regras/1.0/autoridade.schema.json",
+      "sha256": "50e97b91f18b1a501b9bfcc0d7b20ce3930a12a033e4d0286945a0e8ce7e6b6e",
+      "tamanho_bytes": 2072
+    },
+    {
+      "arquivo": "schemas/regras/1.0/comando.schema.json",
+      "sha256": "1b795401bdefb45f3596db68d1c55fd2e2ed41ed29ce28863f56e96cf8910e32",
+      "tamanho_bytes": 24831
+    },
+    {
+      "arquivo": "schemas/regras/1.0/estado.schema.json",
+      "sha256": "8ec2c5537d6f86fe9d00041fd90398b4be166933e3ae2bde79d4de968830f04e",
+      "tamanho_bytes": 28485
+    },
+    {
+      "arquivo": "schemas/regras/1.0/evento.schema.json",
+      "sha256": "a5c19c9f6ed653685462c434fcc711c576ac239e3dc4276a87ecd9a48b7db2f4",
+      "tamanho_bytes": 2623
+    },
+    {
+      "arquivo": "schemas/regras/1.0/manifesto.schema.json",
+      "sha256": "bba6e659ecc1fa28abe4476853343d3c084897b7995c9c48fa9e9cedd0a843cd",
+      "tamanho_bytes": 1302
+    },
+    {
+      "arquivo": "schemas/regras/1.0/plano.schema.json",
+      "sha256": "b3158e024af65b9d7428b06899c8c49e4a489a043b8789e0e61b50dbb6864ea0",
+      "tamanho_bytes": 23156
+    },
+    {
+      "arquivo": "schemas/simulacao-privada/1.0/candidato.schema.json",
+      "sha256": "60884ed508aeacb53f02f50d7b195999abc8bfcec2a3d243f924e5eddfd998e0",
+      "tamanho_bytes": 31729
+    },
+    {
+      "arquivo": "schemas/simulacao-privada/1.0/comparacao.schema.json",
+      "sha256": "b492166d7d68f7ff401c366f85b729012d04934253b9c1461d3298c332bf2819",
+      "tamanho_bytes": 11743
+    },
+    {
+      "arquivo": "schemas/simulacao-privada/1.0/execucao.schema.json",
+      "sha256": "e04c040f82211fca19c80ce884f639986b70a3bc10d042a41b7ee654627648c0",
+      "tamanho_bytes": 53444
+    },
+    {
+      "arquivo": "schemas/simulacao-privada/1.0/mapeamento.schema.json",
+      "sha256": "88a43c4fee32935f29ef589f8165ab16780099c17ec44ce3200f9473e0f4edc9",
+      "tamanho_bytes": 2518
+    },
+    {
+      "arquivo": "schemas/simulacao-privada/1.0/matriz_preliminar.schema.json",
+      "sha256": "7ba20a320a0936deadaba25b3317cd5443f5d60cc79cec22baa1318859b44be4",
+      "tamanho_bytes": 4786
+    },
+    {
+      "arquivo": "schemas/simulacao-privada/1.0/pacote.schema.json",
+      "sha256": "3f229235a995ebd3d25dea0f510e43cfa44030635c35cf5b7ccd3c8e56b45008",
+      "tamanho_bytes": 33252
+    },
+    {
+      "arquivo": "schemas/simulacao-privada/1.0/recibo.schema.json",
+      "sha256": "199c51930b23f147ce17cac18d495a0d12031a37833d5e9502a53ec246ec2f95",
+      "tamanho_bytes": 1872
+    },
+    {
+      "arquivo": "schemas/simulacao-privada/1.0/reproducao.schema.json",
+      "sha256": "19f4d984b69aa8e065fbb3561edf4496fb0507ced0493eb2f6deefd52f480259",
+      "tamanho_bytes": 40503
+    },
+    {
+      "arquivo": "schemas/simulacao-privada/1.1/candidato.schema.json",
+      "sha256": "ca0e1b7f44c2c2ba11ea745aa9475d4c07380044c0b609e7f2dad7dad3696446",
+      "tamanho_bytes": 37426
+    },
+    {
+      "arquivo": "schemas/simulacao-privada/1.1/pacote.schema.json",
+      "sha256": "5c4f502418426f0ec07c585f7dd6383971e55a80eab212147300e3d1fb869e8c",
+      "tamanho_bytes": 39040
+    },
+    {
+      "arquivo": "schemas/simulacao/1.0/entrada.schema.json",
+      "sha256": "90edbb7bb579e594b643a43c31b17123d5349ce9379c129fdb3c01b7f5c66b62",
+      "tamanho_bytes": 25420
+    },
+    {
+      "arquivo": "schemas/simulacao/1.0/relatorio.schema.json",
+      "sha256": "d1896b436173dc40c28f032136c2a8cb484527fd54eda612b4573cd3e90987c9",
+      "tamanho_bytes": 38905
+    },
+    {
+      "arquivo": "schemas/simulacao/1.0/solicitacao.schema.json",
+      "sha256": "c856060d09e68726cd0928b49c00125f462c2050a6760d540121863162463a1b",
+      "tamanho_bytes": 1231
+    },
+    {
+      "arquivo": "schemas/vinculos/1.0/acervo.schema.json",
+      "sha256": "778446441ceb60e66be23ff416fd313941d2b5a98da4b174c841a0b34ef765b8",
+      "tamanho_bytes": 12213
+    },
+    {
+      "arquivo": "schemas/vinculos/1.0/snapshot.schema.json",
+      "sha256": "e3b9f37e3458e283159d82c009d7b1c2bf0bedbb22f1556f6191f82000a2fb63",
+      "tamanho_bytes": 12752
+    },
+    {
+      "arquivo": "schemas/vinculos/1.0/vinculo.schema.json",
+      "sha256": "deb06b98bbbbcf029ffba569907e94193308e9e9341669d129859cef52bc2e8e",
+      "tamanho_bytes": 9585
+    },
+    {
+      "arquivo": "scripts/verificar_interface_mvp.py",
+      "sha256": "45c42a95587d2a2aed5a9895b23eb8b9a659b6038ce97430b6e7e5d334e8d9e9",
+      "tamanho_bytes": 3935
+    },
+    {
+      "arquivo": "src/conversor/__init__.py",
+      "sha256": "5974c74dda7817d17e2a4f0f761600225fddf739709c94d318c1fee4af9069dc",
+      "tamanho_bytes": 90
+    },
+    {
+      "arquivo": "src/conversor/adapters/__init__.py",
+      "sha256": "995a28d720400c9f1d8b74712ba5f5016757e01c544134dc77b145259a1ab0e1",
+      "tamanho_bytes": 43
+    },
+    {
+      "arquivo": "src/conversor/adapters/audit_history.py",
+      "sha256": "ac1ddcdbf2bb4466275c9e9f814c2fdb19bf267d6595822de9511791dc4b23e3",
+      "tamanho_bytes": 3894
+    },
+    {
+      "arquivo": "src/conversor/adapters/billing_authority.py",
+      "sha256": "a287a3f30d4160242d814f251c2756ea45115013851343934244efcef450fe59",
+      "tamanho_bytes": 7520
+    },
+    {
+      "arquivo": "src/conversor/adapters/billing_evaluation_authority.py",
+      "sha256": "843f90ea7331abff770d17adddf9de0c4d6e90aa4c4272b19f6014da8e0f2edb",
+      "tamanho_bytes": 816
+    },
+    {
+      "arquivo": "src/conversor/adapters/billing_json.py",
+      "sha256": "a567a7e39fe21b9990036588338ec1559fd0ce7785f1e6808bd1636619f1410b",
+      "tamanho_bytes": 9691
+    },
+    {
+      "arquivo": "src/conversor/adapters/cadastral_reference.py",
+      "sha256": "894bccea36307f8c1fac0e8355428ede914e240407bd2e1d9bf621c9a2ad698f",
+      "tamanho_bytes": 2961
+    },
+    {
+      "arquivo": "src/conversor/adapters/condominium_addresses.py",
+      "sha256": "3c094c114ee3ae3c571c6d0300564fd3cd9aff9f65c53a50d854bd03b879a366",
+      "tamanho_bytes": 4840
+    },
+    {
+      "arquivo": "src/conversor/adapters/document_links_json.py",
+      "sha256": "86796574aaf6c1d572230b2f02ae7844240c7b3bbe1bae86570f50b257e3e131",
+      "tamanho_bytes": 17751
+    },
+    {
+      "arquivo": "src/conversor/adapters/document_probe.py",
+      "sha256": "f8cf1c886990011a3fc926f3b884bb17a96bbb036749d3ba9dd7ed138f47c710",
+      "tamanho_bytes": 9295
+    },
+    {
+      "arquivo": "src/conversor/adapters/historical_xls.py",
+      "sha256": "196ea971863fdabdb6acded30d22fdfaa995d88e3f2586f1e3fe31c72913de31",
+      "tamanho_bytes": 9729
+    },
+    {
+      "arquivo": "src/conversor/adapters/integrated_processing_json.py",
+      "sha256": "52b946777cd9caab04cf6bef50403703e301ab772f0fcb353c67ec871353e3de",
+      "tamanho_bytes": 5194
+    },
+    {
+      "arquivo": "src/conversor/adapters/integration_identity_json.py",
+      "sha256": "d20797c338b016c12c272294e99abbfed7307cd60d21dc3bb38897dfdb4c4cfa",
+      "tamanho_bytes": 898
+    },
+    {
+      "arquivo": "src/conversor/adapters/json_repository.py",
+      "sha256": "6bb856f3ca70a7e24829c6e6aeca1493b1f64120985861a1c4223789f6cba5ed",
+      "tamanho_bytes": 8622
+    },
+    {
+      "arquivo": "src/conversor/adapters/local_addresses.py",
+      "sha256": "b2fd6f4371b6eb6a089fe80617d50dc2a90e65003e197bb8f8d4e17b9d76ddb9",
+      "tamanho_bytes": 5341
+    },
+    {
+      "arquivo": "src/conversor/adapters/private_json.py",
+      "sha256": "7fca5b0738e4facb2df881259ae3cfcab579e0a5a2749ccb8ac46429f09cb253",
+      "tamanho_bytes": 696
+    },
+    {
+      "arquivo": "src/conversor/adapters/private_permissions.py",
+      "sha256": "98e5d3cb3757a28abcc7ba5bbeb9e5d03b1fef2013f5ccddeda3edc999e61936",
+      "tamanho_bytes": 1919
+    },
+    {
+      "arquivo": "src/conversor/adapters/private_simulation_json.py",
+      "sha256": "dc678eabb431b16a87685241d5e067ed2ac1421d1bb20e88cc7e47e0adab9df3",
+      "tamanho_bytes": 12069
+    },
+    {
+      "arquivo": "src/conversor/adapters/protected_sources.py",
+      "sha256": "352968d1e587cb58870df5e4ea89b87729f717e5209c07a0341ea6370051c720",
+      "tamanho_bytes": 1755
+    },
+    {
+      "arquivo": "src/conversor/adapters/scope_reference.py",
+      "sha256": "6a2f10c33229f74108f880c49a0160926d3aa7e4de2ce2f2de9bdb6315515939",
+      "tamanho_bytes": 5470
+    },
+    {
+      "arquivo": "src/conversor/adapters/signature_repository.py",
+      "sha256": "09a2e1ec6ee1b87693aa92c7c7ac7d7244ec8cf0b4d694262ab9dc15fbcb2075",
+      "tamanho_bytes": 1138
+    },
+    {
+      "arquivo": "src/conversor/adapters/simulation_reference.py",
+      "sha256": "fbf06ecf6a2339d6982c274a2193069f07163fe3edcd8d84e67990c60a86940a",
+      "tamanho_bytes": 12171
+    },
+    {
+      "arquivo": "src/conversor/adapters/windows_acl_evidence.py",
+      "sha256": "c0077055370402c36605b288540af79e91c55331f5baa8eeb4b23c1bae254388",
+      "tamanho_bytes": 15434
+    },
+    {
+      "arquivo": "src/conversor/adapters/xlsx_reader.py",
+      "sha256": "1389dc5bdbda84f9984f733cd5077e7e524e83e806b043e794034b5c3826b072",
+      "tamanho_bytes": 5292
+    },
+    {
+      "arquivo": "src/conversor/application/__init__.py",
+      "sha256": "02300bf0dec955158f8e364d2dfac7e84c749c482f0c772c77c6a1844b7a9f96",
+      "tamanho_bytes": 62
+    },
+    {
+      "arquivo": "src/conversor/application/bbz_cadastro.py",
+      "sha256": "b8d14785466ec4238f83f7fbe1b7ebe1772645c6ab571b926741846a7873a8fd",
+      "tamanho_bytes": 16082
+    },
+    {
+      "arquivo": "src/conversor/application/beach_parque_cadastro.py",
+      "sha256": "677bc565313f093d78099f1532bf06ebcd11f03bc29123dd4a6efb28aaadc254",
+      "tamanho_bytes": 15849
+    },
+    {
+      "arquivo": "src/conversor/application/billing_evaluation.py",
+      "sha256": "ee0cac0652201a0c49011fef2627546e3d52fbefc5490709085413acd29b7a7d",
+      "tamanho_bytes": 11382
+    },
+    {
+      "arquivo": "src/conversor/application/billing_evaluation_ports.py",
+      "sha256": "9d0751f399466becc5bfb63f53fc1ad093c1ee878bd78c3ee61d80492aafb917",
+      "tamanho_bytes": 377
+    },
+    {
+      "arquivo": "src/conversor/application/billing_plans.py",
+      "sha256": "13037e1f8aa5004853d1ab7053fff447479c68426103d93c406bab80ea17c2a5",
+      "tamanho_bytes": 1162
+    },
+    {
+      "arquivo": "src/conversor/application/billing_ports.py",
+      "sha256": "d972d914727b68522397d7eb9daa21f2fc80b708bccb2d91134591fff8ffb6db",
+      "tamanho_bytes": 735
+    },
+    {
+      "arquivo": "src/conversor/application/cadastral_rows.py",
+      "sha256": "7038e847dfe5673e163a5c593bf1bf849d9b5ba6ecdd853e283a271ffc395b86",
+      "tamanho_bytes": 3356
+    },
+    {
+      "arquivo": "src/conversor/application/cadastro.py",
+      "sha256": "ecb6b640c996b5a0b2617fd98a66a740b0434f9c5f1326b44cb4fcd3113f6339",
+      "tamanho_bytes": 6682
+    },
+    {
+      "arquivo": "src/conversor/application/configuration.py",
+      "sha256": "cc017b2966540787a088d866deb1a565b5d35ba67b2bf71ba5c71199429a8f9d",
+      "tamanho_bytes": 5449
+    },
+    {
+      "arquivo": "src/conversor/application/conversion_validation.py",
+      "sha256": "3db33cae56f24bf7639a6eedd4a0629d1390eac79a232ec29a7c03f65cd6bdb0",
+      "tamanho_bytes": 10373
+    },
+    {
+      "arquivo": "src/conversor/application/debt_descriptions.py",
+      "sha256": "136299a98c88ce0feb5cfbccdff35de6ab05d4ce14d3f18bb7ea9c9ac451ae0c",
+      "tamanho_bytes": 14332
+    },
+    {
+      "arquivo": "src/conversor/application/document_link_ports.py",
+      "sha256": "378ea8e049d814b365f3c3ccdbee76261f8175bfe7c2f3309455f5be32a2f6cf",
+      "tamanho_bytes": 1096
+    },
+    {
+      "arquivo": "src/conversor/application/document_links.py",
+      "sha256": "b42e060b376d2bb84e9903f6422e227c2525100cb57aaa9b7e690f9e7c975a22",
+      "tamanho_bytes": 12113
+    },
+    {
+      "arquivo": "src/conversor/application/documents.py",
+      "sha256": "ab7e93e73126e943cbda73b65ebb7196bc6d5e42eb86c4caf0db9275628d2376",
+      "tamanho_bytes": 1679
+    },
+    {
+      "arquivo": "src/conversor/application/enrichment.py",
+      "sha256": "62978e61d618e5f606d00a430f87ecd259f0569a0cf821765258301672d80008",
+      "tamanho_bytes": 6679
+    },
+    {
+      "arquivo": "src/conversor/application/exp04_preparation.py",
+      "sha256": "984c5673942eda2517b5b84237b76ee502b4a5369dafba353f02e9bd602f413d",
+      "tamanho_bytes": 7913
+    },
+    {
+      "arquivo": "src/conversor/application/grouped_diagnostics.py",
+      "sha256": "fc98490fca08bdbc600474d994ef1e56b69ac7fef7d7627d4deee7589e22bd0e",
+      "tamanho_bytes": 2766
+    },
+    {
+      "arquivo": "src/conversor/application/integrated_processing.py",
+      "sha256": "edaa0ee9d2b8027a4930c009fc367dcdc3994d7a925afa4ca1937e0bc09e3be4",
+      "tamanho_bytes": 10741
+    },
+    {
+      "arquivo": "src/conversor/application/integrated_processing_ports.py",
+      "sha256": "880efb51c2da25cebf82e968d3ace1f486528279ac3359cbca7bda2d84d0e9f5",
+      "tamanho_bytes": 1119
+    },
+    {
+      "arquivo": "src/conversor/application/integration_identity_ports.py",
+      "sha256": "b526bdda0ed2a5cb40d3507e123a44c07f441009516403148892ecd3ca74f6cd",
+      "tamanho_bytes": 378
+    },
+    {
+      "arquivo": "src/conversor/application/itajuba.py",
+      "sha256": "a2f3b7d5ed0b7de735f229c5b9e235e93f9e8f4c4dc5838fb695354642512601",
+      "tamanho_bytes": 1550
+    },
+    {
+      "arquivo": "src/conversor/application/oma_cadastro.py",
+      "sha256": "5278aa4f541007c72c5ae792dd11cb511a5ea195e1dcdad30e778eb69d172632",
+      "tamanho_bytes": 3322
+    },
+    {
+      "arquivo": "src/conversor/application/passaredo_cadastro.py",
+      "sha256": "ec5e03f7881f33c90a2114aab002158ed42781a268350a0814784bc0f4597736",
+      "tamanho_bytes": 5916
+    },
+    {
+      "arquivo": "src/conversor/application/ports.py",
+      "sha256": "ae32bea4f1b51465835a390cc3cdecf4f7a9cf60c312b968f8f00176b70d02d6",
+      "tamanho_bytes": 1934
+    },
+    {
+      "arquivo": "src/conversor/application/private_simulation.py",
+      "sha256": "29cdd4bc6ef7ed78fca7fdd0d2fcd8006c475dced6ce0fdea768efdfee95af9a",
+      "tamanho_bytes": 6484
+    },
+    {
+      "arquivo": "src/conversor/application/private_simulation_ports.py",
+      "sha256": "5097e4cb1c1816cc110a35d4cfe5323ba3faa2fafb3017040ada4e7e475af132",
+      "tamanho_bytes": 1629
+    },
+    {
+      "arquivo": "src/conversor/application/reading.py",
+      "sha256": "c2782d09bb19c6e2569d2701862a0578e3c666b2702371806eef390f6d83aa0e",
+      "tamanho_bytes": 3842
+    },
+    {
+      "arquivo": "src/conversor/application/recognition.py",
+      "sha256": "0b30e09813e9e339eac7f0d89c50bcba076bbf4aec0c1ea45fb9ca714f252463",
+      "tamanho_bytes": 9989
+    },
+    {
+      "arquivo": "src/conversor/application/recognition_ports.py",
+      "sha256": "b7b05a3062ebb115a6b2d33c7703dcde026b6dd9f90c6a25eac0eeebd9e93b14",
+      "tamanho_bytes": 321
+    },
+    {
+      "arquivo": "src/conversor/application/simulation_inventory.py",
+      "sha256": "e5735c8c65e5d8792ff4186b636165be9342458c8f5054d2ba1d88ac107dc59f",
+      "tamanho_bytes": 9054
+    },
+    {
+      "arquivo": "src/conversor/application/synthetic_processing.py",
+      "sha256": "b914235b840e280a4f1ce1ada56d6982c52c8f02703c137c8f1763549710b134",
+      "tamanho_bytes": 4890
+    },
+    {
+      "arquivo": "src/conversor/application/vero_cadastro.py",
+      "sha256": "96fad1929431675eab9e1a85cdc97357464f13778937b6bd8ed189f935a651f9",
+      "tamanho_bytes": 5150
+    },
+    {
+      "arquivo": "src/conversor/audit_schemas.py",
+      "sha256": "e6864d4af23e9962bea9f64d2a77b5df37f62aa1a598b7cdb0f917e928d6833d",
+      "tamanho_bytes": 1846
+    },
+    {
+      "arquivo": "src/conversor/billing_schemas.py",
+      "sha256": "26ac65981f59a060dded9ca49db2223fbea774bc52a8b1b5003f7983b8bffc6d",
+      "tamanho_bytes": 1695
+    },
+    {
+      "arquivo": "src/conversor/cli.py",
+      "sha256": "2ce2bd8126ae17140e53b134847bf9860562a8f082ea2e9094207e5361747071",
+      "tamanho_bytes": 4573
+    },
+    {
+      "arquivo": "src/conversor/core/__init__.py",
+      "sha256": "5da8f69d2459dd999c41e7fe75d9c3f86686bc1d7f235a8c20e312a0493af959",
+      "tamanho_bytes": 85
+    },
+    {
+      "arquivo": "src/conversor/core/format_detector.py",
+      "sha256": "f0d1097036e806af9ea258102c0a00fb7aa3de4dc4156d52ca09631a0376406d",
+      "tamanho_bytes": 1940
+    },
+    {
+      "arquivo": "src/conversor/document_link_schemas.py",
+      "sha256": "98c5dbf42a20b2158b8d246f01217d54e089701fe5d8be76ac5335b6afcd30e5",
+      "tamanho_bytes": 1356
+    },
+    {
+      "arquivo": "src/conversor/domain/__init__.py",
+      "sha256": "bc052f6074f484c1443ea97984ba73a56e88cd3cdb7fd2e97b7a96f71dfb6da8",
+      "tamanho_bytes": 68
+    },
+    {
+      "arquivo": "src/conversor/domain/audit_identity.py",
+      "sha256": "1499009bd2a52bc2feb4572b5a7a38a09892531bb87a7bd02d901c7753ad20fe",
+      "tamanho_bytes": 5281
+    },
+    {
+      "arquivo": "src/conversor/domain/base.py",
+      "sha256": "ccf8c3ab7a52492ffc8d35c8b1377bfe41526d25626e66c8106db73240d61349",
+      "tamanho_bytes": 1578
+    },
+    {
+      "arquivo": "src/conversor/domain/bbz_cadastro.py",
+      "sha256": "a6b8d9a64d97733f47cf3f2cfa710f331668c9711b7ace069da6568aff900a80",
+      "tamanho_bytes": 1279
+    },
+    {
+      "arquivo": "src/conversor/domain/beach_parque.py",
+      "sha256": "974d59a4dea038832c70204ef2c94bed6ede95c11cb13631b30f7f86fb9d5f50",
+      "tamanho_bytes": 1326
+    },
+    {
+      "arquivo": "src/conversor/domain/billing_evaluation.py",
+      "sha256": "17abcfcef9fb6616d69530fd6bf13be5439b61faba4585d515e8a50f4abf60ff",
+      "tamanho_bytes": 4751
+    },
+    {
+      "arquivo": "src/conversor/domain/billing_lifecycle.py",
+      "sha256": "29bb1d58ae842c7cbdb533fd1614e520e1d82bea0a1242a4ff93e4cf64aca3be",
+      "tamanho_bytes": 4300
+    },
+    {
+      "arquivo": "src/conversor/domain/billing_rules.py",
+      "sha256": "ccc044a950b817995d6be0f5ae0eb3810d170345bf4818c988d61bcd5daa4803",
+      "tamanho_bytes": 9516
+    },
+    {
+      "arquivo": "src/conversor/domain/canonical.py",
+      "sha256": "9e70788a0dbc70329f03cc25b8bbaae529e410603bb150228117de8e41de8023",
+      "tamanho_bytes": 8832
+    },
+    {
+      "arquivo": "src/conversor/domain/catalog.py",
+      "sha256": "27c4b7622b10bf630a415e0e8ffea02d155a966564302da65c5e799799b2eccb",
+      "tamanho_bytes": 10045
+    },
+    {
+      "arquivo": "src/conversor/domain/debt_description.py",
+      "sha256": "0dd1c43462c2f36cef56410dfef6b01fa1b26e4d7927a43fab7069a1f2f821f8",
+      "tamanho_bytes": 3299
+    },
+    {
+      "arquivo": "src/conversor/domain/document_links.py",
+      "sha256": "4858cd61da7b346034b899b4a5e0642420d5db3191b1a21a946a96a2237d6443",
+      "tamanho_bytes": 4249
+    },
+    {
+      "arquivo": "src/conversor/domain/document_scope.py",
+      "sha256": "e514d79c3df9120686d41214692b0f4019658c2b5d4ce7d8c0fd5621853a1372",
+      "tamanho_bytes": 4558
+    },
+    {
+      "arquivo": "src/conversor/domain/documents.py",
+      "sha256": "5b104fb4fcf71079567e9a959033901b5e3fc813fcaa80bd7eff67e879dad943",
+      "tamanho_bytes": 2272
+    },
+    {
+      "arquivo": "src/conversor/domain/forest_hill.py",
+      "sha256": "c77ca1a5c772d08e70e6f41c1070f2600e051e3a3f65ea20411cca06a99055c9",
+      "tamanho_bytes": 1295
+    },
+    {
+      "arquivo": "src/conversor/domain/identity.py",
+      "sha256": "6612e99c0cf982ad6951428be7e576938a1bbb1e7e3dcb2af5d3fba6dae1f2b8",
+      "tamanho_bytes": 684
+    },
+    {
+      "arquivo": "src/conversor/domain/integrated_processing.py",
+      "sha256": "0f91de5adfbde66454a6ea44641ac5c577a7dca0af298da91f8c0fd1bb712290",
+      "tamanho_bytes": 4664
+    },
+    {
+      "arquivo": "src/conversor/domain/integration_identity.py",
+      "sha256": "74277e4375fcb98bc1be063c804268cb196fbed8f6772d03aef64f3bd54887aa",
+      "tamanho_bytes": 2149
+    },
+    {
+      "arquivo": "src/conversor/domain/itajuba.py",
+      "sha256": "89d90faaba2c073a5dd8ccc44d4d03e62e3ba6e9dddfbac12d8309194165e5a9",
+      "tamanho_bytes": 402
+    },
+    {
+      "arquivo": "src/conversor/domain/oma.py",
+      "sha256": "479224bd0543976fbf8d4897b2126f645077dc9cf9305a7bddd3aa8f3600e12d",
+      "tamanho_bytes": 1175
+    },
+    {
+      "arquivo": "src/conversor/domain/private_simulation.py",
+      "sha256": "401dc2bef6da08ecd62da61432929861514bece6f7f8bb795f24108a958f34ef",
+      "tamanho_bytes": 5084
+    },
+    {
+      "arquivo": "src/conversor/domain/recognition.py",
+      "sha256": "0c135bc2561acd85d7f3a0ecd1928d3710b6fc80f17197accb8fc188e2290452",
+      "tamanho_bytes": 8107
+    },
+    {
+      "arquivo": "src/conversor/domain/rule_preparation.py",
+      "sha256": "23c2b62788df8b56f4b129dd1551323eed0408b743d00487d18f139274fc72ac",
+      "tamanho_bytes": 3004
+    },
+    {
+      "arquivo": "src/conversor/domain/simulation_comparison.py",
+      "sha256": "463ed015e22bcbd15f7a03d34a7484785b9c8b72d74695747ef8d5b3f6a23776",
+      "tamanho_bytes": 2807
+    },
+    {
+      "arquivo": "src/conversor/domain/synthetic_processing.py",
+      "sha256": "333c98c30866abb3af3c94a7c0e550def0c1e6c16e610318e9c7bc782b4caa51",
+      "tamanho_bytes": 3200
+    },
+    {
+      "arquivo": "src/conversor/domain/template.py",
+      "sha256": "f2c4de5df621df1a85e8dc4f09dbb816eb20163f56a75015937085e81a66dc3d",
+      "tamanho_bytes": 1113
+    },
+    {
+      "arquivo": "src/conversor/domain/vero_encanto.py",
+      "sha256": "e53b884ebd5929de26ecd2ceaf8ab895597c76a07bdee49f4951ae366e9c1d51",
+      "tamanho_bytes": 486
+    },
+    {
+      "arquivo": "src/conversor/evaluation_schemas.py",
+      "sha256": "02d1689d70a5b845585ff46029d938ae939fbf707dbb0624555e7167318b058b",
+      "tamanho_bytes": 1380
+    },
+    {
+      "arquivo": "src/conversor/export/__init__.py",
+      "sha256": "de2181ead65947a2db0d43a49cc3cf075503cf72514852ebda348115cf3910d5",
+      "tamanho_bytes": 64
+    },
+    {
+      "arquivo": "src/conversor/export/build_lines.py",
+      "sha256": "1209011f30c44c6087d174cd05d4b9bdb21536a6be81dad5fcf75091b6d3d0c4",
+      "tamanho_bytes": 6245
+    },
+    {
+      "arquivo": "src/conversor/export/contract.py",
+      "sha256": "2e89b59fc46616f9bd0d81b5900f76c860a3d9e066419055ae89e650f4db6bf3",
+      "tamanho_bytes": 3127
+    },
+    {
+      "arquivo": "src/conversor/export/historical_comparison.py",
+      "sha256": "08b82e877acfd92bc45d2ce86ea830a25744e55661b144c917166088ea5ef708",
+      "tamanho_bytes": 6949
+    },
+    {
+      "arquivo": "src/conversor/export/identifiers.py",
+      "sha256": "534f561bf4cd67e4f8d9ad1aeedd1f5a78677b68f8b8c05b577b79e5ccdb5c08",
+      "tamanho_bytes": 14048
+    },
+    {
+      "arquivo": "src/conversor/export/xlsx.py",
+      "sha256": "7559f9ea5e7c3a87d4f91b9e3aeb40706d0fae3c200534534672a67fef7e6e1e",
+      "tamanho_bytes": 4325
+    },
+    {
+      "arquivo": "src/conversor/integrated_processing_schemas.py",
+      "sha256": "7321f07d034a8284dec5f0c6b22adf1bfb2a25f076b5758072bff44752d1ebc7",
+      "tamanho_bytes": 1702
+    },
+    {
+      "arquivo": "src/conversor/laboratorio/__init__.py",
+      "sha256": "5bc19dcb21ab082bab0169f51d091336bb0b0cb4ab4fdb5e0b3106b403884834",
+      "tamanho_bytes": 99
+    },
+    {
+      "arquivo": "src/conversor/laboratorio/__main__.py",
+      "sha256": "908f537eeae15c8629a35d05da7f585e93e98db917d5e62a7a893beef1cfa6a6",
+      "tamanho_bytes": 1407
+    },
+    {
+      "arquivo": "src/conversor/laboratorio/comparison.py",
+      "sha256": "c4cd7926e685a9e4b5642aeffeb3029d0aca8ab6c4ba2966919d441a11c93eb5",
+      "tamanho_bytes": 7096
+    },
+    {
+      "arquivo": "src/conversor/laboratorio/config.py",
+      "sha256": "9857c5c703e5b1a32cd054980ad9fa00f9ae2aeb56347a02985997d069a5c5e0",
+      "tamanho_bytes": 3258
+    },
+    {
+      "arquivo": "src/conversor/laboratorio/review.py",
+      "sha256": "c6b32773baf041b1baed4b7799285dfd01b40b27d23207044e8963d0dd345e6b",
+      "tamanho_bytes": 10124
+    },
+    {
+      "arquivo": "src/conversor/laboratorio/run.py",
+      "sha256": "213ccbe2614e4ae4a02593f48ce64d4f8659835bda7c08ac8f5cfbb6ae19a251",
+      "tamanho_bytes": 14146
+    },
+    {
+      "arquivo": "src/conversor/private_simulation_schemas.py",
+      "sha256": "8dfa2916b8e4e02e65057812d7083199b455e91015cb53764fc55495ae8d8793",
+      "tamanho_bytes": 1814
+    },
+    {
+      "arquivo": "src/conversor/readers/__init__.py",
+      "sha256": "a0f0376801c8c95c4314f78124c35afe21fee718ee34722630d3aae09c762c88",
+      "tamanho_bytes": 76
+    },
+    {
+      "arquivo": "src/conversor/readers/auto_gestao_identity.py",
+      "sha256": "2ca9d6e1a94b77261c7593dddcd5cc721fca4763303fd9fbde1b23b5f65cb935",
+      "tamanho_bytes": 4679
+    },
+    {
+      "arquivo": "src/conversor/readers/bbz_cadastro.py",
+      "sha256": "c08d7a20bcb38839f19348e80159babe845c4fa9af73c752b40140c4ea811aef",
+      "tamanho_bytes": 19941
+    },
+    {
+      "arquivo": "src/conversor/readers/bbz_xlsx.py",
+      "sha256": "e225f8334f6b41d7fc92c66abb475cc4c9a3792c2194aa390013798a482ea998",
+      "tamanho_bytes": 13741
+    },
+    {
+      "arquivo": "src/conversor/readers/beach_parque_cadastro.py",
+      "sha256": "553ea547bb7e77c522ddbb5842702f28ad7fb02c1c0868cf549b9c034c602db7",
+      "tamanho_bytes": 20159
+    },
+    {
+      "arquivo": "src/conversor/readers/beach_parque_identity.py",
+      "sha256": "9eece76ac6c4c9b7b2e054ba76a1ce698e48f4b5a12eaa6edd4e8c3e92e2963d",
+      "tamanho_bytes": 1556
+    },
+    {
+      "arquivo": "src/conversor/readers/beach_parque_xlsx.py",
+      "sha256": "d51d30c8faf427133b9d274f6f7ad10a44f52782253b2e3aa11300c0bb24a28a",
+      "tamanho_bytes": 14349
+    },
+    {
+      "arquivo": "src/conversor/readers/cadastro.py",
+      "sha256": "6a235c71792ae943ea2c0d16d70f831192380da14f4f7f246cb2b40cae7e392b",
+      "tamanho_bytes": 3143
+    },
+    {
+      "arquivo": "src/conversor/readers/cadastro_real.py",
+      "sha256": "306fffa751e0164aeb460a608ea625cf9988a8a63092d9474cd1936803cf1fbf",
+      "tamanho_bytes": 5269
+    },
+    {
+      "arquivo": "src/conversor/readers/contact_segments.py",
+      "sha256": "59c66413b4af7bcb1a6c42549fc2857b33a6d75e6521bf880779573127b19150",
+      "tamanho_bytes": 4215
+    },
+    {
+      "arquivo": "src/conversor/readers/contracts.py",
+      "sha256": "8d01df7bbbd4a7433eeb96d4dbc7cb29aa18ee40f4204c4e70774314e5597414",
+      "tamanho_bytes": 1657
+    },
+    {
+      "arquivo": "src/conversor/readers/do_it_cadastro.py",
+      "sha256": "30094775d2f46b0bcbd32c49a41a70a7b3f36618f1740ce89612dcfc1bdceb4e",
+      "tamanho_bytes": 4928
+    },
+    {
+      "arquivo": "src/conversor/readers/do_it_xlsx.py",
+      "sha256": "287de91a4f8ccbccff18be2fffd3f0ae5b693a888fd7749dbbd4eeb00141aa76",
+      "tamanho_bytes": 10807
+    },
+    {
+      "arquivo": "src/conversor/readers/exp04_identity.py",
+      "sha256": "358a08ecfa4fbfa4fa046f52b0742b9e40d23283e82e9ce4064cad1436ed5659",
+      "tamanho_bytes": 2448
+    },
+    {
+      "arquivo": "src/conversor/readers/fl.py",
+      "sha256": "3c493dafcb0228694c1b1206c95bec4591789c73bcfeaf7654144db4feb76ee1",
+      "tamanho_bytes": 3247
+    },
+    {
+      "arquivo": "src/conversor/readers/fl_real.py",
+      "sha256": "0965eeaa96a6d3cee6dd4b25d51193e2db4284605da0904ae9c64cf680eb0c2b",
+      "tamanho_bytes": 7934
+    },
+    {
+      "arquivo": "src/conversor/readers/forest_hill.py",
+      "sha256": "ee0ad1d3965384c744bd1961787c40a0853bd50adf5fbde77de9757404aaa800",
+      "tamanho_bytes": 1205
+    },
+    {
+      "arquivo": "src/conversor/readers/habita.py",
+      "sha256": "95b69518f121e623967802d918cbcc5ee519fa5d53e55ce05f98c51b33b217a7",
+      "tamanho_bytes": 5033
+    },
+    {
+      "arquivo": "src/conversor/readers/habita_closing.py",
+      "sha256": "20b309de9ea6ad7123c9f8b41adc5e8733e0388a78452f176915961a2062014b",
+      "tamanho_bytes": 9632
+    },
+    {
+      "arquivo": "src/conversor/readers/habita_contacts.py",
+      "sha256": "8d6d9b843adc8b5098efbab306e795f4f5db17085569c497a23368369aaf0cde",
+      "tamanho_bytes": 1643
+    },
+    {
+      "arquivo": "src/conversor/readers/habita_point_coverage.py",
+      "sha256": "40e305ffb4f5ddd0b4dcd64002c43d4612663497cd5fc094999b555e1e926c65",
+      "tamanho_bytes": 8323
+    },
+    {
+      "arquivo": "src/conversor/readers/habita_real.py",
+      "sha256": "2b512034aed3edcc490de11e54e536e5f3b2b4f746de6c7d9ea6b7c9c1f75a25",
+      "tamanho_bytes": 7963
+    },
+    {
+      "arquivo": "src/conversor/readers/itajuba_cadastro.py",
+      "sha256": "d3b936dae7f311e3de1d57b753b7caccc6c070ade59dd9538ad4dd9055d4d84a",
+      "tamanho_bytes": 8613
+    },
+    {
+      "arquivo": "src/conversor/readers/itajuba_identity.py",
+      "sha256": "c7b4d855fa305b0cd6fca9561fe33b55f9ec518b8642b3d5e762526824af64e5",
+      "tamanho_bytes": 1385
+    },
+    {
+      "arquivo": "src/conversor/readers/itajuba_pdf.py",
+      "sha256": "5d05db211867ad8cf3cadfbb943564406f3305e6b42a13983e4e448275ca4aa6",
+      "tamanho_bytes": 10708
+    },
+    {
+      "arquivo": "src/conversor/readers/oma_cadastro.py",
+      "sha256": "47069c223e49e588957ec96e9646a640bf1bce6ace558929ef58b25d7d4a5fe5",
+      "tamanho_bytes": 12900
+    },
+    {
+      "arquivo": "src/conversor/readers/oma_identity.py",
+      "sha256": "0506f98beb67e706981ccf6f7547544f5a4bf518a544ea86a92082646fb7d194",
+      "tamanho_bytes": 2131
+    },
+    {
+      "arquivo": "src/conversor/readers/oma_xlsx.py",
+      "sha256": "61d096038c077e2f420aab732e82d688ae5a3a9ce1b7389b43b6264624e686a0",
+      "tamanho_bytes": 11507
+    },
+    {
+      "arquivo": "src/conversor/readers/operational.py",
+      "sha256": "aaf6411a1393ef5e9704e1b8cfa482cb79fdb4da1d41e46cc7062dd73b28e2d8",
+      "tamanho_bytes": 10763
+    },
+    {
+      "arquivo": "src/conversor/readers/passaredo_cadastro.py",
+      "sha256": "8c88ca6a76763d12a543374af36df0f4eaa7c3c8d54409b0cab79564e5243292",
+      "tamanho_bytes": 10765
+    },
+    {
+      "arquivo": "src/conversor/readers/passaredo_canonical.py",
+      "sha256": "fad541697401c64211291fb5f1e0fa4968508b6267373a1daf1e353797e2d757",
+      "tamanho_bytes": 5955
+    },
+    {
+      "arquivo": "src/conversor/readers/passaredo_inadimplencia.py",
+      "sha256": "d7f9ea49f0da48488108fc2e9d7c8d177bfbcc4ddb600b6c4312d947a1c8dfd3",
+      "tamanho_bytes": 4768
+    },
+    {
+      "arquivo": "src/conversor/readers/passaredo_table.py",
+      "sha256": "6840d1c68d9f3707102079497af0d15d65c07e8f4f9626d1618425ca68d51dab",
+      "tamanho_bytes": 2575
+    },
+    {
+      "arquivo": "src/conversor/readers/real_support.py",
+      "sha256": "c025be65427d13dbf4e35bf015d00bf6451bd8f6f667b66750a5848465f191fc",
+      "tamanho_bytes": 9400
+    },
+    {
+      "arquivo": "src/conversor/readers/text_support.py",
+      "sha256": "a97a1f8dd51ea7c2c900d6ff9f1e5395aca12db2f84b67aca0a456da33c0ef01",
+      "tamanho_bytes": 9257
+    },
+    {
+      "arquivo": "src/conversor/readers/vero_cadastro.py",
+      "sha256": "87ce0eff6729062d743d5a563d95a7e384a45050975dc56480f2e9c704f0fd9a",
+      "tamanho_bytes": 11645
+    },
+    {
+      "arquivo": "src/conversor/readers/vero_identity.py",
+      "sha256": "283d14ed5ac9a32d0e2c0f093b0576d77380e0aa168c8148f537537ff63f7bea",
+      "tamanho_bytes": 1364
+    },
+    {
+      "arquivo": "src/conversor/readers/vero_xlsx.py",
+      "sha256": "f0dd58980ae837183a7979051c2788984bffd1ce8fd14ff2ee37e26707354811",
+      "tamanho_bytes": 9527
+    },
+    {
+      "arquivo": "src/conversor/recognition_schemas.py",
+      "sha256": "1a7e65c015baa315c3f671972e58723ca187a199046e8eab17880cb7860f05d8",
+      "tamanho_bytes": 1377
+    },
+    {
+      "arquivo": "src/conversor/rules/__init__.py",
+      "sha256": "89a0f550db9d062db828e533bf9ffe13005b696c7c5be922e8a44ec094e2ecf4",
+      "tamanho_bytes": 83
+    },
+    {
+      "arquivo": "src/conversor/rules/conditions.py",
+      "sha256": "778551832b136ac44ee0bcebf5e10cfc8881ece6d80cda051030b8c01ad39955",
+      "tamanho_bytes": 6051
+    },
+    {
+      "arquivo": "src/conversor/rules/engine.py",
+      "sha256": "343d99a53e5a1584e15c12eabc6f6a6f64ceef05fd2409f249467be1f139acc4",
+      "tamanho_bytes": 3858
+    },
+    {
+      "arquivo": "src/conversor/rules/laboratory.py",
+      "sha256": "b75a3dc45534abdb962a3ec2df37a3aeca1177cb4890c981461babd26e49b404",
+      "tamanho_bytes": 2582
+    },
+    {
+      "arquivo": "src/conversor/schemas.py",
+      "sha256": "834b7c961594d13fbbdddeb6032739205024cb6904d835e4a42ea995d92c5391",
+      "tamanho_bytes": 1832
+    },
+    {
+      "arquivo": "src/conversor/synthetic_processing_schemas.py",
+      "sha256": "0210a34922cdb42a01a699b712e4d7224fe963e66a02a4682e8afdebb7e49a99",
+      "tamanho_bytes": 1497
+    },
+    {
+      "arquivo": "src/conversor/validacao_leitores.py",
+      "sha256": "1b4c53a6f24b1eabb8109488e43a3cd64700402f43652308c54ed594ad907373",
+      "tamanho_bytes": 10634
+    },
+    {
+      "arquivo": "src/conversor/web/__init__.py",
+      "sha256": "9d0347a695fe3cb614c164ad7350b42c4e64bf03ba0c406ff0c03680a081169e",
+      "tamanho_bytes": 76
+    },
+    {
+      "arquivo": "src/conversor/web/__main__.py",
+      "sha256": "af0cca9543ca95cb9b28ba8e3e097d7df4994be399c09b84ac82b377f56500d8",
+      "tamanho_bytes": 1273
+    },
+    {
+      "arquivo": "src/conversor/web/app.py",
+      "sha256": "26983fc7aa5ceba3ab0054bf801327f159f3e2de855d2b25d299d8104e0553d2",
+      "tamanho_bytes": 29660
+    },
+    {
+      "arquivo": "src/conversor/web/demo.py",
+      "sha256": "c5aa039092b5445ae2e8ee73ebdea86af5a7d4858d3585b6e0d47ea30ac4f256",
+      "tamanho_bytes": 3291
+    },
+    {
+      "arquivo": "src/conversor/web/ephemeral.py",
+      "sha256": "38066a52a7af98d6cdc2ffe9b1a9c40ef82250d4903d5c54df9a4d84bfc65a2a",
+      "tamanho_bytes": 31741
+    },
+    {
+      "arquivo": "src/conversor/web/exp04_historicos.json",
+      "sha256": "1129075ea2315b9473aff0480a339ec5eb1dd600d320f86acc3f9eddd28c6bfd",
+      "tamanho_bytes": 1401
+    },
+    {
+      "arquivo": "src/conversor/web/identidades_integracao.json",
+      "sha256": "64973b77fbf7628e5b0e314ed107ace7b24a43cd693c3723f6b59676e06bdc53",
+      "tamanho_bytes": 1862
+    },
+    {
+      "arquivo": "src/conversor/web/local_context.py",
+      "sha256": "236929271a14253d570ac2ed468a37b0af1de6247e1bec0635ff897922ca8797",
+      "tamanho_bytes": 8644
+    },
+    {
+      "arquivo": "src/conversor/web/perfis.json",
+      "sha256": "22dda84412f5d828de3189a3893837789e77d053f27284833811d413cf28fc95",
+      "tamanho_bytes": 26341
+    },
+    {
+      "arquivo": "src/conversor/web/perfis_saida.json",
+      "sha256": "7530b373109a8697d711955659a388155891f1e6f5b839f17205b40070362013",
+      "tamanho_bytes": 12688
+    },
+    {
+      "arquivo": "src/conversor/web/service.py",
+      "sha256": "8c45b0873fb332af58691d4d9dd5e2877bbe26314f98c9c8d9adc94dade2a425",
+      "tamanho_bytes": 70311
+    },
+    {
+      "arquivo": "src/conversor/web/static/app.js",
+      "sha256": "e0fbd411355563519b0ba01c886620ee7e8ba170ddc467908bf40a3db7922538",
+      "tamanho_bytes": 33080
+    },
+    {
+      "arquivo": "src/conversor/web/static/classico.css",
+      "sha256": "89242d66a54449d949527e2e4674a40ed21ae50f8e6e560acaeab7f93d7179c6",
+      "tamanho_bytes": 4891
+    },
+    {
+      "arquivo": "src/conversor/web/static/classico.html",
+      "sha256": "aca2b07420d40c97c3309a573af6540e1d3171db8ec6f48d7375a5a1c4432d53",
+      "tamanho_bytes": 11460
+    },
+    {
+      "arquivo": "src/conversor/web/static/classico.js",
+      "sha256": "c40d567edd4f414b58f55d7c075a16daa41278ab7a40e63e780ad79f98dde3a7",
+      "tamanho_bytes": 36172
+    },
+    {
+      "arquivo": "src/conversor/web/static/efemero.css",
+      "sha256": "0452cfed6fdfd923f6321008cbd0933901d9c566930712da26826680edd92d81",
+      "tamanho_bytes": 1988
+    },
+    {
+      "arquivo": "src/conversor/web/static/efemero.html",
+      "sha256": "3bb270b4c49777a8302f3b2d60e36003e7361ff7c7a541cbcf0cb63b6e64dc0e",
+      "tamanho_bytes": 3492
+    },
+    {
+      "arquivo": "src/conversor/web/static/efemero.js",
+      "sha256": "e47fdd827534464c3ed168bb1b90f68059ce7bc12f2196ae991ac4bcaf8339b9",
+      "tamanho_bytes": 6644
+    },
+    {
+      "arquivo": "src/conversor/web/static/index.html",
+      "sha256": "f94176a66a5545f334b8727d4324f47ef54da271e1d6bfb055defcf8ab99a330",
+      "tamanho_bytes": 12839
+    },
+    {
+      "arquivo": "src/conversor/web/static/style.css",
+      "sha256": "588abb24143a4a624c2a8d60854ad8b4aac917318181f5041a1088529ef600db",
+      "tamanho_bytes": 11688
+    },
+    {
+      "arquivo": "src/conversor/web/static/vinculos.js",
+      "sha256": "0ad38c44d00409211175a235118aee5e8c1a0c26fa3047c98908d6d4f45cf45a",
+      "tamanho_bytes": 5466
+    },
+    {
+      "arquivo": "src/conversor/web/validation_view.py",
+      "sha256": "7fb93dfc40548dc41d990d920c69536d085766f7fe3a1a053a8bbc0a53157c27",
+      "tamanho_bytes": 5237
+    },
+    {
+      "arquivo": "tests/bbz/cadastro_fixtures.py",
+      "sha256": "52599bce6d90b696ab5876c858d9051ba7d4c85354b203e485bb968d642876b9",
+      "tamanho_bytes": 3512
+    },
+    {
+      "arquivo": "tests/bbz/conftest.py",
+      "sha256": "a55f3a9fd0e4547c4ba4c185903234466c45ec1ae7d7f4a864d37b768fb5f561",
+      "tamanho_bytes": 2330
+    },
+    {
+      "arquivo": "tests/bbz/test_abrolhos.py",
+      "sha256": "be11f630171aa38ac2dec3a60bdd4a1c05f1e4ef88ad6a67958f4cf9803a991d",
+      "tamanho_bytes": 11994
+    },
+    {
+      "arquivo": "tests/bbz/test_bbz_reader.py",
+      "sha256": "756960e3ff2a727397eccb60571ee1691c6982b83f57922988b5ee99285ba312",
+      "tamanho_bytes": 9092
+    },
+    {
+      "arquivo": "tests/bbz/test_cadastro_enrichment.py",
+      "sha256": "0feabde81372e8d599e467553bb21b4323553fc96b8f2c5a76d41d7f2d0114ed",
+      "tamanho_bytes": 9461
+    },
+    {
+      "arquivo": "tests/bbz/test_cadastro_reader.py",
+      "sha256": "c62131e492ab09b2841e30f9f6fc112e1eea4652a6888ca773450bcc6370acff",
+      "tamanho_bytes": 11105
+    },
+    {
+      "arquivo": "tests/bbz/test_debt_descriptions.py",
+      "sha256": "d4a73fb578125b680561c9df4f297cae9f3ea1c654b657446028e55e83ef9819",
+      "tamanho_bytes": 13638
+    },
+    {
+      "arquivo": "tests/bbz/test_edificio_win.py",
+      "sha256": "2905f28d3e266b85e13446041ae1b5b266e705240f0b4247034f4e0fa0e0a830",
+      "tamanho_bytes": 14463
+    },
+    {
+      "arquivo": "tests/bbz/test_historical_classification.py",
+      "sha256": "95695ff769cc45c4bd9a435f07cbfb504585c64483ab96bd00266d5ecde5a098",
+      "tamanho_bytes": 4564
+    },
+    {
+      "arquivo": "tests/bbz/test_historical_xls.py",
+      "sha256": "fc8d2ccc11a4ca7120101b71739c93867d7149721197d86c271c02bb4d8d5a5e",
+      "tamanho_bytes": 5190
+    },
+    {
+      "arquivo": "tests/bbz/test_innova_audit_review.py",
+      "sha256": "b26c65c9e4eab394c6b804aada4701710ad43b0b96a6e478edb75b903c17c466",
+      "tamanho_bytes": 7465
+    },
+    {
+      "arquivo": "tests/bbz/test_innova_diagnostic.py",
+      "sha256": "d1a36e9c484d0404011cdeb08e378a14e5b031f69aaa0859929c83dc50fdbd82",
+      "tamanho_bytes": 12541
+    },
+    {
+      "arquivo": "tests/bbz/test_integration_identity.py",
+      "sha256": "58da0ac4d560b2a9daa27dcaa39d6734b25e995f971fd9cee5c6a4e6fd37cc6c",
+      "tamanho_bytes": 7812
+    },
+    {
+      "arquivo": "tests/bbz/test_link_reopening.py",
+      "sha256": "28ef52d3a25796f74fb3414d74f623503bc0f56ffc508ab27f2f1553b697451e",
+      "tamanho_bytes": 13032
+    },
+    {
+      "arquivo": "tests/bbz/test_nova_reboucas.py",
+      "sha256": "b4bdc4cfa75f138dcb259359c18835bba7c0f2127ed5e5199ec20686b35d8ba5",
+      "tamanho_bytes": 13555
+    },
+    {
+      "arquivo": "tests/bbz/test_nova_york_diagnostic.py",
+      "sha256": "e93545541c73519a3354ccbfe60134c05969ecf564d4c5a518cc6d69c16f0c96",
+      "tamanho_bytes": 10401
+    },
+    {
+      "arquivo": "tests/bbz/test_persistent_links.py",
+      "sha256": "8148015b9ae271b9c3619927d0694ebb0dff33cb28674f4e9aa0e1535fe834d5",
+      "tamanho_bytes": 22715
+    },
+    {
+      "arquivo": "tests/bbz/test_textual_identifiers.py",
+      "sha256": "7e2cfdb713fcb7a69f9b0f400974e90fa9f35440af6bc8edcfa4c3225c7f960d",
+      "tamanho_bytes": 5077
+    },
+    {
+      "arquivo": "tests/beach_parque/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tamanho_bytes": 0
+    },
+    {
+      "arquivo": "tests/beach_parque/fixtures.py",
+      "sha256": "c276146dc4a2eb1495d9f16c05a33bd3c043bce5e479071d2d4b9a88a845822c",
+      "tamanho_bytes": 2673
+    },
+    {
+      "arquivo": "tests/beach_parque/test_beach_parque.py",
+      "sha256": "a2ab7f916ffa7f77dfefa50f24871b807a300a5e1ec0b28996caf7815b6d44de",
+      "tamanho_bytes": 12888
+    },
+    {
+      "arquivo": "tests/beach_parque/test_cadastral_clarification.py",
+      "sha256": "a77ecdf8d90d0e6cdc6e02edebc751ad4136346ca7339ef4d8d05d9126a676e4",
+      "tamanho_bytes": 4178
+    },
+    {
+      "arquivo": "tests/beach_parque/test_contatos_anotados.py",
+      "sha256": "dab98a456f0ec42d98ea6e819e2482b0b3d02ed055f239bd1e9d981b82a993a5",
+      "tamanho_bytes": 11918
+    },
+    {
+      "arquivo": "tests/beach_parque/test_identidade_individual.py",
+      "sha256": "412ab3ab2dd1d72bd41533bc786549b0fb420c321b97b0e3488e1f862ab4e4ce",
+      "tamanho_bytes": 14154
+    },
+    {
+      "arquivo": "tests/beach_parque/test_modo_b_cadastral.py",
+      "sha256": "20260fa37b97a1807fb63fceafcf6923bfdaa7603d10953dfe4371fc9e4543c6",
+      "tamanho_bytes": 14806
+    },
+    {
+      "arquivo": "tests/beach_parque/test_web.py",
+      "sha256": "9452cf17c31eac7cae3c82028d00c92ab704284bbde642b58e9c9be2cc78074f",
+      "tamanho_bytes": 3765
+    },
+    {
+      "arquivo": "tests/conftest.py",
+      "sha256": "7c5e5defe9c6a33dfa7d99ec73730169cdb7d0b1234261d78fab53863acc0e96",
+      "tamanho_bytes": 1755
+    },
+    {
+      "arquivo": "tests/evaluation/conftest.py",
+      "sha256": "bd52aebf9f92218e0e0cfc51cd4692d1642a590efd0424afc39f1f7344fecddd",
+      "tamanho_bytes": 3169
+    },
+    {
+      "arquivo": "tests/evaluation/test_rule_conditions.py",
+      "sha256": "b07f108ef4b0486e36101d0916dfc9b60f46e2f2c63aa450680d43cdaef7c143",
+      "tamanho_bytes": 6626
+    },
+    {
+      "arquivo": "tests/evaluation/test_rule_resolution.py",
+      "sha256": "e6a0b1f8b315ddfde3b258fdeb76f9dc01f03c50e0041dd54ea43f27d89c7ab3",
+      "tamanho_bytes": 7879
+    },
+    {
+      "arquivo": "tests/evaluation/test_simulation_schema.py",
+      "sha256": "628957ad7220c957c56e67cade0515ab87d280e100ceebaa43fee5652541f8f2",
+      "tamanho_bytes": 2683
+    },
+    {
+      "arquivo": "tests/evaluation/test_simulation_service.py",
+      "sha256": "809b9200f97051070ceae9b195400f21f836490d73c055200f976ac6a767f8a0",
+      "tamanho_bytes": 15197
+    },
+    {
+      "arquivo": "tests/exp04/__init__.py",
+      "sha256": "cff7a2cc7f0157b1a21cd3766b7a88a5645849a0d524dd5a569d4d8c77a1d84a",
+      "tamanho_bytes": 75
+    },
+    {
+      "arquivo": "tests/exp04/fixtures.py",
+      "sha256": "8cdea0ba6b3c039d5d2775bcd46583ab42ecb2df7e698b6e32633d72da8eaca6",
+      "tamanho_bytes": 3349
+    },
+    {
+      "arquivo": "tests/exp04/test_complementares.py",
+      "sha256": "02ee1cc8ecbeae5625b9091e25f3b6583c95b35c28d19f2bb663cc4e77d31553",
+      "tamanho_bytes": 7967
+    },
+    {
+      "arquivo": "tests/exp04/test_exp04.py",
+      "sha256": "ddad3137d184505bf9595208b77d31f6d613955abcbb63afd1bc43f6ea041d49",
+      "tamanho_bytes": 8613
+    },
+    {
+      "arquivo": "tests/exp04/test_reconstrucao.py",
+      "sha256": "50b3328a4fc6747bfa330af8a647c0ce9839a3cea594fdf72b6fa96e0e1ffbf7",
+      "tamanho_bytes": 2580
+    },
+    {
+      "arquivo": "tests/fixtures/sanitized/.gitignore",
+      "sha256": "39307ce3192023f5497a7e13c66ed3ae2d9d6d597aded108940991b1e4002ba6",
+      "tamanho_bytes": 121
+    },
+    {
+      "arquivo": "tests/fixtures/sanitized/README.md",
+      "sha256": "825bcd5f0efdf4b150e435fb684097702c60fc619d6baee97f8a8de01050c937",
+      "tamanho_bytes": 6640
+    },
+    {
+      "arquivo": "tests/fixtures/sanitized/manifesto.exemplo.json",
+      "sha256": "16b5c1dd1c21e7d9301a09872c4239042af6ba0f9cb74b5eb411f4bb0ea2c215",
+      "tamanho_bytes": 718
+    },
+    {
+      "arquivo": "tests/fixtures/synthetic/habita_mapeamento_4_3b.json",
+      "sha256": "3d74d515c83a13185910ee6097e6f79ed8cea2b69c61a1dba633a11fea5b8a5b",
+      "tamanho_bytes": 1634
+    },
+    {
+      "arquivo": "tests/homologacao/__init__.py",
+      "sha256": "291e37356325c81f00d6e6a98433c9b9f2abf994f0ec8ce6522b48e525795e08",
+      "tamanho_bytes": 81
+    },
+    {
+      "arquivo": "tests/homologacao/leitores_fase3_suite.py",
+      "sha256": "b041985041792613e71c51775cddcd3d53669a2b600d08c83ee9113516f438ea",
+      "tamanho_bytes": 3529
+    },
+    {
+      "arquivo": "tests/homologacao/pacote_suite.py",
+      "sha256": "4f2d4289f674d2d8bb08ec46c945fa5f9432093a2c091a745fdc73ee57440a1d",
+      "tamanho_bytes": 10789
+    },
+    {
+      "arquivo": "tests/homologacao/revisao_suite.py",
+      "sha256": "6637b956f73ec59489c2ed0caabba618bff1d29563700c104db34dfbde1008c3",
+      "tamanho_bytes": 5686
+    },
+    {
+      "arquivo": "tests/homologacao/runner.py",
+      "sha256": "45d4f320af787ffaaacfff39be6e02839d02dd92b594e7c29aef07f9a31068b5",
+      "tamanho_bytes": 4294
+    },
+    {
+      "arquivo": "tests/int02/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tamanho_bytes": 0
+    },
+    {
+      "arquivo": "tests/int02/fixtures.py",
+      "sha256": "0a1a19fe54081e0b6a0edaade853f57333f4264c6c4f207a071a69c492eaac5d",
+      "tamanho_bytes": 2870
+    },
+    {
+      "arquivo": "tests/int02/test_integracao.py",
+      "sha256": "06c415ab966258153d60640e9d821c08386f785066840770db73e8c2ba3c4e7d",
+      "tamanho_bytes": 17206
+    },
+    {
+      "arquivo": "tests/integrated_processing/conftest.py",
+      "sha256": "c138a5471251c63cc0261cc64f3699ee58daa1e436f24f471da8e7e5d15d2ae2",
+      "tamanho_bytes": 7918
+    },
+    {
+      "arquivo": "tests/integrated_processing/test_pipeline.py",
+      "sha256": "8be7b0f78dbdd1c7e2d2734934df42a45fcbe1d72d34a0a450396b1b9128870b",
+      "tamanho_bytes": 4799
+    },
+    {
+      "arquivo": "tests/integrated_processing/test_security.py",
+      "sha256": "fdd9859f15528ed4a6eaa15aa3d5df886f527d5632d112b6da69b770d8a33816",
+      "tamanho_bytes": 9142
+    },
+    {
+      "arquivo": "tests/integrated_processing/test_storage.py",
+      "sha256": "1c8ce7cae1bc4fa8056821d78ee838252a10591eb37103fdc772889891ce0204",
+      "tamanho_bytes": 10051
+    },
+    {
+      "arquivo": "tests/itajuba/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tamanho_bytes": 0
+    },
+    {
+      "arquivo": "tests/itajuba/fixtures.py",
+      "sha256": "6b2261610700dc8cb68d224d33fc111d6a00420851cc98597d8820e2c915836f",
+      "tamanho_bytes": 3450
+    },
+    {
+      "arquivo": "tests/itajuba/test_itajuba.py",
+      "sha256": "9081ac53985e9f98bda6cc3625a389b7a4642268af9c5ea086b425d2eb6432e4",
+      "tamanho_bytes": 16893
+    },
+    {
+      "arquivo": "tests/mvp_cpf/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tamanho_bytes": 0
+    },
+    {
+      "arquivo": "tests/mvp_cpf/test_excel_documento_exato.py",
+      "sha256": "7d0b192a88d9d40fd0729e751b047ee79118529f350d151a20351fef4e7fa9dc",
+      "tamanho_bytes": 10422
+    },
+    {
+      "arquivo": "tests/mvp_cpf/test_fixture_timestamps.py",
+      "sha256": "aec51d176ba5824f3b6d32b184a1e610308dbf8c207fdbdcd56fdb724f1cc7de",
+      "tamanho_bytes": 2039
+    },
+    {
+      "arquivo": "tests/mvp_cpf/test_revisao.py",
+      "sha256": "e0283c0a06afa2bd3724c07bb030ec0bf636b117d0c70e5145a62ee4508cc313",
+      "tamanho_bytes": 12646
+    },
+    {
+      "arquivo": "tests/mvp_f1/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tamanho_bytes": 0
+    },
+    {
+      "arquivo": "tests/mvp_f1/test_local_storage.py",
+      "sha256": "63f56da25b157f8c2494f8878acbafb484335a851e30c47ddc150a3e3ec0eee5",
+      "tamanho_bytes": 9122
+    },
+    {
+      "arquivo": "tests/mvp_f1/test_regression.py",
+      "sha256": "70179d4bb55201eeec7291d71ce3954adad3f51f7507bc3e4f28e6a9b628e695",
+      "tamanho_bytes": 9956
+    },
+    {
+      "arquivo": "tests/mvp_ux02/__init__.py",
+      "sha256": "0ae2fa207f7bf00c86724e3f21004ebf8c1f3fac18845c6a962e743eb06b7cec",
+      "tamanho_bytes": 85
+    },
+    {
+      "arquivo": "tests/mvp_ux02/run_browser.py",
+      "sha256": "bf75d9875f2f9dc459489ae4bb0c77767a14f10eb9d924039c325bd940ba6b18",
+      "tamanho_bytes": 4069
+    },
+    {
+      "arquivo": "tests/mvp_ux02/test_contracts.py",
+      "sha256": "299431640a15efd2601b5fda1f41b8d78f747225da37da0ae59760d682dfa12e",
+      "tamanho_bytes": 6903
+    },
+    {
+      "arquivo": "tests/mvp_ux02/ui_cases.cjs",
+      "sha256": "e71da0388e84d39b93ca3bd01c8a824e4bd74571b6658c88a75126cca5391523",
+      "tamanho_bytes": 23168
+    },
+    {
+      "arquivo": "tests/mvp_val01/__init__.py",
+      "sha256": "4201f6002e22bb93ed5626115f58f41256b5e124d7d4133e96f049a9f47e4733",
+      "tamanho_bytes": 74
+    },
+    {
+      "arquivo": "tests/mvp_val01/browser_app.py",
+      "sha256": "0b2bdf6a3ae7e258630f69134c4fda4dfd09a0cf6d8bf0f794724b5dc0393a11",
+      "tamanho_bytes": 1287
+    },
+    {
+      "arquivo": "tests/mvp_val01/browser_validation.cjs",
+      "sha256": "aa6e71f055ecf4cb70798cbee5f38d07b7db32cc70a8edb401aa6394c73777ed",
+      "tamanho_bytes": 5987
+    },
+    {
+      "arquivo": "tests/mvp_val01/run_browser.py",
+      "sha256": "1676ad601e0eb19711925d3e872297abc9acf54cdc0ab04a2bca4b3b4af5a88c",
+      "tamanho_bytes": 3675
+    },
+    {
+      "arquivo": "tests/mvp_val01/test_classic_contract.py",
+      "sha256": "380f31dadc5d9e081eeb527b87056d5c3bcf915a96f73a0d6cace8a6f6d87d8f",
+      "tamanho_bytes": 806
+    },
+    {
+      "arquivo": "tests/mvp_val01/test_panel_api.py",
+      "sha256": "68d293e60da8ddbd4aa964e9e6035845ad8dd34802581d911a41f5a14abff1ef",
+      "tamanho_bytes": 10377
+    },
+    {
+      "arquivo": "tests/mvp_val01/test_projection.py",
+      "sha256": "8e379b8f5078d29d30ce94ac6cc2f1d7fa718b3ead4121af359c4e498e375a4f",
+      "tamanho_bytes": 5056
+    },
+    {
+      "arquivo": "tests/mvp_val01/test_six_profiles.py",
+      "sha256": "793581fddafe76d7ca748506c3c3a1b388dac5ae37bc4e0b6cd123c6b88211b6",
+      "tamanho_bytes": 7097
+    },
+    {
+      "arquivo": "tests/oma/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tamanho_bytes": 0
+    },
+    {
+      "arquivo": "tests/oma/fixtures.py",
+      "sha256": "13f1d9d8ca5e350b9e8fb0cd31f8c1ce258c6e0582f783b4df6929e22b8a327a",
+      "tamanho_bytes": 2824
+    },
+    {
+      "arquivo": "tests/oma/test_cadastral_audit.py",
+      "sha256": "32ae6e9ff5d14d102dc484771cafb395a81dbdd0c7eb60be825fbc1e11420eee",
+      "tamanho_bytes": 4550
+    },
+    {
+      "arquivo": "tests/oma/test_oma.py",
+      "sha256": "93b1310325d123c9ddc67e2fbc2d798db898b3c2ab90d42d8175ac4c9feddb35",
+      "tamanho_bytes": 15367
+    },
+    {
+      "arquivo": "tests/passaredo/__init__.py",
+      "sha256": "c688d92eff1a29a53601ec8077dde1ae6ea776bea7a58b25cea4b983844be33e",
+      "tamanho_bytes": 65
+    },
+    {
+      "arquivo": "tests/passaredo/fixtures.py",
+      "sha256": "2662d5bd7c523443512b6c6f5e89c9fd34d364b76a343677a1008c759407d409",
+      "tamanho_bytes": 2375
+    },
+    {
+      "arquivo": "tests/passaredo/test_cadastro_a1.py",
+      "sha256": "b7eb2c9aeab11db150e8217d659eeac2109dc772231b375dd1e420225593094e",
+      "tamanho_bytes": 10528
+    },
+    {
+      "arquivo": "tests/passaredo/test_forest_hill.py",
+      "sha256": "cfefd1e91bfe45a139c2bccb83d12d2f81a42ad9a9bed572e4e009f4725bb468",
+      "tamanho_bytes": 11653
+    },
+    {
+      "arquivo": "tests/passaredo/test_passaredo.py",
+      "sha256": "9eaaf197c0f06efd27088823786e094120c1f998b90ca60bcace2a7a547258bd",
+      "tamanho_bytes": 14971
+    },
+    {
+      "arquivo": "tests/phase3/conftest.py",
+      "sha256": "d89f71bdf7596afd9091bd030bb3ae3f257d2fa5d7878b87af0c8070ed73b15a",
+      "tamanho_bytes": 3794
+    },
+    {
+      "arquivo": "tests/phase3/test_final_review.py",
+      "sha256": "aa7c9067436e87dfd5c562972ca6ff412aa89a68e5bb0d1fc3219d9880165069",
+      "tamanho_bytes": 7325
+    },
+    {
+      "arquivo": "tests/phase3/test_fl_legal_marker.py",
+      "sha256": "1e716b8914de6d4c02c17dde3dc1c96f58766e47de179c03637c4a51437e0725",
+      "tamanho_bytes": 4855
+    },
+    {
+      "arquivo": "tests/phase3/test_habita_point_coverage.py",
+      "sha256": "d01dbdce4049c6cab2839183926ab5c0df529b1eed0377be2be3f431ddf65c92",
+      "tamanho_bytes": 8632
+    },
+    {
+      "arquivo": "tests/phase3/test_habita_rule_mapping.py",
+      "sha256": "b24c8cc190858a08f1f57ae2dfa3a1b66f7fa7ae6a0b8886813f6e0ea7477f30",
+      "tamanho_bytes": 10771
+    },
+    {
+      "arquivo": "tests/phase3/test_habita_subtotal_scope.py",
+      "sha256": "1e9ea2008d5ad9382dadbaaa058574e237c8019c8f6cbf188795f37c63423b28",
+      "tamanho_bytes": 2664
+    },
+    {
+      "arquivo": "tests/phase3/test_operational_readers.py",
+      "sha256": "7c41228a9b44a7c6c4b5ce700e5d88531f5180cccbdc925551ff8bcda0c34c9a",
+      "tamanho_bytes": 11370
+    },
+    {
+      "arquivo": "tests/phase3/test_private_validation.py",
+      "sha256": "97519afc2ecfb6d0f06be94e7c0485b0874352388bc38b9e410058bab5bb018e",
+      "tamanho_bytes": 9019
+    },
+    {
+      "arquivo": "tests/phase3/test_protected_sources.py",
+      "sha256": "71651bffc25e69454f06520beab02cb54db93cabaefe9cff0772bbfc403c6bb9",
+      "tamanho_bytes": 2350
+    },
+    {
+      "arquivo": "tests/phase3/test_real_layouts.py",
+      "sha256": "ca390c517a4701e60d1bb4f475002a8af81fe517d25d393aca7f43f10c8df48e",
+      "tamanho_bytes": 18296
+    },
+    {
+      "arquivo": "tests/private_simulation/conftest.py",
+      "sha256": "8da80721801805074af8232ec97bdaab426e40ca756a87b3cfcb0636cf4fe166",
+      "tamanho_bytes": 6054
+    },
+    {
+      "arquivo": "tests/private_simulation/test_audit_reconciliation.py",
+      "sha256": "b16a3653fe796e1be81650f24dea10826f6a57af4f50b7b689adbba04b7859f8",
+      "tamanho_bytes": 14928
+    },
+    {
+      "arquivo": "tests/private_simulation/test_document_identity_v2.py",
+      "sha256": "6b93743c079136f546a46b0b023cfa1d5969bab1689f0c386af1835ac12c96f2",
+      "tamanho_bytes": 3751
+    },
+    {
+      "arquivo": "tests/private_simulation/test_preparation_contracts.py",
+      "sha256": "9456f0be169fad3e283fe8402dcf794038820dbbf5db79c180f86e4bea3b1e76",
+      "tamanho_bytes": 4202
+    },
+    {
+      "arquivo": "tests/private_simulation/test_private_inventory.py",
+      "sha256": "631ef7bb0ca9f3f622e7495e399602996d564f4216cebeba8ae8de40b48407cf",
+      "tamanho_bytes": 7905
+    },
+    {
+      "arquivo": "tests/private_simulation/test_private_reference_comparison.py",
+      "sha256": "65aff49d40d8b64999dec24a4bda898fe00cf23e075f42fd1c49b65f7f53bef3",
+      "tamanho_bytes": 8066
+    },
+    {
+      "arquivo": "tests/private_simulation/test_private_reproduction.py",
+      "sha256": "5881fbb6cf7068ebf2a6d612a82428e5d79d63e8800da8f6f24c72d71618b559",
+      "tamanho_bytes": 8265
+    },
+    {
+      "arquivo": "tests/private_simulation/test_private_storage.py",
+      "sha256": "15b17247d008a47e9ab63a82afd015683226635ebb9694bcda3e23f912b0b94d",
+      "tamanho_bytes": 7214
+    },
+    {
+      "arquivo": "tests/recognition/conftest.py",
+      "sha256": "516dbdf3c6cd3b2bd18f03ddab292e05955fae2a762d71a79f7fddab2b94f79e",
+      "tamanho_bytes": 2828
+    },
+    {
+      "arquivo": "tests/recognition/test_contracts_and_cli.py",
+      "sha256": "0d76a5b156ae408278aedcfd7b4dae8271e179cf445e0e93eab806f8a8e72c24",
+      "tamanho_bytes": 4302
+    },
+    {
+      "arquivo": "tests/recognition/test_homologation_harness.py",
+      "sha256": "86f98b638f9322a4b78f21ef5f38597bc7f4e0c1f521cab44cbe0f3c2fbb1521",
+      "tamanho_bytes": 4701
+    },
+    {
+      "arquivo": "tests/recognition/test_probe.py",
+      "sha256": "f423f2c809ae15b230bb9a37dd665bfac28a0582197d796df5ec7c4d6bfe1187",
+      "tamanho_bytes": 9300
+    },
+    {
+      "arquivo": "tests/recognition/test_service.py",
+      "sha256": "56519ba809e21f075f0a892f26ce482cd5439caaf2ae0acaf3e555cb0c84bde4",
+      "tamanho_bytes": 12276
+    },
+    {
+      "arquivo": "tests/rules/conftest.py",
+      "sha256": "b3d8395fdaa6a38e81b91dc95a1f328703279e8620b37488d144c35a1b2a8c3a",
+      "tamanho_bytes": 2273
+    },
+    {
+      "arquivo": "tests/rules/test_authority.py",
+      "sha256": "6ce08da2671497e3a5558c7a1a649372d0bf275e4bfa7290e886efd0e16ce7f1",
+      "tamanho_bytes": 12800
+    },
+    {
+      "arquivo": "tests/rules/test_contracts.py",
+      "sha256": "ff8ccd7e7770909649022e1279743e24b7b80a8cc86918e031c7f20b0ecda2dc",
+      "tamanho_bytes": 7558
+    },
+    {
+      "arquivo": "tests/rules/test_plan_repository.py",
+      "sha256": "1877ee10532e20ca6748356eaef07497a91533b1e5cc0cef3c11a79e85206574",
+      "tamanho_bytes": 12639
+    },
+    {
+      "arquivo": "tests/synthetic_processing/conftest.py",
+      "sha256": "6235e05b34563edfc4f0a46e5da7213fc9f5f1cf0d489c48c995a0357af5cc7b",
+      "tamanho_bytes": 3500
+    },
+    {
+      "arquivo": "tests/synthetic_processing/test_priorities_1_0.py",
+      "sha256": "7bc930511cd6bb3ffd9b04c9a82e2067415336d4b637cdca7bc7d4162876bb25",
+      "tamanho_bytes": 6571
+    },
+    {
+      "arquivo": "tests/synthetic_processing/test_projection_and_identity.py",
+      "sha256": "4be5658f2c2c40a13bdc572a8656817a399ea89e0498dddc5746bb17091846a3",
+      "tamanho_bytes": 11264
+    },
+    {
+      "arquivo": "tests/synthetic_processing/test_tree_conditions.py",
+      "sha256": "aca4078e0e2aa38817fae8b56fbb463e3a0e56dd80b8a1ddafc128280c642a46",
+      "tamanho_bytes": 8923
+    },
+    {
+      "arquivo": "tests/test_acl_evidence.py",
+      "sha256": "d098eba39f7f8ba6dd42721103de2850733575db959b84b8680dbb4948507f4a",
+      "tamanho_bytes": 7800
+    },
+    {
+      "arquivo": "tests/test_canonical.py",
+      "sha256": "e16aeafc1280c3f2bcc437d26b0dab8dbf33e3d3d7cbdacf15845e200510e478",
+      "tamanho_bytes": 5608
+    },
+    {
+      "arquivo": "tests/test_catalog.py",
+      "sha256": "570d2fb8ae2ed21fdea80d1c96d85feb021f577dad9aec87daa07c05bed6ea3c",
+      "tamanho_bytes": 5983
+    },
+    {
+      "arquivo": "tests/test_cli_and_schemas.py",
+      "sha256": "b647f5e2403f90af98a58f2ccca6bee9f72ada05aa6157dc6b5f8bf853df0246",
+      "tamanho_bytes": 2186
+    },
+    {
+      "arquivo": "tests/test_conversion_validation.py",
+      "sha256": "7d488b4c207df07b8cc312b745327feb7c8fec41dcc6299658ea3379094dedca",
+      "tamanho_bytes": 3637
+    },
+    {
+      "arquivo": "tests/test_documents.py",
+      "sha256": "85753c092a47a9384843e40df03d3035982dd20301ce6859afe8dae7d483b1a6",
+      "tamanho_bytes": 13492
+    },
+    {
+      "arquivo": "tests/test_export.py",
+      "sha256": "c85b95aa09a8bec733842dc764c6b1a9a3b83fd8b2d461acea62541bc6e3772e",
+      "tamanho_bytes": 5203
+    },
+    {
+      "arquivo": "tests/test_laboratory_readers.py",
+      "sha256": "537b7689879eb999bd318612905eac423a657225900c03507c56497002fd7431",
+      "tamanho_bytes": 8705
+    },
+    {
+      "arquivo": "tests/test_laboratory_rules_export.py",
+      "sha256": "c10eb2f0420fd3a82fb5330ee14bf8157fa4b20808633f1253debff4f0960016",
+      "tamanho_bytes": 8732
+    },
+    {
+      "arquivo": "tests/test_private_permissions_regression.py",
+      "sha256": "97c6dcb89bb437d68576d197a341f61cecf47f031193a4269b623b3260446936",
+      "tamanho_bytes": 3184
+    },
+    {
+      "arquivo": "tests/test_repository.py",
+      "sha256": "09bfa186aac0657bd78b5943d6c357f95da24cc17251a51db3e6c6e42b448a4e",
+      "tamanho_bytes": 12307
+    },
+    {
+      "arquivo": "tests/vero/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tamanho_bytes": 0
+    },
+    {
+      "arquivo": "tests/vero/fixtures.py",
+      "sha256": "7b8a5bec49751c2d93b1b85d843d92c8e3a952ca4f18d71685feadb099b1cf11",
+      "tamanho_bytes": 4500
+    },
+    {
+      "arquivo": "tests/vero/test_vero.py",
+      "sha256": "5340593decbdaa818d29a625d1e7a8001afad73eff77efe7fbecc3752257f703",
+      "tamanho_bytes": 17984
+    },
+    {
+      "arquivo": "tests/web/test_cadastral_policy_metadata.py",
+      "sha256": "3f9da03c17ec8123d9f098d07d18a33e9e18d543e3295eca5b580a4520a5b317",
+      "tamanho_bytes": 2221
+    },
+    {
+      "arquivo": "tests/web/test_classic_local.py",
+      "sha256": "c755bd9dbf77bb58e26b60c682c3201d1496321ba5441f91e4cd7d631901487b",
+      "tamanho_bytes": 12647
+    },
+    {
+      "arquivo": "tests/web/test_condominium_addresses.py",
+      "sha256": "6b4a2621b96839e979b156d9d4b64b97ddde5f89b8c519e854f5ec24788a1a3c",
+      "tamanho_bytes": 15040
+    },
+    {
+      "arquivo": "tests/web/test_consolidated_corrections.py",
+      "sha256": "ed5899d579a19925c311c8cb1887138905d0c27361797cea059bdcc8eee14633",
+      "tamanho_bytes": 12956
+    },
+    {
+      "arquivo": "tests/web/test_ephemeral.py",
+      "sha256": "e4a8ad1e95cb2fb84f8d85e0e24eddc3adebd88c6007da3486694b0ba844e011",
+      "tamanho_bytes": 18745
+    },
+    {
+      "arquivo": "tests/web/test_habita_diagnostic_closing.py",
+      "sha256": "b1da5e4df2cd57259955ab2bd6ae32ef439d8b64e6a103cdcf7cdb83a041d5fb",
+      "tamanho_bytes": 11903
+    },
+    {
+      "arquivo": "tests/web/test_integrated_auto_gestao.py",
+      "sha256": "fb368525283a800e5c49ddf823e8b1c66d781d18e388726c1c769d67b0985507",
+      "tamanho_bytes": 13029
+    },
+    {
+      "arquivo": "tests/web/test_mvp.py",
+      "sha256": "7e1a25bc17252c67e7e89bd9e2705161e36d20693976382e0600acbc095fcee9",
+      "tamanho_bytes": 14961
+    },
+    {
+      "arquivo": "tests/web/test_template_identifiers.py",
+      "sha256": "f31b30f9667508536bd2903608d559146720bbec581c6d34a4821d6b115d2e3b",
+      "tamanho_bytes": 8301
+    },
+    {
+      "arquivo": "tests/web/test_tree_group_veto.py",
+      "sha256": "d7d8812fb4649f925bf86eddeaba663d24effe7fc4e3a00935c401e41c64cb3f",
+      "tamanho_bytes": 10244
+    },
+    {
+      "arquivo": "tests/web/test_tree_phone_pairs.py",
+      "sha256": "4803da906562d26c9c286610c622be8be351c30deff93a4e6cd7da779221b390",
+      "tamanho_bytes": 7370
+    },
+    {
+      "arquivo": "tests/web/test_tree_template.py",
+      "sha256": "67539f84dbd03518f445cbde2a1f1eaa7c58286f963849a2fc960bca4010fdbd",
+      "tamanho_bytes": 4841
+    },
+    {
+      "arquivo": "tests/web/test_unit_contacts.py",
+      "sha256": "7f2fdf0951020f11a156b5755f94f6af2474f246ac5320d56126973476983f7a",
+      "tamanho_bytes": 13739
+    },
+    {
+      "arquivo": "tests/windows_support.py",
+      "sha256": "09727aac49964406f48e4e16d960f5ca89a70621bd31f42cbcb800ad56b4c036",
+      "tamanho_bytes": 511
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl01/__init__.py",
+      "sha256": "4064759a7dc172bb8914272d90b01ed82816d627e9082e46bf368fafa0e4ff02",
+      "tamanho_bytes": 78
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl01/__main__.py",
+      "sha256": "2c4ceb8515cbc68f876fa9078697bbbb90bdc1df092aa6a43500c6a278332a8e",
+      "tamanho_bytes": 967
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl01/modelo.py",
+      "sha256": "2727849099e3cc604c0fba0ced1914bab5b652dd374d1592eebbf8bfc738c0f5",
+      "tamanho_bytes": 2123
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl01/passivo.py",
+      "sha256": "29462d272ff88c53aa6b2e86016a543006e5f98ef19752d829372c89c1a277a0",
+      "tamanho_bytes": 3424
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl01/preflight.py",
+      "sha256": "dd2b42d19cbd4f1374fa9f6c8b6005827f735a67c58bc61379ce6e2a9c0eae65",
+      "tamanho_bytes": 7873
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl01/test_passivo.py",
+      "sha256": "6bbee95fb2c7cab97e1eae268d674e8b3e3b4a85c591cb156798c857cdebe3fa",
+      "tamanho_bytes": 2300
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl01/test_preflight.py",
+      "sha256": "6969ddf3591099631bf8a871f172d2bcc225cd02f047c19fffa0d4d757fc5d3a",
+      "tamanho_bytes": 11889
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl01/test_tokens.py",
+      "sha256": "3f7731674df103befa56335ded3c85f9f31a134163735ede457aa253490dd9e6",
+      "tamanho_bytes": 12407
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl01/tokens.py",
+      "sha256": "ae9e79c968825c34106e9cf42e493271b0606f9c951357cdd6c284a618080610",
+      "tamanho_bytes": 7881
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02/__init__.py",
+      "sha256": "18b265f57fb474aaabb0828368c691dd61160920d07ef9d55578cc250eda1e94",
+      "tamanho_bytes": 83
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02/__main__.py",
+      "sha256": "00891779dd86ec864ab9b4353063638184a0d07af51c2fa9b824d05fdf9b63d0",
+      "tamanho_bytes": 1069
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02/acesso.py",
+      "sha256": "cf98d96e1fc733c9697e4e5b413e00ba175d616db1e8a864bceec1d6ef3ae607",
+      "tamanho_bytes": 2225
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02/contratos.py",
+      "sha256": "aa58dd2bde52a8562310e582ddb7a81f4c018afb0bf074146958bd05ab35de10",
+      "tamanho_bytes": 4874
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02/coordenador.py",
+      "sha256": "8ee75be98ea7a2a3c6b73c8a130070d436d3b38adb162e7f287e7ee2e9fbc67b",
+      "tamanho_bytes": 9338
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02/exemplo.py",
+      "sha256": "c98cb1c4217803bd332776304507e262e87359a98356f7c6163e08353c61dcda",
+      "tamanho_bytes": 2091
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02/identidade.py",
+      "sha256": "7e93a805e434a0ffaff82b149e9153ea472a67a2d48d22af3ee91e967928b643",
+      "tamanho_bytes": 2009
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02/test_contratos.py",
+      "sha256": "b1483b614dd68721f9d95b5305a486d45e2ce676effa0134789b7497c0bc65ed",
+      "tamanho_bytes": 3758
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02/test_modelos.py",
+      "sha256": "fa82045e19cea9ab50f5d3d497154172b77e3639a7fe0f8a19017b34ccd7a2b7",
+      "tamanho_bytes": 13532
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_abi02/__init__.py",
+      "sha256": "8d8acde9193371e2bc955f853da29cddecaf0b40a75351f420374187155ce129",
+      "tamanho_bytes": 80
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_abi02/__main__.py",
+      "sha256": "850121e338613c4175285fae22ebd715da5d55053d6f71b0e29d7e96d6aadba5",
+      "tamanho_bytes": 799
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_abi02/layout.py",
+      "sha256": "5e6c2845fe7c669e2bca0795494f5b29856216babf5185a57720323d362f2c63",
+      "tamanho_bytes": 4991
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_abi02/sonda.py",
+      "sha256": "bf6270560481ee48219a0b9dd67c7f3eeced6bc5fe399d4176b003445c5722df",
+      "tamanho_bytes": 4922
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_abi02/test_sonda.py",
+      "sha256": "fff0da9d3d93046068b654b4b40eb2995255beeeb9f2de29cb378b6cc7893dad",
+      "tamanho_bytes": 11616
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1a/__init__.py",
+      "sha256": "dca09fc3f0a9abf2a1c06bfcc72ee8eb30aab972c256ec7208038f4c358c5d30",
+      "tamanho_bytes": 76
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1a/__main__.py",
+      "sha256": "dd2db67b02d3ae7a1be319c54143e0a955f735fc75c60c9a0a94781ea0dfadb4",
+      "tamanho_bytes": 991
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1a/_abi.py",
+      "sha256": "15987b96e2e168bc340c66d540e64099d3e785f6347074250ec6ca17ecece143",
+      "tamanho_bytes": 2588
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1a/_contratos.py",
+      "sha256": "cae414d7f76923097906e89c1f208b0ada9a01262b43f3ffb62f8b2bd7b1e02b",
+      "tamanho_bytes": 4311
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1a/_identidade.py",
+      "sha256": "22da52c2033cd0f4626b3eed21e74954a80a062d42c0bea5ee844c4c6f85bf3e",
+      "tamanho_bytes": 1850
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1a/_modelo.py",
+      "sha256": "c9cd6113510878a5004e39bb9d106fa49e771bd17aa35a4c0becf02d64770a39",
+      "tamanho_bytes": 5355
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1a/agente.py",
+      "sha256": "294fee882ed6a06be8ee8346378485e9fd8f6fbd6145ca089dcc1a5b01b21bad",
+      "tamanho_bytes": 9593
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1a/exemplo.py",
+      "sha256": "b9ce3c9a034970eeab9fd57c0c99239feb03ebdd0c6cd735688d99e8cdb84406",
+      "tamanho_bytes": 650
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1a/test_agente.py",
+      "sha256": "25cbe92117d0d0f4c85e197c2ffa8fbb588642e9309c5aeca4b9baea3dd6e4cc",
+      "tamanho_bytes": 13938
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/__init__.py",
+      "sha256": "dc30c070b3cff2773e5908b72ab14172afc22be51c4016be40a343f8db2baddc",
+      "tamanho_bytes": 76
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/__main__.py",
+      "sha256": "4791e109e28984dd0c7dddd39f06cd4f1efeac3dcb312c50abee7859cb2adf23",
+      "tamanho_bytes": 907
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/abi.py",
+      "sha256": "642cbf2ad67fc7dc28919a2ed3ab4898258b922d2061be6b62d442655fa25935",
+      "tamanho_bytes": 6045
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/amostras.py",
+      "sha256": "553a87092c7ad17858161a192cf10d8a6f2e092c6a0330aa0cb883179e74cdd1",
+      "tamanho_bytes": 198
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/custodia.py",
+      "sha256": "9ff41c68f8671ca0efd341c5ccae2f9c3024ef56b4fa59c17d8f2d557bfd92e5",
+      "tamanho_bytes": 8685
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/direitos.py",
+      "sha256": "e1b5efcdc9ad2075ec43c9bc1e0271c13f19a66ad80bbed33b664b1c3d458e9f",
+      "tamanho_bytes": 3577
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/exemplo.py",
+      "sha256": "7fb582d24223581706bccfdae894665638727f7415333c7c11bb12e0907d63ba",
+      "tamanho_bytes": 2018
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/identidade.py",
+      "sha256": "af550e11aca7ae63f80a61a8e9f3f804c4cbbb54287dc7515c206fe7e05a28ab",
+      "tamanho_bytes": 6429
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/sonda_estrutural.py",
+      "sha256": "5a50e16161effbf428b01f3e84a64c2280a65206227b5648c45d2470c748eca8",
+      "tamanho_bytes": 2389
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/test_abi_direitos.py",
+      "sha256": "b5441af5537ffd9f5f91801fe56967eac90f4afde4a15529d5b914b4206fcaf6",
+      "tamanho_bytes": 6634
+    },
+    {
+      "arquivo": "tools/aud_cpf_03_dacl02_p1pr/test_identidade_custodia.py",
+      "sha256": "713de1f8c405cb7d8576213ec989cddc5c6f59191746197efc8a000926b0b9d9",
+      "tamanho_bytes": 10397
+    },
+    {
+      "arquivo": "tools/exp04/manifesto.exemplo.json",
+      "sha256": "ed3c53d02feba786f2b3fae59e0efed60cac7ef438dd10c9ac8358b3d7ded70b",
+      "tamanho_bytes": 1553
+    },
+    {
+      "arquivo": "tools/exp04/prereconciliar.py",
+      "sha256": "93ad288a0a18e1a3df1b95a8b69d12cc0a92cdf5b061ca0137462f00f51d4592",
+      "tamanho_bytes": 10730
+    },
+    {
+      "arquivo": "tools/exp04/reconstruir.py",
+      "sha256": "5947863bee961c08e79f13c34961c15762b02efc4ee3567d0f4531fb2824691e",
+      "tamanho_bytes": 4312
+    },
+    {
+      "arquivo": "tools/exp04_win/casos_historicos.json",
+      "sha256": "3af3ac35e75ba33fb3337e950b62104c7dc9cf1fc706f7b7746898be6a7966a9",
+      "tamanho_bytes": 20046
+    },
+    {
+      "arquivo": "tools/exp04_win/diagnostico_cleanup.py",
+      "sha256": "f3d8917a61bace99b7d3b8cdfb4c67ad8786ca25925f31a7f4506a335745d6b3",
+      "tamanho_bytes": 2961
+    },
+    {
+      "arquivo": "tools/exp04_win/executar.py",
+      "sha256": "3b337ce5f3db9a4522590b5192a9b7ed882b803768acba7656174e0d325786b1",
+      "tamanho_bytes": 11477
+    },
+    {
+      "arquivo": "tools/exp04_win/inventario_ntfs.ps1",
+      "sha256": "d1dea6fb1d5b65f6ceba16f3dc5c5bc6b4445c8681e69f7e32a8fadc40a90a5c",
+      "tamanho_bytes": 2009
+    },
+    {
+      "arquivo": "tools/exp04_win/ntfs.py",
+      "sha256": "74dddf2e48778f1f2eca85eb4218ee934c8c728cc48abaf367f117bfca495698",
+      "tamanho_bytes": 1736
+    },
+    {
+      "arquivo": "tools/exp04_win/ntfs_native.py",
+      "sha256": "3d7cacadad994de6c8d81eda5e6796a2a9759dc36daea0aba4017b81cc7c8c80",
+      "tamanho_bytes": 13061
+    },
+    {
+      "arquivo": "tools/exp04_win/temporarios.py",
+      "sha256": "eb1149c945e93cca1564bfae89af331d3200225a727565358cb4c4fb9789253f",
+      "tamanho_bytes": 29307
+    },
+    {
+      "arquivo": "tools/exp04_win/test_cleanup_modelo.py",
+      "sha256": "ac7ad821168c2467f4f7cfaa8faf97669e32c81989054735a76496d1424674d9",
+      "tamanho_bytes": 14778
+    },
+    {
+      "arquivo": "tools/exp04_win/test_cleanup_regressoes.py",
+      "sha256": "626f548c04d9bbca82213184175e8c193145a0be4f4d50b69d53a977351c0338",
+      "tamanho_bytes": 5552
+    },
+    {
+      "arquivo": "tools/exp04_win/test_cleanup_windows.py",
+      "sha256": "ab1cbc4e4a7513bc72cb94efe460c50b8a49c76bc7660bdc85939758bc260c37",
+      "tamanho_bytes": 12562
+    },
+    {
+      "arquivo": "tools/exp04_win/test_compatibilidade.py",
+      "sha256": "5f243fe0d6a37acfa3935f62f1383cc562d25b68e8ace1dbe4c5a3caaa9b52bb",
+      "tamanho_bytes": 4952
+    },
+    {
+      "arquivo": "tools/exp04_win/test_nativo.py",
+      "sha256": "4b81db02dc58afef8fbeea5094cdb38fc03ce2c8cd99fe3a714b86608db3f609",
+      "tamanho_bytes": 4948
+    },
+    {
+      "arquivo": "tools/exp04_win/test_ntfs_native.py",
+      "sha256": "a5d77fa6a3b89a9603f7f16358aae16bdeba1b0c585fde164e6a69626e6614aa",
+      "tamanho_bytes": 19126
+    },
+    {
+      "arquivo": "tools/exp04_win/test_ordinal.py",
+      "sha256": "cf4c578edc54ac71a7ec0739f8b26322ab03c3b8e7aca06a94b8671905b6a5a4",
+      "tamanho_bytes": 4445
+    },
+    {
+      "arquivo": "tools/exp04_win/test_temporarios.py",
+      "sha256": "1a4aa5dc24e786c9322b463bf6cd4088883fcff38fc440b23a18de44341a3ac0",
+      "tamanho_bytes": 16776
+    },
+    {
+      "arquivo": "tools/exp04_win/validar.ps1",
+      "sha256": "6ce9d5f5464faeed8c6aa9da5041943bcf25e4d09b2936da39b13d1c4c479771",
+      "tamanho_bytes": 748
+    }
+  ],
+  "base": "1520e794ff9de4c364eb95d619f95bfa1986ccd2",
+  "data": "2026-12-03",
+  "escopo": "Árvore integral. O próprio manifesto é excluído para evitar autorreferência; seu SHA-256 é autenticado externamente na entrega.",
+  "formato": "SHA256_TAMANHOS_CANDIDATA@1",
+  "preservacao": {
+    "backend_regras_enderecos_DACL_MVPVAL": "INALTERADOS; renderValidation byte a byte igual",
+    "base_arquivos": 771,
+    "inalterados": 768,
+    "modificados": [
+      "src/conversor/web/static/classico.js",
+      "src/conversor/web/static/classico.html",
+      "src/conversor/web/static/classico.css"
+    ]
+  }
+}
