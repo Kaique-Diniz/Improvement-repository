@@ -4,6 +4,7 @@ import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
+import gzip
 import hmac
 import json
 from pathlib import Path
@@ -96,6 +97,7 @@ class ResultadoTemporario:
     excel: bytes | None = field(repr=False)
     prazo: float
     detalhes: bytes = field(default=b'', repr=False)
+    detalhes_comprimidos: bool = False
     ativos: int = 0
     remover: bool = False
     resumo_tamanho: int = 0
@@ -308,6 +310,7 @@ class CicloEfemero:
             summary['validacao_conversao'] = validacao
             summary['arquivo_teste_disponivel'] = validacao['excel_diagnostico_disponivel']
             detalhes = b''
+            detalhes_comprimidos = False
             if self.sem_login:
                 canonical = json.loads((path/'canonico.json').read_text(encoding='utf-8'))
                 payload = {k:result[k] for k in ('decisoes','previa_template','codificacao_template',
@@ -315,7 +318,13 @@ class CicloEfemero:
                 payload['boletos'] = {b['id']:b for b in canonical['boletos']}
                 if result['perfil']=='terraco_beach_parque' and result['modo']=='B':
                     payload['modo_b_cadastral_beach_parque'] = result['modo_b_cadastral_beach_parque']
-                detalhes = json.dumps(payload,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+                detalhes_json = json.dumps(payload,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+                detalhes_gzip = gzip.compress(detalhes_json, compresslevel=6, mtime=0)
+                if len(detalhes_gzip) < len(detalhes_json):
+                    detalhes = detalhes_gzip
+                    detalhes_comprimidos = True
+                else:
+                    detalhes = detalhes_json
                 if len(detalhes)>MAX_CACHE:
                     raise HTTPException(413,'LIMITE_DA_PREVIA_EXCEDIDO')
             summary['avisos'] = ['DIAGNOSTICO_NAO_IMPORTAR', 'HISTORICO_ANTERIOR_NAO_DISPONIVEL',
@@ -327,12 +336,16 @@ class CicloEfemero:
                     chave_revisao = 'revisao_cadastral_' + perfil_tabular
                     summary[chave_revisao] = result[chave_revisao]
                     summary['identificacao_condominio'] = result['identificacao_condominio']
+            for perfil_exp04 in ('panorama_diadema_club', 'do_it_pinheiros'):
+                chave_cadastro = 'cadastro_' + perfil_exp04
+                if chave_cadastro in result:
+                    summary[chave_cadastro] = result[chave_cadastro]
             resumo_tamanho = len(json.dumps(summary, ensure_ascii=False, allow_nan=False,
                                             separators=(',', ':')).encode('utf-8'))
         except HTTPException:
             raise
         except ErroLeitura as error:
-            if error.codigo in ('EXP04_POLITICA_COBRANCA_NAO_APROVADA','EXP04_CADASTRO_IDENTIDADE_NAO_COMPROVADA'):
+            if error.codigo in ('EXP04_POLITICA_COBRANCA_NAO_APROVADA','EXP04_INTEGRACAO_NAO_APROVADA','EXP04_CADASTRO_IDENTIDADE_NAO_COMPROVADA','BBZ_PDF_FINANCEIRO_NAO_HOMOLOGADO'):
                 raise HTTPException(422,error.codigo)from None
             if error.codigo in ('PASSAREDO_LAYOUT_RECONHECIDO_INFORME_PERFIL','AUTO_GESTAO_LAYOUT_RECONHECIDO_INFORME_PERFIL','OMA_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','VERO_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','ITAJUBA_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA','BPQ_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','IDENTIDADE_DOCUMENTAL_CONFLITANTE'):
                 raise HTTPException(422, error.codigo) from None
@@ -362,7 +375,8 @@ class CicloEfemero:
                 raise HTTPException(503, 'LIMITE_DE_RESULTADOS_APAGUE_OU_AGUARDE')
             id_ = secrets.token_urlsafe(24)
             self.results[id_] = ResultadoTemporario(owner, summary, excel, self.relogio()+RETENCAO,
-                                                  detalhes=detalhes, resumo_tamanho=resumo_tamanho)
+                                                  detalhes=detalhes, detalhes_comprimidos=detalhes_comprimidos,
+                                                  resumo_tamanho=resumo_tamanho)
             if entrega is not None:
                 entrega.id_ = id_
             return {'id': id_, **summary, 'retencao_segundos': RETENCAO}
@@ -443,9 +457,10 @@ class DownloadTemporario(Response):
 
 
 class PreviaTemporaria(Response):
-    def __init__(self,runtime,id_,content):
+    def __init__(self,runtime,id_,content,comprimido=False):
         self.runtime,self.id_=runtime,id_
-        super().__init__(content=content,media_type='application/json')
+        headers={'Content-Encoding':'gzip'} if comprimido else None
+        super().__init__(content=content,media_type='application/json',headers=headers)
 
     async def __call__(self,scope,receive,send):
         try:
@@ -758,7 +773,7 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
         with runtime.lock:
             r=runtime.obter(id_,request.cookies.get('conversor_session',''))
             r.ativos += 1
-            return PreviaTemporaria(runtime,id_,r.detalhes or b'{}')
+            return PreviaTemporaria(runtime,id_,r.detalhes or b'{}',comprimido=r.detalhes_comprimidos)
 
     static = Path(__file__).with_name('static')
     @app.get('/')

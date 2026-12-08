@@ -33,7 +33,7 @@ async function convert(demo=false) {
   for (const name of ['inadimplencia','cadastro','referencia']) {
     const file=data.get(name);
     if (demo || !file || !file.size) data.delete(name);
-    else if (file.size>20*1024*1024) { status('LIMITE_UPLOAD_EXCEDIDO',true); return; }
+    else if (file.size>32*1024*1024) { status('LIMITE_UPLOAD_EXCEDIDO',true); return; }
   }
   $('convert').disabled=true; $('demo').disabled=true;
   status('Reconhecendo os documentos, aplicando as regras existentes e preparando o Excel…');

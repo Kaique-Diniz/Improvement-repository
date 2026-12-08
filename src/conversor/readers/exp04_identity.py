@@ -2,7 +2,7 @@
 from hashlib import sha256
 from conversor.domain.recognition import normalizar_assinatura
 from .bbz_cadastro import codigo_origem
-from .bbz_xlsx import LeitorBBZXLSX
+from .bbz_xlsx import LeitorBBZXLSX, LeitorBBZPDF
 from .bbz_cadastro import LeitorCadastroBBZ
 from .do_it_xlsx import CODIGO_TECNICO, LeitorDoItXLSX, identificar
 from .do_it_cadastro import LeitorCadastroDoIt
@@ -11,7 +11,7 @@ from .text_support import ErroLeitura
 PERFIS_EXP04=('on_brooklin','citzy_paulista','panorama_diadema_club','do_it_pinheiros')
 
 
-def reconhecer_documental(conteudo,perfis,*,cadastro=False,escolha=None,identidade=None,doit=False):
+def reconhecer_documental(conteudo,perfis,*,cadastro=False,escolha=None,identidade=None,doit=False,pdf=False):
     papel='cadastro'if cadastro else'inadimplencia'
     digest=sha256(conteudo).hexdigest()
     if doit:
@@ -34,7 +34,8 @@ def reconhecer_documental(conteudo,perfis,*,cadastro=False,escolha=None,identida
         perfil=matches[0]
         if codigo_origem(codigo)!=perfil['codigo_origem_documentado']:
             raise ErroLeitura('IDENTIDADE_DOCUMENTAL_CONFLITANTE')
-        formato=LeitorCadastroBBZ.formato_id if cadastro else LeitorBBZXLSX.formato_id
+        formato=LeitorCadastroBBZ.formato_id if cadastro else (
+            LeitorBBZPDF.formato_id if pdf else LeitorBBZXLSX.formato_id)
     if escolha not in(None,'auto',perfil['id']):raise ErroLeitura('IDENTIDADE_DOCUMENTAL_CONFLITANTE')
     conhecidos=[p['id']for p in perfis.values()if p.get('fontes_homologacao_sha256',{}).get(papel)==digest]
     if conhecidos and conhecidos!=[perfil['id']]:raise ErroLeitura('IDENTIDADE_DOCUMENTAL_CONFLITANTE')

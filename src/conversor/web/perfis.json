@@ -478,23 +478,31 @@
     "ON BROOKLIN"
   ],
   "codigo_origem_documentado": "1343",
-  "configuracao_versao": "preparacao-1",
+  "configuracao_versao": "preparacao-2",
   "vigente_de": null,
   "vigente_ate": null,
-  "dias": null,
-  "regra_prazo": null,
+  "dias": 31,
+  "regra_prazo": "on_brooklin_extra_31",
   "exclusoes": [],
   "prioridade_exclusao": 1,
   "prioridade_prazo": 0,
-  "politica_cobranca_status": "PENDENTE_APROVACAO",
+  "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
   "integracao_status": "PENDENTE_COMPROVACAO",
   "fontes_homologacao_sha256": {
     "inadimplencia": "b5ff3104f3afae92e7b7622efa6cc3e61b3008540a156253cf87903bf1d42e5b",
     "cadastro": "5d462d8ace9b160defb64bc50cfb45aba2ab3e534fa999d9d064e11526d58f3c"
   },
+  "origem_regua": {
+    "arquivo_id": "regua_bbz_20261203",
+    "sha256": "aff2d0a1501326cf83caa94763ae9c209ef29cba7ac78a38fb581431185a2887",
+    "leitor_versao": "decisao_responsavel@1",
+    "identificador": "aba_REGUA_DE_COBRANCA_LINHA_138_CAMPO_EXTRAJUDICIAL",
+    "linha": 138
+  },
   "ressalvas": [
-    "Formato e hash comprovam fonte conhecida; nao aprovam regua, administradora atual ou vinculo operacional.",
-    "Sem politica aprovada: leitura e pre-analise comparativa disponiveis; geracao MVP bloqueada."
+    "Regra confirmada pelo responsavel: atraso estritamente superior a 31 dias corridos, somente pelo campo COBRANCA EXTRAJUDICIAL.",
+    "Excecao Vitacon nao se aplica: emissora informada como Directa. Outros campos da regua sao ignorados.",
+    "Identidade de integracao ainda pendente; sem conversao MVP ou exportacao operacional."
   ]
 },
 {
@@ -510,23 +518,31 @@
     "CITZY PAULISTA"
   ],
   "codigo_origem_documentado": "1704",
-  "configuracao_versao": "preparacao-1",
+  "configuracao_versao": "preparacao-2",
   "vigente_de": null,
   "vigente_ate": null,
-  "dias": null,
-  "regra_prazo": null,
+  "dias": 30,
+  "regra_prazo": "citzy_paulista_extra_30",
   "exclusoes": [],
   "prioridade_exclusao": 1,
   "prioridade_prazo": 0,
-  "politica_cobranca_status": "PENDENTE_APROVACAO",
+  "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
   "integracao_status": "PENDENTE_COMPROVACAO",
   "fontes_homologacao_sha256": {
     "inadimplencia": "e340751ef75c56cb1ad21af3386cbaf5d06ee1fbde495ede5ec3ad315df7fb3e",
     "cadastro": "39dfd124a53ef698f65a8537a5d2bb94d782466b0c7ecd93160d462c6950d95c"
   },
+  "origem_regua": {
+    "arquivo_id": "regua_bbz_20261203",
+    "sha256": "aff2d0a1501326cf83caa94763ae9c209ef29cba7ac78a38fb581431185a2887",
+    "leitor_versao": "decisao_responsavel@1",
+    "identificador": "aba_REGUA_DE_COBRANCA_LINHA_598_CAMPO_EXTRAJUDICIAL",
+    "linha": 598
+  },
   "ressalvas": [
-    "Formato e hash comprovam fonte conhecida; nao aprovam regua, administradora atual ou vinculo operacional.",
-    "Sem politica aprovada: leitura e pre-analise comparativa disponiveis; geracao MVP bloqueada."
+    "Regra confirmada pelo responsavel: atraso estritamente superior a 30 dias corridos, somente pelo campo COBRANCA EXTRAJUDICIAL.",
+    "Termo, autorizacao, campo judicial e demais campos nao sao filtros; emissora informada como Directa.",
+    "Identidade de integracao ainda pendente; sem conversao MVP ou exportacao operacional."
   ]
 },
 {
@@ -542,23 +558,23 @@
     "COND. PANORAMA DIADEMA CLUB"
   ],
   "codigo_origem_documentado": "1991",
-  "configuracao_versao": "preparacao-1",
+  "configuracao_versao": "exp04-diagnostico-1",
   "vigente_de": null,
   "vigente_ate": null,
-  "dias": null,
-  "regra_prazo": null,
+  "dias": 30,
+  "regra_prazo": "panorama_diadema_extra_30",
   "exclusoes": [],
   "prioridade_exclusao": 1,
   "prioridade_prazo": 0,
-  "politica_cobranca_status": "PENDENTE_APROVACAO",
+  "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
   "integracao_status": "PENDENTE_COMPROVACAO",
   "fontes_homologacao_sha256": {
     "inadimplencia": "086f755d5a3c43626a7f19efe9662ecc50397bc1bf117ac85392aa834ffac841",
     "cadastro": "82f4c7a86230491168e9d38e97511dd9cf196514fc5c7de2347e79566e52d62f"
   },
   "ressalvas": [
-    "Formato e hash comprovam fonte conhecida; nao aprovam regua, administradora atual ou vinculo operacional.",
-    "Sem politica aprovada: leitura e pre-analise comparativa disponiveis; geracao MVP bloqueada."
+    "Regra confirmada para diagnostico: data de referencia menos Vencimento, estritamente superior a 30 dias corridos.",
+    "Sem excecoes adicionais. Administradora e vinculo de integracao pendentes; somente diagnostico com identificadores sinteticos."
   ]
 },
 {
@@ -574,23 +590,23 @@
     "CONDOMINIO DO IT PINHEIROS"
   ],
   "codigo_origem_documentado": null,
-  "configuracao_versao": "preparacao-1",
+  "configuracao_versao": "exp04-diagnostico-1",
   "vigente_de": null,
   "vigente_ate": null,
-  "dias": null,
-  "regra_prazo": null,
+  "dias": 30,
+  "regra_prazo": "do_it_pinheiros_extra_30",
   "exclusoes": [],
   "prioridade_exclusao": 1,
   "prioridade_prazo": 0,
-  "politica_cobranca_status": "PENDENTE_APROVACAO",
+  "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
   "integracao_status": "PENDENTE_COMPROVACAO",
   "fontes_homologacao_sha256": {
     "inadimplencia": "ca4d769532b9a37ead4c64c3342021fe28e12680cf4aeab7420edaeb2d74f1f8",
     "cadastro": "ca142e16ea08176049e74207311446682f6be9caaaa0317da8886f78e7a130f0"
   },
   "ressalvas": [
-    "Formato e hash comprovam fonte conhecida; nao aprovam regua, administradora atual ou vinculo operacional.",
-    "Sem politica aprovada: leitura e pre-analise comparativa disponiveis; geracao MVP bloqueada."
+    "Regra confirmada para diagnostico: data de referencia menos Vencimento, estritamente superior a 30 dias corridos.",
+    "Valor Original e Vencimento sao os campos financeiros; sem excecoes adicionais. Administradora e vinculo de integracao pendentes; somente diagnostico com identificadores sinteticos."
   ]
 }
 ]

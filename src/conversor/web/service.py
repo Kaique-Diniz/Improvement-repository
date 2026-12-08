@@ -25,6 +25,7 @@ from conversor.adapters.scope_reference import delimitar_escopo_destino
 from conversor.adapters.integration_identity_json import RepositorioIdentidadesIntegracaoJSON
 from conversor.adapters.private_json import escrever_json
 from conversor.application.cadastro import cruzar_cadastro, reavaliar_pendencias_cadastrais
+from conversor.application.exp04_preparation import associar_doit
 from conversor.application.conversion_validation import validar_conversao
 from conversor.application.debt_descriptions import interpretar_lote_bbz, POLITICA_BBZ, POLITICAS_BBZ
 from conversor.application.bbz_cadastro import cruzar_cadastro_bbz, reter_documentos_historicos_conflitantes, registrar_temporalidade_cadastro
@@ -50,7 +51,7 @@ from conversor.readers.contracts import FonteProtegida
 from conversor.readers.habita_point_coverage import conferir_apontamentos_habita
 from conversor.readers.habita_closing import conferir_fechamento_habita
 from conversor.readers.operational import GRAMATICAS, RegistroLeitores, validar_assinatura_para_leitura
-from conversor.readers.bbz_xlsx import LeitorBBZXLSX, identificar as identificar_bbz
+from conversor.readers.bbz_xlsx import LeitorBBZXLSX, LeitorBBZPDF, identificar as identificar_bbz
 from conversor.readers.bbz_cadastro import LeitorCadastroBBZ, identificar as identificar_cadastro_bbz, conferir_emissoes, codigo_origem as codigo_origem_bbz
 from conversor.readers.text_support import ContextoLeitura, ErroLeitura
 from conversor.readers.passaredo_inadimplencia import COLUNAS_OBRIGATORIAS as COLUNAS_PASSAREDO
@@ -84,7 +85,7 @@ PERFIS_PATH = Path(__file__).with_name('perfis.json')
 PERFIS_SAIDA_PATH = Path(__file__).with_name('perfis_saida.json')
 IDENTIDADES_PATH = Path(__file__).with_name('identidades_integracao.json')
 PERFIS = {p['id']: p for p in json.loads(PERFIS_PATH.read_text(encoding='utf-8'))}
-LIMIT = 20 * 1024 * 1024
+LIMIT = 32 * 1024 * 1024
 
 
 class PedidoDiagnostico(Modelo):
@@ -139,6 +140,20 @@ def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil
             perfil=_perfil_bbz(codigo,identificacao['nome'],repositorio_identidades)
             return perfil,codigo,LeitorCadastroBBZ.formato_id
     sonda = SondadorLocal().sondar(conteudo, arquivo_id='upload')
+    if not cadastro and sonda.tipo=='pdf_texto' and sonda.completo and not sonda.bloqueios:
+        try:
+            codigo,nome=identificar_bbz(conteudo)
+        except ErroLeitura as erro:
+            if erro.codigo!='FORMATO_DESCONHECIDO':raise
+        else:
+            perfil_exp=reconhecer_exp04(conteudo,PERFIS,escolha=perfil_informado,
+                identidade=(codigo,nome),pdf=True)
+            if perfil_exp:
+                if perfil_exp[0]['id'] not in ('on_brooklin','citzy_paulista','panorama_diadema_club'):
+                    raise ErroLeitura('BBZ_PDF_FINANCEIRO_NAO_HOMOLOGADO')
+                return perfil_exp
+            perfil=_perfil_bbz(codigo,nome,repositorio_identidades)
+            return perfil,codigo,LeitorBBZPDF.formato_id
     if sonda.tipo=='xlsx' and (perfil_informado=='do_it_pinheiros' or any(
             ('Condomínio: DO IT PINHEIROS' in f.texto if not cadastro else any(
                 tuple(linha.split('\t'))==CABECALHO_CADASTRO_DOIT for linha in f.texto.splitlines()))
@@ -224,8 +239,10 @@ def ler(conteudo, perfil, codigo, leitor, papel):
         if perfil['familia']=='do_it_exp04':
             parser=LeitorCadastroDoIt()if papel=='cadastro'else LeitorDoItXLSX()
         else:
-            parser=LeitorCadastroBBZ()if papel=='cadastro'else LeitorBBZXLSX()
-        if leitor!=parser.formato_id:raise ErroLeitura('EXP04_LEITOR_DE_OUTRO_PAPEL')
+            parser=LeitorCadastroBBZ()if papel=='cadastro' else (
+                LeitorBBZPDF() if leitor==LeitorBBZPDF.formato_id else LeitorBBZXLSX())
+        aceitos=(parser.formato_id,)
+        if leitor not in aceitos:raise ErroLeitura('EXP04_LEITOR_DE_OUTRO_PAPEL')
         return parser.ler(conteudo,contexto=ctx),ctx
     if perfil['familia'] == 'lello_vero':
         parser = LeitorCadastroVero() if papel == 'cadastro' else LeitorVeroXLSX()
@@ -273,15 +290,19 @@ class ConfiguracaoDiagnostica:
 
 
 def configurar(perfil, namespace):
-    if perfil.get('etapa')=='EXP04':
+    politica_confirmada = perfil.get('politica_cobranca_status') == 'CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO'
+    if perfil.get('etapa')=='EXP04' and not politica_confirmada:
         raise ErroLeitura('EXP04_POLITICA_COBRANCA_NAO_APROVADA')
     fontes, regras, exclusoes = [], [], []
     config_hash = sha256(PERFIS_PATH.read_bytes()).hexdigest()
     def regra(id_, condicao, acao, prioridade, fonte_id=None, alvo='boleto'):
-        fonte_id = fonte_id or id_
+        origem_regua = perfil.get('origem_regua', {}) if politica_confirmada else {}
+        fonte_id = fonte_id or origem_regua.get('identificador') or id_
         if not any(f.identificador == fonte_id for f in fontes):
-            fontes.append(Origem(arquivo_id='decisoes_negocio_mvp', sha256=config_hash,
-                          leitor_versao='configuracao_diagnostica@1', identificador=fonte_id))
+            fontes.append(Origem(arquivo_id=origem_regua.get('arquivo_id', 'decisoes_negocio_mvp'),
+                          sha256=origem_regua.get('sha256', config_hash),
+                          leitor_versao=origem_regua.get('leitor_versao', 'configuracao_diagnostica@1'),
+                          identificador=fonte_id, linha=origem_regua.get('linha')))
         regras.append(ClausulaCobranca(id=id_, prioridade=prioridade, alvo=alvo,
             quando=condicao, acao=acao, motivo_codigo=id_, fonte_id=fonte_id))
     for spec in perfil['exclusoes']:
@@ -422,16 +443,23 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
              perfis_saida=None, buscar_endereco=None, repositorio_vinculos=None):
     progresso('Reconhecendo formato e condomínio')
     perfil, codigo, leitor = reconhecer(conteudo, perfil_informado=pedido.condominio)
+    diagnostico_exp04_sem_integracao=(perfil.get('id') in ('on_brooklin','citzy_paulista',
+        'panorama_diadema_club','do_it_pinheiros') and
+        perfil.get('integracao_status')!='APROVADA')
     if pedido.condominio != 'auto' and pedido.condominio != perfil['id']:
         raise ErroLeitura('SELECAO_DIVERGENTE_DO_CABECALHO')
     if perfil.get('etapa')=='EXP04':
-        raise ErroLeitura('EXP04_POLITICA_COBRANCA_NAO_APROVADA')
+        if perfil.get('politica_cobranca_status') != 'CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO':
+            raise ErroLeitura('EXP04_POLITICA_COBRANCA_NAO_APROVADA')
+        if perfil.get('integracao_status') != 'APROVADA' and not diagnostico_exp04_sem_integracao:
+            raise ErroLeitura('EXP04_INTEGRACAO_NAO_APROVADA')
     progresso('Extraindo unidades, cotas e composições')
     lote, ctx = ler(conteudo, perfil, codigo, leitor, 'inadimplencia')
     dados_itajuba = originais_itajuba(lote) if perfil['familia'] == 'bn_planner' else {}
-    lote_extraido = lote if perfil['familia'] == 'bbz' else None
+    familia_bbz = perfil['familia'] in ('bbz', 'bbz_exp04')
+    lote_extraido = lote if familia_bbz else None
     descricoes_recibos = {}
-    if perfil['familia'] == 'bbz':
+    if familia_bbz:
         politica = POLITICAS_BBZ.get(perfil.get('politica_descricoes',POLITICA_BBZ.id+'@'+POLITICA_BBZ.versao))
         if politica is None:raise ErroLeitura('POLITICA_DESCRICOES_BBZ_NAO_REGISTRADA')
         lote, descricoes_recibos = interpretar_lote_bbz(lote,politica=politica)
@@ -452,7 +480,10 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
     identificadores, codigos = {}, {}
     for u in lote.unidades:
         cedente, complemento, estado, motivo = u.chave_normalizada, u.chave_normalizada, 'provisorio', 'PERFIL_SAIDA_NAO_CONFIGURADO'
-        if perfil_saida:
+        if diagnostico_exp04_sem_integracao:
+            cedente='EXP04_NAO_INTEGRAR_'+sha256((perfil['id']+'\x1f'+u.id).encode()).hexdigest()[:24]
+            estado,motivo='diagnostico_nao_integrar','VINCULO_DE_INTEGRACAO_PENDENTE'
+        elif perfil_saida:
             try:
                 cedente, complemento = perfil_saida.codificar(u, administradora_id=perfil['administradora_id'])
                 estado, motivo = 'codificado_para_teste', None
@@ -484,15 +515,26 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
                        'aprovacao_operacional':False})
     cad = None
     cadastro_bbz = None
+    cadastro_nao_reconhecido = None
+    associacoes_doit = {}
     if cadastro:
         progresso('Cruzando o cadastro e preservando conflitos')
-        pc, cc, lc = reconhecer(cadastro, cadastro=True,
-            perfil_informado=perfil['id'] if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach') else None)
-        mesmo_codigo = (codigo_origem_bbz(cc) == codigo_origem_bbz(codigo)) if perfil['familia']=='bbz' else cc == codigo
-        if pc['id'] != perfil['id'] or not mesmo_codigo:
-            raise ErroLeitura('CADASTRO_DE_OUTRO_CONDOMINIO')
-        cad, contexto_cadastro = ler(cadastro, pc, cc, lc, 'cadastro')
-        if perfil['familia']=='bbz':
+        try:
+            pc, cc, lc = reconhecer(cadastro, cadastro=True,
+                perfil_informado=perfil['id'] if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach') else None)
+        except ErroLeitura as error:
+            if perfil.get('etapa') != 'EXP04' or error.codigo != 'FORMATO_DESCONHECIDO':
+                raise
+            cadastro_nao_reconhecido = sha256(cadastro).hexdigest()
+            fontes.append({'papel': 'cadastro', 'sha256': cadastro_nao_reconhecido,
+                           'leitor': 'nao_reconhecido', 'uso': 'retido_sem_associacao'})
+            cadastro = None
+        if cadastro is not None:
+            mesmo_codigo = (codigo_origem_bbz(cc) == codigo_origem_bbz(codigo)) if familia_bbz else cc == codigo
+            if pc['id'] != perfil['id'] or not mesmo_codigo:
+                raise ErroLeitura('CADASTRO_DE_OUTRO_CONDOMINIO')
+            cad, contexto_cadastro = ler(cadastro, pc, cc, lc, 'cadastro')
+        if cad is not None and familia_bbz:
             lote,cadastro_bbz=cruzar_cadastro_bbz(lote,cad,endereco_configurado=padrao_endereco,
                 unidades_permitidas=escopo_destino.permitidas if escopo_destino else None)
             if perfil.get('auditar_temporalidade_cadastro'):
@@ -522,9 +564,12 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
             if escopo_destino and snapshot_vinculos:
                 lote,cadastro_bbz=reter_associacoes_persistentes(lote,cadastro_bbz,
                     retencoes_do_snapshot(snapshot_vinculos,lote_extraido,codigo))
-        elif perfil['familia'] not in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach'):
+        elif cad is not None and perfil['familia']=='do_it_exp04':
+            lote, associacoes_doit = associar_doit(lote, cad)
+        elif cad is not None and perfil['familia'] not in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach'):
             lote = cruzar_cadastro(lote, cad)
-        fontes.append({'papel': 'cadastro', 'sha256': sha256(cadastro).hexdigest(), 'leitor': lc + '@1'})
+        if cad is not None:
+            fontes.append({'papel': 'cadastro', 'sha256': sha256(cadastro).hexdigest(), 'leitor': lc + '@1'})
     pessoas_passaredo, resumo_passaredo, originais_passaredo, revisao_passaredo = {}, None, {}, []
     if perfil['familia'] in ('passaredo', 'forest_hill'):
         lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_passaredo(lote, cad)
@@ -546,6 +591,10 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_beach(lote, cad)
         dados_beach = originais_beach(lote)
     ocorrencias = list(resultado_leitura(lote, processamento_id=processamento_id).ocorrencias)
+    if cadastro_nao_reconhecido:
+        ocorrencias.append(Ocorrencia(id='cadastro_nao_reconhecido_'+cadastro_nao_reconhecido[:16],
+            processamento_id=processamento_id,codigo='CADASTRO_COMPLEMENTAR_NAO_RECONHECIDO_RETIDO',
+            gravidade='informativo',escopo='processamento'))
     if escopo_destino and snapshot_vinculos:
         escopo_destino=escopo_destino.model_copy(update={'cadastro_revisao':snapshot_vinculos.revisao,
             'cadastro_sha256':snapshot_vinculos.sha256,
@@ -580,7 +629,7 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         ocorrencias.extend(conferencia.ocorrencias_revisao(processamento_id=processamento_id))
     if historico:
         ocorrencias.extend(historico)
-    reavaliacoes = [] if perfil['familia'] in ('bbz', 'passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach') else reavaliar_pendencias_cadastrais(lote, historico, cadastro=cad)
+    reavaliacoes = [] if perfil['familia'] in ('bbz', 'bbz_exp04', 'do_it_exp04', 'passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach') else reavaliar_pendencias_cadastrais(lote, historico, cadastro=cad)
     reavaliadas = {r['ocorrencia_id'] for r in reavaliacoes}
     fechamento = (conferir_fechamento_habita(conteudo, contexto=ctx, lote=lote, ocorrencias=ocorrencias)
         if perfil['id'] == 'tree' and leitor == 'habita_composicao_real_v1' else None)
@@ -836,8 +885,10 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
     manifesto = {'versao': 'manifesto_xlsx_diagnostico@1', 'processamento_id': processamento_id,
         'finalidade': 'DIAGNOSTICO_LOCAL_NAO_IMPORTAR', 'autoriza_cobranca': False,
         'permite_exportacao_operacional': False, 'data_ref': pedido.data_ref.isoformat(), 'modo': pedido.modo,
+        'integracao_operacional_aprovada': not diagnostico_exp04_sem_integracao,
+        'identificadores_sinteticos_nao_integrar': diagnostico_exp04_sem_integracao,
         'fontes': fontes, 'configuracao_hash': sha256(PERFIS_PATH.read_bytes()).hexdigest(),
-        'perfil_saida_sha256': sha256(saida_bytes).hexdigest(),
+        'perfil_saida_sha256': None if diagnostico_exp04_sem_integracao else sha256(saida_bytes).hexdigest(),
         'fechamento_habita': fechamento, 'ocorrencias_criticas_preservadas':
             [o.model_dump(mode='json') for o in ocorrencias if o.bloqueante],
         'enderecos_template': enderecos_template,
@@ -896,15 +947,20 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
                            'linhas': previa, 'somente_conferencia': True, 'exportacao_operacional': False},
         'politica_cadastral': 'cadastro_por_unidade@2',
         'associacoes_cadastrais_modo_b': associacoes_cadastrais_b,
-        'codificacao_template': {'perfil_id': perfil_saida.id if perfil_saida else None,
-            'versao': perfil_saida.versao if perfil_saida else None, 'configuracao_sha256': sha256(saida_bytes).hexdigest(),
-            'uso': 'diagnostico_nao_operacional', 'evidencia': perfil_saida.evidencia.model_dump(mode='json') if perfil_saida else None,
+        'codificacao_template': {'perfil_id': perfil_saida.id if perfil_saida and not diagnostico_exp04_sem_integracao else None,
+            'versao': perfil_saida.versao if perfil_saida and not diagnostico_exp04_sem_integracao else None,
+            'configuracao_sha256': None if diagnostico_exp04_sem_integracao else sha256(saida_bytes).hexdigest(),
+            'uso': ('diagnostico_com_identificadores_sinteticos_nao_integrar' if diagnostico_exp04_sem_integracao
+                    else 'diagnostico_nao_operacional'),
+            'evidencia': perfil_saida.evidencia.model_dump(mode='json') if perfil_saida and not diagnostico_exp04_sem_integracao else None,
             'unidades': identificadores, 'pendentes': sum(i['estado'] == 'provisorio' for i in identificadores.values())},
         'reavaliacoes_historicas': reavaliacoes,
         'rotulos_template': rotulos_template, 'enderecos_template': enderecos_template,
         'endereco_condominio': manifesto['endereco_condominio'],
         'fechamento_habita': fechamento, 'manifesto_diagnostico': manifesto,
         'avisos': perfil['ressalvas'] + ['Prévia diagnóstica; não homologada para produção.',
+            *(['Relatório de validação com identificadores sintéticos EXP04_NAO_INTEGRAR_; integração operacional pendente.']
+              if diagnostico_exp04_sem_integracao else []),
             'Codificação de integração apenas para teste; unidades sem mapa explícito conservam identificadores provisórios. Importação no easyCollector não homologada.',
             'Competências ausentes permanecem ausentes; nenhum dado pessoal é inventado.'] +
             ([aviso_fechamento] if reconciliadas_diagnostico else []),
@@ -913,6 +969,16 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         'ocorrencias': [o.model_dump(mode='json') for o in ocorrencias],
         'arquivo_teste_disponivel': bool(linhas) and validacao['estado'] != 'erro_critico',
         'validacao_conversao': validacao, 'comparacao': None}
+    if perfil['id'] == 'do_it_pinheiros':
+        resultado['cadastro_do_it_pinheiros'] = {
+            'fornecido': cad is not None,
+            'associacoes_comprovadas': associacoes_doit.get('ASSOCIACAO_INDIVIDUAL_COMPROVADA', 0),
+            'associacoes_retidas': sum(v for k,v in associacoes_doit.items()
+                                       if k != 'ASSOCIACAO_INDIVIDUAL_COMPROVADA')}
+    if perfil['id'] == 'panorama_diadema_club' and cadastro_nao_reconhecido:
+        resultado['cadastro_panorama_diadema_club'] = {
+            'fornecido': True, 'reconhecido': False,
+            'associacoes_retidas': len(lote.unidades)}
     if perfil['familia']=='habitacional_beach' and pedido.modo=='B':
         resultado['modo_b_cadastral_beach_parque'] = manifesto['modo_b_cadastral_beach_parque'] = {
             'politica':POLITICA_B1, 'politica_a1':resumo_passaredo['politica'],
@@ -944,13 +1010,13 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         progresso('Comparando com a referência, sem ajustar os dados')
         try:
             resultado['comparacao'] = comparar_referencia(referencia, lote, {d['id']: d for d in decisoes}, mapeamento_referencia, identificadores,
-                permitir_aba_historica=perfil['familia']=='bbz',recibos_individuais=perfil['familia']=='bbz')
+                permitir_aba_historica=familia_bbz,recibos_individuais=familia_bbz)
         except ErroLeitura as erro:
             resultado['comparacao'] = {'resumo': {'referencia_nao_avaliavel': 1}, 'linhas': [],
                 'codigo': erro.codigo, 'referencia_nao_e_gabarito_absoluto': True,
                 'limite': 'Não foi possível confrontar esta referência. A análise do relatório e os bloqueios permanecem preservados.'}
         resultado['fontes'].append({'papel': 'referencia', 'sha256': sha256(referencia).hexdigest()})
-        if perfil['familia']=='bbz':
+        if familia_bbz:
             resultado['comparacao']['contrato_atual']=classificar_historico(referencia,
                 linhas=linhas,linhas_info=linhas_info,identificadores=identificadores,
                 comparacao=resultado['comparacao'],modo=pedido.modo,descricoes=descricoes_recibos)

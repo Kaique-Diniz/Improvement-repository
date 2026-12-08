@@ -21,6 +21,55 @@ from tests.int02.fixtures import caso as antigo,homologar,PERFIS as ANTIGOS
 from .fixtures import NOVOS,REF,NOME,CPF,caso,conhecer,doit_fin,doit_cad,pessoa
 
 
+@pytest.mark.parametrize('perfil',['on_brooklin','citzy_paulista'])
+def test_pdf_invalido_bbz_exp04_nao_e_aceito(perfil):
+    with pytest.raises(ErroLeitura):
+        reconhecer(b'%PDF-1.4\nCONTEUDO_SINTETICO',perfil_informado=perfil)
+
+
+@pytest.mark.parametrize('perfil_id',['on_brooklin','citzy_paulista'])
+def test_leitor_bbz_pdf_hibrido_reconcilia_e_preserva_pagina_linha(monkeypatch,perfil_id):
+    from types import SimpleNamespace
+    import pypdf
+    from conversor.readers import bbz_xlsx
+
+    starts=(8,23,39,52,61,89,100,114,129,139,152,162)
+    def placed(values):
+        out=[' ']*190
+        for start,value in zip(starts,values,strict=True):
+            value=str(value)
+            out[start:start+len(value)]=value
+        return ''.join(out).rstrip()
+    headers=placed(('Recibo','Vencimento','Emissão','Conta','Histórico','Moeda',
+        'Valor','Valor','Multa','Correção','Juros','Total'))
+    row=placed(('123456','15/10/2026','01/10/2026','1','COTA CONDOMINIAL 10/2026','R$',
+        '100,00','100,00','0,00','0,00','0,00','100,00'))
+    totals='Total do Recibo:           R$       100,00       100,00       0,00       0,00       0,00       100,00'
+    unit_total='Total Geral da Unidade:     R$       100,00       100,00       0,00       0,00       0,00       100,00'
+    perfil=PERFIS[perfil_id]
+    lines=(f"Condomínio: {perfil['codigo_origem_documentado']} - {perfil['aliases'][0]}",
+        'Período de 01/10/2026 00:00:00 a 31/10/2026 23:59:59',
+        'Bloco: 0 Unidade: 0001 TITULAR',headers,row,totals,unit_total)
+    class Page:
+        def extract_text(self,extraction_mode=None): return '\n'.join(lines)
+    class Pdf:
+        is_encrypted=False
+        pages=(Page(),)
+    monkeypatch.setattr(pypdf,'PdfReader',lambda *args,**kwargs:Pdf())
+    monkeypatch.setattr(bbz_xlsx.SondadorLocal,'sondar',lambda *a,**k:SimpleNamespace(
+        tipo='pdf_texto',bloqueios=(),completo=True))
+    content=b'%PDF-synthetic-fixture'
+    reconhecido,codigo,formato=reconhecer(content,perfil_informado=perfil_id)
+    assert reconhecido['id']==perfil_id and formato==bbz_xlsx.LeitorBBZPDF.formato_id
+    lote,_=ler(content,reconhecido,codigo,formato,'inadimplencia')
+    assert len(lote.unidades)==1 and len(lote.boletos)==1
+    assert lote.boletos[0].composicao.total_original==Decimal('100.00')
+    assert all(o.pagina==1 and o.linha for o in lote.boletos[0].origens)
+    _,lote_preparado,_,descricoes,_=preparar(content,perfil_id,data_ref=REF)
+    descricao=descricoes[lote_preparado.boletos[0].id]
+    assert descricao.estado=='comprovada' and descricao.classificacao=='cota_condominial'
+
+
 @pytest.mark.parametrize('perfil',NOVOS)
 def test_reconhecimento_e_leitores_por_papel(monkeypatch,perfil):
     f,c=caso(perfil);conhecer(monkeypatch,perfil,f,c)
@@ -47,12 +96,35 @@ def test_cruzamentos_de_cadastro(monkeypatch,financeiro,cadastro):
 
 
 @pytest.mark.parametrize('perfil',NOVOS)
-def test_politicas_pendentes_bloqueiam_mvp_sem_gravar(tmp_path,perfil):
-    f,_=caso(perfil)
-    assert PERFIS[perfil]['dias']is None
-    with pytest.raises(ErroLeitura,match='EXP04_POLITICA_COBRANCA_NAO_APROVADA'):
-        configurar(PERFIS[perfil],'ficticio')
-    with pytest.raises(ErroLeitura,match='EXP04_POLITICA_COBRANCA_NAO_APROVADA'):
+def test_perfil_confirmado_gera_diagnostico_sem_integracao_perfis_pendentes_bloqueiam(tmp_path,perfil):
+    prazo=31 if perfil=='on_brooklin' else 30
+    f,_=caso(perfil,dias=(prazo+1,prazo,prazo-1))
+    if PERFIS[perfil]['politica_cobranca_status']=='CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO':
+        config=configurar(PERFIS[perfil],'bbz')
+        regra=next(r for r in config.regras if r.id==PERFIS[perfil]['regra_prazo'])
+        assert regra.quando.tipo=='dias_atraso' and regra.quando.operador=='gt' and regra.quando.valor==prazo
+        assert config.fontes[0].arquivo_id=='regua_bbz_20261203'
+        result=analisar(f,PedidoDiagnostico(data_ref=REF,modo='A',condominio=perfil),
+            processamento_id='ficticio',destino=tmp_path/'saida')
+        assert result['arquivo_teste_disponivel']
+        assert result['autoriza_cobranca'] is False and result['permite_exportacao_operacional'] is False
+        assert result['manifesto_diagnostico']['identificadores_sinteticos_nao_integrar'] is True
+        ids=result['codificacao_template']['unidades']
+        assert all(v['estado']=='diagnostico_nao_integrar' and v['cedente'].startswith('EXP04_NAO_INTEGRAR_')
+            for v in ids.values())
+        workbook=load_workbook(tmp_path/'saida'/'TESTE_LOCAL_NAO_IMPORTAR.xlsx',data_only=True)
+        try:
+            sheet=workbook['Dados']; values=[cell.value for row in sheet.iter_rows() for cell in row]
+            assert sheet.max_column==30 and sheet.max_row==2
+            assert any(isinstance(value,str) and value.startswith('EXP04_NAO_INTEGRAR_') for value in values)
+        finally:workbook.close()
+        return
+    else:
+        assert PERFIS[perfil]['dias']is None
+        with pytest.raises(ErroLeitura,match='EXP04_POLITICA_COBRANCA_NAO_APROVADA'):
+            configurar(PERFIS[perfil],'bbz')
+        bloqueio='EXP04_POLITICA_COBRANCA_NAO_APROVADA'
+    with pytest.raises(ErroLeitura,match=bloqueio):
         analisar(f,PedidoDiagnostico(data_ref=REF,modo='B',condominio=perfil),processamento_id='ficticio',destino=tmp_path/'saida')
     assert not(tmp_path/'saida').exists()
 
@@ -127,8 +199,9 @@ def test_doit_cadastro_novo_nao_confirmado_so_pela_escolha():
 
 
 @pytest.mark.parametrize('perfil',NOVOS)
-def test_HTTP_novos_reconhecem_isolam_e_bloqueiam_politica(tmp_path,monkeypatch,perfil):
-    f,cad=caso(perfil);conhecer(monkeypatch,perfil,f,cad)
+def test_HTTP_novos_disponibilizam_diagnostico_com_vinculo_pendente(tmp_path,monkeypatch,perfil):
+    prazo=31 if perfil=='on_brooklin' else 30
+    f,cad=caso(perfil,dias=(prazo+1,prazo,prazo-1));conhecer(monkeypatch,perfil,f,cad)
     app=criar_app_efemero(area_temporaria=tmp_path)
     with TestClient(app,base_url=ORIGIN)as c:
         boot(c)
@@ -136,8 +209,24 @@ def test_HTTP_novos_reconhecem_isolam_e_bloqueiam_politica(tmp_path,monkeypatch,
         assert r.status_code==200 and r.json()['perfil']==perfil
         r=c.post('/api/conversoes',data={'data_ref':REF.isoformat(),'modo':'B','condominio':perfil},
             files={'inadimplencia':('outro-condominio.xlsx',f),'cadastro':('cadastro.bin',cad)})
-        assert r.status_code==422 and r.json()['detail']=='EXP04_POLITICA_COBRANCA_NAO_APROVADA'
-        assert 'Pessoa'not in r.text and CPF not in r.text
+        if PERFIS[perfil]['politica_cobranca_status']=='CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO':
+            assert r.status_code==200 and r.json()['arquivo_teste_disponivel']
+            assert r.json()['autoriza_cobranca'] is False and r.json()['permite_exportacao_operacional'] is False
+            detalhes=c.get('/api/conversoes/'+r.json()['id']+'/detalhes').json()
+            ids=detalhes['codificacao_template']['unidades'].values()
+            assert all(i['cedente'].startswith('EXP04_NAO_INTEGRAR_') for i in ids)
+            saida=c.get('/api/conversoes/'+r.json()['id']+'/excel')
+            assert saida.status_code==200
+            workbook=load_workbook(BytesIO(saida.content),data_only=True)
+            try:
+                assert workbook['Dados'].max_column==30
+                values=[cell.value for row in workbook['Dados'].iter_rows() for cell in row]
+                assert any(isinstance(v,str) and v.startswith('EXP04_NAO_INTEGRAR_') for v in values)
+            finally:workbook.close()
+            assert CPF.encode() not in saida.content
+        else:
+            assert r.status_code==422 and r.json()['detail']=='EXP04_POLITICA_COBRANCA_NAO_APROVADA'
+            assert 'Pessoa'not in r.text and CPF not in r.text
     assert not list(tmp_path.iterdir())
 
 

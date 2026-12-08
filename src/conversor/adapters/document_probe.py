@@ -24,10 +24,10 @@ for _namespace in ("pypdf", "openpyxl"):
 
 @dataclass(frozen=True)
 class LimitesSondagem:
-    bytes_arquivo: int = 20 * 1024 * 1024
+    bytes_arquivo: int = 32 * 1024 * 1024
     paginas: int = 1000
     caracteres: int = 5_000_000
-    bytes_stream_pdf: int = 20 * 1024 * 1024
+    bytes_stream_pdf: int = 32 * 1024 * 1024
     arquivos_zip: int = 1000
     bytes_descompactados: int = 100 * 1024 * 1024
     abas: int = 100

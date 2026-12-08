@@ -99,7 +99,10 @@ def _metadados(lote, boleto):
         for raw in r.valores_originais:
             dados = json.loads(raw)
             for item in dados['componentes']:
-                result[item['linha']] = dict(item, aba=dados['aba'])
+                if 'linha' in item and 'aba' in dados:
+                    result[item['linha']] = dict(item, aba=dados['aba'])
+                elif item.get('pagina') and item.get('linha_fonte'):
+                    result[(item['pagina'],item['linha_fonte'])] = dict(item)
     return result
 
 
@@ -111,7 +114,10 @@ def interpretar_recibo(boleto, *, politica=POLITICA_BBZ, metadados=None):
         texto = normalizar_historico(item.descricao_original)
         matches = [(r, re.fullmatch(r.padrao, texto)) for r in politica.regras]
         matches = [(r, m) for r, m in matches if m is not None]
-        namespace_valido = item.origem.leitor_versao.split('@')[0] == politica.namespace_formato
+        namespace=item.origem.leitor_versao.split('@')[0]
+        namespace_valido = namespace == politica.namespace_formato or (
+            politica.namespace_formato == 'bbz_inadimplencia_xlsx_v1' and
+            namespace == 'bbz_inadimplencia_pdf_v1')
         if not namespace_valido:
             matches = []
         regra, m = matches[0] if len(matches) == 1 else (None, None)
@@ -123,11 +129,12 @@ def interpretar_recibo(boleto, *, politica=POLITICA_BBZ, metadados=None):
         local = re.fullmatch(r'xlsx_aba1_r([0-9]+)_G', origem.identificador)
         origem_hist = origem.model_copy(update={'identificador': f'xlsx_aba1_r{origem.linha}_E'}) if (
             namespace_valido and local and int(local[1]) == origem.linha) else origem
-        meta = metadados.get(origem.linha, {})
+        meta = metadados.get((origem.pagina,origem.linha),metadados.get(origem.linha,{}))
         # Conta e aba são auxiliares. Não atribuir metadados de outro histórico.
         if meta.get('historico') != item.descricao_original:
             meta = {}
-        origem_conta = origem.model_copy(update={'identificador': f'xlsx_aba1_r{origem.linha}_D'}) if meta else None
+        origem_conta = (origem.model_copy(update={'identificador': f'xlsx_aba1_r{origem.linha}_D'})
+            if meta and origem.pagina is None else origem if meta else None)
         comp = ComponenteInterpretado(codigo=item.codigo, historico_original=item.descricao_original,
             valor_original=item.valor, origem=origem, origem_historico=origem_hist,
             aba=meta.get('aba'), conta=meta.get('conta'), origem_conta=origem_conta,
