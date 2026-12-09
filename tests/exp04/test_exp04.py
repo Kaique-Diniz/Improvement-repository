@@ -44,8 +44,10 @@ def test_leitor_bbz_pdf_hibrido_reconcilia_e_preserva_pagina_linha(monkeypatch,p
         'Valor','Valor','Multa','Correção','Juros','Total'))
     row=placed(('123456','15/10/2026','01/10/2026','1','COTA CONDOMINIAL 10/2026','R$',
         '100,00','100,00','0,00','0,00','0,00','100,00'))
-    totals='Total do Recibo:           R$       100,00       100,00       0,00       0,00       0,00       100,00'
-    unit_total='Total Geral da Unidade:     R$       100,00       100,00       0,00       0,00       0,00       100,00'
+    # Como no PDF real, os valores dos totais ficam alinhados sob as colunas monetárias.
+    valores_totais=placed(('','','','','','R$','100,00','100,00','0,00','0,00','0,00','100,00'))
+    totals='Total do Recibo:'+valores_totais[len('Total do Recibo:'):]
+    unit_total='Total Geral da Unidade:'+valores_totais[len('Total Geral da Unidade:'):]
     perfil=PERFIS[perfil_id]
     lines=(f"Condomínio: {perfil['codigo_origem_documentado']} - {perfil['aliases'][0]}",
         'Período de 01/10/2026 00:00:00 a 31/10/2026 23:59:59',
@@ -57,7 +59,8 @@ def test_leitor_bbz_pdf_hibrido_reconcilia_e_preserva_pagina_linha(monkeypatch,p
         pages=(Page(),)
     monkeypatch.setattr(pypdf,'PdfReader',lambda *args,**kwargs:Pdf())
     monkeypatch.setattr(bbz_xlsx.SondadorLocal,'sondar',lambda *a,**k:SimpleNamespace(
-        tipo='pdf_texto',bloqueios=(),completo=True))
+        tipo='pdf_texto',bloqueios=(),completo=True,
+        fragmentos=tuple(SimpleNamespace(texto=p.extract_text()) for p in Pdf.pages)))
     content=b'%PDF-synthetic-fixture'
     reconhecido,codigo,formato=reconhecer(content,perfil_informado=perfil_id)
     assert reconhecido['id']==perfil_id and formato==bbz_xlsx.LeitorBBZPDF.formato_id
@@ -103,11 +106,22 @@ def test_perfil_confirmado_gera_diagnostico_sem_integracao_perfis_pendentes_bloq
         config=configurar(PERFIS[perfil],'bbz')
         regra=next(r for r in config.regras if r.id==PERFIS[perfil]['regra_prazo'])
         assert regra.quando.tipo=='dias_atraso' and regra.quando.operador=='gt' and regra.quando.valor==prazo
-        assert config.fontes[0].arquivo_id=='regua_bbz_20261203'
+        # Panorama (linha 239) e Do It (linha 399): régua 08/12/2026; demais EXP04 BBZ: régua 03/12/2026.
+        regua={'panorama_diadema_club':'regua_bbz_20261208',
+               'do_it_pinheiros':'regua_bbz_20261208'}.get(perfil,'regua_bbz_20261203')
+        assert config.fontes[0].arquivo_id==regua==PERFIS[perfil]['origem_regua']['arquivo_id']
         result=analisar(f,PedidoDiagnostico(data_ref=REF,modo='A',condominio=perfil),
             processamento_id='ficticio',destino=tmp_path/'saida')
         assert result['arquivo_teste_disponivel']
         assert result['autoriza_cobranca'] is False and result['permite_exportacao_operacional'] is False
+        if PERFIS[perfil].get('integracao_status')=='APROVADA':
+            # Identificadores de teste pelo perfil de saída documentado no template.
+            assert result['manifesto_diagnostico']['identificadores_sinteticos_nao_integrar'] is False
+            assert result['codificacao_template']['perfil_id']=={'panorama_diadema_club':'panorama_diadema_template_diagnostico','on_brooklin':'on_brooklin_template_diagnostico','citzy_paulista':'citzy_paulista_template_diagnostico',
+                'do_it_pinheiros':'do_it_pinheiros_template_diagnostico'}[perfil]
+            assert not any(v['cedente'].startswith('EXP04_NAO_INTEGRAR_')
+                           for v in result['codificacao_template']['unidades'].values())
+            return
         assert result['manifesto_diagnostico']['identificadores_sinteticos_nao_integrar'] is True
         ids=result['codificacao_template']['unidades']
         assert all(v['estado']=='diagnostico_nao_integrar' and v['cedente'].startswith('EXP04_NAO_INTEGRAR_')
@@ -166,22 +180,24 @@ def test_doit_fechamentos_formulas_e_cauda_recusam_alteracao(alteracao,codigo):
     with pytest.raises(ErroLeitura,match=codigo):preparar(doit_fin(mutar=alteracao),'do_it_pinheiros')
 
 
-@pytest.mark.parametrize('tipo',['multiplo','parente','locatario','imobiliaria','invalido','nome_divergente','validado','divisao_pendente'])
+@pytest.mark.parametrize('tipo',['multiplo','parente','locatario','imobiliaria','invalido','nome_divergente','validado','divisao_pendente','divisao_mapeada'])
 def test_doit_A1_titularidade_e_retencoes(monkeypatch,tipo):
     if tipo=='multiplo':ps=[pessoa(),pessoa(documento='00000000272')]
     elif tipo in ('parente','locatario','imobiliaria'):
         ps=[pessoa(papel={'parente':'Proprietário: Cônjuge','locatario':'Inquilino: Responsável contratualmente','imobiliaria':'Imobiliária'}[tipo])]
     elif tipo=='invalido':ps=[pessoa(documento='00000000000')]
     elif tipo=='nome_divergente':ps=[pessoa(nome='Outra Pessoa Ficticia')]
-    elif tipo=='divisao_pendente':ps=[pessoa(divisao='SETOR RESIDENCIAL')]
+    elif tipo=='divisao_pendente':ps=[pessoa(divisao='SETOR COMERCIAL')]
+    elif tipo=='divisao_mapeada':ps=[pessoa(divisao='SETOR RESIDENCIAL',numero='0001')]
     else:ps=[pessoa()]
     f,c=doit_fin(),doit_cad(ps);conhecer(monkeypatch,'do_it_pinheiros',f,c)
     p,lote,_,desc,ret=preparar(f,'do_it_pinheiros',cadastro=c)
     linhas,_=projetar_hipotese(p,lote,data_ref=REF,prazo_hipotetico=30,modo='A')
     assert len(linhas)==1
     val=materializar(linhas[0]).valores
-    assert val[3]==NOME and (val[2]==CPF)==(tipo=='validado')
-    assert bool(val[21])==(tipo=='validado')
+    validado=tipo in ('validado','divisao_mapeada')
+    assert val[3]==NOME and (val[2]==CPF)==validado
+    assert bool(val[21])==validado
 
 
 def test_doit_cadastro_participantes_nao_geram_boletos_e_orfao_retido(monkeypatch):
@@ -214,14 +230,16 @@ def test_HTTP_novos_disponibilizam_diagnostico_com_vinculo_pendente(tmp_path,mon
             assert r.json()['autoriza_cobranca'] is False and r.json()['permite_exportacao_operacional'] is False
             detalhes=c.get('/api/conversoes/'+r.json()['id']+'/detalhes').json()
             ids=detalhes['codificacao_template']['unidades'].values()
-            assert all(i['cedente'].startswith('EXP04_NAO_INTEGRAR_') for i in ids)
+            # Panorama: integração aprovada (09/12/2026); demais seguem sintéticos.
+            sintetico=PERFIS[perfil].get('integracao_status')!='APROVADA'
+            assert all(i['cedente'].startswith('EXP04_NAO_INTEGRAR_')==sintetico for i in ids)
             saida=c.get('/api/conversoes/'+r.json()['id']+'/excel')
             assert saida.status_code==200
             workbook=load_workbook(BytesIO(saida.content),data_only=True)
             try:
                 assert workbook['Dados'].max_column==30
                 values=[cell.value for row in workbook['Dados'].iter_rows() for cell in row]
-                assert any(isinstance(v,str) and v.startswith('EXP04_NAO_INTEGRAR_') for v in values)
+                assert any(isinstance(v,str) and v.startswith('EXP04_NAO_INTEGRAR_') for v in values)==sintetico
             finally:workbook.close()
             assert CPF.encode() not in saida.content
         else:

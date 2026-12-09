@@ -78,12 +78,40 @@ POLITICA_BBZ_CONDOMINIO_V11 = PoliticaDescricoes(id=POLITICA_BBZ_CONDOMINIO.id, 
         _principal('esportes_atividade_documental',
                    r'ESPORTES (?:REF\. (?:0?[1-9]|1[0-2])/(?!0000)[0-9]{4} (?:BOXE|FIT DANCE)|AULAS(?:- [0-9]+ ALUNOS)? ' + PERIODO + r')',
                    'esportes','ESPORTES'),))
-POLITICAS_BBZ = {p.id+'@'+p.versao:p for p in (POLITICA_BBZ,POLITICA_BBZ_CONDOMINIO,POLITICA_BBZ_CONDOMINIO_V11)}
+# Grafia abreviada com ponto ("COND. OUTUBRO/2026"): competência explícita do
+# principal, mês por extenso ou numérico e ano de quatro dígitos. Versões
+# anteriores permanecem reproduzíveis; somente perfis explícitos adotam esta.
+POLITICA_BBZ_CONDOMINIO_V12 = PoliticaDescricoes(id=POLITICA_BBZ_CONDOMINIO.id, versao='1.2.0',
+    namespace_formato=POLITICA_BBZ.namespace_formato, regras=POLITICA_BBZ_CONDOMINIO_V11.regras + (
+        _principal('cond_abreviado_ponto_documental', r'COND\. ' + COMPETENCIA,
+                   'cota_condominial', 'COTA', True),))
+# Grafia com hífen ("COTA CONDOMINIAL - OUT/2026", On Brooklin): mesma competência
+# explícita do principal. Versões anteriores permanecem reproduzíveis.
+POLITICA_BBZ_CONDOMINIO_V13 = PoliticaDescricoes(id=POLITICA_BBZ_CONDOMINIO.id, versao='1.3.0',
+    namespace_formato=POLITICA_BBZ.namespace_formato, regras=POLITICA_BBZ_CONDOMINIO_V12.regras + (
+        _principal('cota_hifen_documental', r'COTA CONDOMINIAL - ' + COMPETENCIA,
+                   'cota_condominial', 'COTA', True),))
+POLITICAS_BBZ = {p.id+'@'+p.versao:p for p in (POLITICA_BBZ,POLITICA_BBZ_CONDOMINIO,POLITICA_BBZ_CONDOMINIO_V11,
+                                               POLITICA_BBZ_CONDOMINIO_V12,POLITICA_BBZ_CONDOMINIO_V13)}
 
 
 def normalizar_historico(texto):
     return ' '.join(''.join(c for c in unicodedata.normalize('NFKD', texto.upper())
                            if not unicodedata.combining(c)).split())
+
+
+COND_COMPETENCIA = re.compile(r'COND\.? ?' + COMPETENCIA)
+
+
+def competencia_cond_unica(boleto):
+    """Competência AAAA-MM de "COND. MÊS/AAAA" (com/sem ponto/espaço) quando o
+    recibo traz exatamente uma; ausente ou conflitante -> None (sem inferência)."""
+    achadas = set()
+    for item in boleto.composicao.itens:
+        m = COND_COMPETENCIA.fullmatch(normalizar_historico(item.descricao_original))
+        if m:
+            achadas.add(f'{m["ano"]}-{MESES.get(m["mes"], m["mes"].zfill(2))}')
+    return next(iter(achadas)) if len(achadas) == 1 else None
 
 
 def _metadados(lote, boleto):
@@ -166,8 +194,11 @@ def interpretar_recibo(boleto, *, politica=POLITICA_BBZ, metadados=None):
         alertas.append('BBZ_COMPETENCIA_PARCIAL_NOS_PRINCIPAIS')
     cotas = [c for c in principais if c.natureza == 'cota_condominial']
     competencias_cota = {c.competencia for c in cotas if c.competencia}
-    prefixo_cota = (r'^(?:COTA CONDOMINIAL|CONDOMINIO|COND)(?:\s|$)' if
-        any(r.id=='condominio_documental' for r in politica.regras) else r'^COTA CONDOMINIAL(?:\s|$)')
+    ids_regras = {r.id for r in politica.regras}
+    # Cota truncada/ilegível ("COND.", "COND. R") nunca vira descrição comprovada.
+    prefixo_cota = (r'^(?:COTA CONDOMINIAL|CONDOMINIO|COND\.?)(?:\s|$)' if 'cond_abreviado_ponto_documental' in ids_regras
+        else r'^(?:COTA CONDOMINIAL|CONDOMINIO|COND)(?:\s|$)' if 'condominio_documental' in ids_regras
+        else r'^COTA CONDOMINIAL(?:\s|$)')
     cota_inconclusiva = any(c.resultado != 'reconhecido' and
         re.match(prefixo_cota, normalizar_historico(c.historico_original))
         for c in componentes)

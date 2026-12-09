@@ -384,5 +384,128 @@
       "descricao": "AA2:AB851; histórico e apresentação documentada do vencimento"
     }
   }
+},
+{
+  "id": "panorama_diadema_template_diagnostico",
+  "versao": "1.0",
+  "uso": "diagnostico_nao_operacional",
+  "administradora_id": "adm_graiche_2",
+  "condominio_id": "cond_exp04_panorama_diadema_club",
+  "nome_cedente": "GRAICHE_2",
+  "produto": "COND. PANORAMA DIADEMA CLUB",
+  "largura_unidade": 4,
+  "torres": {},
+  "codificador": "bloco_tipo_unidade",
+  "sufixo_cedente": "653",
+  "rotulo_divida": "natureza_bbz_ou_vencimento",
+  "formatos_unidade": [
+    {"bloco_original": "A1", "tipo": "numerica", "bloco_cedente": "A1", "bloco_complemento": "A1", "prefixo_cedente": "UNID", "prefixo_complemento": "UNID", "largura_cedente": 4, "largura_complemento": 4},
+    {"bloco_original": "A2", "tipo": "numerica", "bloco_cedente": "A2", "bloco_complemento": "A2", "prefixo_cedente": "UNID", "prefixo_complemento": "UNID", "largura_cedente": 4, "largura_complemento": 4},
+    {"bloco_original": "B1", "tipo": "numerica", "bloco_cedente": "B1", "bloco_complemento": "B1", "prefixo_cedente": "UNID", "prefixo_complemento": "UNID", "largura_cedente": 4, "largura_complemento": 4},
+    {"bloco_original": "B2", "tipo": "numerica", "bloco_cedente": "B2", "bloco_complemento": "B2", "prefixo_cedente": "UNID", "prefixo_complemento": "UNID", "largura_cedente": 4, "largura_complemento": 4},
+    {"bloco_original": "C1", "tipo": "numerica", "bloco_cedente": "C1", "bloco_complemento": "C1", "prefixo_cedente": "UNID", "prefixo_complemento": "UNID", "largura_cedente": 4, "largura_complemento": 4},
+    {"bloco_original": "C2", "tipo": "numerica", "bloco_cedente": "C2", "bloco_complemento": "C2", "prefixo_cedente": "UNID", "prefixo_complemento": "UNID", "largura_cedente": 4, "largura_complemento": 4}
+  ],
+  "evidencia": {
+    "arquivo": "PANORAMA_DIADEMA_CONDOMINIO_CLUBE_outubro_2026.xlsx",
+    "sha256": "31a6ac5fe6bcb994448c9a0843bd3a0a3bf0876868c73ca65c17330e0008b896",
+    "aba": "Dados",
+    "celulas": {
+      "nome_cedente": "A2:A627 (GRAICHE_2)",
+      "identificadores": "B2:B627 e G2:G627; CEDENTE BL + bloco original + -UNID + número com 4 dígitos + -653; complemento sem sufixo; Y (contrato) = B em 626 linhas",
+      "blocos_comprovados": "A1, A2, B1, B2, C1, C2; bloco 0/VG sem evidência (permanece provisório)",
+      "produto": "Z2:Z627 (COND. PANORAMA DIADEMA CLUB)",
+      "descricao": "AA2:AA627 COTA MM/AAAA - N; mês = competência COND. MÊS/AAAA = mês do vencimento (591/591). Saída MVP segue a regra BBZ vigente: COTA MM/AAAA sem sufixo. Recibo sem cota comprovada (descrição neutra) usa o mês do vencimento como apresentação, como o template (35/35 recibos sem COND.), por decisão do responsável em 09/12/2026."
+    }
+  }
+},
+{
+  "id": "do_it_pinheiros_template_diagnostico",
+  "versao": "1.0",
+  "uso": "diagnostico_nao_operacional",
+  "administradora_id": "adm_graiche",
+  "condominio_id": "cond_exp04_do_it_pinheiros",
+  "nome_cedente": "GRAICHE",
+  "produto": "CONDOMINIO DO IT PINHEIROS",
+  "largura_unidade": 4,
+  "torres": {},
+  "codificador": "do_it_documental",
+  "sufixo_cedente": "CONDOMINIO DO IT PINHEIROS",
+  "rotulo_divida": "competencia_cond_ou_vencimento",
+  "evidencia": {
+    "arquivo": "CONDOMÍNIO_DO_IT_PINHEIROS_outubro_2026.xlsx",
+    "sha256": "3fe85d9b593e9eae6b48043d28264923cbf38a99623d383fa02763adb9ddb86c",
+    "aba": "Dados",
+    "celulas": {
+      "nome_cedente": "A2:A809 (GRAICHE)",
+      "identificadores": "B2:B809 e G2:G809; CEDENTE BL01-UNI + unidade com 4 dígitos + -CONDOMINIO DO IT PINHEIROS (794 linhas); loja LOJA01 do bloco 2 -> BLLJ-UNI0001 (14 linhas); Y (contrato) = B nas 730 dívidas",
+      "produto": "Z2:Z809 (CONDOMINIO DO IT PINHEIROS nas dívidas; vazio nas 78 linhas cadastrais)",
+      "descricao": "AA2:AA809 COTA MM/AAAA - N; mês = mês do vencimento em 729/730 e = competência COND. MÊS/AAAA em 807/808 recibos da fonte; recibo sem COND. usa o vencimento como apresentação, por decisão do responsável em 09/12/2026."
+    }
+  }
+},
+{
+  "id": "on_brooklin_template_diagnostico",
+  "versao": "1.0",
+  "uso": "diagnostico_nao_operacional",
+  "administradora_id": "adm_bbz",
+  "condominio_id": "cond_exp04_on_brooklin",
+  "nome_cedente": "BBZ",
+  "produto": "CONDOMINIO ON BROOKLIN",
+  "largura_unidade": 4,
+  "torres": {},
+  "codificador": "bloco_tipo_unidade",
+  "sufixo_cedente": "CONDOMINIO ON BROOKLIN",
+  "rotulo_divida": "natureza_bbz_ou_vencimento",
+  "formatos_unidade": [
+    {"bloco_original": "0", "tipo": "numerica", "bloco_cedente": "00", "bloco_complemento": "00",
+     "prefixo_cedente": "UNI", "prefixo_complemento": "UNI", "largura_cedente": 4, "largura_complemento": 4},
+    {"bloco_original": "LJ", "tipo": "numerica", "prefixo_original": "LJ", "bloco_cedente": "LJ", "bloco_complemento": "LJ",
+     "prefixo_cedente": "UNI", "prefixo_complemento": "UNI", "largura_cedente": 4, "largura_complemento": 4}
+  ],
+  "evidencia": {
+    "arquivo": "CONDOMINIO_ON_BROOKLIN_outubro_2026.xlsx",
+    "sha256": "a4d53d4d894e0a1b886d44dc5b55a76ba47842c137b4547c82f208014c4c979c",
+    "aba": "Dados",
+    "celulas": {
+      "nome_cedente": "A2:A276 (BBZ)",
+      "identificadores": "B2:B276 e G2:G276; CEDENTE BL00-UNI + unidade com 4 dígitos + -CONDOMINIO ON BROOKLIN (275 linhas); Y (contrato) = B. Lojas LJnnnn não constam do template: BLLJ-UNInnnn por decisão do responsável em 09/12/2026.",
+      "produto": "Z2:Z276 (CONDOMINIO ON BROOKLIN)",
+      "descricao": "AA2:AA276 COTA MM/AAAA - N; mês = mês do vencimento (275/275) = competência COTA CONDOMINIAL - MÊS/AAAA da fonte. Saída MVP segue a regra BBZ vigente: COTA MM/AAAA sem sufixo; recibo sem cota comprovada usa o mês do vencimento (decisão do responsável no Panorama, 09/12/2026, estendida ao On Brooklin)."
+    }
+  }
+},
+{
+  "id": "citzy_paulista_template_diagnostico",
+  "versao": "1.0",
+  "uso": "diagnostico_nao_operacional",
+  "administradora_id": "adm_bbz",
+  "condominio_id": "cond_exp04_citzy_paulista",
+  "nome_cedente": "BBZ",
+  "produto": "CONDOMINIO CITZY PAULISTA",
+  "largura_unidade": 4,
+  "torres": {},
+  "codificador": "bloco_tipo_unidade",
+  "sufixo_cedente": "CONDOMINIO CITZY PAULISTA",
+  "rotulo_divida": "natureza_bbz_ou_vencimento",
+  "formatos_unidade": [
+    {"bloco_original": "R", "tipo": "numerica", "bloco_cedente": "R", "bloco_complemento": "R",
+     "prefixo_cedente": "UNI", "prefixo_complemento": "UNI", "largura_cedente": 4, "largura_complemento": 4},
+    {"bloco_original": "NR", "tipo": "numerica", "bloco_cedente": "NR", "bloco_complemento": "NR",
+     "prefixo_cedente": "UNI", "prefixo_complemento": "UNI", "largura_cedente": 4, "largura_complemento": 4},
+    {"bloco_original": "LJ", "tipo": "literal", "bloco_cedente": "LJ", "bloco_complemento": "LJ",
+     "padrao_literal": "LJ[0-9]{4}"}
+  ],
+  "evidencia": {
+    "arquivo": "CITZY PAULISTA_OUTUBRO2026.xlsx",
+    "sha256": "d43960e0a657f3f9cc387cc09797bc239eb8743b8cd0f21fa3554baebb3ab1b3",
+    "aba": "Planilha1",
+    "celulas": {
+      "nome_cedente": "A2:A391 (BBZ)",
+      "identificadores": "B2:B391 e G2:G391; BLR-UNInnnn (369 linhas), BLNR-UNInnnn (16) e BLLJ-LJ0001 (5) + -CONDOMINIO CITZY PAULISTA; Y (contrato) = B nas 387 dívidas",
+      "produto": "Z2:Z391 (CONDOMINIO CITZY PAULISTA nas dívidas)",
+      "descricao": "AA2:AA391 COTA MM/AAAA sem sufixo, mês = mês do vencimento (386/387; 1 recibo só de IPTU rotulado EXTRA 05/2026, inconsistente com os demais 42). Fonte traz COTA CONDOMINIAL sem mês: mês do vencimento como apresentação, por decisão do responsável em 09/12/2026."
+    }
+  }
 }
 ]

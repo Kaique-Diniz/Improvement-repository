@@ -340,7 +340,6 @@ function renderResult(){
 $('resultado').hidden=false;$('contexto').textContent=`${current.administradora} · ${current.condominio} · ${brDate(current.data_ref)} · modo ${current.modo}`;
     $('resumo').replaceChildren();for(const [key,label] of [['unidades','Unidades'],['boletos','Boletos'],['elegiveis_pela_regua','Elegíveis pela régua'],['dividas_efetivamente_geradas','Dívidas no Excel']]){const card=node('div','', 'indicador');card.append(node('strong',current.resumo[key]),node('span',label));$('resumo').append(card);}
     $('avisos').textContent='Excel diagnóstico de 30 colunas. Sem cobrança ou importação operacional. Prévia e resultado expiram em até 15 minutos e são descartados após o download. Nenhuma associação pessoal é presumida.';
-    if(['on_brooklin','citzy_paulista','panorama_diadema_club','do_it_pinheiros'].includes(current.perfil))$('avisos').textContent+=' A integração segue pendente; este arquivo usa IDs sintéticos EXP04_NAO_INTEGRAR_ e serve somente para validação.';
     if(current.perfil==='terraco_beach_parque')$('avisos').textContent+=' Beach Parque: atraso superior a 30 dias é hipótese diagnóstica provisória. A régua não autoriza envio de cartas; nenhuma cobrança ou ação judicial será executada.';
     const cadastroAtual=current['cadastro_'+current.perfil];
     const revisaoAtual=current['revisao_cadastral_'+current.perfil]||[];

@@ -177,3 +177,102 @@ não comprovam titularidade, endereço, procedência independente ou política.
 
 Consulte `EXP_04_MATRIZ_LEITORES.md`, `EXP_04_PRE_RECONCILIACAO.md`,
 `EXP_04_WINDOWS.md` e `EXP_04_ENTREGA.md` para evidências e limites.
+
+## Atualização — cadastro do portal do Panorama (08/12/2026)
+
+O `cadastro.pdf` de novembro do Panorama é a lista de unidades impressa do portal
+Webmínio, e não o Relatório BBZ. Agora ele é reconhecido pelo leitor
+`webminio_cadastro_unidades_pdf_v1`, habilitado só para este perfil. A identidade
+vem do título interno e a associação segue a política BBZ por papel. Com os
+arquivos reais: 113/113 unidades localizadas, 110 com nome conferido e contatos
+aproveitados, 3 com nome divergente em revisão; as 733 dívidas não mudam. Detalhes
+em [CADASTRO_PORTAL_WEBMINIO.md](CADASTRO_PORTAL_WEBMINIO.md).
+
+## Desempenho do PDF financeiro BBZ (08/12/2026)
+
+O PDF de novembro do Panorama tem 296 páginas, e cada passada completa de extração
+de texto custa cerca de 15 s. A mesma conversão refazia essa extração cerca de oito
+vezes: sondagem do upload, sondagem do reconhecimento e, em `carregar_pdf`,
+sondagem, texto simples e texto `layout`, duas vezes, na identificação e na leitura.
+Agora `escopo_extracao()` (`adapters/pdf_texto.py`) reaproveita, dentro de uma
+única conversão, a sondagem e o texto `layout` de cada conteúdo, e o texto simples
+passa a vir da própria sondagem. O cache fica só em memória durante a conversão e
+é descartado ao final. Com os arquivos reais, a análise caiu de cerca de 151 s para
+65 s no modo A e de 183 s para 72 s no modo B, e os sete arquivos gerados em cada
+modo, inclusive o XLSX, são idênticos byte a byte. A identificação pela primeira
+página foi descartada porque o PDF Habita também traz `Condominio: N -`, o que
+poderia desviar o reconhecimento.
+
+## Panorama — descrições, histórico do PDF e identificadores (09/12/2026)
+
+**Histórico do PDF BBZ.** O relatório quebra históricos longos em 2 ou 3 linhas,
+centralizadas verticalmente em torno da linha que traz os valores; por exemplo,
+`COND.` fica na linha dos valores e `OUTUBRO/2026` na linha de baixo. O leitor
+cortava o texto por posição fixa de coluna e descartava as linhas de continuação.
+Agora `carregar_pdf` faz o seguinte:
+- delimita o histórico da linha de valores entre a conta numérica e o `R$`;
+- anexa cada linha alinhada à coluna do histórico ao lançamento mais próximo do
+  mesmo bloco, sem cruzar subtotal, unidade ou cabeçalho;
+- ignora o widget flutuante `Atendimento` do portal;
+- junta sem espaço quando a quebra de linha ocorre logo após um hífen.
+
+Em caso de empate de distância, a linha não é atribuída e o histórico fica
+incompleto, com descrição neutra. Uma linha monetária solta continua falhando com
+`BBZ_LINHA_NAO_RECONHECIDA`.
+
+Com os arquivos reais, os 5.026 itens dos 620 recibos comuns ao PDF de novembro e
+ao XLSX de outubro têm histórico idêntico (antes, 0%). On Brooklin e Citzy
+Paulista tinham o mesmo corte. Nos dois, os valores financeiros continuam
+idênticos (1.954 e 2.507 itens) e 1.414 e 1.985 históricos passam a vir
+completos, por exemplo `FUNDO DE` vira `FUNDO DE RESERVA` e `COTA` vira
+`COTA CONDOMINIAL`.
+
+**Política de descrição.** A versão `descricao_obrigacao_bbz_condominio@1.2.0`
+acrescenta a grafia `COND. MÊS/AAAA`, com mês por extenso ou numérico e ano de
+quatro dígitos, como competência explícita da cota. Somente o Panorama adota essa
+versão, e as versões anteriores continuam reproduzíveis. Um `COND.` truncado ou
+ilegível conta como cota inconclusiva e gera descrição neutra. No template de
+outubro, o mês do rótulo coincide com o `COND. MÊS/AAAA` e com o mês do
+vencimento em 591 de 591 recibos.
+
+Resultado com o PDF de novembro e a data de referência 08/12/2026: 701 dívidas
+`COTA MM/AAAA` e 32 `RECIBO nnnnnnnn`. Esses 32 recibos não têm item `COND.`:
+são só gás, multa, troca de vidro e outros. O template de outubro rotula esses
+casos pelo vencimento (21 deles aparecem nele), mas a regra BBZ vigente exige
+representação neutra quando a natureza principal não está comprovada.
+
+**Conflito registrado.** O template usa `COTA MM/AAAA - N` e o cabeçalho
+`NM_DIVIDA_CEDENTE ` com espaço final. A regra BBZ vigente do AGENTS manda usar
+`COTA MM/AAAA` sem sufixo e o cabeçalho literal sem espaço, e foi mantida.
+
+**Régua e identificadores.** A origem da régua é a de 08/12/2026, aba "RÉGUA DE
+COBRANÇA", linha 239, campo EXTRAJUDICIAL (30 dias), sha256 `ba43decc…`. O
+conteúdo da célula não é copiado porque contém dados de acesso. Por decisão do
+responsável em 09/12/2026, o perfil passa a `integracao_status: APROVADA`, com
+`adm_graiche_2` e o perfil de saída `panorama_diadema_template_diagnostico`,
+documentado no template de outubro:
+- nome do cedente `GRAICHE_2` e produto `COND. PANORAMA DIADEMA CLUB`;
+- CEDENTE `BL{bloco}-UNID{4 dígitos}-653` e complemento sem sufixo;
+- blocos A1, A2, B1, B2, C1 e C2 comprovados.
+
+O bloco 0 com unidades `VG` não tem evidência e continua provisório. O endereço
+vazio é aceito, porque o responsável não o cadastrou.
+
+Comparação com o template de outubro:
+- 560 dívidas coincidem em cedente, vencimento e valor;
+- o complemento coincide em 560 de 560;
+- a descrição coincide em 539, e as 21 restantes são os recibos sem `COND.`;
+- 40 dívidas do template estão ausentes em novembro, provavelmente pagas;
+- 25 têm o mesmo vencimento com valor atualizado;
+- 1 unidade do template não aparece em novembro.
+
+**Decisão do responsável (09/12/2026): recibos sem cota comprovada.** No
+Panorama, o recibo cuja descrição BBZ seria neutra (sem item `COND. MÊS/AAAA`
+comprovado) passa a usar o mês/ano do vencimento como rótulo de apresentação
+`COTA MM/AAAA`, sem sufixo de parcela, como o template. A regra é do perfil de saída
+(`rotulo_divida: natureza_bbz_ou_vencimento`), e a base do rótulo fica registrada como
+`vencimento_apresentacao_bbz_descricao_neutra`. A competência continua ausente;
+o identificador do recibo e os alertas da política continuam na auditoria. A cota
+comprovada pelo histórico continua prevalecendo. Com os arquivos reais, as 733
+dívidas saem como `COTA MM/AAAA`, e as 560 em comum com o template têm descrição
+idêntica, sem considerar o sufixo `- N`.

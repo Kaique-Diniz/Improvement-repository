@@ -24,6 +24,7 @@ from starlette.datastructures import Headers, UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
 from conversor.adapters.document_probe import SondadorLocal
+from conversor.adapters.pdf_texto import escopo_extracao
 from conversor.adapters.local_addresses import RepositorioEnderecosLocais, diretorio_padrao
 from conversor.readers.text_support import ErroLeitura
 from .service import LIMIT, PERFIS, PedidoDiagnostico, analisar
@@ -252,7 +253,8 @@ class CicloEfemero:
             with self.lock:
                 if self.encerrando or entrega.abandonada:
                     return None
-            data = self.administracao.criar(raw, owner, escolha)
+            with escopo_extracao():
+                data = self.administracao.criar(raw, owner, escolha)
             with self.lock:
                 entrega.id_ = data['contexto']
                 if entrega.abandonada or self.encerrando or not self.autenticar(owner):
@@ -273,6 +275,11 @@ class CicloEfemero:
         self.limpar()
 
     def processar(self, files, pedido, owner, entrega=None):
+        # A sondagem de segurança do upload e a análise reutilizam a mesma extração.
+        with escopo_extracao():
+            return self._processar(files, pedido, owner, entrega)
+
+    def _processar(self, files, pedido, owner, entrega=None):
         directory = None
         try:
             if self.encerrando:
@@ -340,6 +347,9 @@ class CicloEfemero:
                 chave_cadastro = 'cadastro_' + perfil_exp04
                 if chave_cadastro in result:
                     summary[chave_cadastro] = result[chave_cadastro]
+                chave_revisao = 'revisao_cadastral_' + perfil_exp04
+                if chave_revisao in result:
+                    summary[chave_revisao] = result[chave_revisao]
             resumo_tamanho = len(json.dumps(summary, ensure_ascii=False, allow_nan=False,
                                             separators=(',', ':')).encode('utf-8'))
         except HTTPException:

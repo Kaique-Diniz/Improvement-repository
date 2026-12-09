@@ -478,7 +478,8 @@
     "ON BROOKLIN"
   ],
   "codigo_origem_documentado": "1343",
-  "configuracao_versao": "preparacao-2",
+  "configuracao_versao": "exp04-homologado-1",
+  "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.3.0",
   "vigente_de": null,
   "vigente_ate": null,
   "dias": 31,
@@ -487,10 +488,22 @@
   "prioridade_exclusao": 1,
   "prioridade_prazo": 0,
   "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
-  "integracao_status": "PENDENTE_COMPROVACAO",
+  "integracao_status": "APROVADA",
   "fontes_homologacao_sha256": {
     "inadimplencia": "b5ff3104f3afae92e7b7622efa6cc3e61b3008540a156253cf87903bf1d42e5b",
     "cadastro": "5d462d8ace9b160defb64bc50cfb45aba2ab3e534fa999d9d064e11526d58f3c"
+  },
+  "homologacao_diagnostico": {
+    "estado": "HOMOLOGADO_PELO_RESPONSAVEL",
+    "data": "2026-12-09",
+    "escopo": "conversao_diagnostica_A_B",
+    "data_referencia": "2026-10-09",
+    "fontes": "outubro/2026: inadimplencia XLSX BBZ e relatorio de unidades PDF",
+    "saida_sha256": {
+      "A": "f2e2b6fea6cf91318a7f96c8102de71a62f53d80d30130b241b1d79548f5de37",
+      "B": "8791a29acdf0ca09dcb6ae478907f007dcfdddcfab54bce215262acef8032ba2"
+    },
+    "importacao_easycollector": "NAO_EXECUTADA"
   },
   "origem_regua": {
     "arquivo_id": "regua_bbz_20261203",
@@ -502,7 +515,10 @@
   "ressalvas": [
     "Regra confirmada pelo responsavel: atraso estritamente superior a 31 dias corridos, somente pelo campo COBRANCA EXTRAJUDICIAL.",
     "Excecao Vitacon nao se aplica: emissora informada como Directa. Outros campos da regua sao ignorados.",
-    "Identidade de integracao ainda pendente; sem conversao MVP ou exportacao operacional."
+    "Identificadores de teste pelo template de outubro/2026 (BBZ, BL00-UNInnnn-CONDOMINIO ON BROOKLIN), por decisao do responsavel em 09/12/2026; uso diagnostico, sem importacao direta.",
+    "Lojas LJnnnn (bloco LJ) codificadas como BLLJ-UNInnnn por decisao do responsavel em 09/12/2026, sem evidencia em template.",
+    "Descricoes: COTA CONDOMINIAL - MES/AAAA comprova a competencia (politica 1.3.0); recibo sem cota comprovada usa o mes do vencimento como apresentacao, sem sufixo de parcela (regra BBZ).",
+    "Homologacao diagnostica em 09/12/2026: CPF retido por nome divergente entre financeiro e cadastro (25 unidades) e ausencia do sufixo - N do template aceitos pelo responsavel como resultado esperado."
   ]
 },
 {
@@ -518,7 +534,7 @@
     "CITZY PAULISTA"
   ],
   "codigo_origem_documentado": "1704",
-  "configuracao_versao": "preparacao-2",
+  "configuracao_versao": "exp04-homologado-1",
   "vigente_de": null,
   "vigente_ate": null,
   "dias": 30,
@@ -527,10 +543,22 @@
   "prioridade_exclusao": 1,
   "prioridade_prazo": 0,
   "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
-  "integracao_status": "PENDENTE_COMPROVACAO",
+  "integracao_status": "APROVADA",
   "fontes_homologacao_sha256": {
-    "inadimplencia": "e340751ef75c56cb1ad21af3386cbaf5d06ee1fbde495ede5ec3ad315df7fb3e",
+    "inadimplencia": "349836949ccfca947ede2b87d1b89aa0b61e2fa9d72f470d66adea6d16f1b7e4",
     "cadastro": "39dfd124a53ef698f65a8537a5d2bb94d782466b0c7ecd93160d462c6950d95c"
+  },
+  "homologacao_diagnostico": {
+    "estado": "HOMOLOGADO_PELO_RESPONSAVEL",
+    "data": "2026-12-09",
+    "escopo": "conversao_diagnostica_A_B",
+    "data_referencia": "2026-10-11",
+    "fontes": "novembro/2026: PDF financeiro BBZ (fonte oficial por decisao do responsavel; substitui o XLSX de outubro e340751e...) e relatorio de unidades PDF",
+    "saida_sha256": {
+      "A": "f980fdc31aba0d39086cf58b0d88571e301940a10db78bad01868f3305d331cc",
+      "B": "b876376efdcf4428ef227931e949d4eec2cc23fcadc3d98439c44ffd8462b0b3"
+    },
+    "importacao_easycollector": "NAO_EXECUTADA"
   },
   "origem_regua": {
     "arquivo_id": "regua_bbz_20261203",
@@ -542,55 +570,79 @@
   "ressalvas": [
     "Regra confirmada pelo responsavel: atraso estritamente superior a 30 dias corridos, somente pelo campo COBRANCA EXTRAJUDICIAL.",
     "Termo, autorizacao, campo judicial e demais campos nao sao filtros; emissora informada como Directa.",
-    "Identidade de integracao ainda pendente; sem conversao MVP ou exportacao operacional."
+    "Identificadores de teste pelo template de outubro/2026 (BBZ; BLR-UNInnnn, BLNR-UNInnnn, BLLJ-LJnnnn + -CONDOMINIO CITZY PAULISTA), por decisao do responsavel em 09/12/2026; uso diagnostico, sem importacao direta.",
+    "Descricoes: historico COTA CONDOMINIAL sem mes nao comprova competencia; todos os recibos usam o mes do vencimento como apresentacao (COTA MM/AAAA), sem sufixo de parcela (regra BBZ), por decisao do responsavel em 09/12/2026.",
+    "Homologacao diagnostica em 09/12/2026 com o PDF de novembro: valores conferidos com os fechamentos do proprio PDF; diferencas do template de outubro explicadas por recibos pagos (85), valores alterados (2) e recibos novos (2). Endereco do condominio a cadastrar pelo responsavel."
   ]
 },
 {
   "id": "panorama_diadema_club",
   "etapa": "EXP04",
   "condominio_id": "cond_exp04_panorama_diadema_club",
-  "administradora_id": "adm_exp04_pendente_panorama_diadema_club",
+  "administradora_id": "adm_graiche_2",
   "nome": "PANORAMA DIADEMA CONDOMINIO CLUBE",
-  "administradora": "Administradora nao comprovada",
+  "administradora": "GRAICHE_2 (evidencia do template de outubro/2026)",
   "familia": "bbz_exp04",
   "aliases": [
     "PANORAMA DIADEMA CONDOMINIO CLUBE",
     "COND. PANORAMA DIADEMA CLUB"
   ],
   "codigo_origem_documentado": "1991",
-  "configuracao_versao": "exp04-diagnostico-1",
+  "configuracao_versao": "exp04-homologado-1",
   "vigente_de": null,
   "vigente_ate": null,
   "dias": 30,
   "regra_prazo": "panorama_diadema_extra_30",
+  "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.2.0",
   "exclusoes": [],
   "prioridade_exclusao": 1,
   "prioridade_prazo": 0,
   "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
-  "integracao_status": "PENDENTE_COMPROVACAO",
+  "integracao_status": "APROVADA",
+  "cadastro_portal_webminio": true,
   "fontes_homologacao_sha256": {
-    "inadimplencia": "086f755d5a3c43626a7f19efe9662ecc50397bc1bf117ac85392aa834ffac841",
-    "cadastro": "82f4c7a86230491168e9d38e97511dd9cf196514fc5c7de2347e79566e52d62f"
+    "inadimplencia": "9e1fb3d5c75da37acaaefc98ecf1d017ed5ac90b470b55e2ddcb89fe66acbf87",
+    "cadastro": "c955dd0480424fda36ceb99d565393586b6faef82b4ce5fc9cf493e21abc4071"
+  },
+  "homologacao_diagnostico": {
+    "estado": "HOMOLOGADO_PELO_RESPONSAVEL",
+    "data": "2026-12-09",
+    "escopo": "conversao_diagnostica_A_B",
+    "data_referencia": "2026-12-08",
+    "fontes": "novembro/2026: PDF financeiro BBZ (296 paginas) e cadastro do portal Webminio",
+    "saida_sha256": "6b2f3916bfd86d78a026db9517428d58de6798135d8b1bccb73b6e972995b510",
+    "importacao_easycollector": "NAO_EXECUTADA"
+  },
+  "origem_regua": {
+    "arquivo_id": "regua_bbz_20261208",
+    "sha256": "ba43decc68f6dca1ec70a6da6dc314873cf8fcd6b445fa63b931078eb74fc9a1",
+    "leitor_versao": "decisao_responsavel@1",
+    "identificador": "aba_REGUA_DE_COBRANCA_LINHA_239_CAMPO_EXTRAJUDICIAL",
+    "linha": 239
   },
   "ressalvas": [
-    "Regra confirmada para diagnostico: data de referencia menos Vencimento, estritamente superior a 30 dias corridos.",
-    "Sem excecoes adicionais. Administradora e vinculo de integracao pendentes; somente diagnostico com identificadores sinteticos."
+    "Regra confirmada para diagnostico: data de referencia menos Vencimento, estritamente superior a 30 dias corridos, somente pelo campo COBRANCA EXTRAJUDICIAL (regua 08/12/2026, linha 239).",
+    "Sem excecoes adicionais. Identificadores de teste pelo template de outubro/2026 (GRAICHE_2, destino 653), por decisao do responsavel em 09/12/2026; uso diagnostico, sem importacao direta."
   ]
 },
 {
   "id": "do_it_pinheiros",
   "etapa": "EXP04",
   "condominio_id": "cond_exp04_do_it_pinheiros",
-  "administradora_id": "adm_exp04_pendente_do_it_pinheiros",
+  "administradora_id": "adm_graiche",
   "nome": "CONDOMINIO DO IT PINHEIROS",
-  "administradora": "Administradora nao comprovada",
+  "administradora": "GRAICHE (evidencia do template de outubro/2026)",
   "familia": "do_it_exp04",
   "aliases": [
     "DO IT PINHEIROS",
     "CONDOMINIO DO IT PINHEIROS"
   ],
   "codigo_origem_documentado": null,
-  "configuracao_versao": "exp04-diagnostico-1",
+  "configuracao_versao": "exp04-homologado-1",
+  "mapa_divisoes_cadastro": {
+    "SETOR RESIDENCIAL": "1",
+    "LOJAS": "2"
+  },
   "vigente_de": null,
   "vigente_ate": null,
   "dias": 30,
@@ -599,14 +651,35 @@
   "prioridade_exclusao": 1,
   "prioridade_prazo": 0,
   "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
-  "integracao_status": "PENDENTE_COMPROVACAO",
+  "integracao_status": "APROVADA",
   "fontes_homologacao_sha256": {
     "inadimplencia": "ca4d769532b9a37ead4c64c3342021fe28e12680cf4aeab7420edaeb2d74f1f8",
     "cadastro": "ca142e16ea08176049e74207311446682f6be9caaaa0317da8886f78e7a130f0"
   },
+  "homologacao_diagnostico": {
+    "estado": "HOMOLOGADO_PELO_RESPONSAVEL",
+    "data": "2026-12-09",
+    "escopo": "conversao_diagnostica_A_B",
+    "data_referencia": "2026-10-11",
+    "fontes": "outubro/2026: inadimplencia XLSX e relatorio de unidades XLSX",
+    "saida_sha256": {
+      "A": "4ac52069380b1fee73fc56f6acf4ac164530366a33ea74de527ce8f31c6949dc",
+      "B": "0ecddd470209d5794a5d94a3919c8180a1f7cbf2c45a39b4bea510a3f3124491"
+    },
+    "importacao_easycollector": "NAO_EXECUTADA"
+  },
+  "origem_regua": {
+    "arquivo_id": "regua_bbz_20261208",
+    "sha256": "ba43decc68f6dca1ec70a6da6dc314873cf8fcd6b445fa63b931078eb74fc9a1",
+    "leitor_versao": "decisao_responsavel@1",
+    "identificador": "aba_REGUA_DE_COBRANCA_LINHA_399_CAMPO_EXTRAJUDICIAL",
+    "linha": 399
+  },
   "ressalvas": [
-    "Regra confirmada para diagnostico: data de referencia menos Vencimento, estritamente superior a 30 dias corridos.",
-    "Valor Original e Vencimento sao os campos financeiros; sem excecoes adicionais. Administradora e vinculo de integracao pendentes; somente diagnostico com identificadores sinteticos."
+    "Regra confirmada para diagnostico: data de referencia menos Vencimento, estritamente superior a 30 dias corridos, somente pelo campo COBRANCA EXTRAJUDICIAL (regua 08/12/2026, linha 399).",
+    "Valor Original e Vencimento sao os campos financeiros; sem excecoes adicionais. Identificadores de teste pelo template de outubro/2026 (GRAICHE), por decisao do responsavel em 09/12/2026; uso diagnostico, sem importacao direta.",
+    "Mapa de divisoes confirmado pelo responsavel em 09/12/2026: cadastro SETOR RESIDENCIAL = bloco 1 do financeiro; LOJAS = bloco 2 (LOJA01).",
+    "Homologacao diagnostica em 09/12/2026: CPF retido quando o nome do titular financeiro diverge do proprietario cadastrado (44 unidades) ou sem documento valido (3) aceito pelo responsavel como resultado esperado; divergencias do template de outubro (descricoes sem sufixo, CPF/nome de outra unidade) sao do template."
   ]
 }
 ]

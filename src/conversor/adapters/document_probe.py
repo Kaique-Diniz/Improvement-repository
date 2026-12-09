@@ -12,6 +12,7 @@ from defusedxml.ElementTree import fromstring
 from openpyxl import load_workbook
 from pypdf import PdfReader
 
+from conversor.adapters.pdf_texto import memorizar
 from conversor.application.ports import ErroAplicacao
 from conversor.domain.recognition import DocumentoSondado, FragmentoSondagem, Motivo, TipoDocumento
 
@@ -60,7 +61,18 @@ class SondadorLocal:
         return self.sondar(conteudo, arquivo_id=arquivo_id)
 
     def sondar(self, conteudo: bytes, *, arquivo_id: str) -> DocumentoSondado:
-        base = dict(arquivo_id=arquivo_id, arquivo_hash=sha256(conteudo).hexdigest())
+        digest = sha256(conteudo).hexdigest()
+        # Dentro de uma conversão, o mesmo conteúdo com os mesmos limites é sondado
+        # uma única vez; só o identificador do papel muda entre as chamadas.
+        sonda = memorizar(('sondagem', digest, self.limites),
+                          lambda: self._sondar(conteudo, digest, arquivo_id))
+        if sonda.arquivo_id != arquivo_id:
+            sonda = DocumentoSondado.model_validate({**sonda.model_dump(), 'arquivo_id': arquivo_id,
+                                                     'fragmentos': sonda.fragmentos})
+        return sonda
+
+    def _sondar(self, conteudo: bytes, digest: str, arquivo_id: str) -> DocumentoSondado:
+        base = dict(arquivo_id=arquivo_id, arquivo_hash=digest)
         tipo = TipoDocumento.DESCONHECIDO
         try:
             if len(conteudo) > self.limites.bytes_arquivo:

@@ -12,6 +12,7 @@ import re
 from openpyxl import load_workbook
 
 from conversor.adapters.document_probe import SondadorLocal
+from conversor.adapters.pdf_texto import texto_layout
 from conversor.domain.canonical import (
     Apontamento, Boleto, Composicao, ItemComposicao, LoteCanonico, Origem,
     Pessoa, RessalvaLeitura, Unidade,
@@ -146,6 +147,62 @@ class _PDFBook:
     def close(self): pass
 
 
+# Lançamento: recibo, datas/códigos numéricos opcionais, conta numérica (último
+# token puramente numérico) e início do histórico.
+CONTA_HISTORICO = re.compile(r'^\s*(?:(?:A|AJ|J|AE)\s+)?\d{5,}\s+(?:(?:\d{2}/\d{2}/\d{4}|\d+)\s+)*?'
+                             r'(?P<conta>\d{1,6})\s+(?!\d+\s)(?=\S)')
+# Widget flutuante do portal (glifo de uso privado + "Atendimento"): moldura visual.
+SOBREPOSICAO_ATENDIMENTO = re.compile(r'\s*[-]\s*Atendimento\b', re.I)
+DISTANCIA_MAXIMA_CONTINUACAO = 2
+
+
+def limpar_sobreposicao(valor):
+    return SOBREPOSICAO_ATENDIMENTO.sub(' ', valor).strip()
+
+
+def _anexar_continuacoes(lancamentos, continuacoes):
+    """Histórico quebrado em várias linhas, centralizado verticalmente no lançamento.
+
+    Cada linha de continuação alinhada à coluna do histórico pertence ao
+    lançamento mais próximo do mesmo bloco (sem cruzar subtotal, unidade ou
+    cabeçalho). Empate de distância em texto não monetário não é resolvido:
+    a linha é ignorada e o histórico continua incompleto (descrição neutra).
+    Linhas monetárias mantêm o vínculo legado com o lançamento anterior.
+    """
+    anexos = {}
+    for li, bloco, inicio, fim, texto_linha, monetaria, legado in continuacoes:
+        texto_linha = limpar_sobreposicao(texto_linha)
+        if not texto_linha:
+            continue
+        anterior = next((l for l in reversed(lancamentos) if l[0] < li and l[1] == bloco), None)
+        seguinte = next((l for l in lancamentos if l[0] > li and l[1] == bloco), None)
+        opcoes = sorted((abs(li - l[0]), l is not anterior, l) for l in (anterior, seguinte)
+                        if l is not None and l[3] is not None and abs(inicio - l[3]) <= 4 and fim <= l[4] + 1
+                        and (monetaria or abs(li - l[0]) <= DISTANCIA_MAXIMA_CONTINUACAO))
+        if monetaria:
+            if opcoes:
+                alvo = opcoes[0][2][2]
+            elif legado is not None:
+                alvo = legado
+            else:
+                falha('BBZ_LINHA_NAO_RECONHECIDA', li)
+        else:
+            if not opcoes or (len(opcoes) == 2 and opcoes[0][0] == opcoes[1][0]):
+                continue
+            alvo = opcoes[0][2][2]
+        anexos.setdefault(id(alvo), (alvo, []))[1].append((li, texto_linha))
+    linha_de = {id(l[2]): l[0] for l in lancamentos}
+    for alvo, partes in anexos.values():
+        li_lanc = linha_de.get(id(alvo), 0)
+        acima = [t for l, t in sorted(partes) if l < li_lanc]
+        abaixo = [t for l, t in sorted(partes) if l > li_lanc]
+        valor = ''
+        for parte in (p for p in (*acima, texto(alvo[4].value), *abaixo) if p):
+            # Quebra visual logo após hífen não introduz espaço no texto original.
+            valor = valor + parte if not valor or valor.endswith('-') else valor + ' ' + parte
+        alvo[4].value = valor or None
+
+
 def carregar_pdf(conteudo):
     """Projeta o relatório BBZ textual em linhas comuns, guardando página/linha."""
     from pypdf import PdfReader
@@ -155,7 +212,11 @@ def carregar_pdf(conteudo):
     try:
         pdf=PdfReader(BytesIO(conteudo),strict=True)
         if pdf.is_encrypted or not pdf.pages: falha('PDF_INVALIDO')
-        all_text='\n'.join((p.extract_text() or '') for p in pdf.pages)
+        # A sondagem acima já extraiu o texto simples de todas as páginas e só passa
+        # sem bloqueio quando nenhuma página está vazia: fragmentos == páginas.
+        if len(sonda.fragmentos)!=len(pdf.pages): falha('PDF_NAO_EXTRAIVEL_COM_SEGURANCA')
+        all_text='\n'.join(f.texto for f in sonda.fragmentos)
+        digest=sha256(conteudo).hexdigest()
         im=re.search(r'(?im)^.*?Condom[ií]nio:\s*(\d+)\s*-\s*([^\r\n]+)',all_text)
         pm=re.search(r'(\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2})\s+(?:a\s+)?(\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2})',all_text)
         if not im or not pm: falha('FORMATO_DESCONHECIDO')
@@ -173,7 +234,8 @@ def carregar_pdf(conteudo):
             indices=[min(range(6),key=lambda i:abs(m.start()-inicios[i])) for m in matches]
             return indices,all(abs(m.start()-inicios[i])<=8 for m,i in zip(matches,indices))
         for pi,page in enumerate(pdf.pages,1):
-            lines=(page.extract_text(extraction_mode='layout') or '').splitlines()
+            lines=texto_layout(page,digest=digest,indice=pi).splitlines()
+            bloco_pagina=0; lancamentos_pagina=[]; continuacoes=[]
             shift=None; bounds=None;header_completo=False;last_receipt_row=None
             for line in lines:
                 if 'Vencimento' in line and 'Conta' in line and 'Moeda' in line:
@@ -209,9 +271,9 @@ def carregar_pdf(conteudo):
                 if not raw: continue
                 seq+=1
                 if 'Vencimento' in raw and 'Conta' in raw and 'Moeda' in raw:
-                    headers+=1; continue
+                    headers+=1; bloco_pagina+=1; continue
                 if m:=UNIDADE.fullmatch(raw):
-                    count_units+=1
+                    count_units+=1; bloco_pagina+=1
                     last_receipt_row=None
                     rows.append(_PDFRow(seq,(raw,)+(None,)*11,(pi,li)))
                     seq+=1
@@ -232,7 +294,7 @@ def carregar_pdf(conteudo):
                             subtotal_observado=subtotal))
                     else:
                         rows.append(_PDFRow(seq,(marker,None,None,None,None,'R$',*(pdf_money(v) for v in vals)),(pi,li)))
-                    last_receipt_row=None
+                    last_receipt_row=None; bloco_pagina+=1
                     continue
                 rm=re.match(r'^(?:(A|AJ|J|AE)\s+)?(\d{5,})\s+',raw)
                 if rm:
@@ -282,21 +344,34 @@ def carregar_pdf(conteudo):
                             receipt=(rm[1]+' ' if rm[1] else '')+rm[2]
                         acct=line[bounds[3]:bounds[4]].strip() or None
                         hist=line[bounds[4]:bounds[5]].strip() or None
+                        inicio_hist=fim_hist=None
+                        # Conta numérica e "R$" delimitam o histórico da própria linha;
+                        # evita cortes por deslocamento de coluna entre páginas.
+                        cm=CONTA_HISTORICO.match(line)
+                        if cm and (rs:=line.find('R$',cm.end()))>=cm.end():
+                            inicio_hist,fim_hist=cm.end(),rs
+                            acct=cm['conta']
+                            hist=limpar_sobreposicao(line[inicio_hist:fim_hist]) or None
                         row=(receipt,dates[0],dates[1],acct,hist,'R$',*(pdf_money(v) for v in amounts))
                         rows.append(_PDFRow(seq,row,(pi,li),total_derivado=total_derivado,zero_omitido=zero_omitido))
                         last_receipt_row=rows[-1]
+                        lancamentos_pagina.append((li,bloco_pagina,rows[-1],inicio_hist,fim_hist))
                     elif any(x.strip() for x in line[bounds[5]:]):
                         falha('BBZ_COMPONENTE_INCOMPLETO',li)
                     continue
                 # Cabeçalhos e rodapés de paginação do relatório não carregam
                 # dados financeiros. Linhas com valores fora da tabela falham.
+                visivel=SOBREPOSICAO_ATENDIMENTO.sub(lambda m:' '*len(m.group()),line)
+                inicio=len(visivel)-len(visivel.lstrip())
                 if money_re.search(raw) and not any(x in raw for x in ('R$','Página','Pág.')):
-                    matches=list(money_re.finditer(line));inicio=len(line)-len(line.lstrip())
-                    if (last_receipt_row is not None and inicio>=bounds[3] and
-                            all(m.start()<bounds[5] for m in matches)):
-                        anterior=texto(last_receipt_row[4].value)
-                        last_receipt_row[4].value=(anterior+' '+raw).strip()
-                    else:falha('BBZ_LINHA_NAO_RECONHECIDA',li)
+                    matches=list(money_re.finditer(line))
+                    legado=(last_receipt_row is not None and inicio>=bounds[3] and
+                            all(m.start()<bounds[5] for m in matches))
+                    continuacoes.append((li,bloco_pagina,inicio,len(visivel.rstrip()),raw,True,
+                                         last_receipt_row if legado else None))
+                elif not any(x in raw for x in ('Página','Pág.')):
+                    continuacoes.append((li,bloco_pagina,inicio,len(visivel.rstrip()),raw,False,None))
+            _anexar_continuacoes(lancamentos_pagina,continuacoes)
         if not headers or not rows or count_units==0: falha('FORMATO_DESCONHECIDO')
         pages_with_data={row.origem_pdf[0] for row in rows}
         if pages_with_data!=set(range(1,len(pdf.pages)+1)):

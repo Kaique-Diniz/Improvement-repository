@@ -15,6 +15,19 @@ from conversor.readers.text_support import ErroLeitura
 POLITICA_ENDERECO_CONDOMINIO = 'endereco_condominio_prioritario@2'
 
 
+def complemento_do_it(bloco: str, unidade: str) -> str:
+    """Padrão do template Do It (outubro/2026): bloco 1 -> BL01-UNInnnn; loja do
+    bloco 2 (LOJAnn) -> BLLJ-UNInnnn. Qualquer outro bloco/forma não é codificado."""
+    if bloco == '1' and unidade.isascii() and unidade.isdigit():
+        numero = unidade.lstrip('0') or '0'
+        if len(numero) > 4:
+            raise ValueError('UNIDADE_FORA_DA_LARGURA_DOCUMENTADA')
+        return f'BL01-UNI{numero.zfill(4)}'
+    if bloco == '2' and (m := re.fullmatch(r'LOJA([0-9]{1,4})', unidade)):
+        return f'BLLJ-UNI{m[1].zfill(4)}'
+    raise ValueError('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL')
+
+
 class EvidenciaCodificacao(Modelo):
     arquivo: Texto
     sha256: Hash
@@ -51,9 +64,15 @@ class FormatoTipoUnidade(Modelo):
     largura_cedente: Annotated[int, Field(strict=True, ge=1, le=12)] = 1
     largura_complemento: Annotated[int, Field(strict=True, ge=1, le=12)] = 1
     padrao_literal: Texto | None = None
+    # Numérica com prefixo textual explícito na fonte (ex.: loja "LJ0001" -> 0001).
+    # Só remove exatamente este prefixo; qualquer outra forma não é codificada.
+    prefixo_original: str | None = None
 
     @model_validator(mode='after')
     def formato_explicito(self):
+        if self.prefixo_original is not None and (
+                self.tipo != 'numerica' or not re.fullmatch(r'[A-Z]{1,6}', self.prefixo_original)):
+            raise ValueError('PREFIXO_ORIGINAL_INVALIDO')
         if self.tipo == 'literal':
             # Gramática finita: literais, larguras numéricas e classes de letras.
             if not self.padrao_literal or not re.fullmatch(r'(?:[A-Z0-9]+|\[0-9\]\{[1-9]\}|\[[A-Z]+\])+', self.padrao_literal):
@@ -78,10 +97,16 @@ class PerfilIdentificadores(Modelo):
     largura_unidade: Annotated[int, Field(strict=True, ge=1, le=12)]
     torres: dict[str, str]
     evidencia: EvidenciaCodificacao
-    codificador: Literal['torre_unidade', 'bloco_unidade_sufixo', 'unidade_sufixo', 'bloco_unidade_textual', 'bloco_tipo_unidade', 'forest_hill_documental', 'oma_documental', 'vero_documental', 'itajuba_documental', 'beach_parque_documental'] = 'torre_unidade'
+    codificador: Literal['torre_unidade', 'bloco_unidade_sufixo', 'unidade_sufixo', 'bloco_unidade_textual', 'bloco_tipo_unidade', 'forest_hill_documental', 'oma_documental', 'vero_documental', 'itajuba_documental', 'beach_parque_documental', 'do_it_documental'] = 'torre_unidade'
     formatos_unidade: tuple[FormatoTipoUnidade, ...] = ()
     sufixo_cedente: Texto | None = None
-    rotulo_divida: Literal['competencia_ou_identificador', 'vencimento_apresentacao'] = 'competencia_ou_identificador'
+    # 'natureza_bbz_ou_vencimento': cota comprovada pelo histórico BBZ prevalece;
+    # recibo com descrição neutra usa mês/ano do vencimento só como apresentação
+    # (competência continua ausente; identificador e alertas ficam na auditoria).
+    # 'competencia_cond_ou_vencimento': competência única explícita em "COND. MÊS/AAAA"
+    # do próprio recibo; sem ela, mês/ano do vencimento só como apresentação.
+    rotulo_divida: Literal['competencia_ou_identificador', 'vencimento_apresentacao',
+                           'natureza_bbz_ou_vencimento', 'competencia_cond_ou_vencimento'] = 'competencia_ou_identificador'
     endereco_padrao: EnderecoPadrao | None = None
     tratamento_unidade_numerica: Literal['preservar', 'largura_comprovada'] = 'preservar'
 
@@ -107,6 +132,12 @@ class PerfilIdentificadores(Modelo):
             if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'PARQUE SANTA MONICA'
                     or self.condominio_id != 'condominio_parque_santa_monica' or self.administradora_id != 'oma'):
                 raise ValueError('OMA_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'do_it_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'CONDOMINIO DO IT PINHEIROS'
+                    or self.condominio_id != 'cond_exp04_do_it_pinheiros' or self.administradora_id != 'adm_graiche'
+                    or self.largura_unidade != 4):
+                raise ValueError('DOIT_PERFIL_DOCUMENTAL_INCOMPATIVEL')
             return self
         if self.codificador == 'forest_hill_documental':
             if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'CONDOMINIO RESIDENCIAL FOREST HILL'
@@ -165,6 +196,12 @@ class PerfilIdentificadores(Modelo):
             except ValueError:
                 raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
             return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'do_it_documental':
+            try:
+                complemento = complemento_do_it(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
         if self.codificador == 'forest_hill_documental':
             if unidade.bloco_original != '':
                 raise ErroLeitura('FOREST_HILL_BLOCO_NAO_DOCUMENTADO')
@@ -178,6 +215,10 @@ class PerfilIdentificadores(Modelo):
             if formato is None:
                 raise ErroLeitura('TORRE_SEM_MAPEAMENTO_DOCUMENTAL')
             numero = unidade.unidade_original
+            if formato.tipo == 'numerica' and formato.prefixo_original:
+                if not numero.startswith(formato.prefixo_original):
+                    raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL')
+                numero = numero[len(formato.prefixo_original):]
             if formato.tipo == 'numerica':
                 if not numero.isascii() or not numero.isdigit():
                     raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL')

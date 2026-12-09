@@ -27,7 +27,7 @@ from conversor.adapters.private_json import escrever_json
 from conversor.application.cadastro import cruzar_cadastro, reavaliar_pendencias_cadastrais
 from conversor.application.exp04_preparation import associar_doit
 from conversor.application.conversion_validation import validar_conversao
-from conversor.application.debt_descriptions import interpretar_lote_bbz, POLITICA_BBZ, POLITICAS_BBZ
+from conversor.application.debt_descriptions import interpretar_lote_bbz, POLITICA_BBZ, POLITICAS_BBZ, competencia_cond_unica
 from conversor.application.bbz_cadastro import cruzar_cadastro_bbz, reter_documentos_historicos_conflitantes, registrar_temporalidade_cadastro
 from conversor.application.bbz_cadastro import reter_associacoes_persistentes
 from conversor.application.document_links import resolver_vinculos, registrar_conflitos, retencoes_do_snapshot
@@ -47,12 +47,15 @@ from conversor.export.contract import DividaExportacao, LinhaExportacao, materia
 from conversor.export.identifiers import POLITICA_ENDERECO_CONDOMINIO, preencher_endereco, selecionar_perfil, registrar_codigo_integracao
 from conversor.export.xlsx import escrever_xlsx
 from conversor.export.historical_comparison import classificar_historico
+from conversor.adapters.pdf_texto import escopo_extracao
 from conversor.readers.contracts import FonteProtegida
 from conversor.readers.habita_point_coverage import conferir_apontamentos_habita
 from conversor.readers.habita_closing import conferir_fechamento_habita
 from conversor.readers.operational import GRAMATICAS, RegistroLeitores, validar_assinatura_para_leitura
 from conversor.readers.bbz_xlsx import LeitorBBZXLSX, LeitorBBZPDF, identificar as identificar_bbz
 from conversor.readers.bbz_cadastro import LeitorCadastroBBZ, identificar as identificar_cadastro_bbz, conferir_emissoes, codigo_origem as codigo_origem_bbz
+from conversor.readers.webminio_cadastro import (FORMATO as FORMATO_CADASTRO_WEBMINIO, LeitorCadastroWebminio,
+    reconhecer as reconhecer_cadastro_webminio)
 from conversor.readers.text_support import ContextoLeitura, ErroLeitura
 from conversor.readers.passaredo_inadimplencia import COLUNAS_OBRIGATORIAS as COLUNAS_PASSAREDO
 from conversor.readers.passaredo_cadastro import CAMPOS_OBRIGATORIOS as CAMPOS_PASSAREDO
@@ -129,6 +132,13 @@ def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil
             identificacao=identificar_cadastro_bbz(conteudo)
         except ErroLeitura as erro:
             if erro.codigo!='FORMATO_DESCONHECIDO':raise
+            # Lista de unidades impressa do portal Webmínio: somente perfis habilitados.
+            try:
+                portal=reconhecer_cadastro_webminio(conteudo,PERFIS,escolha=perfil_informado)
+            except ErroLeitura as erro_portal:
+                if erro_portal.codigo!='FORMATO_DESCONHECIDO':raise
+            else:
+                if portal:return portal
         else:
             exp04=reconhecer_exp04(conteudo,PERFIS,cadastro=True,escolha=perfil_informado,
                 identidade=(identificacao['codigo'],identificacao['nome']))
@@ -235,6 +245,11 @@ def ler(conteudo, perfil, codigo, leitor, papel):
     fonte = FonteProtegida(arquivo_id=papel, sha256=sha256(conteudo).hexdigest())
     ctx = ContextoLeitura(perfil['condominio_id'], perfil['administradora_id'], leitor,
                          papel, codigo, leitor_versao=leitor + '@1')
+    if leitor == FORMATO_CADASTRO_WEBMINIO:
+        # Complemento cadastral opcional; nunca lê financeiro e só para perfis habilitados.
+        if papel != 'cadastro' or perfil.get('cadastro_portal_webminio') is not True or perfil['familia'] not in ('bbz', 'bbz_exp04'):
+            raise ErroLeitura('WEBMINIO_CADASTRO_NAO_HABILITADO_PARA_O_PERFIL')
+        return LeitorCadastroWebminio().ler(conteudo, contexto=ctx), ctx
     if perfil.get('etapa')=='EXP04':
         if perfil['familia']=='do_it_exp04':
             parser=LeitorCadastroDoIt()if papel=='cadastro'else LeitorDoItXLSX()
@@ -437,7 +452,14 @@ def comparar_referencia(conteudo, lote, decisoes, mapeamento=None, identificador
         livro.close()
 
 
-def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
+def analisar(conteudo, pedido: PedidoDiagnostico, **kwargs):
+    # Cada documento é extraído uma vez por conversão (sondagem, reconhecimento e
+    # leitura reutilizam o mesmo texto); nada é guardado após o processamento.
+    with escopo_extracao():
+        return _analisar(conteudo, pedido, **kwargs)
+
+
+def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
              cadastro=None, referencia=None, historico=None, origem='upload',
              mapeamento_referencia=None, estado_historico=None, progresso=lambda etapa: None,
              perfis_saida=None, buscar_endereco=None, repositorio_vinculos=None):
@@ -530,7 +552,12 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
                            'leitor': 'nao_reconhecido', 'uso': 'retido_sem_associacao'})
             cadastro = None
         if cadastro is not None:
-            mesmo_codigo = (codigo_origem_bbz(cc) == codigo_origem_bbz(codigo)) if familia_bbz else cc == codigo
+            if lc == FORMATO_CADASTRO_WEBMINIO:
+                # A lista do portal não traz código do condomínio: a identidade vem do
+                # título interno do documento e é conferida pelo perfil (pc == perfil).
+                mesmo_codigo = familia_bbz
+            else:
+                mesmo_codigo = (codigo_origem_bbz(cc) == codigo_origem_bbz(codigo)) if familia_bbz else cc == codigo
             if pc['id'] != perfil['id'] or not mesmo_codigo:
                 raise ErroLeitura('CADASTRO_DE_OUTRO_CONDOMINIO')
             cad, contexto_cadastro = ler(cadastro, pc, cc, lc, 'cadastro')
@@ -565,7 +592,7 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
                 lote,cadastro_bbz=reter_associacoes_persistentes(lote,cadastro_bbz,
                     retencoes_do_snapshot(snapshot_vinculos,lote_extraido,codigo))
         elif cad is not None and perfil['familia']=='do_it_exp04':
-            lote, associacoes_doit = associar_doit(lote, cad)
+            lote, associacoes_doit = associar_doit(lote, cad, mapa_divisoes=perfil.get('mapa_divisoes_cadastro'))
         elif cad is not None and perfil['familia'] not in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach'):
             lote = cruzar_cadastro(lote, cad)
         if cad is not None:
@@ -810,6 +837,23 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
             elif boleto.id in descricoes_recibos:
                 base_rotulo = 'natureza_documental_bbz'
                 nome_divida = descricoes_recibos[boleto.id].descricao
+                descricao_bbz = descricoes_recibos[boleto.id]
+                # Sem cota comprovada ou cota sem competência ("COTA CONDOMINIAL" sem mês).
+                if (perfil_saida and perfil_saida.rotulo_divida == 'natureza_bbz_ou_vencimento'
+                        and (descricao_bbz.estado != 'comprovada' or descricao_bbz.estado_competencia == 'ausente')):
+                    # Decisão do responsável (Panorama, 09/12/2026): sem sufixo de parcela (regra BBZ).
+                    base_rotulo = 'vencimento_apresentacao_bbz_descricao_neutra'
+                    nome_divida = f'COTA {boleto.vencimento:%m/%Y}'
+            elif perfil_saida and perfil_saida.rotulo_divida == 'competencia_cond_ou_vencimento':
+                sufixo = f' - {parcela_final}' if parcela_final else ''
+                competencia_cond = competencia_cond_unica(boleto)
+                if competencia_cond:
+                    base_rotulo = 'competencia_documental_cond'
+                    ano, mes = competencia_cond.split('-')
+                    nome_divida = f'COTA {mes}/{ano}' + sufixo
+                else:
+                    base_rotulo = 'vencimento_apresentacao'
+                    nome_divida = f'COTA {boleto.vencimento:%m/%Y}' + sufixo
             elif perfil_saida and perfil_saida.rotulo_divida == 'vencimento_apresentacao':
                 base_rotulo = 'vencimento_apresentacao'
                 nome_divida = f'COTA {boleto.vencimento:%m/%Y}' + (f' - {parcela_final}' if parcela_final else '')
@@ -979,6 +1023,31 @@ def analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         resultado['cadastro_panorama_diadema_club'] = {
             'fornecido': True, 'reconhecido': False,
             'associacoes_retidas': len(lote.unidades)}
+    identidade_portal = (cadastro_bbz or {}).get('identidade_documental') or {}
+    if identidade_portal.get('formato') == FORMATO_CADASTRO_WEBMINIO:
+        # Lista do portal: o nome comparado indica se o cadastrado ainda é o mesmo
+        # responsável do financeiro; contatos só seguem quando unidade e nome conferem.
+        auditoria_portal = cadastro_bbz['unidades']
+        estados_portal = Counter(i['estado'] for i in auditoria_portal.values())
+        chaves_unidades = {u.id: u.chave_normalizada for u in lote.unidades}
+        boletos_unidade = Counter(b.unidade_id for b in lote.boletos)
+        revisao_portal = [{'unidade': chaves_unidades[uid], 'motivo': 'TITULAR_DIVERGENTE_ENTRE_FONTES',
+            'responsavel_inadimplencia': i['financeiro_original']['nome'],
+            'responsavel_cadastro': i['cadastro_original']['nome'], 'lancamentos': boletos_unidade[uid]}
+            for uid, i in auditoria_portal.items() if 'TITULAR_DIVERGENTE_ENTRE_FONTES' in i['motivos']]
+        resumo_portal = cadastro_bbz['resumo']
+        resultado['cadastro_' + perfil['id']] = {
+            'fornecido': True, 'reconhecido': True, 'formato': FORMATO_CADASTRO_WEBMINIO,
+            'identidade': 'titulo_documento_portal', 'impresso_em_original': identidade_portal['impresso_em_original'],
+            'unidades_cadastrais_lidas': resumo_portal['unidades_cadastrais_lidas'],
+            'unidades_financeiras_localizadas': resumo_portal.get('unidades_financeiras_localizadas', 0),
+            'associacoes_vinculadas': estados_portal['vinculado'], 'associacoes_retidas': estados_portal['associacao_retida'],
+            'titulares_divergentes': len(revisao_portal), 'unidades_sem_cadastro': estados_portal['sem_cadastro'],
+            'telefones_aproveitados': resumo_portal.get('telefones_aproveitados', 0),
+            'emails_aproveitados': resumo_portal.get('emails_aproveitados', 0),
+            'documentos': 'NAO_INFORMADOS_NA_FONTE',
+            'limite': 'Lista do portal sem CPF/CNPJ, código do condomínio ou papel; impressão não comprova titularidade atual.'}
+        resultado['revisao_cadastral_' + perfil['id']] = revisao_portal
     if perfil['familia']=='habitacional_beach' and pedido.modo=='B':
         resultado['modo_b_cadastral_beach_parque'] = manifesto['modo_b_cadastral_beach_parque'] = {
             'politica':POLITICA_B1, 'politica_a1':resumo_passaredo['politica'],
