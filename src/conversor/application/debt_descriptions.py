@@ -91,8 +91,49 @@ POLITICA_BBZ_CONDOMINIO_V13 = PoliticaDescricoes(id=POLITICA_BBZ_CONDOMINIO.id, 
     namespace_formato=POLITICA_BBZ.namespace_formato, regras=POLITICA_BBZ_CONDOMINIO_V12.regras + (
         _principal('cota_hifen_documental', r'COTA CONDOMINIAL - ' + COMPETENCIA,
                    'cota_condominial', 'COTA', True),))
+# Grafia "Tx. Condomínio Dez/2026" (relatórios BBZ emitidos para a Adcip, Vila Nova
+# Leopoldina I): competência explícita do principal. Acessórios recorrentes da mesma
+# fonte só descrevem a composição; medições não definem competência. Históricos
+# raros continuam não reconhecidos, com alerta. Versões anteriores permanecem.
+CONSUMO_MEDIDO = r' [0-9]{2}/[0-9]{2} A [0-9]{2}/[0-9]{2} [0-9]*,[0-9]+ M3'
+POLITICA_BBZ_CONDOMINIO_V14 = PoliticaDescricoes(id=POLITICA_BBZ_CONDOMINIO.id, versao='1.4.0',
+    namespace_formato=POLITICA_BBZ.namespace_formato, regras=POLITICA_BBZ_CONDOMINIO_V13.regras + (
+        _principal('tx_condominio_documental', r'TX\. CONDOMINIO ' + COMPETENCIA,
+                   'cota_condominial', 'COTA', True),
+        _acessorio('consumo_agua_medido', r'CONSUMO AGUA' + CONSUMO_MEDIDO),
+        _acessorio('consumo_gas_medido', r'CONSUMO GAS' + CONSUMO_MEDIDO),
+        _acessorio('espreguicadeiras', r'ESPREGUICADEIRAS - [0-9]{2}/[0-9]{2}'),
+        _acessorio('pintura_fachada', r'PINTURA FACHADA PARC\. [0-9]{2}/[0-9]{2}'),))
+# Jardins do Brasil – Amazônia (BBZ 1146): acessórios recorrentes da fonte. A cota de área
+# comum traz mês próprio, mas é acessória: só o principal "COTA CONDOMINIAL" define
+# competência. Rateios parcelados são listados um a um, sem padrão genérico.
+MEDICAO_APTO = r' ?-? ?[0-9]{2}/[0-9]{2} A [0-9]{2}/[0-9]{2} [0-9]*,[0-9]+ M3'
+POLITICA_BBZ_CONDOMINIO_V15 = PoliticaDescricoes(id=POLITICA_BBZ_CONDOMINIO.id, versao='1.5.0',
+    namespace_formato=POLITICA_BBZ.namespace_formato, regras=POLITICA_BBZ_CONDOMINIO_V14.regras + (
+        _acessorio('cota_area_comum', r'COTA ?/ ?AREA COMUM ' + PERIODO),
+        _acessorio('cota_cond_area_comum', r'COTA COND/AREA COMUM'),
+        _acessorio('agua_apto', r'(?:AGUA APTO|CONS AGUA)' + MEDICAO_APTO),
+        _acessorio('gas_apto', r'(?:GAS APTO|CONS GAS)' + MEDICAO_APTO),
+        _acessorio('rateio_parcelado_jardins', r'(?:ESCADA ACADEMIA|PORTAS DE ALUMINIO|CONTROLE DE ACESSO|REF\. QUADRA|'
+                   r'EXPANSAO CAMERAS|REFORMA PISCINA) PC\. [0-9]+/[0-9]+'),
+        _acessorio('aquisicao_parquinho', r'AQUISICAO PARQUINHO [0-9]+/[0-9]+'),))
+# Spazio Dell'Acqua (BBZ 2304, Manager): "TX CONDOMINIO DEZEMBRO/2025" (sem ponto) é a cota com
+# competência explícita. "TAXA CONDOMINIAL MENSAL" não traz mês e continua sem competência
+# (representação neutra com alerta). Acessórios recorrentes da fonte só descrevem a composição;
+# medições e meses de energia não definem competência. Históricos raros seguem não reconhecidos.
+MEDICAO_SPAZIO = r' [0-9]{2}/[0-9]{2} A [0-9]{2}/[0-9]{2}(?: [0-9]*,[0-9]+(?: M3)?)?'
+POLITICA_BBZ_CONDOMINIO_V16 = PoliticaDescricoes(id=POLITICA_BBZ_CONDOMINIO.id, versao='1.6.0',
+    namespace_formato=POLITICA_BBZ.namespace_formato, regras=POLITICA_BBZ_CONDOMINIO_V15.regras + (
+        _principal('tx_condominio_sem_ponto_documental', r'TX CONDOMINIO ' + COMPETENCIA,
+                   'cota_condominial', 'COTA', True),
+        _acessorio('consumo_medido_spazio', r'CONSUMO (?:AGUA|GAS)' + MEDICAO_SPAZIO),
+        _acessorio('consumo_area_comum', r'CONSUMO (?:GAS PISCINA|GAS -AREA COMUM|AGUA AREA COMUM)'),
+        _acessorio('lavagem_fachada', r'LAVAGEM DA FACHADA [0-9]{2}/[0-9]{2}'),
+        _acessorio('energia_area_comum', r'ENEL (?:AREEA COMUM|PRIV\. A\.COM) ' + PERIODO),))
 POLITICAS_BBZ = {p.id+'@'+p.versao:p for p in (POLITICA_BBZ,POLITICA_BBZ_CONDOMINIO,POLITICA_BBZ_CONDOMINIO_V11,
-                                               POLITICA_BBZ_CONDOMINIO_V12,POLITICA_BBZ_CONDOMINIO_V13)}
+                                               POLITICA_BBZ_CONDOMINIO_V12,POLITICA_BBZ_CONDOMINIO_V13,
+                                               POLITICA_BBZ_CONDOMINIO_V14,POLITICA_BBZ_CONDOMINIO_V15,
+                                               POLITICA_BBZ_CONDOMINIO_V16)}
 
 
 def normalizar_historico(texto):

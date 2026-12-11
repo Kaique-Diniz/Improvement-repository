@@ -122,7 +122,10 @@ class FonteCadastroBBZ:
             cab = [l for l in linhas if re.match(r'^Condom[ií]nio:',l.texto())]
             if len(cab) != 1:falha('BBZ_CADASTRO_IDENTIDADE_INCOMPLETA')
             l = cab[0]
-            fiscais = [x for t,x in l.partes if re.match(r'^CNPJ(?:\s*:|$)',t.strip()) and 450 <= x < 600]
+            # O rótulo pode vir partido em fragmentos ("C" + "NPJ:"); o início é o fragmento a
+            # partir do qual o texto da linha começa com CNPJ, ainda na faixa do campo fiscal.
+            fiscais = [x for t,x in l.partes if 450 <= x < 600 and t.strip()
+                       and re.match(r'^CNPJ(?:\s*:|$)',l.texto(x,600))]
             if len(fiscais)!=1:falha('BBZ_CADASTRO_IDENTIDADE_INCOMPLETA',l)
             limite = fiscais[0]
             m = re.fullmatch(r'Condom[ií]nio:\s*([0-9]+)\s*-\s*(.+)',l.texto(0,limite))
@@ -265,8 +268,11 @@ class LeitorCadastroBBZ:
                     papel='observacoes';secao='observacoes'
                 if papel=='locatario' and texto.startswith('Locatário:'):
                     m=re.fullmatch(r'Locatário:\s*\S+\s+-\s+(.+)',texto)
-                    if not m:falha('BBZ_CADASTRO_LOCATARIO_AMBIGUO',l)
-                    atual['participantes']['locatario']['nome']=m[1]
+                    if m:
+                        atual['participantes']['locatario']['nome']=m[1]
+                    elif not re.fullmatch(r'Locatário:\s*',texto):
+                        falha('BBZ_CADASTRO_LOCATARIO_AMBIGUO',l)
+                    # Campo explicitamente vazio não identifica locatário (mesma regra do OMA).
                 if papel in ('locatario','pagador') and texto.startswith(('Nome:','Pagador:')):
                     atual['participantes'][papel]['nome']=texto.split(':',1)[1].strip()
                 for inicio,fim in ((0,210),(210,392),(392,600)):

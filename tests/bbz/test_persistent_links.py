@@ -24,6 +24,8 @@ from tests.bbz.conftest import unidade,recibo
 from tests.bbz.cadastro_fixtures import ficha
 from tests.web.test_mvp import KEY,aguardar
 
+pytestmark = pytest.mark.usefixtures('abrolhos_sem_regra_bloco')
+
 SESSION='a'*64
 
 

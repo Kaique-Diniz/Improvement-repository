@@ -7,7 +7,9 @@ from conversor.domain.document_links import AcervoVinculos, VinculoDocumental, S
 from conversor.domain.document_scope import EscopoDestinoPersistente
 
 MODELOS={'vinculos/1.0/acervo':AcervoVinculos,'vinculos/1.0/vinculo':VinculoDocumental,
-    'vinculos/1.0/snapshot':SnapshotVinculos,'escopo-destino/1.1/escopo':EscopoDestinoPersistente}
+    'vinculos/1.0/snapshot':SnapshotVinculos,'escopo-destino/1.2/escopo':EscopoDestinoPersistente}
+# escopo-destino/1.1 permanece congelado em schemas/ como contrato histórico; 1.2 adiciona a
+# regra por bloco (campos opcionais) e continua aceitando documentos 1.1.
 
 
 def documentos():

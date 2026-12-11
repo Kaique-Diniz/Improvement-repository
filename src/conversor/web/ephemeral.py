@@ -36,6 +36,7 @@ from conversor.readers.auto_gestao_identity import IdentidadeTabularNaoComprovad
 from conversor.readers.vero_identity import IdentidadeVeroNaoComprovada
 from conversor.readers.itajuba_identity import IdentidadeItajubaNaoComprovada
 from conversor.readers.beach_parque_identity import IdentidadeBeachParqueNaoComprovada
+from conversor.readers.solaris_identity import IdentidadeSolarisNaoComprovada
 from conversor.readers.oma_identity import IdentidadeOMANaoComprovada, validar_cadastro_protegido
 
 
@@ -362,7 +363,9 @@ class CicloEfemero:
                     raise HTTPException(413,'LIMITE_DA_PREVIA_EXCEDIDO')
             summary['avisos'] = ['DIAGNOSTICO_NAO_IMPORTAR', 'HISTORICO_ANTERIOR_NAO_DISPONIVEL',
                 'VINCULOS_PERSISTENTES_INDISPONIVEIS_EVIDENCIA_SOMENTE_DESTA_CONVERSAO']
-            for perfil_tabular in ('passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque', 'wish_passeio_castanheiras'):
+            # Subcondomínios do layout OMA (perfis com oma_subcondominio) entram sem lista fixa.
+            for perfil_tabular in ('passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque', 'wish_passeio_castanheiras',
+                                   *(i for i, p in PERFIS.items() if p.get('oma_subcondominio'))):
                 chave_cadastro = 'cadastro_' + perfil_tabular
                 if chave_cadastro in result:
                     summary[chave_cadastro] = result[chave_cadastro]
@@ -385,7 +388,7 @@ class CicloEfemero:
                     'FONTES_ADICIONAIS_NAO_HABILITADAS_PARA_O_PERFIL','FONTE_COMPOSTA_DE_OUTRO_CONDOMINIO','FONTE_COMPOSTA_DUPLICADA',
                     'CADASTRO_COMPOSTO_DUPLICADO','FONTES_COMPOSTAS_SOBREPOSTAS','CADASTRO_DE_OUTRO_CONDOMINIO'):
                 raise HTTPException(422,error.codigo)from None
-            if error.codigo in ('PASSAREDO_LAYOUT_RECONHECIDO_INFORME_PERFIL','AUTO_GESTAO_LAYOUT_RECONHECIDO_INFORME_PERFIL','OMA_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','VERO_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','ITAJUBA_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA','BPQ_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','IDENTIDADE_DOCUMENTAL_CONFLITANTE'):
+            if error.codigo in ('PASSAREDO_LAYOUT_RECONHECIDO_INFORME_PERFIL','AUTO_GESTAO_LAYOUT_RECONHECIDO_INFORME_PERFIL','OMA_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','VERO_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','ITAJUBA_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA','BPQ_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','SOLARIS_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','IDENTIDADE_DOCUMENTAL_CONFLITANTE'):
                 raise HTTPException(422, error.codigo) from None
             raise HTTPException(422, 'DOCUMENTO_NAO_CONVERTIDO_COM_SEGURANCA') from None
         except Exception:
@@ -790,9 +793,9 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
             if entrega is not None:runtime.abandonar_entrega(entrega)
             raise
         except ErroLeitura as e:
-            if isinstance(e,(IdentidadeTabularNaoComprovada,IdentidadeOMANaoComprovada,IdentidadeVeroNaoComprovada,IdentidadeItajubaNaoComprovada,IdentidadeBeachParqueNaoComprovada)):
+            if isinstance(e,(IdentidadeTabularNaoComprovada,IdentidadeOMANaoComprovada,IdentidadeVeroNaoComprovada,IdentidadeItajubaNaoComprovada,IdentidadeBeachParqueNaoComprovada,IdentidadeSolarisNaoComprovada)):
                 return JSONResponse({'detail':e.codigo,'confirmacao_necessaria':True,
-                    'mensagem':('Beach Parque compatível; confirme a identidade interna do documento.' if isinstance(e,IdentidadeBeachParqueNaoComprovada) else 'Identidade documental BN Planner compatível; confirme o condomínio deste documento.' if isinstance(e,IdentidadeItajubaNaoComprovada) else 'Identidade documental Lello Vero compatível; confirme o condomínio deste documento.' if isinstance(e,IdentidadeVeroNaoComprovada) else 'Identidade documental OMA compatível; confirme o condomínio deste documento.' if isinstance(e,IdentidadeOMANaoComprovada) else 'Layout AUTO GESTÃO reconhecido; condomínio ainda não comprovado. Confirme somente se corresponder ao documento.'),
+                    'mensagem':('Relatório da Administração Solaris sem nome do condomínio; confirme o condomínio deste documento.' if isinstance(e,IdentidadeSolarisNaoComprovada) else 'Beach Parque compatível; confirme a identidade interna do documento.' if isinstance(e,IdentidadeBeachParqueNaoComprovada) else 'Identidade documental BN Planner compatível; confirme o condomínio deste documento.' if isinstance(e,IdentidadeItajubaNaoComprovada) else 'Identidade documental Lello Vero compatível; confirme o condomínio deste documento.' if isinstance(e,IdentidadeVeroNaoComprovada) else 'Identidade documental OMA compatível; confirme o condomínio deste documento.' if isinstance(e,IdentidadeOMANaoComprovada) else 'Layout AUTO GESTÃO reconhecido; condomínio ainda não comprovado. Confirme somente se corresponder ao documento.'),
                     'candidatos':[{'id':id_,'nome':PERFIS[id_]['nome']} for id_ in e.candidatos]},status_code=409)
             if e.codigo!='IDENTIDADE_DOCUMENTAL_CONFLITANTE' and await asyncio.to_thread(parece_cadastro_bbz,raw):
                 # Orienta o campo correto; o cadastro nunca é lido como relatório financeiro.

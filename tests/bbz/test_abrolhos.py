@@ -20,6 +20,8 @@ from conversor.web.app import criar_app
 from tests.bbz.conftest import planilha,unidade,recibo
 from tests.bbz.cadastro_fixtures import cadastro,ficha,dividir,CPF
 from tests.web.test_mvp import KEY,aguardar
+
+pytestmark = pytest.mark.usefixtures('abrolhos_sem_regra_bloco')
 REF=date(2026,10,26)
 
 

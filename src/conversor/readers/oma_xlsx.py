@@ -17,7 +17,31 @@ from .text_support import ErroLeitura, id_estavel, dinheiro_brl
 FORMATO = 'oma_inadimplencia_xlsx_v1'
 CABECALHO = ('Recibo', 'Vencimento', 'Emissão', 'Conta', 'Histórico', '', 'Valor Original', 'Valor Principal', 'Multa', 'Atualização Monetária', 'Juros', 'Total')
 UNIDADE = re.compile(r'Bloco ([0-9]{2}) - Unidade ([0-9]{6}|[0-9]{5}S) : (.+)')
+UNIDADE_NOVA_KLABIN = re.compile(r'Bloco ([AB]) - Unidade ([AB][0-9]{5}) : (.+)')
+# (administradora, condomínio) -> (nome impresso em "Condomínio:", formato do cabeçalho de unidade).
+CONDOMINIOS = {
+    ('oma', 'condominio_parque_santa_monica'): ('PARQUE SANTA MONICA', UNIDADE),
+    ('oma', 'condominio_nattur_nova_klabin'): ('NATTUR NOVA KLABIN', UNIDADE_NOVA_KLABIN),
+}
 RECIBO = re.compile(r'[0-9]+(?: [A-Z]+)?')
+BLOCO_CONFIGURADO = re.compile(r'[A-Z0-9]{1,3}')
+
+
+def configuracao_subcondominio(perfil):
+    """(nome impresso, formato de unidade) declarados no perfil; None se o perfil não declara.
+
+    Subcondomínios do mesmo sistema (ex.: IBIRAPUERA PARK - STUDIOS / - RESIDENCIAL) só diferem
+    pelo nome em "Condomínio:" e pelos blocos: ambos vêm do perfil, nunca do nome do arquivo.
+    """
+    cfg = perfil.get('oma_subcondominio')
+    if cfg is None:
+        return None
+    blocos = cfg.get('blocos_inadimplencia') or ()
+    if (not cfg.get('nome_impresso') or not blocos or len(set(blocos)) != len(blocos)
+            or any(not BLOCO_CONFIGURADO.fullmatch(b) for b in blocos)):
+        raise ErroLeitura('OMA_SUBCONDOMINIO_CONFIGURACAO_INVALIDA')
+    alternativas = '|'.join(re.escape(b) for b in sorted(blocos, key=len, reverse=True))
+    return cfg['nome_impresso'], re.compile(r'Bloco (' + alternativas + r') - Unidade ([0-9]{6}) : (.+)')
 
 
 def falha(codigo, linha=None):
@@ -75,11 +99,17 @@ def carregar(conteudo):
 class LeitorOMAXLSX:
     formato_id = FORMATO
 
+    def __init__(self, configuracao=None):
+        # configuracao: (nome impresso, formato de unidade) de configuracao_subcondominio().
+        self.configuracao = configuracao
+
     def ler(self, conteudo, *, contexto):
         book, sheet, nome, posicao = carregar(conteudo)
         try:
-            if nome != 'PARQUE SANTA MONICA' or (contexto.condominio_id, contexto.administradora_id) != ('condominio_parque_santa_monica', 'oma'):
+            esperado = self.configuracao or CONDOMINIOS.get((contexto.administradora_id, contexto.condominio_id))
+            if esperado is None or nome != esperado[0]:
                 falha('IDENTIDADE_DIVERGENTE')
+            formato_unidade = esperado[1]
             digest = sha256(conteudo).hexdigest()
             def origem(n, cols='A_L'):
                 return Origem(arquivo_id=contexto.arquivo_id, sha256=digest,
@@ -121,7 +151,7 @@ class LeitorOMAXLSX:
                     else:
                         falha('RESUMO_FINAL_AMBIGUO', n)
                     continue
-                if m := UNIDADE.fullmatch(labels[0]):
+                if m := formato_unidade.fullmatch(labels[0]):
                     if not unit_closed or receipt or any(labels[1:]):
                         falha('UNIDADE_AMBIGUA_OU_NAO_FECHADA', n)
                     key = chave_unidade(m[1], m[2])
@@ -210,3 +240,10 @@ def originais(lote):
     if set(data) != {b.id for b in lote.boletos}:
         falha('PROVENIENCIA_INCOMPLETA')
     return data
+
+
+def nome_impresso(conteudo):
+    """Nome em "Condomínio:" após validar o layout; não lê lançamentos."""
+    book, _, nome, _ = carregar(conteudo)
+    book.close()
+    return nome

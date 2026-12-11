@@ -67,9 +67,24 @@ class FormatoTipoUnidade(Modelo):
     # Numérica com prefixo textual explícito na fonte (ex.: loja "LJ0001" -> 0001).
     # Só remove exatamente este prefixo; qualquer outra forma não é codificada.
     prefixo_original: str | None = None
+    # Numérica com UMA letra final explícita na fonte (ex.: "00705B" -> 0705B); só as letras listadas.
+    letras_sufixo: str | None = None
+    # Saída sem "BL{bloco}-" (ex.: vaga "VG0068" no template); exige padrão literal.
+    sem_prefixo_bloco: bool = False
+    # Numérica com unidades textuais exatas no mesmo bloco (ex.: "ESTAC" no template), copiadas
+    # sem largura; somente os textos listados, com a mesma grafia da fonte.
+    literais_adicionais: tuple[str, ...] = ()
 
     @model_validator(mode='after')
     def formato_explicito(self):
+        if self.literais_adicionais and (self.tipo != 'numerica' or len(set(self.literais_adicionais)) != len(self.literais_adicionais)
+                                         or any(not re.fullmatch(r'[A-Z][A-Z0-9]{0,11}', v) for v in self.literais_adicionais)):
+            raise ValueError('LITERAIS_ADICIONAIS_INVALIDOS')
+        if self.letras_sufixo is not None and (self.tipo != 'numerica' or not re.fullmatch(r'[A-Z]{1,26}', self.letras_sufixo)
+                                               or len(set(self.letras_sufixo)) != len(self.letras_sufixo)):
+            raise ValueError('LETRAS_SUFIXO_INVALIDAS')
+        if self.sem_prefixo_bloco and self.tipo != 'literal':
+            raise ValueError('SEM_PREFIXO_DE_BLOCO_EXIGE_PADRAO_LITERAL')
         if self.prefixo_original is not None and (
                 self.tipo != 'numerica' or not re.fullmatch(r'[A-Z]{1,6}', self.prefixo_original)):
             raise ValueError('PREFIXO_ORIGINAL_INVALIDO')
@@ -97,7 +112,7 @@ class PerfilIdentificadores(Modelo):
     largura_unidade: Annotated[int, Field(strict=True, ge=1, le=12)]
     torres: dict[str, str]
     evidencia: EvidenciaCodificacao
-    codificador: Literal['torre_unidade', 'bloco_unidade_sufixo', 'unidade_sufixo', 'bloco_unidade_textual', 'bloco_tipo_unidade', 'forest_hill_documental', 'oma_documental', 'vero_documental', 'itajuba_documental', 'beach_parque_documental', 'do_it_documental', 'otac_wish_documental', 'solar_dunas_documental'] = 'torre_unidade'
+    codificador: Literal['torre_unidade', 'bloco_unidade_sufixo', 'unidade_sufixo', 'bloco_unidade_textual', 'bloco_tipo_unidade', 'forest_hill_documental', 'oma_documental', 'vero_documental', 'itajuba_documental', 'beach_parque_documental', 'do_it_documental', 'otac_wish_documental', 'solar_dunas_documental', 'nova_klabin_documental', 'eliza_miranda_documental', 'parque_dos_rios_documental', 'vila_nova_leopoldina_documental', 'george_v_documental', 'juliana_iii_documental'] = 'torre_unidade'
     formatos_unidade: tuple[FormatoTipoUnidade, ...] = ()
     sufixo_cedente: Texto | None = None
     # 'natureza_bbz_ou_vencimento': cota comprovada pelo histórico BBZ prevalece;
@@ -106,12 +121,15 @@ class PerfilIdentificadores(Modelo):
     # 'competencia_cond_ou_vencimento': competência única explícita em "COND. MÊS/AAAA"
     # do próprio recibo; sem ela, mês/ano do vencimento só como apresentação.
     rotulo_divida: Literal['competencia_ou_identificador', 'vencimento_apresentacao',
-                           'natureza_bbz_ou_vencimento', 'competencia_cond_ou_vencimento'] = 'competencia_ou_identificador'
+                           'natureza_bbz_ou_vencimento', 'competencia_cond_ou_vencimento',
+                           'natureza_george_v_vencimento'] = 'competencia_ou_identificador'
     endereco_padrao: EnderecoPadrao | None = None
     tratamento_unidade_numerica: Literal['preservar', 'largura_comprovada'] = 'preservar'
 
     @model_validator(mode='after')
     def mapa_explicito(self):
+        if (self.rotulo_divida == 'natureza_george_v_vencimento') != (self.codificador == 'george_v_documental'):
+            raise ValueError('ROTULO_GEORGE_V_EXCLUSIVO_DO_PERFIL_DOCUMENTAL')
         if self.codificador == 'vero_documental':
             if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'DI 31 I – VERO ENCANTO'
                     or self.condominio_id != 'condominio_vero_encanto' or self.administradora_id != 'lello_2'
@@ -132,6 +150,42 @@ class PerfilIdentificadores(Modelo):
             if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'PARQUE SANTA MONICA'
                     or self.condominio_id != 'condominio_parque_santa_monica' or self.administradora_id != 'oma'):
                 raise ValueError('OMA_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'vila_nova_leopoldina_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != '156'
+                    or self.condominio_id != 'cond_exp04_vila_nova_leopoldina_i' or self.administradora_id != 'adm_adcip'
+                    or self.largura_unidade != 4):
+                raise ValueError('VILA_NOVA_LEOPOLDINA_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'george_v_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'GEORGE V RESIDENCE - ITAIM'
+                    or self.condominio_id != 'cond_zangari_george_v_itaim' or self.administradora_id != 'adm_zangari'
+                    or self.largura_unidade != 4):
+                raise ValueError('GEORGE_V_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'juliana_iii_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'RESIDENCIAL JULIANA III'
+                    or self.condominio_id != 'condominio_juliana_iii_2_etapa' or self.administradora_id != 'adm_adicon'
+                    or self.largura_unidade != 4):
+                raise ValueError('JULIANA_III_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'parque_dos_rios_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != '1073'
+                    or self.condominio_id != 'condominio_parque_dos_rios_i' or self.administradora_id != 'solaris'
+                    or self.largura_unidade != 4):
+                raise ValueError('PARQUE_DOS_RIOS_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'eliza_miranda_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'PERNAMBUCO RESIDENCIAL ELIZAMIRANDA'
+                    or self.condominio_id != 'condominio_eliza_miranda_pernambuco' or self.administradora_id != 'solaris'
+                    or self.largura_unidade != 4):
+                raise ValueError('ELIZA_MIRANDA_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'nova_klabin_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'NATTUR NOVA KLABIN'
+                    or self.condominio_id != 'condominio_nattur_nova_klabin' or self.administradora_id != 'oma'
+                    or self.largura_unidade != 4):
+                raise ValueError('NOVA_KLABIN_PERFIL_DOCUMENTAL_INCOMPATIVEL')
             return self
         if self.codificador == 'solar_dunas_documental':
             if (self.torres or self.formatos_unidade or self.sufixo_cedente != '1060'
@@ -208,6 +262,47 @@ class PerfilIdentificadores(Modelo):
             except ValueError:
                 raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
             return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'vila_nova_leopoldina_documental':
+            from conversor.domain.vila_nova_leopoldina import codigos as codigos_vnl
+            try:
+                return codigos_vnl(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+        if self.codificador == 'george_v_documental':
+            from conversor.domain.george_v import complemento_unidade as complemento_gv
+            try:
+                complemento = complemento_gv(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'juliana_iii_documental':
+            from conversor.domain.juliana_iii import complemento_unidade as complemento_jl
+            try:
+                complemento = complemento_jl(unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'parque_dos_rios_documental':
+            from conversor.domain.parque_dos_rios import complemento_unidade as complemento_pr
+            try:
+                complemento = complemento_pr(unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'eliza_miranda_documental':
+            from conversor.domain.eliza_miranda import complemento_unidade as complemento_em
+            try:
+                complemento = complemento_em(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'nova_klabin_documental':
+            from conversor.domain.nova_klabin import complemento_unidade as complemento_nk
+            try:
+                complemento = complemento_nk(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
         if self.codificador == 'solar_dunas_documental':
             from conversor.domain.solar_dunas import complemento_unidade as complemento_solar
             try:
@@ -241,10 +336,18 @@ class PerfilIdentificadores(Modelo):
             if formato is None:
                 raise ErroLeitura('TORRE_SEM_MAPEAMENTO_DOCUMENTAL')
             numero = unidade.unidade_original
+            if formato.tipo == 'numerica' and numero in formato.literais_adicionais:
+                return (f'BL{formato.bloco_cedente}-{formato.prefixo_cedente}{numero}-{self.sufixo_cedente}',
+                        f'BL{formato.bloco_complemento}-{formato.prefixo_complemento}{numero}')
             if formato.tipo == 'numerica' and formato.prefixo_original:
                 if not numero.startswith(formato.prefixo_original):
                     raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL')
                 numero = numero[len(formato.prefixo_original):]
+            letra = ''
+            if formato.tipo == 'numerica' and formato.letras_sufixo:
+                if not numero or numero[-1] not in formato.letras_sufixo:
+                    raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL')
+                numero, letra = numero[:-1], numero[-1]
             if formato.tipo == 'numerica':
                 if not numero.isascii() or not numero.isdigit():
                     raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL')
@@ -252,10 +355,14 @@ class PerfilIdentificadores(Modelo):
                 complemento = (numero.lstrip('0') or '0').zfill(formato.largura_complemento)
                 if len(cedente) > formato.largura_cedente:
                     raise ErroLeitura('UNIDADE_FORA_DA_LARGURA_DOCUMENTADA')
+                cedente, complemento = cedente + letra, complemento + letra
             else:
                 if not re.fullmatch(formato.padrao_literal, numero):
                     raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL')
                 cedente = complemento = numero
+            if formato.sem_prefixo_bloco:
+                return (f'{formato.prefixo_cedente}{cedente}-{self.sufixo_cedente}',
+                        f'{formato.prefixo_complemento}{complemento}')
             return (f'BL{formato.bloco_cedente}-{formato.prefixo_cedente}{cedente}-{self.sufixo_cedente}',
                     f'BL{formato.bloco_complemento}-{formato.prefixo_complemento}{complemento}')
         if self.codificador == 'bloco_unidade_textual':

@@ -67,6 +67,19 @@
       "codigos_origem": [
         "287"
       ]
+    },
+    {
+      "codigo_easycollector": "1190",
+      "administradora_id": "adm_bbz",
+      "condominio_id": "cond_bbz_jardins_do_brasil_amazonia",
+      "nome_integracao": "JARDIM DO BRASIL SUBCONDOMINIO AMAZONIA",
+      "nomes_documentais": [
+        "COND JARDINS DO BRASIL - RESID AMAZONIA",
+        "JARDIM DO BRASIL SUBCONDOMINIO AMAZONIA"
+      ],
+      "codigos_origem": [
+        "1146"
+      ]
     }
   ]
 }

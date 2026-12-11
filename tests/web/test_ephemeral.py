@@ -78,7 +78,10 @@ def test_upload_xlsx_bbz_sem_persistencia(client):
     assert not list(client.app.state.ciclo.root.iterdir())
 
 
-def test_sem_reutilizar_vinculo_documental_de_outra_conversao(client):
+def test_sem_reutilizar_vinculo_documental_de_outra_conversao(client,monkeypatch):
+    # Prova individual isolada da regra por bloco aprovada (que incluiria o bloco D sem referência).
+    from conversor.web.service import PERFIS
+    monkeypatch.setitem(PERFIS,'abrolhos',{k:v for k,v in PERFIS['abrolhos'].items() if k!='escopo_por_bloco'})
     raw=abrolhos(); ref=referencia(raw)
     valid=post(client,{'inadimplencia':raw,'referencia':ref},{'data_ref':'2026-10-26','modo':'A'})
     assert valid.status_code==200 and valid.json()['arquivo_teste_disponivel']

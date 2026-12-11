@@ -63,8 +63,10 @@ from conversor.readers.passaredo_canonical import lancamentos_originais
 from conversor.domain.forest_hill import rotulo_descricao as rotulo_forest_hill
 from conversor.readers.auto_gestao_identity import reconhecer_tabular, ler_tabular, PERFIS_TABULARES
 from conversor.readers.oma_xlsx import LeitorOMAXLSX, CABECALHO as CABECALHO_OMA
-from conversor.readers.oma_cadastro import LeitorCadastroOMA, ALIAS as ALIAS_CADASTRO_OMA
-from conversor.readers.oma_identity import reconhecer_oma
+from conversor.readers.oma_cadastro import LeitorCadastroOMA, ALIAS as ALIAS_CADASTRO_OMA, esperado_do_perfil as esperado_oma_do_perfil
+from conversor.readers.oma_xlsx import configuracao_subcondominio as configuracao_oma_subcondominio
+from conversor.readers.oma_identity import (reconhecer_oma, reconhecer_oma_subcondominio, perfil_por_nome_impresso,
+                                           perfil_por_cadastro as perfil_oma_por_cadastro)
 from conversor.application.oma_cadastro import associar as associar_oma
 from conversor.readers.vero_xlsx import LeitorVeroXLSX, CABECALHO as CABECALHO_VERO
 from conversor.readers.vero_cadastro import LeitorCadastroVero
@@ -89,6 +91,15 @@ from conversor.readers.condominio21_cadastro import LeitorCadastroCondominio21
 from conversor.readers.condominio21_identity import reconhecer_condominio21, identificar_financeiro as identificar_c21, identificar_cadastro as identificar_cadastro_c21
 from conversor.application.condominio21 import associar as associar_c21
 from conversor.readers.superlogica_identity import reconhecer_superlogica, eh_superlogica, leitor as leitor_superlogica
+from conversor.readers.nova_klabin_identity import reconhecer_nova_klabin, eh_nova_klabin
+from conversor.readers.solaris_identity import reconhecer_solaris, eh_solaris, ler_solaris
+from conversor.readers.brcondominio_identity import reconhecer_brcondominio, eh_brcondominio, leitor as leitor_brcondominio
+from conversor.application.brcondominio import associar as associar_brcondominio
+from conversor.readers.zangari_identity import reconhecer_zangari, eh_zangari
+from conversor.readers.zangari_pdf import LeitorZangariPendentes
+from conversor.readers.nova_klabin_cadastro import LeitorCadastroNovaKlabin
+from conversor.application.nova_klabin import associar as associar_nova_klabin
+from conversor.readers.oma_xlsx import originais as originais_oma
 
 PERFIS_PATH = Path(__file__).with_name('perfis.json')
 PERFIS_SAIDA_PATH = Path(__file__).with_name('perfis_saida.json')
@@ -100,7 +111,7 @@ LIMIT = 32 * 1024 * 1024
 class PedidoDiagnostico(Modelo):
     data_ref: Data
     modo: Literal['A', 'B']
-    condominio: Literal['auto', 'tree', 'plaza', 'nova_york', 'innova_blue', 'nova_reboucas', 'edificio_win', 'abrolhos', 'passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque', 'on_brooklin', 'citzy_paulista', 'panorama_diadema_club', 'do_it_pinheiros', 'piscine_home_resort', 'wish_passeio_castanheiras', 'solar_das_dunas'] = 'auto'
+    condominio: Literal['auto', 'tree', 'plaza', 'nova_york', 'innova_blue', 'nova_reboucas', 'edificio_win', 'abrolhos', 'passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque', 'on_brooklin', 'citzy_paulista', 'panorama_diadema_club', 'do_it_pinheiros', 'piscine_home_resort', 'wish_passeio_castanheiras', 'solar_das_dunas', 'nattur_nova_klabin', 'on_melo_alves', 'eliza_miranda_pernambuco', 'parque_dos_rios_i', 'vila_nova_leopoldina_i', 'jardins_do_brasil_amazonia', 'george_v_residence_itaim', 'ibirapuera_park_studios', 'jardins_do_brasil_reserva', 'juliana_iii_2_etapa', 'mariana_tower', 'spazio_dell_acqua'] = 'auto'
 
 
 def normalizar(s):
@@ -138,8 +149,17 @@ def _eh_condominio21(conteudo, cadastro):
 
 
 def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil_informado=None):
+    if conteudo.startswith(b'PK') and eh_solaris(conteudo):
+        return reconhecer_solaris(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
+    if conteudo.startswith(b'PK') and (perfil_informado in (None, 'auto', 'nattur_nova_klabin')
+                                       and eh_nova_klabin(conteudo, cadastro=cadastro)):
+        return reconhecer_nova_klabin(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
     if conteudo.startswith(b'PK') and eh_superlogica(conteudo):
         return reconhecer_superlogica(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
+    if conteudo.startswith(b'%PDF-') and eh_zangari(conteudo):
+        return reconhecer_zangari(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
+    if conteudo.startswith(b'%PDF-') and eh_brcondominio(conteudo):
+        return reconhecer_brcondominio(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
     if conteudo.startswith(b'%PDF-') and _eh_condominio21(conteudo, cadastro):
         return reconhecer_condominio21(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
     if cadastro and conteudo.startswith(b'%PDF-'):
@@ -162,6 +182,10 @@ def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil
             exp04=reconhecer_exp04(conteudo,PERFIS,cadastro=True,escolha=perfil_informado,
                 identidade=(identificacao['codigo'],identificacao['nome']))
             if exp04:return exp04
+            subcondominio_oma = perfil_oma_por_cadastro(identificacao, PERFIS)
+            if subcondominio_oma:
+                return reconhecer_oma_subcondominio(conteudo, subcondominio_oma, cadastro=True,
+                                                    escolha=perfil_informado, identidade_pdf=identificacao)
             if (identificacao['nome'] == ALIAS_CADASTRO_OMA or perfil_informado == 'parque_santa_monica' or
                     sha256(conteudo).hexdigest() == PERFIS['parque_santa_monica']['fontes_homologacao_sha256']['cadastro']):
                 return reconhecer_oma(conteudo, PERFIS, cadastro=True, escolha=perfil_informado, identidade_pdf=identificacao)
@@ -210,6 +234,12 @@ def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil
         estrutura_oma = any(tuple(c.strip() for c in linha.split('\t')) == CABECALHO_OMA
             for f in sonda.fragmentos for linha in f.texto.splitlines())
         if estrutura_oma or perfil_informado == 'parque_santa_monica':
+            subcondominio_oma, nome_oma = perfil_por_nome_impresso(conteudo, PERFIS)
+            if subcondominio_oma:
+                return reconhecer_oma_subcondominio(conteudo, subcondominio_oma, escolha=perfil_informado)
+            if nome_oma != 'PARQUE SANTA MONICA' and perfil_informado != 'parque_santa_monica':
+                # Mesmo layout de outro condomínio/subcondomínio: precisa de perfil próprio (régua, endereço, códigos).
+                raise ErroLeitura('OMA_CONDOMINIO_NAO_CONFIGURADO')
             return reconhecer_oma(conteudo, PERFIS, escolha=perfil_informado)
         codigo,nome = identificar_bbz(conteudo)
         exp04=reconhecer_exp04(conteudo,PERFIS,escolha=perfil_informado,identidade=(codigo,nome))
@@ -283,10 +313,29 @@ def ler(conteudo, perfil, codigo, leitor, papel, arquivo_id=None):
         if leitor != parser.formato_id:
             raise ErroLeitura('VERO_LEITOR_DE_OUTRO_PAPEL')
         return parser.ler(conteudo, contexto=ctx), ctx
+    if perfil['familia'] == 'solaris_xlsx':
+        from conversor.readers.solaris_xlsx import FORMATO_CADASTRO as FORMATO_SOLARIS_CADASTRO, FORMATO as FORMATO_SOLARIS
+        if leitor != (FORMATO_SOLARIS_CADASTRO if papel == 'cadastro' else FORMATO_SOLARIS):
+            raise ErroLeitura('SOLARIS_LEITOR_DE_OUTRO_PAPEL')
+        return ler_solaris(conteudo, perfil, cadastro=papel == 'cadastro', contexto=ctx), ctx
+    if perfil['familia'] == 'oma_nova_klabin':
+        parser = LeitorCadastroNovaKlabin() if papel == 'cadastro' else LeitorOMAXLSX()
+        if leitor != parser.formato_id:
+            raise ErroLeitura('NK_LEITOR_DE_OUTRO_PAPEL')
+        return parser.ler(conteudo, contexto=ctx), ctx
     if perfil['familia'] == 'superlogica_xlsx':
         parser = leitor_superlogica(perfil, papel == 'cadastro')
         if leitor != parser.formato_id:
             raise ErroLeitura('SL_LEITOR_DE_OUTRO_PAPEL')
+        return parser.ler(conteudo, contexto=ctx), ctx
+    if perfil['familia'] == 'zangari_pdf':
+        if papel == 'cadastro' or leitor != LeitorZangariPendentes.formato_id:
+            raise ErroLeitura('ZGR_LEITOR_DE_OUTRO_PAPEL')
+        return LeitorZangariPendentes().ler(conteudo, contexto=ctx), ctx
+    if perfil['familia'] == 'brcondominio_pdf':
+        parser = leitor_brcondominio(perfil, papel == 'cadastro')
+        if leitor != parser.formato_id:
+            raise ErroLeitura('BRC_LEITOR_DE_OUTRO_PAPEL')
         return parser.ler(conteudo, contexto=ctx), ctx
     if perfil['familia'] == 'condominio21':
         parser = LeitorCadastroCondominio21() if papel == 'cadastro' else LeitorCondominio21PDF()
@@ -307,7 +356,8 @@ def ler(conteudo, perfil, codigo, leitor, papel, arquivo_id=None):
         esperado = LeitorCadastroOMA.formato_id if papel == 'cadastro' else LeitorOMAXLSX.formato_id
         if leitor != esperado:
             raise ErroLeitura('OMA_LEITOR_DE_OUTRO_PAPEL')
-        parser = LeitorCadastroOMA() if papel == 'cadastro' else LeitorOMAXLSX()
+        parser = (LeitorCadastroOMA(esperado_oma_do_perfil(perfil)) if papel == 'cadastro'
+                  else LeitorOMAXLSX(configuracao_oma_subcondominio(perfil)))
         return parser.ler(conteudo, contexto=ctx), ctx
     if perfil['id'] in PERFIS_TABULARES:
         return ler_tabular(conteudo, contexto=ctx, perfil_id=perfil['id'], formato=leitor, papel=papel), ctx
@@ -620,7 +670,7 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         progresso('Cruzando o cadastro e preservando conflitos')
         try:
             pc, cc, lc = reconhecer(cadastro, cadastro=True,
-                perfil_informado=perfil['id'] if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21') else None)
+                perfil_informado=perfil['id'] if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21', 'oma_nova_klabin', 'brcondominio_pdf', 'solaris_xlsx') else None)
         except ErroLeitura as error:
             if perfil.get('etapa') != 'EXP04' or error.codigo != 'FORMATO_DESCONHECIDO':
                 raise
@@ -670,7 +720,7 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
                     retencoes_do_snapshot(snapshot_vinculos,lote_extraido,codigo))
         elif cad is not None and perfil['familia']=='do_it_exp04':
             lote, associacoes_doit = associar_doit(lote, cad, mapa_divisoes=perfil.get('mapa_divisoes_cadastro'))
-        elif cad is not None and perfil['familia'] not in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21'):
+        elif cad is not None and perfil['familia'] not in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21', 'oma_nova_klabin', 'brcondominio_pdf'):
             lote = cruzar_cadastro(lote, cad)
         if cad is not None:
             fontes.append({'papel': 'cadastro', 'sha256': sha256(cadastro).hexdigest(), 'leitor': lc + '@1'})
@@ -690,7 +740,12 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_vero(lote, cad)
     if perfil['familia'] == 'bn_planner':
         lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_itajuba(lote, cad)
+    if perfil['familia'] == 'oma_nova_klabin':
+        lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_nova_klabin(lote, cad)
     dados_c21 = {}
+    if perfil['familia'] == 'brcondominio_pdf':
+        lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_brcondominio(
+            lote, cad, tipos_proprietario=tuple(perfil.get('brcondominio_tipos_proprietario', ('Proprietário',))))
     if perfil['familia'] == 'condominio21':
         lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_c21(lote, cad)
         dados_c21 = originais_c21(lote)
@@ -737,7 +792,7 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         ocorrencias.extend(conferencia.ocorrencias_revisao(processamento_id=processamento_id))
     if historico:
         ocorrencias.extend(historico)
-    reavaliacoes = [] if perfil['familia'] in ('bbz', 'bbz_exp04', 'do_it_exp04', 'passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21') else reavaliar_pendencias_cadastrais(lote, historico, cadastro=cad)
+    reavaliacoes = [] if perfil['familia'] in ('bbz', 'bbz_exp04', 'do_it_exp04', 'passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21', 'oma_nova_klabin', 'brcondominio_pdf') else reavaliar_pendencias_cadastrais(lote, historico, cadastro=cad)
     reavaliadas = {r['ocorrencia_id'] for r in reavaliacoes}
     fechamento = (conferir_fechamento_habita(conteudo, contexto=ctx, lote=lote, ocorrencias=ocorrencias)
         if perfil['id'] == 'tree' and leitor == 'habita_composicao_real_v1' else None)
@@ -843,10 +898,10 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
             original_c21 = dados_c21[b.id]
             decisoes[-1]['lancamento_original_condominio21'] = {k: original_c21[k] for k in
                 ('unidade_cabecalho', 'sacado', 'mes_ref', 'vencimento', 'componentes')}
-        if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21'):
+        if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21', 'oma_nova_klabin', 'brcondominio_pdf'):
             decisoes[-1]['alertas_cadastrais'] = sorted(set(decisoes[-1]['alertas_cadastrais'] + [
                 r.codigo for r in lote.ressalvas if r.registro_id in (b.id, u.id)
-                and r.codigo.startswith(('PASSAREDO_','OMA_','VERO_','ITAJUBA_','BPQ_','C21_')) and r.gravidade != 'informativo']))
+                and r.codigo.startswith(('PASSAREDO_','OMA_','VERO_','ITAJUBA_','BPQ_','C21_','NK_','BRC_')) and r.gravidade != 'informativo']))
         if b.id in dados_beach:
             decisoes[-1]['recibo_original'] = dados_beach[b.id]['recibo_original']
         if escopo_destino and repositorio_vinculos:
@@ -939,6 +994,11 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
                 else:
                     base_rotulo = 'vencimento_apresentacao'
                     nome_divida = f'COTA {boleto.vencimento:%m/%Y}' + sufixo
+            elif perfil_saida and perfil_saida.rotulo_divida == 'natureza_george_v_vencimento':
+                from conversor.domain.george_v import natureza_recibo
+                base_rotulo = 'natureza_documental_george_v_vencimento_apresentacao'
+                nome_divida = (f'{natureza_recibo([i.descricao_original for i in boleto.composicao.itens])} '
+                               f'{boleto.vencimento:%m/%Y}' + (f' - {parcela_final}' if parcela_final else ''))
             elif perfil_saida and perfil_saida.rotulo_divida == 'vencimento_apresentacao':
                 base_rotulo = 'vencimento_apresentacao'
                 nome_divida = f'COTA {boleto.vencimento:%m/%Y}' + (f' - {parcela_final}' if parcela_final else '')
@@ -966,7 +1026,8 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         base_cadastral = base
         if pedido.modo == 'B' and any(d['situacao_financeira'] == 'excluido' for d in ds):
             if perfil['familia'] in ('oma', 'lello_vero', 'bn_planner'):
-                pessoal, auditoria_b = associacao_cadastral_b(lote,u,pessoa,ds,pessoas_passaredo,cad)
+                pessoal, auditoria_b = associacao_cadastral_b(lote,u,pessoa,ds,pessoas_passaredo,cad,
+                    papel_perfil='titular_cadastrado_bbz' if perfil.get('oma_subcondominio') else None)
                 associacoes_cadastrais_b.append(auditoria_b)
                 if pessoal is not None:
                     endereco_b, _ = preencher_endereco(pessoal.contato.endereco, padrao_endereco)
@@ -1154,6 +1215,11 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
             'sha256_conteudo': dados_escopo['sha256_conteudo'],
             'unidades_comprovadas': len(escopo_destino.permitidas),
             'unidades_pendentes': len(escopo_destino.unidades)-len(escopo_destino.permitidas)}
+        if escopo_destino.regra_bloco:
+            manifesto['escopo_destino']['regra_bloco'] = {
+                'id': escopo_destino.regra_bloco.id, 'versao': escopo_destino.regra_bloco.versao,
+                'sha256': escopo_destino.regra_bloco.sha256, 'blocos': list(escopo_destino.regra_bloco.blocos),
+                'unidades_incluidas': sum(1 for u in escopo_destino.unidades if u.regra_bloco_sha256)}
         if snapshot_vinculos or repositorio_vinculos:
             manifesto['escopo_destino']['cadastro_persistente']={k:dados_escopo.get(k)for k in
                 ('cadastro_revisao','cadastro_sha256','resumo_cadastro','erro_cadastro')}

@@ -98,7 +98,7 @@ def resolver_vinculos(repo: RepositorioVinculosDocumentais, lote, *, financeiro,
     try:
         s=repo.consultar()
         # Descoberta só registra candidatos. Ninguém é aprovado pelo processamento.
-        if prova.permitidas:
+        if referencia and any(u.estado=='comprovado_documentalmente' and not u.regra_bloco_sha256 for u in prova.unidades):
             s=candidatos_documentais(repo,lote,referencia=referencia,financeiro=financeiro,perfil=perfil,
                 perfil_saida=perfil_saida,codigo=codigo,revisao_esperada=s.revisao,
                 responsavel='descoberta_documental_sem_aprovacao',sessao_sha256='0'*64,apenas_novos=True)
@@ -133,17 +133,21 @@ def resolver_vinculos(repo: RepositorioVinculosDocumentais, lote, *, financeiro,
         elif r and r.estado=='aprovado':
             estado='comprovado_documentalmente';origem='cadastro_persistente';motivo='VINCULO_HISTORICO_APROVADO_E_VERIFICADO'
             dados.update(evidencias=tuple(e.origem for e in r.evidencias if e.papel=='referencia'),recibos_comprovantes=r.recibos_historicos)
-        elif original.estado=='comprovado_documentalmente':estado=original.estado;origem='referencia_atual'
+        elif original.estado=='comprovado_documentalmente':
+            estado=original.estado;origem='regra_bloco' if original.regra_bloco_sha256 else 'referencia_atual'
+        # Hash da regra só acompanha a unidade incluída por ela; decisão registrada prevalece.
         membros.append(UnidadeEscopoPersistente.model_validate(dados|{'estado':estado,'motivo_codigo':motivo,
+            'regra_bloco_sha256':dados['regra_bloco_sha256'] if origem=='regra_bloco' else None,
             'origem_comprovacao':origem,'vinculo_id':r.id if r else None,'vinculo_versao':r.versao if r else None,
             'estado_vinculo':r.estado if r else 'nao_registrado'}))
     counts=Counter(m.origem_comprovacao for m in membros)
     resumo={'unidades_reconhecidas':len(membros),'comprovadas_cadastro_persistente':counts['cadastro_persistente'],
-        'comprovadas_referencia_atual':counts['referencia_atual'],'pendentes':sum(m.estado!='comprovado_documentalmente'for m in membros),
+        'comprovadas_referencia_atual':counts['referencia_atual'],'comprovadas_regra_bloco':counts['regra_bloco'],'pendentes':sum(m.estado!='comprovado_documentalmente'for m in membros),
         'conflitantes_ou_revogadas':sum(m.estado_vinculo in ('conflitante','revogado','recusado')or m.motivo_codigo=='DESTINO_PERSISTENTE_CONFLITANTE'for m in membros),
         'novas_evidencias':int(bool(referencia)),'contradicoes':sum('CONTRADITORIA'in m.motivo_codigo or'ALTERAD'in m.motivo_codigo for m in membros)}
-    base=prova.model_dump(exclude={'versao','unidades','limite'})
-    return EscopoDestinoPersistente(**base,unidades=tuple(membros),cadastro_revisao=s.revisao if s else None,
+    base=prova.model_dump(exclude={'versao','unidades','limite','regra_bloco'})
+    return EscopoDestinoPersistente(**base,unidades=tuple(membros),regra_bloco=prova.regra_bloco,
+        versao='escopo_destino_documental@1.2.0' if prova.regra_bloco else 'escopo_destino_documental@1.1.0',cadastro_revisao=s.revisao if s else None,
         cadastro_sha256=s.sha256 if s else None,hashes_fontes_verificadas=tuple(sorted(hashes)),resumo_cadastro=resumo,erro_cadastro=erro),s
 
 

@@ -205,6 +205,18 @@
     "vigente_ate": null,
     "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.1.0",
     "exigir_escopo_documental_destino": true,
+    "escopo_por_bloco": {
+      "id": "abrolhos_blocos_575",
+      "versao": "1.0.0",
+      "blocos": ["0", "D", "E"],
+      "responsavel": "responsavel_cobranca_chat_11_12_2026",
+      "decidido_em": "2026-12-11",
+      "fundamento": "Pedido do responsável (11/12/2026) para validar os blocos pelo relatório 575 de 07/10/2026 e pelo template de novembro: o relatório só contém os blocos 0, D e E; as 20 unidades do template, todas com produto JARDINS DO BRASIL ABROLHOS, cobrem os três blocos; nenhuma unidade aparece com outro destino.",
+      "evidencias_sha256": [
+        "d8da576abb1766dcfa2ac14268533d0934dfed1ae33bc7da15c00288a9a96191",
+        "36d4036428d2c9eef957bcb411e01ba1d1317b25b4c85e67d32befc76073a773"
+      ]
+    },
     "auditar_temporalidade_cadastro": true,
     "informar_ausencia_cadastro": true,
     "zero_original_cadastral": true,
@@ -229,7 +241,7 @@
     },
     "ressalvas": [
       "Somente diagnóstico: atraso > 60 dias corridos é hipótese autorizada; inclusividade e vigência operacionais pendentes. Prazo judicial de 90 dias não é filtro.",
-      "O código 575 identifica empreendimento compartilhado. Vínculo adicional ao destino 788 exige referência específica e unidade/nome/recibo/vencimento/original comprovados. Prefixo ou endereço isolado não comprova torre.",
+      "Regra por bloco aprovada em 11/12/2026: blocos 0, D e E do relatório 575 pertencem ao Abrolhos (texto literal do bloco); bloco fora da lista continua exigindo prova individual, e vínculo recusado, revogado, pendente ou conflitante prevalece sobre a regra.", "O código 575 identifica empreendimento compartilhado. Vínculo adicional ao destino 788 exige referência específica e unidade/nome/recibo/vencimento/original comprovados. Prefixo ou endereço isolado não comprova torre.",
       "Sem prova de pertencimento, preservar leitura e elegibilidade financeira, reter cadastro e ambas as modalidades de linhas. Referência opcional para leitura, necessária ao escopo enquanto não houver outra evidência aprovada.",
       "A/AJ/J/AE e centavo não herdam vetos TREE. Original zero é preservado em auditoria, sem dívida; Cadastro não cria boletos nem inclui todas as suas unidades. Nenhum plano real aprovado ou ativado."
     ]
@@ -836,6 +848,501 @@
       "Descrição COTA MM/AAAA - N pela competência comprovada (coluna Compet.), decisão do responsável (11/12/2026); o template histórico usa o código do boleto e não substitui a regra vigente.",
       "Contatos 045A por unidade (vínculo estrutural bloco + unidade): contatos do cadastro preferidos; documento é evidência da unidade. Unidade fora do padrão documentado não é associada.",
       "Identidade pelo relatório, nome e código impressos em A1; nome do arquivo não comprova associação."
+    ]
+  },
+  {
+    "id": "nattur_nova_klabin",
+    "condominio_id": "condominio_nattur_nova_klabin",
+    "administradora_id": "oma",
+    "nome": "NATTUR NOVA KLABIN",
+    "administradora": "OMA",
+    "familia": "oma_nova_klabin",
+    "configuracao_versao": "1.0.0",
+    "aliases": [
+      "NATTUR NOVA KLABIN"
+    ],
+    "mapa_blocos_cadastro": {
+      "A": "PRAÇA",
+      "B": "AQUÁRIO"
+    },
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "nova_klabin_prazo_30_diagnostico",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "informar_ausencia_cadastro": true,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "031aaa3442a1106da043252a6fe58df2c096200cad33409a4b32813136d4da41",
+      "cadastro": "4f3178ac22502f55c169c80ef51c9501c1a65aee18c9e248ffe6fb8a815d2bb3"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261210",
+      "sha256": "9a70f2ec858d4575e3021639dab8ef14a51130f18142ddcfe00d1b66fe79fc6f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha90_extrajudicial",
+      "linha": 90
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos (régua: cobrança extrajudicial 30). Exportação operacional indisponível.",
+      "Inadimplência OMA em XLSX (mesmo layout do Parque Santa Mônica): recibos, totais por recibo, unidade e acumulado reconciliados; identidade pelo nome impresso em \"Condomínio:\".",
+      "Descrição COTA com mês/ano do vencimento e parcela, como no Parque Santa Mônica e no template; competência não é inferida.",
+      "Cadastro sem título interno: aceito só com a inadimplência do mesmo condomínio. Blocos A = PRAÇA e B = AQUÁRIO (decisão do responsável, 11/12/2026).",
+      "Contatos somente de Proprietário com nome idêntico ao responsável na mesma unidade (decisão do responsável, 11/12/2026); inquilino nunca é usado; conflitos retêm a associação."
+    ]
+  },
+  {
+    "id": "on_melo_alves",
+    "etapa": "EXP04",
+    "condominio_id": "cond_exp04_on_melo_alves",
+    "administradora_id": "adm_bbz",
+    "nome": "CONDOMINIO ON MELO ALVES",
+    "administradora": "BBZ",
+    "familia": "bbz_exp04",
+    "aliases": [
+      "CONDOMINIO ON MELO ALVES",
+      "ON MELO ALVES"
+    ],
+    "codigo_origem_documentado": "1145",
+    "configuracao_versao": "exp04-1",
+    "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.3.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "dias": 30,
+    "regra_prazo": "on_melo_alves_extra_30",
+    "exclusoes": [],
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
+    "integracao_status": "APROVADA",
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "cfc27599137a7d0a0e833431ff01772df7a841b10840c7dcfef21bfd62653f9a",
+      "cadastro": "ca92af1240e03bc2a2012b99d64f3f77411986981062aa6637b19f3fa5dc276f"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261210",
+      "sha256": "9a70f2ec858d4575e3021639dab8ef14a51130f18142ddcfe00d1b66fe79fc6f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha139_extrajudicial",
+      "linha": 139
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos, pelo campo COBRANÇA EXTRAJUDICIAL da régua (linha 139), como nos demais perfis EXP04; implantação para diagnóstico pedida pelo responsável em 11/12/2026.",
+      "Identidade pelo código BBZ 1145 e nome impressos na inadimplência e no relatório de unidades; nome de arquivo não comprova associação.",
+      "Identificadores pelo template de outubro/2026 (BBZ, BL00-UNInnnn-ON MELO ALVES), como no On Brooklin; uso diagnóstico, sem importação direta.",
+      "Descrições pela política BBZ 1.3.0: COTA MM/AAAA da competência comprovada, sem o sufixo - N do template; recibo sem cota comprovada usa o mês do vencimento."
+    ]
+  },
+  {
+    "id": "eliza_miranda_pernambuco",
+    "condominio_id": "condominio_eliza_miranda_pernambuco",
+    "administradora_id": "solaris",
+    "nome": "RESIDENCIAL ELIZA MIRANDA - CONDOMÍNIO PERNAMBUCO",
+    "administradora": "ADMINISTRAÇÃO SOLARIS",
+    "familia": "solaris_xlsx",
+    "configuracao_versao": "1.0.0",
+    "codificacao_colisoes": "eliza_miranda",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "eliza_miranda_pernambuco_prazo_30_diagnostico",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "informar_ausencia_cadastro": true,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "e3feeb5108411f4c4115b7d4fe38f1f3a1d76731af9d082a873b7353297b97a6",
+      "cadastro": "fb0ae7f313ada44d9f09296fac2cb96e0a7b001c346996d2629e74b970c45d4c"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261210",
+      "sha256": "9a70f2ec858d4575e3021639dab8ef14a51130f18142ddcfe00d1b66fe79fc6f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha193_extrajudicial",
+      "linha": 193
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos (régua, linha 193: cobrança extrajudicial 30). Exportação operacional indisponível.",
+      "Relatórios da Administração Solaris sem nome do condomínio: identidade por fonte homologada (hash) ou confirmada pelo usuário; nome de arquivo não comprova associação.",
+      "Inadimplência sem número de recibo: cada linha é uma cobrança, identificada pelo conteúdo (unidade, vencimento, descrição e valor); VALOR é o original e ATUAL é conferido como soma.",
+      "Descrição COTA MM/AAAA - N pelo mês do vencimento, como no template (decisão do responsável, 11/12/2026); competência não é inferida da descrição.",
+      "Cadastro por unidade preferido para nome, documento e contatos; divergência de nome com a inadimplência fica informativa.",
+      "Bloco B (térreo) e bloco BB compartilham o código BLB, como no template; colisões de codificação bloqueiam a leitura."
+    ]
+  },
+  {
+    "id": "parque_dos_rios_i",
+    "condominio_id": "condominio_parque_dos_rios_i",
+    "administradora_id": "solaris",
+    "nome": "RESIDENCIAL PARQUE DOS RIOS I",
+    "administradora": "ADMINISTRAÇÃO SOLARIS",
+    "familia": "brcondominio_pdf",
+    "nome_impresso": "CONDOMINIO RESIDENCIAL PARQUE DOS RIOS 1",
+    "configuracao_versao": "1.0.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "parque_dos_rios_i_prazo_60_diagnostico",
+    "dias": 60,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "informar_ausencia_cadastro": true,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "c34d53fc3a8b35d2e70b0a4fb10a109d036bd5bd9e0ddf951107ba7488d9b14a",
+      "cadastro": "6028f36dfccab0c96dd31c2e87de15a271ffa3edc73acba31936a564a7ba7511"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261210",
+      "sha256": "9a70f2ec858d4575e3021639dab8ef14a51130f18142ddcfe00d1b66fe79fc6f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha200_extrajudicial",
+      "linha": 200
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 60 dias corridos (régua, linha 200: cobrança extrajudicial 60). Exportação operacional indisponível.",
+      "Relatórios BRCondomínio em PDF (Lista de Débitos e Lista de Unidades Expandidas); identidade pelo nome impresso no topo das páginas (CONDOMINIO RESIDENCIAL PARQUE DOS RIOS 1).",
+      "Lista de Débitos lida por posição; valor original, multa e juros separados; totais por unidade e geral reconciliados (encargos com tolerância de arredondamento da fonte).",
+      "Descrição COTA MM/AAAA - N pelo mês do vencimento em todas as dívidas (decisão do responsável, 11/12/2026); a descrição original fica na auditoria.",
+      "A inadimplência não traz o devedor: nome, CPF e contatos do Proprietário único da unidade no cadastro (decisão do responsável, 11/12/2026); nenhum ou vários proprietários retêm a associação com alerta.",
+      "Endereço do condomínio pelo template (os relatórios não o imprimem)."
+    ]
+  },
+  {
+    "id": "vila_nova_leopoldina_i",
+    "etapa": "EXP04",
+    "condominio_id": "cond_exp04_vila_nova_leopoldina_i",
+    "administradora_id": "adm_adcip",
+    "nome": "COND. VILA NOVA LEOPOLDINA I",
+    "administradora": "ADCIP",
+    "familia": "bbz_exp04",
+    "aliases": [
+      "COND. VILA NOVA LEOPOLDINA I",
+      "VILA NOVA LEOPOLDINA I"
+    ],
+    "codigo_origem_documentado": "948",
+    "configuracao_versao": "exp04-1",
+    "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.4.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "dias": 30,
+    "regra_prazo": "vila_nova_leopoldina_i_prazo_30",
+    "exclusoes": [],
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
+    "integracao_status": "APROVADA",
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "50742714ca814d2213a1cc7b6dd0f2a4b8d9547167f2f7f19347385ad1e5cabd",
+      "cadastro": "83e891061e8d6e4762ce223298f4cf45841e325d6f0485240a86220d8a01376e"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261210",
+      "sha256": "9a70f2ec858d4575e3021639dab8ef14a51130f18142ddcfe00d1b66fe79fc6f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha101_sem_prazo",
+      "linha": 101
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos. A régua (linha 101, Adcip) não informa prazo extrajudicial; 30 dias por decisão do responsável em 11/12/2026, como nos demais perfis EXP04.",
+      "Política de cobrança e integração marcadas como confirmadas/aprovadas pelo responsável em 11/12/2026, para diagnóstico.",
+      "Relatórios no formato BBZ emitidos para a Adcip; identidade pelo código 948 e nome impressos na inadimplência e no relatório de unidades; nome de arquivo não comprova associação.",
+      "Identificadores pelo template de novembro/2026 (ADCIP; COMPLEMENTO Blo01-UniA0011, CEDENTE A00111A0011156); uso diagnóstico, sem importação direta.",
+      "Descrições pela política BBZ 1.4.0 (grafia Tx. Condomínio Mmm/AAAA): COTA MM/AAAA da competência comprovada; recibo sem cota comprovada usa o mês do vencimento."
+    ]
+  },
+  {
+    "id": "jardins_do_brasil_amazonia",
+    "condominio_id": "cond_bbz_jardins_do_brasil_amazonia",
+    "administradora_id": "adm_bbz",
+    "nome": "JARDIM DO BRASIL SUBCONDOMINIO AMAZONIA",
+    "administradora": "BBZ",
+    "familia": "bbz",
+    "configuracao_versao": "1.0.0",
+    "codigo_easycollector": "1190",
+    "codigo_administrativo": "1146",
+    "aliases": [
+      "COND JARDINS DO BRASIL - RESID AMAZONIA",
+      "JARDIM DO BRASIL SUBCONDOMINIO AMAZONIA"
+    ],
+    "vigente_de": null,
+    "vigente_ate": null,
+    "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.5.0",
+    "informar_ausencia_cadastro": true,
+    "exclusoes": [],
+    "regra_prazo": "jardins_do_brasil_amazonia_prazo_30",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "10ad2c508391e9a94541599fe921c9017b54d8d88f9d367967e8e921a18c3e18",
+      "cadastro": "99918fa3305e037c570ce9c88b76a73e8ddd7eb5b4457f601e18cdfe5e065426"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261210",
+      "sha256": "9a70f2ec858d4575e3021639dab8ef14a51130f18142ddcfe00d1b66fe79fc6f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha172_extrajudicial",
+      "linha": 172
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos (régua, linha 172: cobrança extrajudicial 30). Prazo judicial de 60 dias não é filtro.",
+      "Relatórios BBZ próprios do subcondomínio (código 1146, COND JARDINS DO BRASIL - RESID AMAZONIA), distintos do relatório 575 do Abrolhos; todas as unidades do relatório pertencem ao destino, sem vínculo por torre.",
+      "Código easyCollector 1190 pelo template de outubro/2026 fornecido pelo responsável (CEDENTE BLA-UNI0101-1190); blocos A, B, C e VG com formato explícito; bloco não listado não é codificado.",
+      "Descrições pela política BBZ 1.5.0: COTA MM/AAAA da competência comprovada de COTA CONDOMINIAL, sem o sufixo - N do template; área comum, medições e rateios parcelados só descrevem a composição."
+    ]
+  },
+  {
+    "id": "george_v_residence_itaim",
+    "condominio_id": "cond_zangari_george_v_itaim",
+    "administradora_id": "adm_zangari",
+    "nome": "CONDOMÍNIO EDIFÍCIO GEORGE V RESIDENCE - ITAIM",
+    "administradora": "ZANGARI",
+    "familia": "zangari_pdf",
+    "codigo_administrativo": "634",
+    "nomes_impressos": [
+      "CONDOMÍNIO EDIFÍCIO GEORGE V - ITAIM"
+    ],
+    "configuracao_versao": "1.0.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "george_v_residence_itaim_prazo_30_diagnostico",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "4e135421b8a38b167a7d2c64fb8491b84d11319411e9f2a2c17efe3c295922ff"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261210",
+      "sha256": "9a70f2ec858d4575e3021639dab8ef14a51130f18142ddcfe00d1b66fe79fc6f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha204_extrajudicial",
+      "linha": 204
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos (régua, linha 204: cobrança extrajudicial 30). Exportação operacional indisponível.",
+      "Relação Analítica de Pendentes (PDF, Recibo do Inadimplência Zero); identidade pelo código 0634 e nome impressos em todas as páginas. Não há cadastro complementar: devedor, CPF/CNPJ e contatos vêm do próprio relatório.",
+      "Somente valores originais (o relatório não traz multa nem juros); cada recibo, cada unidade, o total geral e o resumo por tipo de pendência são reconciliados.",
+      "Recibos marcados J (Jurídico) e AE (Acordo Extrajudicial) entram pelo prazo como os demais (decisão do responsável, 11/12/2026); a marca fica na auditoria de cada recibo.",
+      "Descrição COTA MM/AAAA - N para recibo com COTA ORD e EXTRA MM/AAAA - N para o rateio do ar-condicionado sem cota, mês do vencimento (decisão do responsável, 11/12/2026, conferida no template de 09/11/2026); componentes originais na auditoria.",
+      "Devedor = nome do cabeçalho da unidade; A/C diferente, locatário e endereço de correspondência ficam só como ressalvas informativas.",
+      "Endereço do condomínio pelo template (o relatório só traz endereços de correspondência)."
+    ]
+  },
+  {
+    "id": "ibirapuera_park_studios",
+    "condominio_id": "cond_verti_ibirapuera_park_studios",
+    "administradora_id": "adm_verti",
+    "nome": "CONDOMÍNIO IBIRAPUERA PARK - STUDIOS",
+    "administradora": "VERTI",
+    "familia": "oma",
+    "configuracao_versao": "1.0.0",
+    "oma_subcondominio": {
+      "nome_impresso": "IBIRAPUERA PARK - STUDIOS",
+      "blocos_inadimplencia": [
+        "R",
+        "NR"
+      ],
+      "cadastro": {
+        "codigo": "854",
+        "nome": "ibirapuera park - studio"
+      }
+    },
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "ibirapuera_park_studios_prazo_30_diagnostico",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "informar_ausencia_cadastro": true,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "468cd891d0761b6a6b769bd0dcede7d9abcfff9dd87b072892db1ea1583d62e1",
+      "cadastro": "5cd6e535cd2d3b46f980a2eb8d1ddb82ee671944f93aee4e88e3ccef6a9cb23a"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261210",
+      "sha256": "9a70f2ec858d4575e3021639dab8ef14a51130f18142ddcfe00d1b66fe79fc6f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha197_extrajudicial",
+      "linha": 197
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos (régua, linha 197, VERTI: cobrança extrajudicial 30). Exportação operacional indisponível.",
+      "Layout OMA (inadimplência XLSX + Relatório de Unidades em PDF). Identidade documental: \"Condomínio: IBIRAPUERA PARK - STUDIOS\" na inadimplência e código 854 + \"IBIRAPUERA PARK - STUDIO\" no cadastro; os demais subcondomínios (RESIDENCIAL, LOJAS...) exigem perfil próprio.",
+      "Associação cadastral pela política OMA (nome idêntico na mesma unidade e documento válido); blocos R e NR textuais, sem equivalência presumida.",
+      "Mês/ano do rótulo é apresentação do vencimento (como no template e no Parque Santa Mônica), sem competência inferida. Marcas J/A do recibo preservadas na auditoria, sem alterar elegibilidade.",
+      "Endereço do condomínio pelo template de novembro (Alameda Jauaperi, 163); o relatório imprime Avenida Agami 164 e o cadastro AV AGAMI 174 — divergência registrada."
+    ]
+  },
+  {
+    "id": "jardins_do_brasil_reserva",
+    "etapa": "EXP04",
+    "condominio_id": "cond_exp04_jardins_do_brasil_reserva",
+    "administradora_id": "adm_bbz",
+    "nome": "JARDINS DO BRASIL SUBCONDOMÍNIO RESIDENCIAL 06 - RESERVA JB",
+    "administradora": "BBZ",
+    "familia": "bbz_exp04",
+    "aliases": [
+      "COND JARDINS DO BRASIL- SUB 6 RESERVA",
+      "COND JARDINS DO BRASIL - SUB 6 RESERVA",
+      "JARDINS DO BRASIL SUBCONDOMINIO RESIDENCIAL 06"
+    ],
+    "codigo_origem_documentado": "1116",
+    "configuracao_versao": "exp04-1",
+    "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.5.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "dias": 31,
+    "regra_prazo": "jardins_do_brasil_reserva_prazo_31",
+    "exclusoes": [],
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
+    "integracao_status": "APROVADA",
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261211",
+      "sha256": "d65984cd244b1e71a7a63b051722b10eefe6e160c4429fb8bf808a749c30d98f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha198_extrajudicial",
+      "linha": 198
+    },
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "337ff5d911c4b10971c56be741cf5ded2f3a7a7c5fd7d1c41347d19cc52d97f6",
+      "cadastro": "d819eeaf9a921a984b89f7b08aa9ea99e7314b216db4779991df3efd8f3b0098"
+    },
+    "ressalvas": [
+      "Prazo: atraso estritamente superior a 31 dias, informado pelo responsável em 11/12/2026 e conferido na régua de 11/12/2026 (linha 198: cobrança extrajudicial 31). Política de cobrança CONFIRMADA e integração APROVADA pelo responsável em 11/12/2026.",
+      "Relatórios BBZ próprios do subcondomínio (código 1116, \"COND JARDINS DO BRASIL- SUB 6 RESERVA\"), sem vínculo por torre; todas as unidades do relatório pertencem ao destino.",
+      "Descrições pela política BBZ 1.5.0 (Jardins do Brasil): COTA MM/AAAA da competência comprovada, sem sufixo de parcela; recibo sem cota usa a representação neutra pelo vencimento, com alerta.",
+      "Códigos pelo template de novembro: A/B com letra final (BLA-UNI0705B), bloco 0 (BL00-UNI1116), loja LJ (BLLJ-UNILJ0003) e vaga VG sem prefixo de bloco (VG0068); sufixo SUBCONDOMINIO RESIDENCIAL 06."
+    ]
+  },
+  {
+    "id": "juliana_iii_2_etapa",
+    "condominio_id": "condominio_juliana_iii_2_etapa",
+    "administradora_id": "adm_adicon",
+    "nome": "CONDOMINIO RESIDENCIAL JULIANA III - 2 ETAPA",
+    "administradora": "ADICON",
+    "familia": "brcondominio_pdf",
+    "nome_impresso": "CONDOMINIO RESIDENCIAL JULIANA III",
+    "brcondominio_tipos_proprietario": [
+      "Proprietário(a)"
+    ],
+    "configuracao_versao": "1.0.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "juliana_iii_2_etapa_prazo_30",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "informar_ausencia_cadastro": true,
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261211",
+      "sha256": "d65984cd244b1e71a7a63b051722b10eefe6e160c4429fb8bf808a749c30d98f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha145_extrajudicial",
+      "linha": 145
+    },
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "4e16cd69ddf03d8b71fcc2b202a0557bb45b982c9d71284269bae55b48298573",
+      "cadastro": "deb664877b642b81c51197952c24963f2d55fde9f5ca885ed0648198e8243db7"
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos, informado pelo responsável em 11/12/2026 e conferido na régua de 11/12/2026 (linha 145, administradora impressa Adcon: cobrança extrajudicial 30). Exportação operacional indisponível.",
+      "Relatórios BRCondomínio em PDF (Lista de Débitos e Lista de Unidades Expandidas); identidade pelo nome impresso no topo das páginas (CONDOMINIO RESIDENCIAL JULIANA III).",
+      "Títulos com pagamento e saldo residual (Dt. Pagto. e V. Pago/Dev. no Pgto. preenchidos) ficam retidos com alerta crítico (decisão do responsável, 11/12/2026): o valor original não está em aberto e o resíduo não é cobrado automaticamente.",
+      "Descrição COTA MM/AAAA - N pelo mês do vencimento, como no template e no Parque dos Rios I (mesmo relatório BRCondomínio); a descrição original fica na auditoria.",
+      "A inadimplência não traz o devedor: nome, CPF e contatos do único tipo \"Proprietário(a)\" da unidade no cadastro; nenhum ou vários retêm a associação com alerta. Moradores, cônjuges e inquilinos nunca substituem o proprietário.",
+      "Endereço do condomínio pelo template (os relatórios não o imprimem)."
+    ]
+  },
+  {
+    "id": "mariana_tower",
+    "etapa": "EXP04",
+    "condominio_id": "cond_exp04_mariana_tower",
+    "administradora_id": "adm_graiche",
+    "nome": "CONDOMÍNIO MARIANA TOWER",
+    "administradora": "GRAICHE (evidência do template de outubro/2026 e régua)",
+    "familia": "bbz_exp04",
+    "aliases": [
+      "MARIANA TOWER",
+      "CONDOMÍNIO MARIANA TOWER"
+    ],
+    "codigo_origem_documentado": "1718",
+    "configuracao_versao": "exp04-1",
+    "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.5.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "dias": 30,
+    "regra_prazo": "mariana_tower_prazo_30",
+    "exclusoes": [],
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
+    "integracao_status": "APROVADA",
+    "cadastro_portal_webminio": true,
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261211",
+      "sha256": "d65984cd244b1e71a7a63b051722b10eefe6e160c4429fb8bf808a749c30d98f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha136_extrajudicial",
+      "linha": 136
+    },
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "fae36618b916db63a14bd9052ad85e2e77e60f8a22b951cbf6c9bb1883a1365c",
+      "cadastro": "dd5d715d8d9622b9d069431cbb1c28d9181d4cfba1ca450749a75b34058dab74"
+    },
+    "ressalvas": [
+      "Prazo: atraso estritamente superior a 30 dias (régua de 11/12/2026, linha 136, Graiche: cobrança extrajudicial 30). Política de cobrança CONFIRMADA e integração APROVADA pelo responsável em 11/12/2026.",
+      "Inadimplência BBZ (código 1718, \"MARIANA TOWER\"); cadastro complementar impresso do portal Webmínio, sem CPF/CNPJ nem papel do cadastrado (como Panorama Diadema): saída sem documento, com aviso informativo (decisão do responsável, 11/12/2026).",
+      "Descrições pela política BBZ 1.5.0: COTA MM/AAAA da competência comprovada, sem sufixo de parcela; recibo sem cota usa a representação neutra pelo vencimento, com alerta.",
+      "Códigos pelo template de outubro: bloco 0 numérico BLO00-UNI0011 e estacionamento BLO00-UNIESTAC; vagas VG literais BLOVG-UNI1SS34G; sufixo CONDOMÍNIO MARIANA TOWER."
+    ]
+  },
+  {
+    "id": "spazio_dell_acqua",
+    "etapa": "EXP04",
+    "condominio_id": "cond_exp04_spazio_dell_acqua",
+    "administradora_id": "adm_manager",
+    "nome": "CONDOMINIO SPAZIO DELL'ACQUA",
+    "administradora": "MANAGER (evidência do template de setembro-outubro/2026 e régua)",
+    "familia": "bbz_exp04",
+    "aliases": [
+      "CONDOMÍNIO SPAZIO DELL'ACQUA",
+      "CONDOMINIO SPAZIO DELL'ACQUA"
+    ],
+    "codigo_origem_documentado": "2304",
+    "configuracao_versao": "exp04-1",
+    "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.6.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "dias": 60,
+    "regra_prazo": "spazio_dell_acqua_prazo_60",
+    "exclusoes": [],
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
+    "integracao_status": "APROVADA",
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261211",
+      "sha256": "d65984cd244b1e71a7a63b051722b10eefe6e160c4429fb8bf808a749c30d98f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha147_extrajudicial",
+      "linha": 147
+    },
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "ba82a057a3ac9673a8340bb6ca9a851a18e712da8a131371816db8e44e8896bf",
+      "cadastro": "7c9d242950046855f3e465baa5ce4dcfa190b03352cedd166e51af7335d343fb"
+    },
+    "ressalvas": [
+      "Prazo: atraso estritamente superior a 60 dias (régua de 11/12/2026, linha 147, Manager: cobrança extrajudicial 60). Política de cobrança CONFIRMADA e integração APROVADA pelo responsável em 11/12/2026.",
+      "Inadimplência e Relatório de Cadastro BBZ (código 2304, \"CONDOMÍNIO SPAZIO DELL'ACQUA\"); todas as unidades do relatório pertencem ao destino.",
+      "Descrições pela política BBZ 1.6.0 (TX CONDOMINIO MÊS/AAAA): COTA MM/AAAA da competência comprovada, sem sufixo de parcela; recibo sem cota usa a representação neutra pelo vencimento, com alerta.",
+      "Códigos pelo template de setembro-outubro: bloco original + UNI + 4 dígitos (BLLUG-UNI0011, BLORTA-UNI0022), bloco 9 como BL09; sufixo CONDOMINIO SPAZIO DELL'ACQUA."
     ]
   }
 ]

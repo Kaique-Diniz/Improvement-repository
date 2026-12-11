@@ -18,10 +18,23 @@ FORMATO = 'oma_cadastro_pdf_v1'
 ALIAS = 'cond. edif. pq residencial santa monica'
 
 
-def conferir_identidade(identidade, contexto=None):
-    if identidade['nome'] != ALIAS or identidade['codigo'] != '566':
+PADRAO = {'codigo': '566', 'nome': ALIAS, 'administradora_id': 'oma', 'condominio_id': 'condominio_parque_santa_monica'}
+
+
+def esperado_do_perfil(perfil):
+    """Identidade do cadastro declarada no perfil do subcondomínio (código e nome impressos)."""
+    cfg = (perfil.get('oma_subcondominio') or {}).get('cadastro')
+    if not cfg:
+        return None
+    return {'codigo': cfg['codigo'], 'nome': cfg['nome'], 'administradora_id': perfil['administradora_id'],
+            'condominio_id': perfil['condominio_id']}
+
+
+def conferir_identidade(identidade, contexto=None, esperado=None):
+    esperado = esperado or PADRAO
+    if identidade['nome'] != esperado['nome'] or identidade['codigo'] != esperado['codigo']:
         falha('OMA_CADASTRO_IDENTIDADE_DIVERGENTE')
-    if contexto and (contexto.administradora_id,contexto.condominio_id) != ('oma','condominio_parque_santa_monica'):
+    if contexto and (contexto.administradora_id,contexto.condominio_id) != (esperado['administradora_id'], esperado['condominio_id']):
         falha('OMA_CADASTRO_CONTEXTO_DIVERGENTE')
 
 
@@ -43,9 +56,12 @@ def sanitizar(lote):
 class LeitorCadastroOMA:
     formato_id = FORMATO
 
+    def __init__(self, esperado=None):
+        self.esperado = esperado
+
     def ler(self, conteudo, *, contexto):
         fonte = FonteCadastroBBZ(conteudo)
-        conferir_identidade(fonte.identidade, contexto)
+        conferir_identidade(fonte.identidade, contexto, self.esperado)
         emissoes = {}
         for pagina in fonte.paginas:
             rodape = next(l for l in pagina if l.y < 45 and l.texto().startswith('Emitido em '))

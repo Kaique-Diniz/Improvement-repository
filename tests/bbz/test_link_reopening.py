@@ -17,6 +17,8 @@ from tests.bbz.test_abrolhos import financeiro, referencia, cadastral, REF, rows
 from tests.bbz.conftest import unidade, recibo
 from tests.web.test_mvp import KEY, aguardar
 
+pytestmark = pytest.mark.usefixtures('abrolhos_sem_regra_bloco')
+
 
 def prova_original(r, id_=None):
     s=r.consultar();v=s.registros[id_]if id_ else next(iter(s.registros.values()))

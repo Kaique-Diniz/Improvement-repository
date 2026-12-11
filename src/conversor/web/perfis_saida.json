@@ -633,5 +633,521 @@
         "descricao_parcela": "AA2:AB541; template usa código do boleto; regra vigente COTA MM/AAAA - N (decisão do responsável, 11/12/2026)"
       }
     }
+  },
+  {
+    "id": "nattur_nova_klabin_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "oma",
+    "condominio_id": "condominio_nattur_nova_klabin",
+    "nome_cedente": "OMA",
+    "produto": "NATTUR NOVA KLABIN",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "nova_klabin_documental",
+    "sufixo_cedente": "NATTUR NOVA KLABIN",
+    "rotulo_divida": "vencimento_apresentacao",
+    "evidencia": {
+      "arquivo": "referencia_documental_nova_klabin_template_novembro",
+      "sha256": "3ad29aec84210860f8a353d3abb196e5a8facbb6b6f3ba61afce9cd436d3269b",
+      "aba": "Planilha1",
+      "celulas": {
+        "identidade": "A2:B68; G2:G68; Y2:Z68",
+        "dividas": "AA2:AD68; COTA com mês do vencimento e valor original"
+      }
+    }
+  },
+  {
+    "id": "on_melo_alves_template_diagnostico",
+    "versao": "1.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_bbz",
+    "condominio_id": "cond_exp04_on_melo_alves",
+    "nome_cedente": "BBZ",
+    "produto": "CONDOMINIO ON MELO ALVES",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "ON MELO ALVES",
+    "rotulo_divida": "natureza_bbz_ou_vencimento",
+    "formatos_unidade": [
+      {
+        "bloco_original": "0",
+        "tipo": "numerica",
+        "bloco_cedente": "00",
+        "bloco_complemento": "00",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      }
+    ],
+    "evidencia": {
+      "arquivo": "CONDOMINIO_ON_MELO_ALVES_outubro_2026.xlsx",
+      "sha256": "ddd5ac4b7ff0fee3e4383a5a1ed243982f9154159ae0f87e00592e9ba0c7eded",
+      "aba": "Dados",
+      "celulas": {
+        "nome_cedente": "A2:A75 (BBZ)",
+        "identificadores": "B2:B75 e G2:G75; CEDENTE BL00-UNI + unidade com 4 dígitos + -ON MELO ALVES (74 linhas); Y (contrato) = B.",
+        "produto": "Z2:Z75 (CONDOMINIO ON MELO ALVES)",
+        "descricao": "AA2:AA75 COTA CONDOMINIAL MMM/AAAA - N; mês = mês do vencimento (74/74). Saída MVP segue a regra BBZ vigente: COTA MM/AAAA sem sufixo."
+      }
+    }
+  },
+  {
+    "id": "eliza_miranda_pernambuco_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "solaris",
+    "condominio_id": "condominio_eliza_miranda_pernambuco",
+    "nome_cedente": "ADMINISTRACAO SOLARIS",
+    "produto": "RESIDENCIAL ELIZA MIRANDA - CONDOMINIO PERNANBUCO",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "eliza_miranda_documental",
+    "sufixo_cedente": "PERNAMBUCO RESIDENCIAL ELIZAMIRANDA",
+    "rotulo_divida": "vencimento_apresentacao",
+    "evidencia": {
+      "arquivo": "referencia_documental_eliza_miranda_pernambuco_template_novembro",
+      "sha256": "8be18f6e542e4e0d1a7a3549e29fe14894c2f3c1355d93be31a1de044b0ef393",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "A2:B739; G2:G739; Y2:Z739 (produto grafado PERNANBUCO no template)",
+        "dividas": "AA2:AD739; COTA MM/AAAA - N com mês do vencimento (738/738) e valor original"
+      }
+    }
+  },
+  {
+    "id": "parque_dos_rios_i_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "solaris",
+    "condominio_id": "condominio_parque_dos_rios_i",
+    "nome_cedente": "ADMINISTRACAO SOLARIS",
+    "produto": "RESIDENCIAL PARQUE DOS RIOS I",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "parque_dos_rios_documental",
+    "sufixo_cedente": "1073",
+    "rotulo_divida": "vencimento_apresentacao",
+    "evidencia": {
+      "arquivo": "referencia_documental_parque_dos_rios_i_template_outubro",
+      "sha256": "7e935501644ebd8322ed8317d519e5eb8c3ba506a55016f0b309738782afcc3b",
+      "aba": "Planilha1",
+      "celulas": {
+        "identidade": "A2:B625; G2:G625 (BLTt-0nnn-1073); Z (RESIDENCIAL PARQUE DOS RIOS I)",
+        "dividas": "AA2:AD625; template mistura COTA/EXTRA sem seguir a natureza; saída usa COTA MM/AAAA - N pelo vencimento"
+      }
+    }
+  },
+  {
+    "id": "vila_nova_leopoldina_i_template_diagnostico",
+    "versao": "1.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_adcip",
+    "condominio_id": "cond_exp04_vila_nova_leopoldina_i",
+    "nome_cedente": "ADCIP",
+    "produto": "VILA NOVA LEOPOLDINA I",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "vila_nova_leopoldina_documental",
+    "sufixo_cedente": "156",
+    "rotulo_divida": "natureza_bbz_ou_vencimento",
+    "evidencia": {
+      "arquivo": "referencia_documental_vila_nova_leopoldina_i_template_novembro",
+      "sha256": "0d746695ad486c604944e122d72a24db3393a44f12dedd369c16aef5315873c6",
+      "aba": "Planilha1",
+      "celulas": {
+        "identidade": "A2:A175 (ADCIP); B/G: CEDENTE unidade+dígito do bloco+unidade+156 e COMPLEMENTO Blo0b-Uni (164/168 conferem)",
+        "dividas": "Y:AD; NM_DIVIDA COTA MM/AAAA"
+      }
+    }
+  },
+  {
+    "id": "bbz_jardins_do_brasil_amazonia_template_diagnostico",
+    "versao": "1.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_bbz",
+    "condominio_id": "cond_bbz_jardins_do_brasil_amazonia",
+    "nome_cedente": "BBZ",
+    "produto": "JARDIM DO BRASIL SUBCONDOMINIO AMAZONIA",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "1190",
+    "rotulo_divida": "natureza_bbz_ou_vencimento",
+    "formatos_unidade": [
+      {
+        "bloco_original": "A",
+        "tipo": "numerica",
+        "bloco_cedente": "A",
+        "bloco_complemento": "A",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "B",
+        "tipo": "numerica",
+        "bloco_cedente": "B",
+        "bloco_complemento": "B",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "C",
+        "tipo": "numerica",
+        "bloco_cedente": "C",
+        "bloco_complemento": "C",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "VG",
+        "tipo": "numerica",
+        "bloco_cedente": "VG",
+        "bloco_complemento": "VG",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4,
+        "prefixo_original": "VG"
+      }
+    ],
+    "evidencia": {
+      "arquivo": "CONDOMINIO_JARDINS_DO_BRASIL_AMAZONIA_outubro_2026.xlsx",
+      "sha256": "7ec02a2ba186263c9ac40ecd5059f98716f518b91f78c385352b33eb454eb509",
+      "aba": "Dados",
+      "celulas": {
+        "identificadores": "B2:B74, G2:G74, Y2:Y74; BL{bloco}-UNI{4 dígitos}-1190; VG0001 -> BLVG-UNI0001",
+        "produto": "Z2:Z74 (JARDIM DO BRASIL SUBCONDOMINIO AMAZONIA)"
+      }
+    }
+  },
+  {
+    "id": "george_v_residence_itaim_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_zangari",
+    "condominio_id": "cond_zangari_george_v_itaim",
+    "nome_cedente": "ZANGARI",
+    "produto": "CONDOMINIO EDIFICIO GEORGE V RESIDENCE - ITAIM",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "george_v_documental",
+    "sufixo_cedente": "GEORGE V RESIDENCE - ITAIM",
+    "rotulo_divida": "natureza_george_v_vencimento",
+    "evidencia": {
+      "arquivo": "referencia_documental_george_v_template_09_11_2026",
+      "sha256": "fcb39dfa609ba062693fa3da51f8050940f664d8366cb2a9b8ada3a3223c717d",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "B, G (BL00-UNIaavv-GEORGE V RESIDENCE - ITAIM; BL00-UNIATLANT); Y (BL00-UNIaavv)",
+        "produto": "Z (CONDOMINIO EDIFICIO GEORGE V RESIDENCE - ITAIM)",
+        "dividas": "AA (COTA/EXTRA MM/AAAA - N); 53 de 54 dívidas reencontradas seguem a regra COTA ORD -> COTA, AR CONDICIONADO -> EXTRA"
+      }
+    }
+  },
+  {
+    "id": "verti_ibirapuera_park_studios_template_diagnostico",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_verti",
+    "condominio_id": "cond_verti_ibirapuera_park_studios",
+    "nome_cedente": "VERTI ADMINISTRAÇÃO LTDA",
+    "produto": "CONDOMINIO IBIRAPUERA PARK - STUDIOS",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "IBIRAPUERA PARK - STUDIOS",
+    "rotulo_divida": "vencimento_apresentacao",
+    "formatos_unidade": [
+      {
+        "bloco_original": "NR",
+        "tipo": "numerica",
+        "bloco_cedente": "NR",
+        "bloco_complemento": "NR",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "R",
+        "tipo": "numerica",
+        "bloco_cedente": "R",
+        "bloco_complemento": "R",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      }
+    ],
+    "evidencia": {
+      "arquivo": "CONDOMINIO_IBIRAPUERA_PARK_-_STUDIOS_NOVEMBRO.xls",
+      "sha256": "842d90ed9a1065048e71aa3adb6a8f1199d121e0b9054584224f083ba10c4983",
+      "aba": "Dados",
+      "celulas": {
+        "identificadores": "B, G, Y; BL{R|NR}-UNI{4 dígitos}-IBIRAPUERA PARK - STUDIOS",
+        "produto": "Z (CONDOMINIO IBIRAPUERA PARK - STUDIOS); NM_CEDENTE VERTI ADMINISTRAÇÃO LTDA",
+        "dividas": "AA (COTA MM/AAAA - N, mês do vencimento)"
+      }
+    }
+  },
+  {
+    "id": "bbz_jardins_do_brasil_reserva_template_diagnostico",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_bbz",
+    "condominio_id": "cond_exp04_jardins_do_brasil_reserva",
+    "nome_cedente": "BBZ",
+    "produto": "JARDINS DO BRASIL SUBCONDOMINIO RESIDENCIAL 06",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "SUBCONDOMINIO RESIDENCIAL 06",
+    "rotulo_divida": "natureza_bbz_ou_vencimento",
+    "formatos_unidade": [
+      {
+        "tipo": "numerica",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4,
+        "bloco_original": "A",
+        "bloco_cedente": "A",
+        "bloco_complemento": "A",
+        "letras_sufixo": "ABCD"
+      },
+      {
+        "tipo": "numerica",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4,
+        "bloco_original": "B",
+        "bloco_cedente": "B",
+        "bloco_complemento": "B",
+        "letras_sufixo": "ABCD"
+      },
+      {
+        "tipo": "numerica",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4,
+        "bloco_original": "0",
+        "bloco_cedente": "00",
+        "bloco_complemento": "00"
+      },
+      {
+        "bloco_original": "LJ",
+        "tipo": "literal",
+        "bloco_cedente": "LJ",
+        "bloco_complemento": "LJ",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "padrao_literal": "LJ[0-9]{4}"
+      },
+      {
+        "bloco_original": "VG",
+        "tipo": "literal",
+        "bloco_cedente": "VG",
+        "bloco_complemento": "VG",
+        "padrao_literal": "VG[0-9]{4}",
+        "sem_prefixo_bloco": true
+      }
+    ],
+    "evidencia": {
+      "arquivo": "CONDOMINIO_JARDINS_DO_BRASIL_SUBCONDOMINIO_RESIDENCIAL_06_RESERVA_JB_NOVEMBRO.xls",
+      "sha256": "8f18d3a27cf006c75b07c66cf34b253091188922516fe8c348be43c581a1cd54",
+      "aba": "Dados",
+      "celulas": {
+        "identificadores": "B, G, Y; BL{A|B}-UNI{4 dígitos}{letra}, BL00-UNI1116, BLLJ-UNILJ0003, VG0068; sufixo SUBCONDOMINIO RESIDENCIAL 06",
+        "produto": "Z (JARDINS DO BRASIL SUBCONDOMINIO RESIDENCIAL 06)"
+      }
+    }
+  },
+  {
+    "id": "juliana_iii_2_etapa_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_adicon",
+    "condominio_id": "condominio_juliana_iii_2_etapa",
+    "nome_cedente": "ADICON",
+    "produto": "CONDOMINIO RESIDENCIAL JULIANA III - 2 ETAPA",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "juliana_iii_documental",
+    "sufixo_cedente": "RESIDENCIAL JULIANA III",
+    "rotulo_divida": "vencimento_apresentacao",
+    "evidencia": {
+      "arquivo": "referencia_documental_juliana_iii_2_etapa_template_outubro",
+      "sha256": "4b84f4684d35d135baa68fbff5d220a95895f169ff7d86e7961ea0bb767295fe",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "A2:B221; G2:G221 (BLx-UNInnnn-RESIDENCIAL JULIANA III); Z (CONDOMINIO RESIDENCIAL JULIANA III - 2 ETAPA)",
+        "dividas": "AA2:AD221; template usa COTAn MM/AAAA - n pelo vencimento; saída usa COTA MM/AAAA - N pelo vencimento"
+      }
+    }
+  },
+  {
+    "id": "graiche_mariana_tower_template_diagnostico",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_graiche",
+    "condominio_id": "cond_exp04_mariana_tower",
+    "nome_cedente": "GRAICHE",
+    "produto": "CONDOMÍNIO MARIANA TOWER",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "CONDOMÍNIO MARIANA TOWER",
+    "rotulo_divida": "natureza_bbz_ou_vencimento",
+    "formatos_unidade": [
+      {
+        "bloco_original": "0",
+        "tipo": "numerica",
+        "bloco_cedente": "O00",
+        "bloco_complemento": "O00",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4,
+        "literais_adicionais": [
+          "ESTAC"
+        ]
+      },
+      {
+        "bloco_original": "VG",
+        "tipo": "literal",
+        "bloco_cedente": "OVG",
+        "bloco_complemento": "OVG",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "padrao_literal": "[0-9]{1}SS[0-9]{2}[GMP]"
+      }
+    ],
+    "evidencia": {
+      "arquivo": "CONDOMINIO_MARIANA_TOWER_OUTUBRO_2026.xls",
+      "sha256": "60fe679af9b298249e24f67a6b2ac60d5b96295d3171801f0098d4d47c04e56d",
+      "aba": "Planilha2",
+      "celulas": {
+        "identificadores": "B, G, Y; BLO00-UNI{4 dígitos} (bloco 0), BLO00-UNIESTAC, BLOVG-UNI{n}SS{nn}{G|M|P}; sufixo CONDOMÍNIO MARIANA TOWER",
+        "produto": "Z (CONDOMÍNIO MARIANA TOWER)",
+        "descricao": "AA: COTA MM/AAAA, sem sufixo de parcela"
+      }
+    }
+  },
+  {
+    "id": "manager_spazio_dell_acqua_template_diagnostico",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_manager",
+    "condominio_id": "cond_exp04_spazio_dell_acqua",
+    "nome_cedente": "MANAGER",
+    "produto": "CONDOMINIO SPAZIO DELL'ACQUA",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "CONDOMINIO SPAZIO DELL'ACQUA",
+    "rotulo_divida": "natureza_bbz_ou_vencimento",
+    "formatos_unidade": [
+      {
+        "bloco_original": "COM",
+        "tipo": "numerica",
+        "bloco_cedente": "COM",
+        "bloco_complemento": "COM",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "GARD",
+        "tipo": "numerica",
+        "bloco_cedente": "GARD",
+        "bloco_complemento": "GARD",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "LUG",
+        "tipo": "numerica",
+        "bloco_cedente": "LUG",
+        "bloco_complemento": "LUG",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "MAG",
+        "tipo": "numerica",
+        "bloco_cedente": "MAG",
+        "bloco_complemento": "MAG",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "ORTA",
+        "tipo": "numerica",
+        "bloco_cedente": "ORTA",
+        "bloco_complemento": "ORTA",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "SAUR",
+        "tipo": "numerica",
+        "bloco_cedente": "SAUR",
+        "bloco_complemento": "SAUR",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "VIC",
+        "tipo": "numerica",
+        "bloco_cedente": "VIC",
+        "bloco_complemento": "VIC",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "9",
+        "tipo": "numerica",
+        "bloco_cedente": "09",
+        "bloco_complemento": "09",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      }
+    ],
+    "evidencia": {
+      "arquivo": "CONDOMINIO_SPAZIO_DELL_ACQUA_SETEMBRO-OUTUBRO_2026.xlsx",
+      "sha256": "2332ae939e1c65ffc5afdaa3cd2c49683172bcd8e21500d03750103e37632645",
+      "aba": "Planilha2",
+      "celulas": {
+        "identificadores": "B, G, Y das linhas de dívida: BL{bloco}-UNI{4 dígitos} (COM, GARD, LUG, MAG, ORTA, SAUR, VIC) e BL09-UNI0001; sufixo CONDOMINIO SPAZIO DELL'ACQUA. Linhas cadastrais do template usam BLORT para ORTA (não reproduzido) e BL08-V0029G (sem fonte)",
+        "produto": "Z (CONDOMINIO SPAZIO DELL'ACQUA)",
+        "descricao": "AA: COTA MM/AAAA, sem sufixo de parcela"
+      }
+    }
   }
 ]
