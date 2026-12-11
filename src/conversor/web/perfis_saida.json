@@ -507,5 +507,131 @@
       "descricao": "AA2:AA391 COTA MM/AAAA sem sufixo, mês = mês do vencimento (386/387; 1 recibo só de IPTU rotulado EXTRA 05/2026, inconsistente com os demais 42). Fonte traz COTA CONDOMINIAL sem mês: mês do vencimento como apresentação, por decisão do responsável em 09/12/2026."
     }
   }
-}
+},
+  {
+    "id": "piscine_home_resort_template_diagnostico",
+    "versao": "1.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_bbz",
+    "condominio_id": "cond_exp04_piscine_home_resort",
+    "nome_cedente": "BBZ2",
+    "produto": "CONDOMINIO PISCINE HOME RESORT",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "PISCINE HOME RESORT",
+    "rotulo_divida": "natureza_bbz_ou_vencimento",
+    "formatos_unidade": [
+      {
+        "bloco_original": "A",
+        "tipo": "numerica",
+        "bloco_cedente": "A",
+        "bloco_complemento": "A",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "B",
+        "tipo": "numerica",
+        "bloco_cedente": "B",
+        "bloco_complemento": "B",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "C",
+        "tipo": "numerica",
+        "bloco_cedente": "C",
+        "bloco_complemento": "C",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "VG",
+        "tipo": "numerica",
+        "prefixo_original": "VG",
+        "bloco_cedente": "VG",
+        "bloco_complemento": "VG",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "LJ",
+        "tipo": "numerica",
+        "prefixo_original": "LJ",
+        "bloco_cedente": "LJ",
+        "bloco_complemento": "LJ",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      }
+    ],
+    "evidencia": {
+      "arquivo": "PISCINE HOME RESORT_OUTUBRO 2026.xlsx",
+      "sha256": "6bba282efb691ef9057b4d5bfe3672bc847e0fc5d05dc6316b74c8376ac6ef43",
+      "aba": "Dados",
+      "celulas": {
+        "nome_cedente": "A2:A676 (BBZ2)",
+        "identificadores": "B2:B676 e G2:G676; BLA/BLB/BLC-UNInnnn, BLVG-UNInnnn (82 linhas; 2 linhas BLVG-VGnnnn tratadas como divergencia do template por decisao do responsavel em 09/12/2026), BLLJ-UNI0001 + -PISCINE HOME RESORT; Y (contrato) = B",
+        "produto": "Z2:Z676 (CONDOMINIO PISCINE HOME RESORT)",
+        "descricao": "AA2:AA676 COTA MM/AAAA - N, mes = mes do vencimento (675/675); regra BBZ sem sufixo de parcela."
+      }
+    }
+  },
+  {
+    "id": "wish_passeio_castanheiras_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "otac",
+    "condominio_id": "condominio_wish_passeio_castanheiras",
+    "nome_cedente": "OTAC ADMINISTRACAO DE CONDOMINIOS",
+    "produto": "CONDOMINIO WISH PASSEIO CASTANHEIRAS",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "otac_wish_documental",
+    "sufixo_cedente": "CONDOMINIO WISH PASSEIO CASTANHEIRAS",
+    "rotulo_divida": "vencimento_apresentacao",
+    "evidencia": {
+      "arquivo": "referencia_documental_wish_template_novembro",
+      "sha256": "cb88bddbe9e4f8606e5ef3ae2b2da89da5f7f02e67279d48fb5f68de615f2537",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "A2:B376; G2:G376; Y2:Z376",
+        "descricao_parcela": "AA2:AB376; COTA mês/ano do vencimento - parcela (decisão do responsável, 11/12/2026)",
+        "financeiro": "AC2:AD376; vencimento e soma de Valor"
+      }
+    }
+  },
+  {
+    "id": "solar_das_dunas_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "grupo_solucao_2",
+    "condominio_id": "condominio_solar_das_dunas",
+    "nome_cedente": "GRUPO SOLUÇÃO & CIA_2",
+    "produto": "SOLAR DAS DUNAS",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "solar_dunas_documental",
+    "sufixo_cedente": "1060",
+    "evidencia": {
+      "arquivo": "referencia_documental_solar_template_outubro",
+      "sha256": "a590e7f1af31bf9ce5f985a1e8bfe2d6373012e6568feb0d380c84ccebc1eb9b",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "A2:B541; G2:G541; Y2:Z541",
+        "financeiro": "AC2:AD541; vencimento e Principal (encargos fora do valor)",
+        "descricao_parcela": "AA2:AB541; template usa código do boleto; regra vigente COTA MM/AAAA - N (decisão do responsável, 11/12/2026)"
+      }
+    }
+  }
 ]

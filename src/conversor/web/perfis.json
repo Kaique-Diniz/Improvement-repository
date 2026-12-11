@@ -681,5 +681,161 @@
     "Mapa de divisoes confirmado pelo responsavel em 09/12/2026: cadastro SETOR RESIDENCIAL = bloco 1 do financeiro; LOJAS = bloco 2 (LOJA01).",
     "Homologacao diagnostica em 09/12/2026: CPF retido quando o nome do titular financeiro diverge do proprietario cadastrado (44 unidades) ou sem documento valido (3) aceito pelo responsavel como resultado esperado; divergencias do template de outubro (descricoes sem sufixo, CPF/nome de outra unidade) sao do template."
   ]
-}
+},
+  {
+    "id": "piscine_home_resort",
+    "etapa": "EXP04",
+    "condominio_id": "cond_exp04_piscine_home_resort",
+    "administradora_id": "adm_bbz",
+    "nome": "CONDOMINIO PISCINE HOME RESORT",
+    "administradora": "BBZ (evidencia do template de outubro/2026)",
+    "familia": "bbz_exp04",
+    "aliases": [
+      "PISCINE HOME RESORT",
+      "PISCINE HOME RESORT- LOJAS",
+      "CONDOMINIO PISCINE HOME RESORT"
+    ],
+    "codigo_origem_documentado": "489",
+    "fontes_compostas": {
+      "fundamento": "Regua BBZ (linha 6): IMPORTAR RESIDENCIAL E LOJAS; template de outubro/2026 traz os dois codigos em um unico arquivo.",
+      "segmentos": [
+        {
+          "codigo_origem": "489",
+          "rotulo": "residencial",
+          "nome_documentado": "PISCINE HOME RESORT",
+          "inadimplencia_sha256": "ecbf44412d7a1d807e0d7cbfd1067cf993a0014b664b385e748f895d1d15d3b0",
+          "cadastro_sha256": "1c5d37335a2a27353a62cd0dd25121a6fb38cd15d61d6dccda6464edcc92bc93"
+        },
+        {
+          "codigo_origem": "4891",
+          "rotulo": "lojas",
+          "nome_documentado": "PISCINE HOME RESORT- LOJAS",
+          "inadimplencia_sha256": "858795ec24805a812d224fca38821b0129b9cc6786a043b0bd5b5807396d79c7",
+          "cadastro_sha256": "da2d2838aef9ffe4a51b3f27b37daa3d0abce9748b4bc1c1976b0985c3668966"
+        }
+      ]
+    },
+    "cadastro_pdf_protegido_sem_senha": true,
+    "configuracao_versao": "exp04-homologado-1",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "dias": 31,
+    "regra_prazo": "piscine_home_resort_extra_31",
+    "exclusoes": [],
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
+    "integracao_status": "APROVADA",
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "ecbf44412d7a1d807e0d7cbfd1067cf993a0014b664b385e748f895d1d15d3b0",
+      "cadastro": "1c5d37335a2a27353a62cd0dd25121a6fb38cd15d61d6dccda6464edcc92bc93"
+    },
+    "homologacao_diagnostico": {
+      "estado": "HOMOLOGADO_PELO_RESPONSAVEL",
+      "data": "2026-12-09",
+      "escopo": "conversao_diagnostica_A_B",
+      "data_referencia": "2026-10-23",
+      "fontes": "outubro/2026: XLSX financeiros residencial (489) e lojas (4891) e relatorios de unidades PDF de cada codigo (residencial protegido sem senha com extracao permitida), em fonte composta",
+      "saida_sha256": {
+        "A": "4b815283e5093b5eb8edf94366cd483974c9cc09f34cd8f2af3fc6287bd946ef",
+        "B": "e070b94df3005c89ff0be3043312708f525176e2d323f8efb7967fa7069ac8e5"
+      },
+      "importacao_easycollector": "NAO_EXECUTADA"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_bbz_20261209",
+      "sha256": "27b500ac372142d26b193fc4c9ecd96b29ddcdda027ca4a8bf23418accccaf8e",
+      "leitor_versao": "decisao_responsavel@1",
+      "identificador": "aba_REGUA_LINHA_6_CAMPO_PARTICULARIDADES",
+      "linha": 6
+    },
+    "ressalvas": [
+      "Prazo da regua (linha 6): COBRANCA EXTRAJUDICIAL 31, atraso estritamente superior a 31 dias corridos.",
+      "Cadastro residencial (RelatorioUnidades) chega protegido: abre sem senha e permite extracao; aceito somente nessas condicoes e com codigo 489/4891, sem gravar copia desprotegida.",
+      "Fonte composta: residencial (codigo 489) e lojas (codigo 4891), cada um com relatorio e cadastro proprios; lidos e fechados isoladamente, unidos sem sobreposicao; cada cadastro so e cruzado com o seu codigo.",
+      "Identificadores de teste pelo template de outubro/2026 (BBZ2, BLx-UNInnnn-PISCINE HOME RESORT); uso diagnostico, sem importacao direta.",
+      "Vagas VGnnnn codificadas como BLVG-UNInnnn em todas as unidades, por decisao do responsavel em 09/12/2026; as 2 unidades BLVG-VGnnnn do template sao divergencia do template.",
+      "Homologacao diagnostica em 09/12/2026 (ref. 23/10/2026): 669 de 675 dividas do template iguais; 4 ausentes do relatorio de outubro e 2 com valor maior no template sao diferencas da fonte; sufixo - N e e-mail da unidade do template nao aplicados pela regra BBZ. Endereco do condominio a cadastrar pelo responsavel.",
+      "Descricoes: competencia da COTA CONDOMINIAL MES/AAAA (regra BBZ, sem sufixo de parcela); recibo sem cota comprovada usa o mes do vencimento como apresentacao."
+    ]
+  },
+  {
+    "id": "wish_passeio_castanheiras",
+    "condominio_id": "condominio_wish_passeio_castanheiras",
+    "administradora_id": "otac",
+    "nome": "CONDOMINIO WISH PASSEIO CASTANHEIRAS",
+    "administradora": "OTAC ADMINISTRACAO DE CONDOMINIOS",
+    "administradora_impressa": "OTAC CONDOMÍNIOS",
+    "familia": "condominio21",
+    "configuracao_versao": "1.0.0",
+    "aliases": [
+      "CONDOMINIO WISH PASSEIO CASTANHEIRAS"
+    ],
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "wish_prazo_31_diagnostico",
+    "dias": 31,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "informar_ausencia_cadastro": true,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "cc59bedf1073462e63a72937facf5dce9436fbd2d1eddf752bfe1fa1c08a1471",
+      "cadastro": "109a910213e28330ba3de4ee09bef46663fc31f53100653e156a3a2c9829a5e8"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261210",
+      "sha256": "9a70f2ec858d4575e3021639dab8ef14a51130f18142ddcfe00d1b66fe79fc6f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha570_extrajudicial",
+      "linha": 570
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 31 dias corridos (régua: cobrança extrajudicial 31). Exportação operacional indisponível.",
+      "Relatório Condomínio21 'Inadimplência': cada lançamento é preservado; boleto = unidade + sacado + Mês Ref + vencimento. Total original = soma de Valor; juros, multa e correção ficam separados. Totais por unidade, geral e resumo por natureza são reconciliados.",
+      "Unidades vinculadas (vagas, escaninhos, armários) impressas no cabeçalho da unidade principal são preservadas na auditoria; a dívida fica na unidade principal impressa.",
+      "Descrição da dívida: decisão do responsável (11/12/2026) — COTA com mês/ano do vencimento como apresentação; Mês Ref permanece como competência na auditoria.",
+      "Cadastro de proprietários sem unidade: associação ao sacado somente por nome idêntico e único (decisão do responsável, 11/12/2026); homônimo com documentos distintos retém a associação. Leva CPF/CNPJ, telefones e e-mails."
+    ]
+  },
+  {
+    "id": "solar_das_dunas",
+    "condominio_id": "condominio_solar_das_dunas",
+    "administradora_id": "grupo_solucao_2",
+    "nome": "SOLAR DAS DUNAS",
+    "administradora": "GRUPO SOLUÇÃO & CIA_2",
+    "familia": "superlogica_xlsx",
+    "nome_impresso": "Solar das Dunas",
+    "codigo_relatorio": "1062",
+    "configuracao_versao": "1.0.0",
+    "aliases": [
+      "Solar das Dunas"
+    ],
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "solar_prazo_30_diagnostico",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "informar_ausencia_cadastro": true,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "155aead3cfd0676545f545f34fbe249270705aee89d8f502837ff3165bd91bb6",
+      "cadastro": "07f384097b6308248b0ffbc79db4354c35eeddb4da0722f0e2da73e68ff32c66"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261210",
+      "sha256": "9a70f2ec858d4575e3021639dab8ef14a51130f18142ddcfe00d1b66fe79fc6f",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha585_extrajudicial",
+      "linha": 585
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos (régua: cobrança extrajudicial 30). Exportação operacional indisponível.",
+      "Superlógica 003A em XLSX: um lançamento por código de boleto. Valor original = Principal; juros, multa e atualização ficam separados; honorários e total atualizado são conferidos e preservados na auditoria. Totais por unidade e fechamento geral reconciliados.",
+      "Descrição COTA MM/AAAA - N pela competência comprovada (coluna Compet.), decisão do responsável (11/12/2026); o template histórico usa o código do boleto e não substitui a regra vigente.",
+      "Contatos 045A por unidade (vínculo estrutural bloco + unidade): contatos do cadastro preferidos; documento é evidência da unidade. Unidade fora do padrão documentado não é associada.",
+      "Identidade pelo relatório, nome e código impressos em A1; nome do arquivo não comprova associação."
+    ]
+  }
 ]

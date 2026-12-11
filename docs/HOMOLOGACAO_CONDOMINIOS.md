@@ -14,6 +14,9 @@ aqui ficam apenas hashes e contagens agregadas.
 | ON BROOKLIN | `on_brooklin` | **Homologado pelo responsável em 09/12/2026** | Não executada |
 | CITZY PAULISTA | `citzy_paulista` | **Homologado pelo responsável em 09/12/2026** (fonte: PDF de novembro) | Não executada |
 | DO IT PINHEIROS | `do_it_pinheiros` | **Homologado pelo responsável em 09/12/2026** | Não executada |
+| PISCINE HOME RESORT | `piscine_home_resort` | **Homologado pelo responsável em 09/12/2026** (fonte composta: residencial + lojas) | Não executada |
+| WISH PASSEIO CASTANHEIRAS | `wish_passeio_castanheiras` | Implementado em 11/12/2026; conferido com o template de novembro; homologação pelo responsável pendente | Não executada |
+| SOLAR DAS DUNAS | `solar_das_dunas` | Implementado em 11/12/2026; conferido com o template de outubro; homologação pelo responsável pendente | Não executada |
 | TREE MORUMBI, PLAZA MAYOR, NOVA YORK, INNOVA BLUE, NOVA REBOUÇAS, EDIFÍCIO WIN, PASSAREDO, FOREST HILL, PARQUE SANTA MÔNICA, VERO ENCANTO, ITAJUBÁ, TERRAÇO BEACH PARQUE | diversos | Perfis e saídas configurados; sem homologação humana registrada | Não executada |
 
 ## PANORAMA DIADEMA CONDOMINIO CLUBE — 09/12/2026
@@ -159,3 +162,113 @@ de referência 11/10/2026 (A sha256 `f980fdc3…5d331cc`, 304 linhas; B sha256
   da conferência.
 
 **Pendente:** o teste de importação controlada no easyCollector não foi executado.
+
+## PISCINE HOME RESORT — homologado em 09/12/2026
+
+A BBZ publica o condomínio em dois códigos: **residencial (489)** e **lojas (4891)**,
+cada um com relatório de inadimplência e cadastro próprios. A régua (linha 6) manda
+"IMPORTAR RESIDENCIAL E LOJAS", e o template de outubro/2026 traz os dois num arquivo só.
+Por decisão do responsável, o conversor passou a aceitar **fonte composta**: na tela,
+"Condomínio em mais de um relatório?" recebe o relatório e o cadastro adicionais.
+
+- **Leitura:** cada relatório é reconhecido pelo seu código e nome e fechado isoladamente
+  (recibos, unidades e total do condomínio). A união recusa unidades ou recibos
+  repetidos, código repetido e arquivos de outro condomínio. Cada cadastro só é cruzado
+  com as unidades do seu próprio código.
+- **Cadastro em PDF reimpresso:** o cadastro residencial (379 páginas) usa hífen U+00AD
+  e espaço U+00A0 no lugar de "-" e " ". O leitor normaliza esses dois caracteres e
+  registra a contagem na identidade do documento. As 987 unidades batem com o total
+  impresso.
+- **Régua:** COBRANÇA EXTRAJUDICIAL 31, ou seja, atraso estritamente superior a 31 dias
+  (régua `RÉGUA_.xlsx`, sha256 `27b500ac…ccccaf8e`, linha 6).
+- **Identificação (template, sha256 `6bba282e…c6ef43`):** cedente `BBZ2`, produto
+  `CONDOMINIO PISCINE HOME RESORT`, `BLA/BLB/BLC-UNInnnn`, vagas `VGnnnn` como
+  `BLVG-UNInnnn` e lojas `LJnnnn` como `BLLJ-UNInnnn`, com sufixo `-PISCINE HOME RESORT`.
+- **Descrições:** `COTA MM/AAAA` pela competência da cota (regra BBZ, sem sufixo de
+  parcela); recibo sem cota comprovada usa o mês do vencimento.
+
+Comparação com o template de outubro usando as fontes de outubro (relatórios emitidos
+em 23/10/2026) e data de referência 23/10/2026; o template equivale a qualquer data entre
+12/10 e 10/11/2026:
+
+- **Dívidas:** 671 contra 675 do template. São 669 iguais em unidade, vencimento e valor.
+  Só no template: 4 dívidas que não constam do relatório de outubro e 2 com valor maior
+  que o do relatório (recibos com menos itens na fonte). Os totais de todos os recibos
+  conferem com os impressos.
+- **Identificadores:** iguais em 667 das 669. As 2 diferentes são vagas que o template
+  codifica como `BLVG-VG0118` e `BLVG-VG0314`, enquanto as outras 5 vagas aparecem como
+  `BLVG-UNInnnn`. O responsável decidiu em 09/12/2026 codificar todas as vagas como
+  `BLVG-UNInnnn`; as 2 do template são divergência do template.
+- **CPF** igual nas 669; cadastro vinculado em 126 de 126 unidades, sem retenção.
+- **E-mail:** em 2 unidades o template usa o e-mail da unidade, que a regra BBZ (contatos
+  só do titular) não aproveita.
+- **Endereço:** a configurar pelo responsável no conversor.
+
+**Homologação:** o responsável gerou os diagnósticos A e B no conversor com as quatro
+fontes e data de referência 23/10/2026 (A sha256 `4b815283…7bd946ef`, 671 linhas; B sha256
+`e070b94d…7fa7069ac8e5`, 769 linhas). Os arquivos são idênticos à geração local. O cadastro
+residencial chega protegido (abre sem senha e permite extração); o conversor aceita essa
+condição só para perfis que a declaram, com código do próprio condomínio.
+
+- **Endereço:** sem endereço cadastrado, cada linha usa o do seu cadastro. O residencial
+  traz "AV Franz Voegeli, 900 · Continental" e as lojas "AV Franz Voegelli, 900 · Parque
+  Continental". O responsável vai cadastrar o endereço do condomínio, que passa a valer para
+  todas as linhas.
+
+**Pendente:** o teste de importação controlada no easyCollector não foi executado.
+
+## WISH PASSEIO CASTANHEIRAS — implementado em 11/12/2026
+
+Administradora OTAC; relatórios do Condomínio21 Corporate (Group Software) em PDF. Família
+`condominio21`, leitores `condominio21_inadimplentes_pdf_v1` e `condominio21_proprietarios_pdf_v1`.
+Identidade pela administradora e pelo nome do condomínio impressos em todas as páginas.
+
+- **Inadimplência (Unidades Inadimplentes):** um boleto = unidade + sacado + Mês Ref +
+  vencimento. Valor = soma de Valor; juros, multa e correção ficam separados. Total por
+  unidade, subtotal por sacado, total geral, resumo por natureza e número de unidades são
+  conferidos. Fonte de outubro: 108 unidades, 420 boletos, 1210 lançamentos, R$ 98.929,13
+  (igual ao total impresso).
+- **Unidades:** apartamentos `NNNN A/B` → `BLA-UNInnnn`; vagas, escaninhos e armários
+  (`VS`, `VD`, `ARM`, `ESC`, `V nnPCD`) → `BL00-…`. Vinculadas impressas no cabeçalho da
+  unidade principal ficam na auditoria.
+- **Descrição:** `COTA MM/AAAA - N` com mês/ano do **vencimento** (decisão do responsável,
+  11/12/2026); o Mês Ref permanece como competência na auditoria.
+- **Prazo:** atraso estritamente superior a 31 dias (régua: cobrança extrajudicial 31).
+- **Cadastro de proprietários (sem unidade):** associação ao sacado somente por nome
+  idêntico e único (decisão do responsável, 11/12/2026). Leva CPF/CNPJ, telefones e e-mails.
+  Homônimo com documentos distintos e nome com conectivo "E" sem indicador empresarial
+  (regra de responsáveis múltiplos já usada no projeto) retêm a associação, com alerta.
+- **Comparação com o template de novembro** (ref. 11/11/2026): as 375 dívidas do template
+  estão na saída com mesmo identificador, vencimento e valor; a saída tem 45 a mais
+  (vencimentos de 06 a 10/2026, 26 unidades). Descrição igual em 338 (36 do template usam
+  o Mês Ref) e parcela igual em 373. CPF: 381 lançamentos com documento; 35 que o template
+  preenche ficam sem documento por política (sacado ausente do cadastro, homônimo ou
+  responsável múltiplo) e 9 diferem porque o template usa o documento de outro nome.
+- **Endereço:** R. PASSEIO DAS CASTANHEIRAS, 215 · Parque Faber Castel I · São Carlos/SP ·
+  13561353 (do template), salvo no cadastro local de endereços.
+
+## SOLAR DAS DUNAS — implementado em 11/12/2026
+
+Administradora GRUPO SOLUÇÃO & CIA_2; relatórios Superlógica exportados em XLSX (003A
+Inadimplentes e 045A Contatos das unidades). Família `superlogica_xlsx`. Identidade por
+relatório, nome e código impressos em A1 (`003A Solar das Dunas (1062)`).
+
+- **Inadimplência:** um lançamento por código de boleto. Valor = Principal; juros, multa e
+  atualização separados; honorários e total atualizado conferidos e mantidos na auditoria.
+  Totais por unidade e fechamento geral reconciliados. Fonte de outubro: 91 unidades,
+  628 boletos, principal R$ 212.191,30.
+- **Unidades:** `NNN BLOCO BB` → `BLb-UNI0NNN`; `NNN-R BLOCO 01` → `BL1-UNINNNR`; sufixo do
+  cedente `1060` (template).
+- **Descrição:** `COTA MM/AAAA - N` pela competência comprovada (decisão do responsável,
+  11/12/2026); o template usa `<código> (MM/AAAA) - N`.
+- **Prazo:** atraso estritamente superior a 30 dias (régua: cobrança extrajudicial 30).
+- **Contatos 045A:** vínculo estrutural por bloco + unidade; um contato por unidade (400).
+- **Comparação com o template de outubro** (ref. 22/10/2026): 540 dívidas, as mesmas do
+  template; nome, cedente, complemento, endereço e e-mails iguais em todas. Parcela igual
+  em 538 (2 com o mesmo vencimento ficam em ordem de código). CPF preenchido em 70 linhas
+  que o template deixou vazias; 1 telefone válido a mais.
+- **Endereço:** RUA WALDIR PIRES, 240 · CENTRO · LAURO DE FREITAS/BA · 42702270 (do
+  template), salvo no cadastro local de endereços.
+
+**Pendente (ambos):** homologação dos diagnósticos A/B pelo responsável e teste de
+importação controlada no easyCollector.

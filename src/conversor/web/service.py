@@ -80,9 +80,15 @@ from conversor.readers.beach_parque_identity import reconhecer_beach
 from conversor.application.beach_parque_cadastro import associar as associar_beach, resolver_linha_cadastral, POLITICA_B1
 from conversor.domain.beach_parque import rotulo_descricao as rotulo_beach
 from conversor.rules.engine import avaliar_regras, resolver_candidatos
-from conversor.readers.exp04_identity import reconhecer_documental as reconhecer_exp04
+from conversor.readers.exp04_identity import PERFIS_EXP04, reconhecer_documental as reconhecer_exp04
+from conversor.application.fontes_compostas import cruzar_cadastros_bbz_compostos, unir_lotes
 from conversor.readers.do_it_xlsx import LeitorDoItXLSX
 from conversor.readers.do_it_cadastro import LeitorCadastroDoIt, CABECALHO as CABECALHO_CADASTRO_DOIT
+from conversor.readers.condominio21_pdf import LeitorCondominio21PDF, originais as originais_c21
+from conversor.readers.condominio21_cadastro import LeitorCadastroCondominio21
+from conversor.readers.condominio21_identity import reconhecer_condominio21, identificar_financeiro as identificar_c21, identificar_cadastro as identificar_cadastro_c21
+from conversor.application.condominio21 import associar as associar_c21
+from conversor.readers.superlogica_identity import reconhecer_superlogica, eh_superlogica, leitor as leitor_superlogica
 
 PERFIS_PATH = Path(__file__).with_name('perfis.json')
 PERFIS_SAIDA_PATH = Path(__file__).with_name('perfis_saida.json')
@@ -94,7 +100,7 @@ LIMIT = 32 * 1024 * 1024
 class PedidoDiagnostico(Modelo):
     data_ref: Data
     modo: Literal['A', 'B']
-    condominio: Literal['auto', 'tree', 'plaza', 'nova_york', 'innova_blue', 'nova_reboucas', 'edificio_win', 'abrolhos', 'passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque', 'on_brooklin', 'citzy_paulista', 'panorama_diadema_club', 'do_it_pinheiros'] = 'auto'
+    condominio: Literal['auto', 'tree', 'plaza', 'nova_york', 'innova_blue', 'nova_reboucas', 'edificio_win', 'abrolhos', 'passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque', 'on_brooklin', 'citzy_paulista', 'panorama_diadema_club', 'do_it_pinheiros', 'piscine_home_resort', 'wish_passeio_castanheiras', 'solar_das_dunas'] = 'auto'
 
 
 def normalizar(s):
@@ -122,7 +128,20 @@ def _perfil_bbz(codigo,nome,repositorio_identidades=None):
     return perfil
 
 
+def _eh_condominio21(conteudo, cadastro):
+    """Cabeçalho e rodapé do Condomínio21 na primeira página; qualquer falha = outro formato."""
+    try:
+        (identificar_cadastro_c21 if cadastro else identificar_c21)(conteudo)
+    except ErroLeitura:
+        return False
+    return True
+
+
 def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil_informado=None):
+    if conteudo.startswith(b'PK') and eh_superlogica(conteudo):
+        return reconhecer_superlogica(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
+    if conteudo.startswith(b'%PDF-') and _eh_condominio21(conteudo, cadastro):
+        return reconhecer_condominio21(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
     if cadastro and conteudo.startswith(b'%PDF-'):
         # A família própria valida também a geometria particular do cabeçalho.
         if perfil_informado == 'terraco_beach_parque' or sha256(conteudo).hexdigest() == PERFIS['terraco_beach_parque']['fontes_homologacao_sha256']['cadastro']:
@@ -241,10 +260,10 @@ def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil
     return PERFIS[perfil], codigo, leitor
 
 
-def ler(conteudo, perfil, codigo, leitor, papel):
-    fonte = FonteProtegida(arquivo_id=papel, sha256=sha256(conteudo).hexdigest())
+def ler(conteudo, perfil, codigo, leitor, papel, arquivo_id=None):
+    fonte = FonteProtegida(arquivo_id=arquivo_id or papel, sha256=sha256(conteudo).hexdigest())
     ctx = ContextoLeitura(perfil['condominio_id'], perfil['administradora_id'], leitor,
-                         papel, codigo, leitor_versao=leitor + '@1')
+                         arquivo_id or papel, codigo, leitor_versao=leitor + '@1')
     if leitor == FORMATO_CADASTRO_WEBMINIO:
         # Complemento cadastral opcional; nunca lê financeiro e só para perfis habilitados.
         if papel != 'cadastro' or perfil.get('cadastro_portal_webminio') is not True or perfil['familia'] not in ('bbz', 'bbz_exp04'):
@@ -263,6 +282,16 @@ def ler(conteudo, perfil, codigo, leitor, papel):
         parser = LeitorCadastroVero() if papel == 'cadastro' else LeitorVeroXLSX()
         if leitor != parser.formato_id:
             raise ErroLeitura('VERO_LEITOR_DE_OUTRO_PAPEL')
+        return parser.ler(conteudo, contexto=ctx), ctx
+    if perfil['familia'] == 'superlogica_xlsx':
+        parser = leitor_superlogica(perfil, papel == 'cadastro')
+        if leitor != parser.formato_id:
+            raise ErroLeitura('SL_LEITOR_DE_OUTRO_PAPEL')
+        return parser.ler(conteudo, contexto=ctx), ctx
+    if perfil['familia'] == 'condominio21':
+        parser = LeitorCadastroCondominio21() if papel == 'cadastro' else LeitorCondominio21PDF()
+        if leitor != parser.formato_id:
+            raise ErroLeitura('C21_LEITOR_DE_OUTRO_PAPEL')
         return parser.ler(conteudo, contexto=ctx), ctx
     if perfil['familia'] == 'bn_planner':
         parser = LeitorCadastroItajuba() if papel == 'cadastro' else LeitorItajubaPDF()
@@ -462,12 +491,14 @@ def analisar(conteudo, pedido: PedidoDiagnostico, **kwargs):
 def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
              cadastro=None, referencia=None, historico=None, origem='upload',
              mapeamento_referencia=None, estado_historico=None, progresso=lambda etapa: None,
-             perfis_saida=None, buscar_endereco=None, repositorio_vinculos=None):
+             perfis_saida=None, buscar_endereco=None, repositorio_vinculos=None,
+             inadimplencias_adicionais=(), cadastros_adicionais=()):
     progresso('Reconhecendo formato e condomínio')
     perfil, codigo, leitor = reconhecer(conteudo, perfil_informado=pedido.condominio)
-    diagnostico_exp04_sem_integracao=(perfil.get('id') in ('on_brooklin','citzy_paulista',
-        'panorama_diadema_club','do_it_pinheiros') and
+    diagnostico_exp04_sem_integracao=(perfil.get('id') in PERFIS_EXP04 and
         perfil.get('integracao_status')!='APROVADA')
+    if (inadimplencias_adicionais or cadastros_adicionais) and not perfil.get('fontes_compostas'):
+        raise ErroLeitura('FONTES_ADICIONAIS_NAO_HABILITADAS_PARA_O_PERFIL')
     if pedido.condominio != 'auto' and pedido.condominio != perfil['id']:
         raise ErroLeitura('SELECAO_DIVERGENTE_DO_CABECALHO')
     if perfil.get('etapa')=='EXP04':
@@ -477,6 +508,30 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
             raise ErroLeitura('EXP04_INTEGRACAO_NAO_APROVADA')
     progresso('Extraindo unidades, cotas e composições')
     lote, ctx = ler(conteudo, perfil, codigo, leitor, 'inadimplencia')
+    segmentos = None
+    if perfil.get('fontes_compostas'):
+        # Cada relatório é reconhecido e fechado isoladamente; a união vem depois.
+        segmentos = [{'codigo_origem': codigo_origem_bbz(codigo), 'conteudo': conteudo, 'leitor': leitor,
+                      'unidade_ids': {u.id for u in lote.unidades}, 'cadastro': None}]
+        lotes = [lote]
+        for i, adicional in enumerate(inadimplencias_adicionais, 2):
+            pa, ca, la = reconhecer(adicional, perfil_informado=perfil['id'])
+            if pa['id'] != perfil['id']:
+                raise ErroLeitura('FONTE_COMPOSTA_DE_OUTRO_CONDOMINIO')
+            if codigo_origem_bbz(ca) in {s['codigo_origem'] for s in segmentos}:
+                raise ErroLeitura('FONTE_COMPOSTA_DUPLICADA')
+            lote_adicional, _ = ler(adicional, perfil, ca, la, 'inadimplencia', arquivo_id=f'inadimplencia_{i}')
+            lotes.append(lote_adicional)
+            segmentos.append({'codigo_origem': codigo_origem_bbz(ca), 'conteudo': adicional, 'leitor': la,
+                              'unidade_ids': {u.id for u in lote_adicional.unidades}, 'cadastro': None})
+        # Ordem declarada no perfil: o resultado não depende de qual relatório foi o principal.
+        ordem = [s['codigo_origem'] for s in perfil['fontes_compostas']['segmentos']]
+        pares = sorted(zip(segmentos, lotes), key=lambda p: ordem.index(p[0]['codigo_origem']))
+        segmentos = [s for s, _ in pares]
+        lote = unir_lotes([l for _, l in pares])
+        rotulos = {s['codigo_origem']: s['rotulo'] for s in perfil['fontes_compostas']['segmentos']}
+        for s in segmentos:
+            s['rotulo'] = rotulos[s['codigo_origem']]
     dados_itajuba = originais_itajuba(lote) if perfil['familia'] == 'bn_planner' else {}
     familia_bbz = perfil['familia'] in ('bbz', 'bbz_exp04')
     lote_extraido = lote if familia_bbz else None
@@ -532,6 +587,9 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         escopo_destino,snapshot_vinculos=resolver_vinculos(repositorio_vinculos,lote_extraido,
             financeiro=conteudo,referencia=referencia,perfil=perfil,perfil_saida=perfil_saida,codigo=codigo,data_ref=pedido.data_ref)
     fontes = [{'papel': 'inadimplencia', 'sha256': sha256(conteudo).hexdigest(), 'leitor': leitor + '@1'}]
+    if segmentos:
+        fontes = [{'papel': 'inadimplencia', 'sha256': sha256(s['conteudo']).hexdigest(), 'leitor': s['leitor'] + '@1',
+                   'codigo_origem': s['codigo_origem'], 'segmento': s['rotulo']} for s in segmentos]
     if perfil.get('origem_regua'):
         fontes.append({'papel':'regua_requisitos_documentais','evidencia':perfil['origem_regua'],
                        'aprovacao_operacional':False})
@@ -539,11 +597,30 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
     cadastro_bbz = None
     cadastro_nao_reconhecido = None
     associacoes_doit = {}
-    if cadastro:
+    if segmentos and (cadastro or cadastros_adicionais):
+        progresso('Cruzando cada cadastro com o seu próprio segmento')
+        por_codigo = {s['codigo_origem']: s for s in segmentos}
+        lotes_cadastrais = []
+        for i, conteudo_cadastro in enumerate((cadastro, *cadastros_adicionais) if cadastro else cadastros_adicionais, 1):
+            pc, cc, lc = reconhecer(conteudo_cadastro, cadastro=True, perfil_informado=perfil['id'])
+            segmento = por_codigo.get(codigo_origem_bbz(cc))
+            if pc['id'] != perfil['id'] or segmento is None:
+                raise ErroLeitura('CADASTRO_DE_OUTRO_CONDOMINIO')
+            if segmento['cadastro'] is not None:
+                raise ErroLeitura('CADASTRO_COMPOSTO_DUPLICADO')
+            segmento['cadastro'], _ = ler(conteudo_cadastro, pc, cc, lc, 'cadastro',
+                                          arquivo_id='cadastro' if i == 1 else f'cadastro_{i}')
+            lotes_cadastrais.append(segmento['cadastro'])
+            fontes.append({'papel': 'cadastro', 'sha256': sha256(conteudo_cadastro).hexdigest(), 'leitor': lc + '@1',
+                           'codigo_origem': segmento['codigo_origem'], 'segmento': segmento['rotulo']})
+        lote, cadastro_bbz = cruzar_cadastros_bbz_compostos(lote, segmentos, endereco_configurado=padrao_endereco)
+        cad = unir_lotes(lotes_cadastrais)
+        cadastro = cadastro or cadastros_adicionais[0]
+    elif cadastro:
         progresso('Cruzando o cadastro e preservando conflitos')
         try:
             pc, cc, lc = reconhecer(cadastro, cadastro=True,
-                perfil_informado=perfil['id'] if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach') else None)
+                perfil_informado=perfil['id'] if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21') else None)
         except ErroLeitura as error:
             if perfil.get('etapa') != 'EXP04' or error.codigo != 'FORMATO_DESCONHECIDO':
                 raise
@@ -593,7 +670,7 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
                     retencoes_do_snapshot(snapshot_vinculos,lote_extraido,codigo))
         elif cad is not None and perfil['familia']=='do_it_exp04':
             lote, associacoes_doit = associar_doit(lote, cad, mapa_divisoes=perfil.get('mapa_divisoes_cadastro'))
-        elif cad is not None and perfil['familia'] not in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach'):
+        elif cad is not None and perfil['familia'] not in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21'):
             lote = cruzar_cadastro(lote, cad)
         if cad is not None:
             fontes.append({'papel': 'cadastro', 'sha256': sha256(cadastro).hexdigest(), 'leitor': lc + '@1'})
@@ -613,6 +690,10 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_vero(lote, cad)
     if perfil['familia'] == 'bn_planner':
         lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_itajuba(lote, cad)
+    dados_c21 = {}
+    if perfil['familia'] == 'condominio21':
+        lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_c21(lote, cad)
+        dados_c21 = originais_c21(lote)
     dados_beach = {}
     if perfil['familia'] == 'habitacional_beach':
         lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_beach(lote, cad)
@@ -656,7 +737,7 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         ocorrencias.extend(conferencia.ocorrencias_revisao(processamento_id=processamento_id))
     if historico:
         ocorrencias.extend(historico)
-    reavaliacoes = [] if perfil['familia'] in ('bbz', 'bbz_exp04', 'do_it_exp04', 'passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach') else reavaliar_pendencias_cadastrais(lote, historico, cadastro=cad)
+    reavaliacoes = [] if perfil['familia'] in ('bbz', 'bbz_exp04', 'do_it_exp04', 'passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21') else reavaliar_pendencias_cadastrais(lote, historico, cadastro=cad)
     reavaliadas = {r['ocorrencia_id'] for r in reavaliacoes}
     fechamento = (conferir_fechamento_habita(conteudo, contexto=ctx, lote=lote, ocorrencias=ocorrencias)
         if perfil['id'] == 'tree' and leitor == 'habita_composicao_real_v1' else None)
@@ -758,10 +839,14 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
             decisoes[-1]['documento_financeiro_original'] = original_itajuba['documento']
             decisoes[-1]['evidencia_documental_itajuba'] = {k:original_itajuba[k] for k in
                 ('tipo','responsavel','inquilino','papel_inquilino','acordo','ordem','ocorrencia')}
-        if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach'):
+        if b.id in dados_c21:
+            original_c21 = dados_c21[b.id]
+            decisoes[-1]['lancamento_original_condominio21'] = {k: original_c21[k] for k in
+                ('unidade_cabecalho', 'sacado', 'mes_ref', 'vencimento', 'componentes')}
+        if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21'):
             decisoes[-1]['alertas_cadastrais'] = sorted(set(decisoes[-1]['alertas_cadastrais'] + [
                 r.codigo for r in lote.ressalvas if r.registro_id in (b.id, u.id)
-                and r.codigo.startswith(('PASSAREDO_','OMA_','VERO_','ITAJUBA_','BPQ_')) and r.gravidade != 'informativo']))
+                and r.codigo.startswith(('PASSAREDO_','OMA_','VERO_','ITAJUBA_','BPQ_','C21_')) and r.gravidade != 'informativo']))
         if b.id in dados_beach:
             decisoes[-1]['recibo_original'] = dados_beach[b.id]['recibo_original']
         if escopo_destino and repositorio_vinculos:
@@ -876,6 +961,8 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
             originais_passaredo[b.id]['responsavel'] for b in boletos_por_id.values()}) == 1)
         if dados_itajuba:
             cadastral_inequivoca = len({dados_itajuba[b.id]['responsavel'] for b in boletos_por_id.values()}) == 1
+        if dados_c21:
+            cadastral_inequivoca = len({dados_c21[b.id]['sacado'] for b in boletos_por_id.values()}) == 1
         base_cadastral = base
         if pedido.modo == 'B' and any(d['situacao_financeira'] == 'excluido' for d in ds):
             if perfil['familia'] in ('oma', 'lello_vero', 'bn_planner'):
@@ -898,7 +985,8 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
                     base_cadastral = dict(base,pessoa=saida_b1)
             pendencias = [m for d in ds if d['situacao'] == 'revisao' for m in d['bloqueios']]
             if not cadastral_inequivoca:
-                pendencias.append('ITAJUBA_RESPONSAVEIS_DISTINTOS_LINHA_CADASTRAL_RETIDA' if dados_itajuba else 'PASSAREDO_RESPONSAVEIS_DISTINTOS_LINHA_CADASTRAL_RETIDA')
+                pendencias.append('ITAJUBA_RESPONSAVEIS_DISTINTOS_LINHA_CADASTRAL_RETIDA' if dados_itajuba else
+                    'C21_SACADOS_DISTINTOS_LINHA_CADASTRAL_RETIDA' if dados_c21 else 'PASSAREDO_RESPONSAVEIS_DISTINTOS_LINHA_CADASTRAL_RETIDA')
             if any(d['situacao'] == 'revisao' and not d['bloqueios'] for d in ds):
                 pendencias.append('CONDICAO_INDETERMINADA')
             prever('cadastral', u, base_cadastral, bloqueios=pendencias)

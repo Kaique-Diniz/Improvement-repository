@@ -66,9 +66,10 @@ class FonteCadastroBBZ:
             if protegido and (not pdf.decrypt('') or not pdf.user_access_permissions & UserAccessPermissions.EXTRACT):
                 falha('BBZ_CADASTRO_EXTRACAO_NAO_AUTORIZADA')
             if len(pdf.pages)>limites.paginas:falha('LIMITE_ARQUIVO_EXCEDIDO')
-            if not pdf.pages or 'Relatório de Unidades - Completo' not in (pdf.pages[0].extract_text() or ''):
+            if not pdf.pages or 'Relatório de Unidades - Completo' not in (pdf.pages[0].extract_text() or '').replace(
+                    '­', '-').replace(' ', ' '):
                 falha('FORMATO_DESCONHECIDO')
-            caracteres=0
+            caracteres=0; hifens_suaves=0; espacos_rigidos=0
             for pi, pagina in enumerate(pdf.pages, 1):
                 partes = []
                 stream=pagina.get_contents()
@@ -76,7 +77,12 @@ class FonteCadastroBBZ:
                     falha('LIMITE_ARQUIVO_EXCEDIDO')
                 escala = 595.28 / float(pagina.mediabox.width)
                 def visitor(texto, cm, tm, font, size):
-                    t = texto.replace('\r', '').replace('\n', '')
+                    nonlocal hifens_suaves, espacos_rigidos
+                    # Algumas reimpressões do relatório mapeiam o hífen visível para U+00AD
+                    # (rodapé "Emitido em ... - Página", CEP, "E-MAIL") e o espaço para U+00A0;
+                    # os glyphs impressos são "-" e " ".
+                    hifens_suaves += texto.count('­'); espacos_rigidos += texto.count(' ')
+                    t = texto.replace('\r', '').replace('\n', '').replace('­', '-').replace(' ', ' ')
                     if t:
                         x = (tm[4]*cm[0]+tm[5]*cm[2]+cm[4])*escala
                         y = tm[4]*cm[1]+tm[5]*cm[3]+cm[5]
@@ -100,6 +106,8 @@ class FonteCadastroBBZ:
             falha('BBZ_CADASTRO_PDF_INVALIDO')
         self.identidade = self._conferir()
         self.identidade['abertura_sem_senha_com_extracao_permitida']=protegido
+        if hifens_suaves or espacos_rigidos:
+            self.identidade['caracteres_normalizados']={'u00ad_hifen':hifens_suaves,'u00a0_espaco':espacos_rigidos}
 
     def _conferir(self):
         identidades = set(); endereco = set(); resumo = None; codigos_originais = set()

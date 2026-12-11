@@ -27,7 +27,9 @@ from conversor.adapters.document_probe import SondadorLocal
 from conversor.adapters.pdf_texto import escopo_extracao
 from conversor.adapters.local_addresses import RepositorioEnderecosLocais, diretorio_padrao
 from conversor.readers.text_support import ErroLeitura
-from .service import LIMIT, PERFIS, PedidoDiagnostico, analisar
+from conversor.readers.bbz_cadastro import identificar as identificar_cadastro_bbz
+from .service import LIMIT, PERFIS, PedidoDiagnostico, analisar, reconhecer
+from conversor.readers.exp04_identity import validar_cadastro_bbz_protegido
 from .local_context import ContextosLocais, ConfiguracaoLocal
 from .validation_view import projetar_validacao
 from conversor.readers.auto_gestao_identity import IdentidadeTabularNaoComprovada
@@ -41,6 +43,17 @@ RETENCAO = 15 * 60
 MAX_REQUEST = 3 * LIMIT + 1024 * 1024
 MAX_EXCEL = 10 * 1024 * 1024
 MAX_CACHE = 32 * 1024 * 1024
+
+
+def parece_cadastro_bbz(conteudo):
+    """Relatório de Unidades BBZ enviado no campo do relatório financeiro."""
+    if not conteudo or not conteudo.startswith(b'%PDF-'):
+        return False
+    try:
+        identificar_cadastro_bbz(conteudo)
+    except ErroLeitura:
+        return False
+    return True
 
 
 class UploadExcedido(Exception):
@@ -287,11 +300,22 @@ class CicloEfemero:
             with self.lock:
                 if entrega is not None and entrega.abandonada:
                     return None
+            perfil_bbz_protegido = None
             for role, content in files.items():
                 probe = SondadorLocal().sondar(content, arquivo_id=role)
-                if (role == 'cadastro' and content.startswith(b'%PDF-') and
+                if (role in ('cadastro', 'cadastro_adicional') and content.startswith(b'%PDF-') and
                         tuple(probe.bloqueios) == ('DOCUMENTO_PROTEGIDO',)):
-                    validar_cadastro_protegido(content, files['inadimplencia'], escolha=pedido.condominio, perfis=PERFIS)
+                    if perfil_bbz_protegido is None:
+                        try:
+                            perfil_bbz_protegido = reconhecer(files['inadimplencia'], perfil_informado=pedido.condominio)[0]
+                        except ErroLeitura:
+                            perfil_bbz_protegido = {}
+                    if perfil_bbz_protegido.get('cadastro_pdf_protegido_sem_senha'):
+                        validar_cadastro_bbz_protegido(content, perfil_bbz_protegido)
+                    elif role == 'cadastro':
+                        validar_cadastro_protegido(content, files['inadimplencia'], escolha=pedido.condominio, perfis=PERFIS)
+                    else:
+                        raise HTTPException(422, 'DOCUMENTO_NAO_EXTRAIVEL_COM_SEGURANCA')
                     continue
                 if probe.tipo not in ('pdf_texto', 'xlsx') or probe.bloqueios or not probe.completo:
                     raise HTTPException(422, 'DOCUMENTO_NAO_EXTRAIVEL_COM_SEGURANCA')
@@ -303,6 +327,8 @@ class CicloEfemero:
             result = analisar(files['inadimplencia'], pedido, processamento_id='diagnostico_efemero',
                 destino=path, cadastro=files.get('cadastro'), referencia=files.get('referencia'),
                 historico=(), estado_historico='nao_disponivel', origem='upload_efemero',
+                inadimplencias_adicionais=tuple(files[k] for k in ('inadimplencia_adicional',) if k in files),
+                cadastros_adicionais=tuple(files[k] for k in ('cadastro_adicional',) if k in files),
                 repositorio_vinculos=None, buscar_endereco=lambda a,c:self.administracao.buscar_endereco(owner,a,c))
             validacao = projetar_validacao(result.get('validacao_conversao'),
                 arquivo_disponivel=result['arquivo_teste_disponivel'])
@@ -336,7 +362,7 @@ class CicloEfemero:
                     raise HTTPException(413,'LIMITE_DA_PREVIA_EXCEDIDO')
             summary['avisos'] = ['DIAGNOSTICO_NAO_IMPORTAR', 'HISTORICO_ANTERIOR_NAO_DISPONIVEL',
                 'VINCULOS_PERSISTENTES_INDISPONIVEIS_EVIDENCIA_SOMENTE_DESTA_CONVERSAO']
-            for perfil_tabular in ('passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque'):
+            for perfil_tabular in ('passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque', 'wish_passeio_castanheiras'):
                 chave_cadastro = 'cadastro_' + perfil_tabular
                 if chave_cadastro in result:
                     summary[chave_cadastro] = result[chave_cadastro]
@@ -355,7 +381,9 @@ class CicloEfemero:
         except HTTPException:
             raise
         except ErroLeitura as error:
-            if error.codigo in ('EXP04_POLITICA_COBRANCA_NAO_APROVADA','EXP04_INTEGRACAO_NAO_APROVADA','EXP04_CADASTRO_IDENTIDADE_NAO_COMPROVADA','BBZ_PDF_FINANCEIRO_NAO_HOMOLOGADO'):
+            if error.codigo in ('EXP04_POLITICA_COBRANCA_NAO_APROVADA','EXP04_INTEGRACAO_NAO_APROVADA','EXP04_CADASTRO_IDENTIDADE_NAO_COMPROVADA','BBZ_PDF_FINANCEIRO_NAO_HOMOLOGADO',
+                    'FONTES_ADICIONAIS_NAO_HABILITADAS_PARA_O_PERFIL','FONTE_COMPOSTA_DE_OUTRO_CONDOMINIO','FONTE_COMPOSTA_DUPLICADA',
+                    'CADASTRO_COMPOSTO_DUPLICADO','FONTES_COMPOSTAS_SOBREPOSTAS','CADASTRO_DE_OUTRO_CONDOMINIO'):
                 raise HTTPException(422,error.codigo)from None
             if error.codigo in ('PASSAREDO_LAYOUT_RECONHECIDO_INFORME_PERFIL','AUTO_GESTAO_LAYOUT_RECONHECIDO_INFORME_PERFIL','OMA_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','VERO_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','ITAJUBA_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','ITAJUBA_CADASTRO_IDENTIDADE_NAO_COMPROVADA','BPQ_IDENTIDADE_PROVAVEL_CONFIRME_PERFIL','IDENTIDADE_DOCUMENTAL_CONFLITANTE'):
                 raise HTTPException(422, error.codigo) from None
@@ -647,10 +675,10 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
         form = None
         entrega = None
         try:
-            parser = FormularioMemoria(request.headers, request.stream(), max_files=3, max_fields=4, max_part_size=256)
+            parser = FormularioMemoria(request.headers, request.stream(), max_files=5, max_fields=4, max_part_size=256)
             form = await parser.parse()
             names = [k for k, _ in form.multi_items()]
-            allowed = {'data_ref', 'modo', 'condominio', 'contexto'} | (set() if demo else {'inadimplencia', 'cadastro', 'referencia'})
+            allowed = {'data_ref', 'modo', 'condominio', 'contexto'} | (set() if demo else {'inadimplencia', 'cadastro', 'referencia', 'inadimplencia_adicional', 'cadastro_adicional'})
             if len(names) != len(set(names)) or not set(names) <= allowed:
                 raise HTTPException(422, 'CAMPOS_INVALIDOS')
             pedido = PedidoDiagnostico(data_ref=form.get('data_ref'), modo=form.get('modo'),
@@ -660,7 +688,7 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
                 files = documentos_demo()
             else:
                 files = {}
-                for role in ('inadimplencia', 'cadastro', 'referencia'):
+                for role in ('inadimplencia', 'cadastro', 'referencia', 'inadimplencia_adicional', 'cadastro_adicional'):
                     upload = form.get(role)
                     if upload is None and role != 'inadimplencia': continue
                     if not isinstance(upload, UploadFile): raise HTTPException(422, 'ARQUIVO_NECESSARIO')
@@ -677,6 +705,10 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
                 from hashlib import sha256
                 if sha256(files['inadimplencia']).hexdigest()!=ctx['sha256'] or pedido.condominio not in ('auto',ctx['perfil']):
                     raise HTTPException(409,'DOCUMENTO_ALTERADO_IDENTIFIQUE_NOVAMENTE')
+                # Uso confirmado renova a identificação (metadados, sem documento):
+                # permite gerar A e B em sequência com os mesmos arquivos.
+                with runtime.lock:
+                    ctx['prazo']=runtime.relogio()+900
             entrega = EntregaPendente(owner)
             request.scope.setdefault('state', {})['_entrega_efemera'] = entrega
             future = runtime.pool.submit(runtime.processar, files, pedido, owner, entrega)
@@ -733,6 +765,7 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
         form=None
         scheduled=False
         entrega=None
+        raw=None
         if runtime.encerrando or not runtime.slots.acquire(blocking=False):
             raise HTTPException(503,'LIMITE_DE_CONVERSOES_SIMULTANEAS')
         try:
@@ -761,6 +794,9 @@ def criar_app_efemero(*, acesso=None, area_temporaria=None, area_enderecos=None,
                 return JSONResponse({'detail':e.codigo,'confirmacao_necessaria':True,
                     'mensagem':('Beach Parque compatível; confirme a identidade interna do documento.' if isinstance(e,IdentidadeBeachParqueNaoComprovada) else 'Identidade documental BN Planner compatível; confirme o condomínio deste documento.' if isinstance(e,IdentidadeItajubaNaoComprovada) else 'Identidade documental Lello Vero compatível; confirme o condomínio deste documento.' if isinstance(e,IdentidadeVeroNaoComprovada) else 'Identidade documental OMA compatível; confirme o condomínio deste documento.' if isinstance(e,IdentidadeOMANaoComprovada) else 'Layout AUTO GESTÃO reconhecido; condomínio ainda não comprovado. Confirme somente se corresponder ao documento.'),
                     'candidatos':[{'id':id_,'nome':PERFIS[id_]['nome']} for id_ in e.candidatos]},status_code=409)
+            if e.codigo!='IDENTIDADE_DOCUMENTAL_CONFLITANTE' and await asyncio.to_thread(parece_cadastro_bbz,raw):
+                # Orienta o campo correto; o cadastro nunca é lido como relatório financeiro.
+                raise HTTPException(422,'CADASTRO_NO_CAMPO_DE_INADIMPLENCIA') from None
             raise HTTPException(422,'IDENTIDADE_CONFLITANTE' if e.codigo=='IDENTIDADE_DOCUMENTAL_CONFLITANTE' else 'DOCUMENTO_NAO_IDENTIFICADO_COM_SEGURANCA') from None
         except (MultiPartException,ValidationError,ValueError):
             raise HTTPException(422,'FORMULARIO_INVALIDO') from None

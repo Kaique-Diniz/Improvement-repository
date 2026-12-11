@@ -97,7 +97,7 @@ class PerfilIdentificadores(Modelo):
     largura_unidade: Annotated[int, Field(strict=True, ge=1, le=12)]
     torres: dict[str, str]
     evidencia: EvidenciaCodificacao
-    codificador: Literal['torre_unidade', 'bloco_unidade_sufixo', 'unidade_sufixo', 'bloco_unidade_textual', 'bloco_tipo_unidade', 'forest_hill_documental', 'oma_documental', 'vero_documental', 'itajuba_documental', 'beach_parque_documental', 'do_it_documental'] = 'torre_unidade'
+    codificador: Literal['torre_unidade', 'bloco_unidade_sufixo', 'unidade_sufixo', 'bloco_unidade_textual', 'bloco_tipo_unidade', 'forest_hill_documental', 'oma_documental', 'vero_documental', 'itajuba_documental', 'beach_parque_documental', 'do_it_documental', 'otac_wish_documental', 'solar_dunas_documental'] = 'torre_unidade'
     formatos_unidade: tuple[FormatoTipoUnidade, ...] = ()
     sufixo_cedente: Texto | None = None
     # 'natureza_bbz_ou_vencimento': cota comprovada pelo histórico BBZ prevalece;
@@ -132,6 +132,18 @@ class PerfilIdentificadores(Modelo):
             if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'PARQUE SANTA MONICA'
                     or self.condominio_id != 'condominio_parque_santa_monica' or self.administradora_id != 'oma'):
                 raise ValueError('OMA_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'solar_dunas_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != '1060'
+                    or self.condominio_id != 'condominio_solar_das_dunas' or self.administradora_id != 'grupo_solucao_2'
+                    or self.largura_unidade != 4):
+                raise ValueError('SOLAR_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'otac_wish_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'CONDOMINIO WISH PASSEIO CASTANHEIRAS'
+                    or self.condominio_id != 'condominio_wish_passeio_castanheiras' or self.administradora_id != 'otac'
+                    or self.largura_unidade != 4):
+                raise ValueError('WISH_PERFIL_DOCUMENTAL_INCOMPATIVEL')
             return self
         if self.codificador == 'do_it_documental':
             if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'CONDOMINIO DO IT PINHEIROS'
@@ -193,6 +205,20 @@ class PerfilIdentificadores(Modelo):
         if self.codificador == 'oma_documental':
             try:
                 complemento = complemento_oma(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'solar_dunas_documental':
+            from conversor.domain.solar_dunas import complemento_unidade as complemento_solar
+            try:
+                complemento = complemento_solar(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'otac_wish_documental':
+            from conversor.domain.otac_wish import complemento_unidade as complemento_wish
+            try:
+                complemento = complemento_wish(unidade.bloco_original, unidade.unidade_original)
             except ValueError:
                 raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
             return f'{complemento}-{self.sufixo_cedente}', complemento
