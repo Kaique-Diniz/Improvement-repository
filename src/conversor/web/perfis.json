@@ -1344,5 +1344,394 @@
       "Descrições pela política BBZ 1.6.0 (TX CONDOMINIO MÊS/AAAA): COTA MM/AAAA da competência comprovada, sem sufixo de parcela; recibo sem cota usa a representação neutra pelo vencimento, com alerta.",
       "Códigos pelo template de setembro-outubro: bloco original + UNI + 4 dígitos (BLLUG-UNI0011, BLORTA-UNI0022), bloco 9 como BL09; sufixo CONDOMINIO SPAZIO DELL'ACQUA."
     ]
+  },
+  {
+    "id": "edificio_bahia",
+    "condominio_id": "condominio_edificio_bahia",
+    "administradora_id": "fa_condominial",
+    "nome": "CONDOMINIO EDIFICIO BAHIA",
+    "administradora": "FA CONDOMINIAL",
+    "familia": "superlogica_xlsx",
+    "nome_impresso": "COND. BAHIA ",
+    "codigo_relatorio": "73",
+    "superlogica_formato_unidade": "numero_letra",
+    "configuracao_versao": "1.0.0",
+    "aliases": [
+      "COND. BAHIA"
+    ],
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "edificio_bahia_prazo_30_diagnostico",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "informar_ausencia_cadastro": true,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "4a9f7171dfbb9e8a412da2cc0de0e88cec9ace4657440fcb073fe71a17f80680",
+      "cadastro": "4a62092bcb587551bc8d106a5ff4fed97e06de795ae40c436711ca6de96b643c"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261214",
+      "sha256": "499daf1201047a6824fa54a874a3df7a5136944f96ec2dc86824efe8d08f050a",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha77_extrajudicial",
+      "linha": 77
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos (régua de 14/12/2026, linha 77, FA Condominial: cobrança extrajudicial 30). Exportação operacional indisponível.",
+      "Superlógica 003A/045A em XLSX (\"COND. BAHIA\", código 73), como o Solar das Dunas; unidade impressa \"101 A\" (número e bloco). Valor original = Principal; encargos separados; totais reconciliados.",
+      "Unidades fora do padrão (AL, PIAUI, vagas de garagem) são lidas como texto, sem código, e suas dívidas ficam retidas para revisão com alerta crítico (decisão do responsável, 14/12/2026): não aparecem nos templates.",
+      "Descrição COTA MM/AAAA - N pela competência comprovada (coluna Compet.), como o template.",
+      "Contatos 045A por unidade (somente Proprietário com unidade no padrão); documento é evidência da unidade.",
+      "Identidade pelo relatório, nome e código impressos em A1; nome do arquivo não comprova associação."
+    ]
+  },
+  {
+    "id": "residencial_pablo_picasso",
+    "condominio_id": "condominio_residencial_pablo_picasso",
+    "administradora_id": "adm_conac",
+    "nome": "CONDOMINIO DO EDIFICIO RESIDENCIAL PABLO PICASSO",
+    "administradora": "CONAC IMOVEIS",
+    "familia": "zangari_pdf",
+    "codigo_administrativo": "1471",
+    "nomes_impressos": [
+      "Pablo Picasso 1471"
+    ],
+    "configuracao_versao": "1.0.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "residencial_pablo_picasso_prazo_91_diagnostico",
+    "dias": 91,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "705d7cb387d57305e975421c6cc267bf9517705cfd1b5ce76916dff2a979ba0b"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261214",
+      "sha256": "499daf1201047a6824fa54a874a3df7a5136944f96ec2dc86824efe8d08f050a",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha72_extrajudicial",
+      "linha": 72
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 91 dias corridos (régua de 14/12/2026, linha 72, Conac imóveis, COD. 1471: cobrança extrajudicial 91). Exportação operacional indisponível.",
+      "Relação Analítica de Pendentes (Inadimplência Zero) em PDF, mesmo leitor do George V: código 1471 e nome \"Pablo Picasso 1471\" impressos em todas as páginas; devedor, documento e contatos no próprio relatório, sem cadastro complementar.",
+      "Marcas da legenda (A, AE) ficam na auditoria e não alteram a elegibilidade: o template de dezembro inclui recibos com essas marcas.",
+      "Descrição COTA MM/AAAA - N com mês/ano do vencimento como apresentação (o template de dezembro usa COTA MM/AAAA pelo vencimento em todas as dívidas); competência não é inferida do histórico.",
+      "Cada recibo é uma dívida: dois recibos com o mesmo vencimento na mesma unidade não são somados (o template somou um par)."
+    ]
+  },
+  {
+    "id": "living_magic",
+    "etapa": "EXP04",
+    "condominio_id": "cond_exp04_living_magic",
+    "administradora_id": "adm_bbz",
+    "nome": "LIVING MAGIC",
+    "administradora": "BBZ",
+    "familia": "bbz_exp04",
+    "aliases": [
+      "LIVING MAGIC"
+    ],
+    "codigo_origem_documentado": "1382",
+    "configuracao_versao": "exp04-1",
+    "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.6.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "dias": 30,
+    "regra_prazo": "living_magic_prazo_30",
+    "exclusoes": [],
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "cadastro_relacao_condominos": true,
+    "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
+    "integracao_status": "APROVADA",
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261214",
+      "sha256": "499daf1201047a6824fa54a874a3df7a5136944f96ec2dc86824efe8d08f050a",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha89_extrajudicial",
+      "linha": 89
+    },
+    "ressalvas": [
+      "Diagnóstico EXP04: atraso estritamente superior a 30 dias corridos (régua de 14/12/2026, linha 89, BBZ, LIVING MAGIC: cobrança extrajudicial 30). \"CONDOMÍNIO LIVING MAGIC 2\" (linha 309) é outro condomínio.",
+      "Relatório BBZ em XLSX, código 1382 (\"Condomínio: 1382 - LIVING MAGIC\"); identidade pelo código e nome impressos, nunca pelo nome do arquivo.",
+      "Unidades: blocos 01, 02, 03 e DEP com número de seis dígitos -> BL{bloco}-UNI{quatro dígitos}-LIVING MAGIC, como nos templates de novembro e dezembro/2026."
+    ],
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "f9df0f6f198df322605cb7a46c603759025507e94ad8246cf9e70661654197fd",
+      "cadastro": "e97aa5be0bb8a5564d61c0df7422cf6f6b63396f3d648d3ae5c9d0c7fdf4bfb8"
+    }
+  },
+  {
+    "id": "residencial_mediterraneo",
+    "condominio_id": "cond_propstarter_mediterraneo",
+    "administradora_id": "adm_propstarter",
+    "nome": "COND. RES. MEDITERRANEO",
+    "administradora": "PROPSTARTER",
+    "familia": "zangari_pdf",
+    "codigo_administrativo": "0020",
+    "nomes_impressos": [
+      "COND. RES. MEDITERRANEO"
+    ],
+    "configuracao_versao": "1.0.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "residencial_mediterraneo_prazo_60_diagnostico",
+    "dias": 60,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "8e2988c16924ef80f7c4f6345fd4bdddd70dc90b95dd2d0558e1f4c96ba8ac63"
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 60 dias corridos, conforme os templates de novembro e dezembro/2026 (decisão do responsável em 14/12/2026). Conflito registrado: a régua de 14/12/2026, linha 228 (PROPSTARTER, Mediterrâneo), indica cobrança extrajudicial 30. Exportação operacional indisponível.",
+      "Relação Analítica de Pendentes (Inadimplência Zero) em PDF, mesmo leitor do George V: código 0020 e nome \"COND. RES. MEDITERRANEO\" impressos em todas as páginas; devedor e documento no próprio relatório, sem contatos e sem cadastro complementar.",
+      "Marcas da legenda (A, J) ficam na auditoria e não alteram a elegibilidade: o template de dezembro inclui recibos com essas marcas.",
+      "Descrição COTA MM/AAAA - N com mês/ano do vencimento como apresentação (o template de dezembro usa o mês do vencimento em todas as dívidas, inclusive garagem extra); competência não é inferida do histórico.",
+      "Unidade A00013 no bloco 1 -> BL1A-UNI0013: somente os pares bloco/letra comprovados nos templates (1A, 2B, 3C, 4D)."
+    ],
+    "conflito_prazo": {
+      "regua": {
+        "arquivo_id": "regua_atualizada_20261214",
+        "sha256": "499daf1201047a6824fa54a874a3df7a5136944f96ec2dc86824efe8d08f050a",
+        "identificador": "aba_REGUA_DE_COBRANCA_linha228_extrajudicial",
+        "linha": 228,
+        "dias": 30
+      },
+      "templates_sha256": {
+        "novembro": "612615b9892d8aed56dee2862f22c4a38af15c34c4bc6230433226b3ff84c5e9",
+        "dezembro": "543d4752562b47598e5dcfa412830d51e189a7e312ffa5758965f07e5e056d92"
+      },
+      "decisao": "Prazo diagnóstico >60 dias conforme os templates, decidido pelo responsável em 14/12/2026; a régua (30) fica registrada como divergente."
+    }
+  },
+  {
+    "id": "reserva_marajoara_park",
+    "condominio_id": "cond_bervel_reserva_marajoara_park",
+    "administradora_id": "adm_bervel",
+    "nome": "CONDOMINIO RESERVA MARAJOARA PARK",
+    "administradora": "BERVEL",
+    "familia": "superlogica_pdf",
+    "nome_impresso": "Reserva Marajoara Park",
+    "codigo_relatorio": "65",
+    "configuracao_versao": "1.0.0",
+    "aliases": [
+      "Reserva Marajoara Park"
+    ],
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "reserva_marajoara_park_prazo_60_diagnostico",
+    "dias": 60,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "a2bb5bf4bd4f710abd847abf815662cfa9dd10247d738d7eac6a5ffbffd262a5",
+      "cadastro": "d8ef457ad1aae6a230a786ec513a36f4c445bf202a16043a0449b03f7c87a572"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261214",
+      "sha256": "499daf1201047a6824fa54a874a3df7a5136944f96ec2dc86824efe8d08f050a",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha233_extrajudicial",
+      "linha": 233
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 60 dias corridos (régua de 14/12/2026, linha 233, BERVEL, CONDOMINIO RESERVA MARAJOARA PARK: cobrança extrajudicial 60). Exportação operacional indisponível.",
+      "Superlógica impresso em PDF: W002D (inadimplência com composição) e W045A (contatos das unidades), identificados pelo rodapé \"Reserva Marajoara Park (65)\" da primeira página; nome do arquivo não comprova identidade.",
+      "Juros Moratórios, Multas e Atualização Monetária lançados como linha própria do boleto são encargos, não valor original; parcelas de acordo valem só \"Acordos Extrajudiciais\" (honorários e custas preservados na auditoria, decisão do responsável em 14/12/2026).",
+      "Descrição COTA MM/AAAA - N com mês/ano do vencimento como apresentação (o template de dezembro usa o vencimento em todas as dívidas); a competência impressa fica na auditoria.",
+      "Cadastro W045A: só o Proprietário único da unidade é associado (documento como evidência da unidade); Residentes ficam preservados sem associação."
+    ]
+  },
+  {
+    "id": "soho_residence",
+    "condominio_id": "cond_cipa_soho_residence",
+    "administradora_id": "adm_cipa",
+    "nome": "CONDOMINIO SOHO RESIDENCE",
+    "administradora": "CIPA",
+    "familia": "cipa_pdf",
+    "configuracao_versao": "1.0.0",
+    "aliases": [
+      "Soho Residence",
+      "Soho Lojas",
+      "Soho Salas"
+    ],
+    "codigo_origem_documentado": "2575",
+    "fontes_compostas": {
+      "fundamento": "Templates de outubro e dezembro/2026 (CONDOMINIO SOHO RESIDENCE) trazem apartamentos do relatorio Soho Residence [2575] e lojas do relatorio Soho Lojas [2584] em um unico arquivo; Soho Salas [2585] tambem integra o condominio (decisao do responsavel em 14/12/2026: fica fora dos templates so por nao ter divida no prazo da regua). Soho Area Comum [2586] nao e aceito.",
+      "segmentos": [
+        {
+          "codigo_origem": "2575",
+          "rotulo": "residence",
+          "nome_documentado": "Soho Residence",
+          "inadimplencia_sha256": "4756ec732b8a4d8829972d839f940529f6b3aa633f06289eb7505912ccb878b6",
+          "cadastro_sha256": "e3b4a8ec9a782e4faf9f319719678bfc4b64a1914d038fb880094b6f1cf15cf0"
+        },
+        {
+          "codigo_origem": "2584",
+          "rotulo": "lojas",
+          "nome_documentado": "Soho Lojas",
+          "inadimplencia_sha256": "6928316eccbcadd72ff0ad54ab9a141a6023480745dac23c393d25e10163170e",
+          "cadastro_sha256": "75a8dd9aabeecefdd547e4ef8723f55f94489a547dac29919b561a24ad82b5e3"
+        },
+        {
+          "codigo_origem": "2585",
+          "rotulo": "salas",
+          "nome_documentado": "Soho Salas",
+          "inadimplencia_sha256": "ea94ba2af2bdca2bb47a8e72c9c0e027b156b0baa2c3bce481ce226883dcccea",
+          "cadastro_sha256": null
+        }
+      ]
+    },
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "soho_residence_prazo_30_diagnostico",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "4756ec732b8a4d8829972d839f940529f6b3aa633f06289eb7505912ccb878b6",
+      "cadastro": "e3b4a8ec9a782e4faf9f319719678bfc4b64a1914d038fb880094b6f1cf15cf0"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261214",
+      "sha256": "499daf1201047a6824fa54a874a3df7a5136944f96ec2dc86824efe8d08f050a",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha199_extrajudicial",
+      "linha": 199
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos (régua de 14/12/2026, linha 199, CIPA, SOHO RESIDENCE: cobrança extrajudicial 30; o template de dezembro reproduz esse corte). Exportação operacional indisponível.",
+      "Fonte composta CIPA: \"Relatorio de Devedores com Reajuste\" de Soho Residence [2575], Soho Lojas [2584] e Soho Salas [2585], cada um com o seu \"Relatorio de Condomino\" (Salas sem cadastro fornecido até 14/12/2026); identidade pelo nome e código impressos (financeiro) e pelo segmento impresso nos registros (cadastro), nunca pelo nome do arquivo.",
+      "Valor da dívida = Vl Recibo (original); correção, multa, juros e taxa de cobrança ficam separados; cada recibo, cada unidade e o Total do Condominio são conferidos. O gerador grava \"startxref\" deslocado: a tabela xref é reconstruída, com as mesmas barreiras de segurança do upload.",
+      "Descrição COTA MM/AAAA - N com mês/ano do vencimento como apresentação (o relatório não imprime competência; o número do recibo fica na auditoria).",
+      "Cadastro: CPF/CNPJ, telefones e e-mails só da ficha com o MESMO nome do condômino do financeiro na MESMA unidade (como nos templates); e-mails com status Inativo não são usados; outros condôminos da unidade ficam só na auditoria."
+    ]
+  },
+  {
+    "id": "via_alto_mapendi_2",
+    "condominio_id": "cond_bcf_via_alto_mapendi_2",
+    "administradora_id": "adm_bcf",
+    "nome": "GRUPAMENTO RESIDENCIAL VIA ALTO MAPENDI 2",
+    "administradora": "BCF CONSULTORIA IMOBILIARIA",
+    "familia": "bcf",
+    "configuracao_versao": "1.0.0",
+    "aliases": [
+      "VIA ALTO MAPENDI 2"
+    ],
+    "codigo_origem_documentado": "1100",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "via_alto_mapendi_2_prazo_30_diagnostico",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "ad4cd89c6865b8fb18712234a752acd36e104cdbb4715455c6ec1a5087abe8e5",
+      "cadastro": "d15a019ace0c3e4a1c5b2d0645e83db9163d2efab5f2f8ba774441eba54701bc"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261214",
+      "sha256": "499daf1201047a6824fa54a874a3df7a5136944f96ec2dc86824efe8d08f050a",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha121_extrajudicial",
+      "linha": 121
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos (régua de 14/12/2026, linha 121, GRUPAMENTO RESIDENCIAL VIA ALTO MAPENDI 2: cobrança extrajudicial 30; o template de dezembro reproduz esse corte). Exportação operacional indisponível.",
+      "Financeiro BCF \"RelatorioDevedores\" (XLSX) sem nome do condomínio nem data-base: identidade pelo hash homologado ou confirmada pelo usuário, e cruzada com o cadastro \"RELATÓRIO DE UNIDADES\", que imprime código (1100) e nome; nunca pelo nome do arquivo.",
+      "Valor da dívida = Vl. Recibo (soma das verbas, original); multa, juros e correção ficam separados; cada verba, cada recibo e os resumos de unidade, bloco e geral são conferidos. Recibos com cobrança \"J\" ou de acordo entram como os demais (como no template) e ficam marcados na auditoria.",
+      "Descrição COTA MM/AAAA - N com mês/ano do vencimento como apresentação (como nos templates; o histórico com a competência fica na auditoria).",
+      "Cadastro em PDF Ghostscript com fonte Type3 sem mapa de caracteres: texto pela forma de cada glifo numa tabela fechada (glifo desconhecido interrompe a leitura); \"startxref\" deslocado com as mesmas barreiras de segurança do upload.",
+      "Cadastro: CPF/CNPJ, telefones e e-mails só da ficha de proprietário/coproprietário com o MESMO nome do proprietário do financeiro na MESMA unidade; e-mails da linha de contatos do financeiro primeiro (como nos templates), telefones da ficha (celulares primeiro); inquilinos e outros nomes ficam só na auditoria."
+    ]
+  },
+  {
+    "id": "vila_borghese",
+    "condominio_id": "cond_concisa_vila_borghese",
+    "administradora_id": "adm_concisa",
+    "nome": "CONDOMINIO EDIFICIO VILA BORGHESE",
+    "administradora": "CONCISA",
+    "familia": "uniondata",
+    "configuracao_versao": "1.0.0",
+    "aliases": [
+      "COND.EDIF.VILA BORGHESE"
+    ],
+    "codigo_origem_documentado": "172",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "exclusoes": [],
+    "regra_prazo": "vila_borghese_prazo_30_diagnostico",
+    "dias": 30,
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "0ca3cd678996a603bce1fd87c8eaa68f0c7e9268506e77899331339fa19a36b1",
+      "cadastro": "b2309c322a46cad74898c8f8341de518d0f2668146a1920dfc1a1439bc3ee4d5"
+    },
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261214b",
+      "sha256": "bca65c1ded78de2dff74258e07e88693ff53aee8c305fd83f17fec29fc251f92",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha219_extrajudicial",
+      "linha": 219
+    },
+    "ressalvas": [
+      "Somente diagnóstico: atraso estritamente superior a 30 dias corridos (régua de 14/12/2026 revisada, linha 219, CONDOMÍNIO EDIFÍCIO VILA BORGHESE: cobrança extrajudicial 30, judicial 60; os templates de novembro e dezembro reproduzem o corte de 30 dias inclusive para unidades em cobrança judicial). Exportação operacional indisponível.",
+      "Financeiro Union Data \"Relatório de Débito Atualizado Monetariamente\" (Cndr018) e cadastro \"Relatório de Condôminos Simples\" (Cndr033): código (172) e nome impressos, conferidos com o perfil; nunca pelo nome do arquivo.",
+      "Valor da dívida = soma dos \"Principal\" das verbas do recibo (original); multa, correção e juros ficam separados; cada verba, cada recibo, cada unidade (Subtotal) e o Total Geral são conferidos. Unidades marcadas \"* Jurídico\" entram como as demais (como nos templates) e ficam marcadas na auditoria.",
+      "Descrição COTA MM/AAAA - N com mês/ano do vencimento como apresentação (como nos templates; o histórico com a competência fica na auditoria).",
+      "Blocos 1/2/3 do financeiro (01/02/03 no cadastro) = BLA/BLB/BLC, como em todas as unidades dos templates; unidade com 4 dígitos, exceto as 4 unidades cujos contratos já usam 5 dígitos nos templates (BLA-UNI00203, BLB-UNI00407, BLC-UNI00910, BLC-UNI01111), reproduzidas por lista fechada com confirmação do usuário.",
+      "Cadastro: CPF/CNPJ, telefones e e-mails só da ficha com o MESMO nome do condômino do financeiro na MESMA unidade; telefones na ordem \"Telefone\" e \"Cel.:\" (DDD só quando impresso), e-mails na ordem impressa (máximo 3); correspondência e telefones do financeiro ficam só na auditoria."
+    ]
+  },
+  {
+    "id": "vn_millennium_faria_lima",
+    "etapa": "EXP04",
+    "condominio_id": "cond_exp04_vn_millennium_faria_lima",
+    "administradora_id": "adm_bbz",
+    "nome": "VN MILLENNIUM FARIA LIMA",
+    "administradora": "BBZ",
+    "familia": "bbz_exp04",
+    "aliases": [
+      "CONDOMINIO VN MILLENNIUM FARIA LIMA",
+      "VN MILLENNIUM FARIA LIMA"
+    ],
+    "codigo_origem_documentado": "1019",
+    "configuracao_versao": "exp04-1",
+    "politica_descricoes": "descricao_obrigacao_bbz_condominio@1.6.0",
+    "vigente_de": null,
+    "vigente_ate": null,
+    "dias": 30,
+    "regra_prazo": "vn_millennium_faria_lima_prazo_30",
+    "exclusoes": [],
+    "prioridade_exclusao": 1,
+    "prioridade_prazo": 0,
+    "politica_cobranca_status": "CONFIRMADA_PELO_RESPONSAVEL_DIAGNOSTICO",
+    "integracao_status": "APROVADA",
+    "origem_regua": {
+      "arquivo_id": "regua_atualizada_20261214b",
+      "sha256": "bca65c1ded78de2dff74258e07e88693ff53aee8c305fd83f17fec29fc251f92",
+      "leitor_versao": "vinculacao_documental_regua@1",
+      "identificador": "aba_REGUA_DE_COBRANCA_linha244_extrajudicial",
+      "linha": 244
+    },
+    "fontes_homologacao_sha256": {
+      "inadimplencia": "11647399b34866817aaa453cec35165e7f69d514ab66e66f337114bab1353611",
+      "cadastro": "e0e0a25819241b6d831964c018875eaefe041fa5fc3db288667f0c97b109619d"
+    },
+    "ressalvas": [
+      "Diagnóstico EXP04: atraso estritamente superior a 30 dias corridos (régua de 14/12/2026 revisada, linha 244, BBZ, VN MILLENNIUM FARIA LIMA: cobrança extrajudicial 30, judicial 60).",
+      "Inadimplência BBZ em XLSX e Relatório de Unidades BBZ em PDF, código 1019 (\"CONDOMINIO VN MILLENNIUM FARIA LIMA\"); identidade pelo código e nome impressos, nunca pelo nome do arquivo.",
+      "Unidades: blocos H e P com número de seis dígitos -> BL{bloco}-UNI{quatro dígitos}; loja LJ0001 do bloco LJ -> BLLJ-UNI0001; sufixo VN MILLENNIUM FARIA LIMA, como nos templates de outubro e dezembro/2026.",
+      "Descrições pela política BBZ 1.6.0: COTA MM/AAAA da competência comprovada, sem o sufixo - N do template."
+    ]
   }
 ]

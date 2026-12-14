@@ -1149,5 +1149,419 @@
         "descricao": "AA: COTA MM/AAAA, sem sufixo de parcela"
       }
     }
+  },
+  {
+    "id": "fa_condominial_edificio_bahia_template_diagnostico",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "fa_condominial",
+    "condominio_id": "condominio_edificio_bahia",
+    "nome_cedente": "FA CONDOMINIAL",
+    "produto": "CONDOMINIO EDIFICIO BAHIA",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "CONDOMINIO EDIFICIO BAHIA",
+    "formatos_unidade": [
+      {
+        "bloco_original": "A",
+        "tipo": "numerica",
+        "bloco_cedente": "OA",
+        "bloco_complemento": "OA",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "B",
+        "tipo": "numerica",
+        "bloco_cedente": "OB",
+        "bloco_complemento": "OB",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "C",
+        "tipo": "numerica",
+        "bloco_cedente": "OC",
+        "bloco_complemento": "OC",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "D",
+        "tipo": "numerica",
+        "bloco_cedente": "OD",
+        "bloco_complemento": "OD",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "F",
+        "tipo": "numerica",
+        "bloco_cedente": "OF",
+        "bloco_complemento": "OF",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "G",
+        "tipo": "numerica",
+        "bloco_cedente": "OG",
+        "bloco_complemento": "OG",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "H",
+        "tipo": "numerica",
+        "bloco_cedente": "OH",
+        "bloco_complemento": "OH",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "I",
+        "tipo": "numerica",
+        "bloco_cedente": "OI",
+        "bloco_complemento": "OI",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "J",
+        "tipo": "numerica",
+        "bloco_cedente": "OJ",
+        "bloco_complemento": "OJ",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      }
+    ],
+    "evidencia": {
+      "arquivo": "CONDOMINIO_EDIFICIO_BAHIA_outubro_2026.xlsx e CONDOMINIO_EDIFICIO_BAHIA_DEZEMBRO_2026.xlsx",
+      "sha256": "a216e1036f1426cd939b54c24bd40250ea29f99d0bf6d2785dfbf7f6a1ea7311",
+      "aba": "Dados",
+      "celulas": {
+        "identificadores": "B, G, Y: BLO{bloco}-UNI0{número} (blocos A, B, C, D, F, G, H, I, J do 045A); sufixo CONDOMINIO EDIFICIO BAHIA",
+        "produto": "Z (CONDOMINIO EDIFICIO BAHIA)",
+        "descricao": "AA: COTA MM/AAAA - N"
+      }
+    }
+  },
+  {
+    "id": "conac_pablo_picasso_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_conac",
+    "condominio_id": "condominio_residencial_pablo_picasso",
+    "nome_cedente": "CONAC IMOVEIS",
+    "produto": "CONDOMINIO DO EDIFICIO RESIDENCIAL PABLO PICASSO",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "pablo_picasso_documental",
+    "sufixo_cedente": "1358",
+    "rotulo_divida": "vencimento_apresentacao",
+    "evidencia": {
+      "arquivo": "RESIDENCIAL PABLO PICASSO_OUTUBRO 2026.xls e RESIDENCIAL_PABLO_PICASSO_DEZEMBRO_2026.xlsx",
+      "sha256": "728731c29de282926729981acff43e7ec5e04fffb9fe03708fd4898e09c504c0",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "B, G (blo00-uniAAPP-1358; blo00-uniBAR-1358); Y (blo00-uniAAPP)",
+        "produto": "Z (CONDOMINIO DO EDIFICIO RESIDENCIAL PABLO PICASSO)",
+        "dividas": "AA (COTA MM/AAAA pelo vencimento em todas as 240 dívidas de dezembro)"
+      }
+    }
+  },
+  {
+    "id": "bbz_living_magic_template_diagnostico",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_bbz",
+    "condominio_id": "cond_exp04_living_magic",
+    "nome_cedente": "BBZ",
+    "produto": "LIVING MAGIC",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "LIVING MAGIC",
+    "rotulo_divida": "natureza_bbz_ou_vencimento",
+    "formatos_unidade": [
+      {
+        "bloco_original": "01",
+        "tipo": "numerica",
+        "bloco_cedente": "01",
+        "bloco_complemento": "01",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "02",
+        "tipo": "numerica",
+        "bloco_cedente": "02",
+        "bloco_complemento": "02",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "03",
+        "tipo": "numerica",
+        "bloco_cedente": "03",
+        "bloco_complemento": "03",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "DEP",
+        "tipo": "numerica",
+        "bloco_cedente": "DEP",
+        "bloco_complemento": "DEP",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      }
+    ],
+    "evidencia": {
+      "arquivo": "LIVING_MAGIC_NOVEMBRO.xls e LIVING_MAGIC_DEZEMBRO_2026.xlsx",
+      "sha256": "019225a243ef91e443222f9ffb7654cbcf57b9475dd4bd3f662b2620664259a8",
+      "aba": "Dados",
+      "celulas": {
+        "identificadores": "B, G, Y: BL{bloco}-UNI{unidade com 4 dígitos} (blocos 01, 02, 03 e DEP); sufixo LIVING MAGIC",
+        "produto": "Z (LIVING MAGIC); NM_CEDENTE BBZ",
+        "descricao": "AA: COTA MM/AAAA - N no template; regra BBZ vigente COTA MM/AAAA sem sufixo"
+      }
+    }
+  },
+  {
+    "id": "propstarter_mediterraneo_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_propstarter",
+    "condominio_id": "cond_propstarter_mediterraneo",
+    "nome_cedente": "PROPSTARTER",
+    "produto": "MEDITERRÂNEO",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "mediterraneo_documental",
+    "sufixo_cedente": "MEDITERRÂNEO",
+    "rotulo_divida": "vencimento_apresentacao",
+    "evidencia": {
+      "arquivo": "MEDITERRÂNEO NOVEMBRO.xls e MEDITERRANEO_SAO_PAULO_DEZEMBRO_2026.xlsx",
+      "sha256": "543d4752562b47598e5dcfa412830d51e189a7e312ffa5758965f07e5e056d92",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "B, G (BL1A-UNI0013-MEDITERRÂNEO; blocos 1A, 2B, 3C, 4D); Y (BL1A-UNI0013)",
+        "produto": "Z (MEDITERRÂNEO)",
+        "dividas": "AA (COTA MM/AAAA - N pelo vencimento nas 198 dívidas de dezembro)"
+      }
+    }
+  },
+  {
+    "id": "bervel_reserva_marajoara_park_template_diagnostico",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_bervel",
+    "condominio_id": "cond_bervel_reserva_marajoara_park",
+    "nome_cedente": "BERVEL",
+    "produto": "CONDOMINIO RESERVA MARAJOARA PARK",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "CONDOMINIO RESERVA MARAJOARA PARK",
+    "rotulo_divida": "vencimento_apresentacao",
+    "formatos_unidade": [
+      {
+        "bloco_original": "1 CASTANHEIRA",
+        "tipo": "numerica",
+        "bloco_cedente": "OCAS",
+        "bloco_complemento": "OCAS",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "2 SERINGUEIRA",
+        "tipo": "numerica",
+        "bloco_cedente": "OSER",
+        "bloco_complemento": "OSER",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "3 PINHEIROS",
+        "tipo": "numerica",
+        "bloco_cedente": "OPIN",
+        "bloco_complemento": "OPIN",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      }
+    ],
+    "evidencia": {
+      "arquivo": "CONDOMINIO_RESERVA_MARAJOARA_PARK_NOVEMBRO.xls e CONDOMINIO_RESERVA_MARAJOARA_PARK_DEZEMBRO_2026.xlsx",
+      "sha256": "93984558851d406008ce6bc5c52bcff64308bfc0c2be2311377850e7ce498d76",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "B, G (BLOCAS/BLOSER/BLOPIN-UNI0021-CONDOMINIO RESERVA MARAJOARA PARK); Y (BLOCAS-UNI0021)",
+        "produto": "Z (CONDOMINIO RESERVA MARAJOARA PARK)",
+        "dividas": "AA (COTA MM/AAAA - N pelo vencimento nas 238 dívidas de dezembro)"
+      }
+    }
+  },
+  {
+    "id": "cipa_soho_residence_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_cipa",
+    "condominio_id": "cond_cipa_soho_residence",
+    "nome_cedente": "CIPA",
+    "produto": "SOHO RESIDENCE",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "soho_documental",
+    "sufixo_cedente": "CONDOMINIO SOHO RESIDENCE",
+    "rotulo_divida": "vencimento_apresentacao",
+    "evidencia": {
+      "arquivo": "CONDOMÍNIO_SOHO_RESIDENCE_outubro_2026.xlsx e CONDOMINIO_SOHO_RESIDENCE_DEZEMBRO_2026.xlsx",
+      "sha256": "faf4e4c695df8a3cfb1324b95305f40e783acf29b55e2266e7c1a552a34cf4df",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "B, G (BL1A-UNI0304-CONDOMINIO SOHO RESIDENCE; blocos 1A, 1B, 1C, 2A, 2B, 2C; lojas BL00-LJAB; salas BL00-SL0101 por decisão do responsável em 14/12/2026, sem linha de sala nos templates); Y (BL1A-UNI0304)",
+        "produto": "A (CIPA), Z (SOHO RESIDENCE)",
+        "dividas": "AA (COTA MM/AAAA - N pelo vencimento nas 281 dívidas de dezembro)"
+      }
+    }
+  },
+  {
+    "id": "bcf_via_alto_mapendi_2_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_bcf",
+    "condominio_id": "cond_bcf_via_alto_mapendi_2",
+    "nome_cedente": "BCF CONSULTORIA IMOBILIARIA",
+    "produto": "COND. DO GRUPAMENTO RESIDENCIAL VIA ALTO MAPENDI 2",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "via_alto_mapendi_documental",
+    "sufixo_cedente": "VIA ALTO MAPENDI 2",
+    "rotulo_divida": "vencimento_apresentacao",
+    "evidencia": {
+      "arquivo": "GRUPAMENTO_RESIDENCIAL_VIA_ALTO_MAPENDI_2_NOVEMBRO.xls e GRUPAMENTO_RESIDENCIAL_VIA_ALTO_MAPENDI_2_DEZEMBRO_2026.xlsx",
+      "sha256": "e07dbfba83c1d658d7a4f2208c9781c3ffc7a48bfedd2bb1bf6015e05f9624b5",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "B, G (BL01-UNI0101-VIA ALTO MAPENDI 2; blocos 1 a 4); Y (BL01-UNI0101-VIA ALTO MAPENDI 2)",
+        "produto": "A (BCF CONSULTORIA IMOBILIARIA), Z (COND. DO GRUPAMENTO RESIDENCIAL VIA ALTO MAPENDI 2)",
+        "dividas": "AA (COTA MM/AAAA - N pelo vencimento nas 111 dívidas de dezembro)"
+      }
+    }
+  },
+  {
+    "id": "concisa_vila_borghese_unidade_documentada",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_concisa",
+    "condominio_id": "cond_concisa_vila_borghese",
+    "nome_cedente": "CONCISA",
+    "produto": "CONDOMINIO EDIFICIO VILA BORGHESE",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "vila_borghese_documental",
+    "sufixo_cedente": "CONDOMINIO EDIFICIO VILA BORGHESE",
+    "rotulo_divida": "vencimento_apresentacao",
+    "evidencia": {
+      "arquivo": "CONDOMÍNIO_EDIFÍCIO_VILA_BORGHESE_NOVEMBRO.xls e CONDOMINIO_EDIFICIO_VILA_BORGHESE_DEZEMBRO_2026.xlsx",
+      "sha256": "f8ae6d5bd0c118538c5ec2f4f16ba7ffa8d4fd55c7fc79a68faa29836a25aa61",
+      "aba": "Dados",
+      "celulas": {
+        "identidade": "B, G (BLA-UNI0104-CONDOMINIO EDIFICIO VILA BORGHESE; blocos 1/2/3 = A/B/C; 4 contratos com 5 dígitos); Y (igual a B)",
+        "produto": "A (CONCISA), Z (CONDOMINIO EDIFICIO VILA BORGHESE)",
+        "dividas": "AA (COTA MM/AAAA - N pelo vencimento nas 133 dívidas de dezembro)"
+      }
+    }
+  },
+  {
+    "id": "bbz_vn_millennium_faria_lima_template_diagnostico",
+    "versao": "1.0.0",
+    "uso": "diagnostico_nao_operacional",
+    "administradora_id": "adm_bbz",
+    "condominio_id": "cond_exp04_vn_millennium_faria_lima",
+    "nome_cedente": "BBZ",
+    "produto": "VN MILLENNIUM FARIA LIMA",
+    "largura_unidade": 4,
+    "torres": {},
+    "codificador": "bloco_tipo_unidade",
+    "sufixo_cedente": "VN MILLENNIUM FARIA LIMA",
+    "rotulo_divida": "natureza_bbz_ou_vencimento",
+    "formatos_unidade": [
+      {
+        "bloco_original": "H",
+        "tipo": "numerica",
+        "bloco_cedente": "H",
+        "bloco_complemento": "H",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "P",
+        "tipo": "numerica",
+        "bloco_cedente": "P",
+        "bloco_complemento": "P",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4
+      },
+      {
+        "bloco_original": "LJ",
+        "tipo": "numerica",
+        "bloco_cedente": "LJ",
+        "bloco_complemento": "LJ",
+        "prefixo_cedente": "UNI",
+        "prefixo_complemento": "UNI",
+        "largura_cedente": 4,
+        "largura_complemento": 4,
+        "prefixo_original": "LJ"
+      }
+    ],
+    "evidencia": {
+      "arquivo": "VN_MILLENNIUM_FARIA_LIMA_outubro_2026.xlsx e VN_MILLENNIUM_FARIA_LIMA_DEZEMBRO_2026.xlsx",
+      "sha256": "ff0b8dcd74f95bd37c459129fb6486297b255fa9b89e19389fc41b72f4dcdb06",
+      "aba": "Dados",
+      "celulas": {
+        "identificadores": "B, G, Y: BL{bloco}-UNI{unidade com 4 dígitos} (blocos H, P; loja BLLJ-UNI0001); sufixo VN MILLENNIUM FARIA LIMA",
+        "produto": "Z (VN MILLENNIUM FARIA LIMA); NM_CEDENTE BBZ",
+        "descricao": "AA: COTA MM/AAAA - N no template; regra BBZ vigente COTA MM/AAAA sem sufixo"
+      }
+    }
   }
 ]

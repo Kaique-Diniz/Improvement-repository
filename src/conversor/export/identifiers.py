@@ -112,7 +112,7 @@ class PerfilIdentificadores(Modelo):
     largura_unidade: Annotated[int, Field(strict=True, ge=1, le=12)]
     torres: dict[str, str]
     evidencia: EvidenciaCodificacao
-    codificador: Literal['torre_unidade', 'bloco_unidade_sufixo', 'unidade_sufixo', 'bloco_unidade_textual', 'bloco_tipo_unidade', 'forest_hill_documental', 'oma_documental', 'vero_documental', 'itajuba_documental', 'beach_parque_documental', 'do_it_documental', 'otac_wish_documental', 'solar_dunas_documental', 'nova_klabin_documental', 'eliza_miranda_documental', 'parque_dos_rios_documental', 'vila_nova_leopoldina_documental', 'george_v_documental', 'juliana_iii_documental'] = 'torre_unidade'
+    codificador: Literal['torre_unidade', 'bloco_unidade_sufixo', 'unidade_sufixo', 'bloco_unidade_textual', 'bloco_tipo_unidade', 'forest_hill_documental', 'oma_documental', 'vero_documental', 'itajuba_documental', 'beach_parque_documental', 'do_it_documental', 'otac_wish_documental', 'solar_dunas_documental', 'nova_klabin_documental', 'eliza_miranda_documental', 'parque_dos_rios_documental', 'vila_nova_leopoldina_documental', 'george_v_documental', 'juliana_iii_documental', 'pablo_picasso_documental', 'mediterraneo_documental', 'soho_documental', 'via_alto_mapendi_documental', 'vila_borghese_documental'] = 'torre_unidade'
     formatos_unidade: tuple[FormatoTipoUnidade, ...] = ()
     sufixo_cedente: Texto | None = None
     # 'natureza_bbz_ou_vencimento': cota comprovada pelo histórico BBZ prevalece;
@@ -162,6 +162,36 @@ class PerfilIdentificadores(Modelo):
                     or self.condominio_id != 'cond_zangari_george_v_itaim' or self.administradora_id != 'adm_zangari'
                     or self.largura_unidade != 4):
                 raise ValueError('GEORGE_V_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'pablo_picasso_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != '1358'
+                    or self.condominio_id != 'condominio_residencial_pablo_picasso' or self.administradora_id != 'adm_conac'
+                    or self.largura_unidade != 4):
+                raise ValueError('PABLO_PICASSO_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'mediterraneo_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'MEDITERRÂNEO'
+                    or self.condominio_id != 'cond_propstarter_mediterraneo' or self.administradora_id != 'adm_propstarter'
+                    or self.largura_unidade != 4):
+                raise ValueError('MEDITERRANEO_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'via_alto_mapendi_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'VIA ALTO MAPENDI 2'
+                    or self.condominio_id != 'cond_bcf_via_alto_mapendi_2' or self.administradora_id != 'adm_bcf'
+                    or self.largura_unidade != 4):
+                raise ValueError('VIA_ALTO_MAPENDI_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'vila_borghese_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'CONDOMINIO EDIFICIO VILA BORGHESE'
+                    or self.condominio_id != 'cond_concisa_vila_borghese' or self.administradora_id != 'adm_concisa'
+                    or self.largura_unidade != 4):
+                raise ValueError('VILA_BORGHESE_PERFIL_DOCUMENTAL_INCOMPATIVEL')
+            return self
+        if self.codificador == 'soho_documental':
+            if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'CONDOMINIO SOHO RESIDENCE'
+                    or self.condominio_id != 'cond_cipa_soho_residence' or self.administradora_id != 'adm_cipa'
+                    or self.largura_unidade != 4):
+                raise ValueError('SOHO_PERFIL_DOCUMENTAL_INCOMPATIVEL')
             return self
         if self.codificador == 'juliana_iii_documental':
             if (self.torres or self.formatos_unidade or self.sufixo_cedente != 'RESIDENCIAL JULIANA III'
@@ -272,6 +302,41 @@ class PerfilIdentificadores(Modelo):
             from conversor.domain.george_v import complemento_unidade as complemento_gv
             try:
                 complemento = complemento_gv(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'pablo_picasso_documental':
+            from conversor.domain.pablo_picasso import complemento_unidade as complemento_pp
+            try:
+                complemento = complemento_pp(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'mediterraneo_documental':
+            from conversor.domain.mediterraneo import complemento_unidade as complemento_md
+            try:
+                complemento = complemento_md(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'vila_borghese_documental':
+            from conversor.domain.vila_borghese import complemento_unidade as complemento_vila_borghese
+            try:
+                complemento = complemento_vila_borghese(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'via_alto_mapendi_documental':
+            from conversor.domain.via_alto_mapendi import complemento_unidade as complemento_via_alto
+            try:
+                complemento = complemento_via_alto(unidade.bloco_original, unidade.unidade_original)
+            except ValueError:
+                raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
+            return f'{complemento}-{self.sufixo_cedente}', complemento
+        if self.codificador == 'soho_documental':
+            from conversor.domain.soho import complemento_unidade as complemento_soho
+            try:
+                complemento = complemento_soho(unidade.bloco_original, unidade.unidade_original)
             except ValueError:
                 raise ErroLeitura('UNIDADE_SEM_CODIFICACAO_DOCUMENTAL') from None
             return f'{complemento}-{self.sufixo_cedente}', complemento

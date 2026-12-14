@@ -8,7 +8,7 @@ from .do_it_xlsx import CODIGO_TECNICO, LeitorDoItXLSX, identificar
 from .do_it_cadastro import LeitorCadastroDoIt
 from .text_support import ErroLeitura
 
-PERFIS_EXP04=('on_brooklin','citzy_paulista','panorama_diadema_club','do_it_pinheiros','piscine_home_resort','on_melo_alves','vila_nova_leopoldina_i','jardins_do_brasil_reserva','mariana_tower','spazio_dell_acqua')
+PERFIS_EXP04=('on_brooklin','citzy_paulista','panorama_diadema_club','do_it_pinheiros','piscine_home_resort','on_melo_alves','vila_nova_leopoldina_i','jardins_do_brasil_reserva','mariana_tower','spazio_dell_acqua','living_magic','vn_millennium_faria_lima')
 
 
 def codigos_documentados(perfil):

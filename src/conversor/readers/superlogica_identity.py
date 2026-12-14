@@ -20,7 +20,8 @@ def eh_superlogica(conteudo):
 
 def leitor(perfil, cadastro):
     classe = LeitorSuperlogica045A if cadastro else LeitorSuperlogica003A
-    return classe(perfil['nome_impresso'], perfil['codigo_relatorio'])
+    return classe(perfil['nome_impresso'], perfil['codigo_relatorio'],
+                  perfil.get('superlogica_formato_unidade', 'numero_bloco'))
 
 
 def reconhecer_superlogica(conteudo, perfis, *, cadastro=False, escolha=None):

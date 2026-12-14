@@ -112,11 +112,13 @@ def eh_relatorio(conteudo):
 
 
 def normalizar_telefone(valor):
-    """DDD explícito escrito como "11)", "(11)" ou "11 - " vira "(11) "; "99999 9999" vira "99999-9999".
+    """DDD explícito escrito como "11)", "(11)" ou "11 - " vira "(11) "; "99999 9999" vira "99999-9999";
+    DDD colado ao número ("1199999-9999", "113333-4444": 10/11 dígitos) vira "(11) 99999-9999".
 
     Só reescreve a grafia: não completa dígitos nem cria DDD ausente.
     """
-    valor = re.sub(r'^\(?([0-9]{2})\)\s*', r'(\1) ', valor.strip())
+    valor = re.sub(r'^([0-9]{2})([0-9]{4,5}-[0-9]{4})$', r'(\1) \2', valor.strip())
+    valor = re.sub(r'^\(?([0-9]{2})\)\s*', r'(\1) ', valor)
     valor = re.sub(r'^([0-9]{2})\s+-\s+(?=[0-9])', r'(\1) ', valor)
     return re.sub(r'(?<![0-9])([0-9]{4,5}) ([0-9]{4})(?![0-9])', r'\1-\2', valor)
 

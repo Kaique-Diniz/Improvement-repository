@@ -54,6 +54,8 @@ from conversor.readers.habita_closing import conferir_fechamento_habita
 from conversor.readers.operational import GRAMATICAS, RegistroLeitores, validar_assinatura_para_leitura
 from conversor.readers.bbz_xlsx import LeitorBBZXLSX, LeitorBBZPDF, identificar as identificar_bbz
 from conversor.readers.bbz_cadastro import LeitorCadastroBBZ, identificar as identificar_cadastro_bbz, conferir_emissoes, codigo_origem as codigo_origem_bbz
+from conversor.readers.relacao_condominos_pdf import (FORMATO as FORMATO_RELACAO_CONDOMINOS,
+    LeitorRelacaoCondominos, reconhecer as reconhecer_relacao_condominos)
 from conversor.readers.webminio_cadastro import (FORMATO as FORMATO_CADASTRO_WEBMINIO, LeitorCadastroWebminio,
     reconhecer as reconhecer_cadastro_webminio)
 from conversor.readers.text_support import ContextoLeitura, ErroLeitura
@@ -91,10 +93,19 @@ from conversor.readers.condominio21_cadastro import LeitorCadastroCondominio21
 from conversor.readers.condominio21_identity import reconhecer_condominio21, identificar_financeiro as identificar_c21, identificar_cadastro as identificar_cadastro_c21
 from conversor.application.condominio21 import associar as associar_c21
 from conversor.readers.superlogica_identity import reconhecer_superlogica, eh_superlogica, leitor as leitor_superlogica
+from conversor.readers.superlogica_pdf import (eh_superlogica_pdf, leitor as leitor_superlogica_pdf,
+    reconhecer as reconhecer_superlogica_pdf)
 from conversor.readers.nova_klabin_identity import reconhecer_nova_klabin, eh_nova_klabin
 from conversor.readers.solaris_identity import reconhecer_solaris, eh_solaris, ler_solaris
 from conversor.readers.brcondominio_identity import reconhecer_brcondominio, eh_brcondominio, leitor as leitor_brcondominio
 from conversor.application.brcondominio import associar as associar_brcondominio
+from conversor.application.cipa_cadastro import associar as associar_cipa
+from conversor.application.bcf_cadastro import associar as associar_bcf
+from conversor.readers.bcf_identity import leitor as leitor_bcf, papel_bcf, reconhecer as reconhecer_bcf
+from conversor.application.uniondata_cadastro import associar as associar_union
+from conversor.readers.uniondata_identity import leitor as leitor_union, reconhecer as reconhecer_union
+from conversor.readers.uniondata_pdf import papel_union
+from conversor.readers.cipa_pdf import (leitor as leitor_cipa, papel_cipa, reconhecer as reconhecer_cipa)
 from conversor.readers.zangari_identity import reconhecer_zangari, eh_zangari
 from conversor.readers.zangari_pdf import LeitorZangariPendentes
 from conversor.readers.nova_klabin_cadastro import LeitorCadastroNovaKlabin
@@ -111,7 +122,7 @@ LIMIT = 32 * 1024 * 1024
 class PedidoDiagnostico(Modelo):
     data_ref: Data
     modo: Literal['A', 'B']
-    condominio: Literal['auto', 'tree', 'plaza', 'nova_york', 'innova_blue', 'nova_reboucas', 'edificio_win', 'abrolhos', 'passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque', 'on_brooklin', 'citzy_paulista', 'panorama_diadema_club', 'do_it_pinheiros', 'piscine_home_resort', 'wish_passeio_castanheiras', 'solar_das_dunas', 'nattur_nova_klabin', 'on_melo_alves', 'eliza_miranda_pernambuco', 'parque_dos_rios_i', 'vila_nova_leopoldina_i', 'jardins_do_brasil_amazonia', 'george_v_residence_itaim', 'ibirapuera_park_studios', 'jardins_do_brasil_reserva', 'juliana_iii_2_etapa', 'mariana_tower', 'spazio_dell_acqua'] = 'auto'
+    condominio: Literal['auto', 'tree', 'plaza', 'nova_york', 'innova_blue', 'nova_reboucas', 'edificio_win', 'abrolhos', 'passaredo', 'forest_hill', 'parque_santa_monica', 'vero_encanto', 'itajuba', 'terraco_beach_parque', 'on_brooklin', 'citzy_paulista', 'panorama_diadema_club', 'do_it_pinheiros', 'piscine_home_resort', 'wish_passeio_castanheiras', 'solar_das_dunas', 'nattur_nova_klabin', 'on_melo_alves', 'eliza_miranda_pernambuco', 'parque_dos_rios_i', 'vila_nova_leopoldina_i', 'jardins_do_brasil_amazonia', 'george_v_residence_itaim', 'ibirapuera_park_studios', 'jardins_do_brasil_reserva', 'juliana_iii_2_etapa', 'mariana_tower', 'spazio_dell_acqua', 'edificio_bahia', 'residencial_pablo_picasso', 'living_magic', 'residencial_mediterraneo', 'reserva_marajoara_park', 'soho_residence', 'via_alto_mapendi_2', 'vila_borghese', 'vn_millennium_faria_lima'] = 'auto'
 
 
 def normalizar(s):
@@ -156,6 +167,14 @@ def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil
         return reconhecer_nova_klabin(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
     if conteudo.startswith(b'PK') and eh_superlogica(conteudo):
         return reconhecer_superlogica(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
+    if conteudo.startswith(b'%PDF-') and eh_superlogica_pdf(conteudo):
+        return reconhecer_superlogica_pdf(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
+    if papel_cipa(conteudo):
+        return reconhecer_cipa(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
+    if papel := papel_bcf(conteudo):
+        return reconhecer_bcf(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado, papel=papel)
+    if papel := papel_union(conteudo):
+        return reconhecer_union(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado, papel=papel)
     if conteudo.startswith(b'%PDF-') and eh_zangari(conteudo):
         return reconhecer_zangari(conteudo, PERFIS, cadastro=cadastro, escolha=perfil_informado)
     if conteudo.startswith(b'%PDF-') and eh_brcondominio(conteudo):
@@ -178,6 +197,13 @@ def reconhecer(conteudo, *, cadastro=False, repositorio_identidades=None, perfil
                 if erro_portal.codigo!='FORMATO_DESCONHECIDO':raise
             else:
                 if portal:return portal
+            # Relação de Condôminos Simplificada (código e nome impressos): perfis habilitados.
+            try:
+                relacao=reconhecer_relacao_condominos(conteudo,PERFIS,escolha=perfil_informado)
+            except ErroLeitura as erro_relacao:
+                if erro_relacao.codigo!='FORMATO_DESCONHECIDO':raise
+            else:
+                if relacao:return relacao
         else:
             exp04=reconhecer_exp04(conteudo,PERFIS,cadastro=True,escolha=perfil_informado,
                 identidade=(identificacao['codigo'],identificacao['nome']))
@@ -299,6 +325,12 @@ def ler(conteudo, perfil, codigo, leitor, papel, arquivo_id=None):
         if papel != 'cadastro' or perfil.get('cadastro_portal_webminio') is not True or perfil['familia'] not in ('bbz', 'bbz_exp04'):
             raise ErroLeitura('WEBMINIO_CADASTRO_NAO_HABILITADO_PARA_O_PERFIL')
         return LeitorCadastroWebminio().ler(conteudo, contexto=ctx), ctx
+    if leitor == FORMATO_RELACAO_CONDOMINOS:
+        # Complemento cadastral sem documento; nunca lê financeiro e só para perfis habilitados.
+        if (papel != 'cadastro' or perfil.get('cadastro_relacao_condominos') is not True
+                or perfil['familia'] not in ('bbz', 'bbz_exp04')):
+            raise ErroLeitura('RELACAO_CONDOMINOS_NAO_HABILITADA_PARA_O_PERFIL')
+        return LeitorRelacaoCondominos().ler(conteudo, contexto=ctx), ctx
     if perfil.get('etapa')=='EXP04':
         if perfil['familia']=='do_it_exp04':
             parser=LeitorCadastroDoIt()if papel=='cadastro'else LeitorDoItXLSX()
@@ -327,6 +359,26 @@ def ler(conteudo, perfil, codigo, leitor, papel, arquivo_id=None):
         parser = leitor_superlogica(perfil, papel == 'cadastro')
         if leitor != parser.formato_id:
             raise ErroLeitura('SL_LEITOR_DE_OUTRO_PAPEL')
+        return parser.ler(conteudo, contexto=ctx), ctx
+    if perfil['familia'] == 'cipa_pdf':
+        parser = leitor_cipa(papel == 'cadastro')
+        if leitor != parser.formato_id:
+            raise ErroLeitura('CIPA_LEITOR_DE_OUTRO_PAPEL')
+        return parser.ler(conteudo, contexto=ctx), ctx
+    if perfil['familia'] == 'bcf':
+        parser = leitor_bcf(papel == 'cadastro')
+        if leitor != parser.formato_id:
+            raise ErroLeitura('BCF_LEITOR_DE_OUTRO_PAPEL')
+        return parser.ler(conteudo, contexto=ctx), ctx
+    if perfil['familia'] == 'uniondata':
+        parser = leitor_union(papel == 'cadastro')
+        if leitor != parser.formato_id:
+            raise ErroLeitura('UNION_LEITOR_DE_OUTRO_PAPEL')
+        return parser.ler(conteudo, contexto=ctx), ctx
+    if perfil['familia'] == 'superlogica_pdf':
+        parser = leitor_superlogica_pdf(perfil, papel == 'cadastro')
+        if leitor != parser.formato_id:
+            raise ErroLeitura('SL_PDF_LEITOR_DE_OUTRO_PAPEL')
         return parser.ler(conteudo, contexto=ctx), ctx
     if perfil['familia'] == 'zangari_pdf':
         if papel == 'cadastro' or leitor != LeitorZangariPendentes.formato_id:
@@ -663,7 +715,8 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
             lotes_cadastrais.append(segmento['cadastro'])
             fontes.append({'papel': 'cadastro', 'sha256': sha256(conteudo_cadastro).hexdigest(), 'leitor': lc + '@1',
                            'codigo_origem': segmento['codigo_origem'], 'segmento': segmento['rotulo']})
-        lote, cadastro_bbz = cruzar_cadastros_bbz_compostos(lote, segmentos, endereco_configurado=padrao_endereco)
+        if perfil['familia'] != 'cipa_pdf':
+            lote, cadastro_bbz = cruzar_cadastros_bbz_compostos(lote, segmentos, endereco_configurado=padrao_endereco)
         cad = unir_lotes(lotes_cadastrais)
         cadastro = cadastro or cadastros_adicionais[0]
     elif cadastro:
@@ -720,7 +773,7 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
                     retencoes_do_snapshot(snapshot_vinculos,lote_extraido,codigo))
         elif cad is not None and perfil['familia']=='do_it_exp04':
             lote, associacoes_doit = associar_doit(lote, cad, mapa_divisoes=perfil.get('mapa_divisoes_cadastro'))
-        elif cad is not None and perfil['familia'] not in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21', 'oma_nova_klabin', 'brcondominio_pdf'):
+        elif cad is not None and perfil['familia'] not in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21', 'oma_nova_klabin', 'brcondominio_pdf', 'cipa_pdf', 'bcf', 'uniondata'):
             lote = cruzar_cadastro(lote, cad)
         if cad is not None:
             fontes.append({'papel': 'cadastro', 'sha256': sha256(cadastro).hexdigest(), 'leitor': lc + '@1'})
@@ -743,6 +796,13 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
     if perfil['familia'] == 'oma_nova_klabin':
         lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_nova_klabin(lote, cad)
     dados_c21 = {}
+    if perfil['familia'] == 'cipa_pdf':
+        # Cada segmento já foi lido com o seu próprio cadastro (unidades com ids por código).
+        lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_cipa(lote, cad)
+    if perfil['familia'] == 'bcf':
+        lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_bcf(lote, cad)
+    if perfil['familia'] == 'uniondata':
+        lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_union(lote, cad)
     if perfil['familia'] == 'brcondominio_pdf':
         lote, pessoas_passaredo, resumo_passaredo, revisao_passaredo = associar_brcondominio(
             lote, cad, tipos_proprietario=tuple(perfil.get('brcondominio_tipos_proprietario', ('Proprietário',))))
@@ -792,7 +852,7 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
         ocorrencias.extend(conferencia.ocorrencias_revisao(processamento_id=processamento_id))
     if historico:
         ocorrencias.extend(historico)
-    reavaliacoes = [] if perfil['familia'] in ('bbz', 'bbz_exp04', 'do_it_exp04', 'passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21', 'oma_nova_klabin', 'brcondominio_pdf') else reavaliar_pendencias_cadastrais(lote, historico, cadastro=cad)
+    reavaliacoes = [] if perfil['familia'] in ('bbz', 'bbz_exp04', 'do_it_exp04', 'passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21', 'oma_nova_klabin', 'brcondominio_pdf', 'cipa_pdf', 'bcf', 'uniondata') else reavaliar_pendencias_cadastrais(lote, historico, cadastro=cad)
     reavaliadas = {r['ocorrencia_id'] for r in reavaliacoes}
     fechamento = (conferir_fechamento_habita(conteudo, contexto=ctx, lote=lote, ocorrencias=ocorrencias)
         if perfil['id'] == 'tree' and leitor == 'habita_composicao_real_v1' else None)
@@ -898,10 +958,10 @@ def _analisar(conteudo, pedido: PedidoDiagnostico, *, processamento_id, destino,
             original_c21 = dados_c21[b.id]
             decisoes[-1]['lancamento_original_condominio21'] = {k: original_c21[k] for k in
                 ('unidade_cabecalho', 'sacado', 'mes_ref', 'vencimento', 'componentes')}
-        if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21', 'oma_nova_klabin', 'brcondominio_pdf'):
+        if perfil['familia'] in ('passaredo', 'forest_hill', 'oma', 'lello_vero', 'bn_planner', 'habitacional_beach', 'condominio21', 'oma_nova_klabin', 'brcondominio_pdf', 'cipa_pdf', 'bcf', 'uniondata'):
             decisoes[-1]['alertas_cadastrais'] = sorted(set(decisoes[-1]['alertas_cadastrais'] + [
                 r.codigo for r in lote.ressalvas if r.registro_id in (b.id, u.id)
-                and r.codigo.startswith(('PASSAREDO_','OMA_','VERO_','ITAJUBA_','BPQ_','C21_','NK_','BRC_')) and r.gravidade != 'informativo']))
+                and r.codigo.startswith(('PASSAREDO_','OMA_','VERO_','ITAJUBA_','BPQ_','C21_','NK_','BRC_','CIPA_','BCF_','UNION_')) and r.gravidade != 'informativo']))
         if b.id in dados_beach:
             decisoes[-1]['recibo_original'] = dados_beach[b.id]['recibo_original']
         if escopo_destino and repositorio_vinculos:

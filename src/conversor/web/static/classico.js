@@ -28,7 +28,7 @@ function syncControls(){
   for(const id of ['salvar-endereco','salvar-mapeamento'])$(id).disabled=busy||!ctx||configConflict;
   $('recarregar-endereco').disabled=converting||configBusy||reloading||!ctx;
   $('identificar-novamente').disabled=converting||configBusy||uncertainConversion||!sessionAvailable||!$('inadimplencia').files.length||identityState==='analisando';
-  for(const id of ['inadimplencia','cadastro','referencia','inadimplencia_adicional','cadastro_adicional'])$(id).disabled=converting||configBusy||uncertainConversion;
+  for(const id of ['inadimplencia','cadastro','referencia','inadimplencia_adicional','inadimplencia_adicional_2','cadastro_adicional','cadastro_adicional_2'])$(id).disabled=converting||configBusy||uncertainConversion;
   for(const b of $('confirmacao-opcoes').children)b.disabled=identityState!=='confirmacao'||busy;
   if(current&&details&&!converting&&!downloading)renderValidation();else $('download').disabled=true;
   $('descartar').disabled=converting||downloading;
@@ -366,7 +366,7 @@ async function convert(demo=false){
     await sessionReady;if(!sessionAvailable)throw safeError('AUTENTICACAO_NECESSARIA',401);
     $('erro').hidden=true;const body=new FormData();
     if(demo){$('data-ref').value='2026-10-21';body.append('data_ref','2026-10-21');body.append('modo',document.querySelector('[name=modo]:checked').value);}
-    else{for(const role of ['inadimplencia','cadastro','referencia','inadimplencia_adicional','cadastro_adicional'])if($(role).files[0])body.append(role,$(role).files[0]);body.append('data_ref',$('data-ref').value);body.append('modo',document.querySelector('[name=modo]:checked').value);body.append('condominio',config.perfil);body.append('contexto',ctx);}
+    else{for(const role of ['inadimplencia','cadastro','referencia','inadimplencia_adicional','inadimplencia_adicional_2','cadastro_adicional','cadastro_adicional_2'])if($(role).files[0])body.append(role,$(role).files[0]);body.append('data_ref',$('data-ref').value);body.append('modo',document.querySelector('[name=modo]:checked').value);body.append('condominio',config.perfil);body.append('contexto',ctx);}
     if(current){try{await api(`/api/conversoes/${current.id}`,{method:'DELETE'});}catch(e){if(e.status!==404)throw e;}clearResult();}
     $('progresso').hidden=false;$('vazio').hidden=true;
     posted=true;current=await(await api(demo?'/api/exemplo':'/api/conversoes',{method:'POST',body})).json();scheduleExpiry();

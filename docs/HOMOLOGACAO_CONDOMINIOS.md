@@ -28,6 +28,15 @@ aqui ficam apenas hashes e contagens agregadas.
 | RESIDENCIAL PARQUE DOS RIOS I | `parque_dos_rios_i` | Implementado em 11/12/2026; conferido com o template de outubro; homologação pelo responsável pendente | Não executada |
 | RESIDENCIAL ELIZA MIRANDA – CONDOMÍNIO PERNAMBUCO | `eliza_miranda_pernambuco` | Implementado em 11/12/2026; conferido com o template de novembro; homologação pelo responsável pendente | Não executada |
 | CONDOMINIO ON MELO ALVES | `on_melo_alves` | Implementado em 11/12/2026; conferido com o template de outubro; homologação pelo responsável pendente | Não executada |
+| VN MILLENNIUM FARIA LIMA (BBZ) | `vn_millennium_faria_lima` | Implementado em 14/12/2026; conferido com os templates de outubro e dezembro; política CONFIRMADA e integração APROVADA pelo responsável | Não executada |
+| CONDOMINIO EDIFICIO VILA BORGHESE (Concisa / Union Data) | `vila_borghese` | Implementado em 14/12/2026; conferido com os templates de novembro e dezembro | Não executada |
+| GRUPAMENTO RESIDENCIAL VIA ALTO MAPENDI 2 (BCF) | `via_alto_mapendi_2` | Implementado em 14/12/2026; conferido com os templates de novembro e dezembro | Não executada |
+| CONDOMINIO SOHO RESIDENCE (CIPA) | `soho_residence` | Implementado em 14/12/2026 (fonte composta: Residence + Lojas + Salas); conferido com os templates de outubro e dezembro | Não executada |
+| CONDOMINIO RESERVA MARAJOARA PARK (BERVEL) | `reserva_marajoara_park` | Implementado em 14/12/2026; conferido com os templates de novembro e dezembro | Não executada |
+| COND. RES. MEDITERRANEO (PROPSTARTER) | `residencial_mediterraneo` | Implementado em 14/12/2026; conferido com os templates de novembro e dezembro; prazo 60 decidido pelo responsável (conflito com a régua registrado) | Não executada |
+| LIVING MAGIC (BBZ) | `living_magic` | Implementado em 14/12/2026; conferido com os templates de novembro e dezembro; política CONFIRMADA e integração APROVADA pelo responsável | Não executada |
+| CONDOMINIO DO EDIFICIO RESIDENCIAL PABLO PICASSO (CONAC IMOVEIS) | `residencial_pablo_picasso` | Implementado em 14/12/2026; conferido com os templates de outubro e dezembro (somente diagnóstico) | Não executada |
+| CONDOMINIO EDIFICIO BAHIA (FA CONDOMINIAL) | `edificio_bahia` | Implementado em 14/12/2026; conferido com os templates de outubro e dezembro (somente diagnóstico) | Não executada |
 | NATTUR NOVA KLABIN | `nattur_nova_klabin` | Implementado em 11/12/2026; conferido com o template de novembro; homologação pelo responsável pendente | Não executada |
 | TREE MORUMBI, PLAZA MAYOR, NOVA YORK, INNOVA BLUE, NOVA REBOUÇAS, EDIFÍCIO WIN, PASSAREDO, FOREST HILL, PARQUE SANTA MÔNICA, VERO ENCANTO, ITAJUBÁ, TERRAÇO BEACH PARQUE | diversos | Perfis e saídas configurados; sem homologação humana registrada | Não executada |
 
@@ -258,6 +267,350 @@ Identidade pela administradora e pelo nome do condomínio impressos em todas as 
   responsável múltiplo) e 9 diferem porque o template usa o documento de outro nome.
 - **Endereço:** R. PASSEIO DAS CASTANHEIRAS, 215 · Parque Faber Castel I · São Carlos/SP ·
   13561353 (do template), salvo no cadastro local de endereços.
+
+## VN MILLENNIUM FARIA LIMA (BBZ) — implementado em 14/12/2026
+
+Leitores BBZ existentes (inadimplência XLSX e "Relatório de Unidades" em PDF), código 1019,
+"CONDOMINIO VN MILLENNIUM FARIA LIMA" nos dois arquivos; perfil EXP04 `vn_millennium_faria_lima`.
+
+- **Status:** política de cobrança CONFIRMADA e integração APROVADA pelo responsável em 14/12/2026.
+- **Prazo:** atraso estritamente superior a 30 dias (régua de 14/12/2026 revisada, linha 244:
+  extrajudicial 30, judicial 60).
+- **Inadimplência:** 66 unidades, 258 recibos, R$ 342.240,71 (todos os recibos e o fechamento
+  reconciliados pelo leitor BBZ). Cadastro: 393 unidades.
+- **Identificadores:** blocos H e P com número de seis dígitos → `BLH-UNI1502`, `BLP-UNI2902`;
+  loja `LJ0001` → `BLLJ-UNI0001`; sufixo `VN MILLENNIUM FARIA LIMA`; NM_CEDENTE `BBZ`. Descrição
+  pela política BBZ 1.6.0 (`COTA MM/AAAA`, sem o sufixo `- N` do template).
+- **Conversão real, template de dezembro** (ref. 14/12/2026, modos A e B): 216 de 216 dívidas
+  (R$ 269.428,06) com código, vencimento e valor iguais; nome igual nas 216 linhas; CPF igual em
+  200 (11 vazios no template, 5 vazios na saída); 1º telefone igual em 211 e 1º e-mail em 206 (nos
+  8 restantes o e-mail da saída está na lista do template, em outra ordem). Modo B acrescenta
+  42 linhas cadastrais. Descrição `COTA MM/AAAA`, sem o `- N` do template.
+- **Template de outubro** (ref. 14/10/2026): 162 das 214 dívidas do template ainda constam no
+  relatório de dezembro (52 saíram e 2 aparecem só na saída); nome diferente em 9 linhas e CPF em
+  15, por ser um cadastro mais antigo que o atual.
+- **Endereço:** Rua Chilon · Vila Olímpia · São Paulo/SP (do template), salvo no cadastro local
+  de endereços.
+
+## CONDOMINIO EDIFICIO VILA BORGHESE (Concisa / Union Data) — implementado em 14/12/2026
+
+Primeiro condomínio da Concisa Adm. e Neg. Imobiliários (sistema Union Data, família
+`uniondata`): `uniondata_debito_atualizado_pdf_v1` ("Relatório de Débito Atualizado
+Monetariamente", Cndr018) e `uniondata_condominos_simples_pdf_v1` ("Relatório de Condôminos
+Simples", Cndr033). PDFs de texto ("Microsoft Print to PDF"), sem barreira especial no upload.
+
+- **Identidade:** os dois relatórios imprimem código e nome do condomínio (`172 - COND.EDIF.VILA
+  BORGHESE`; o cadastro imprime `0172`), que precisam coincidir com o perfil.
+- **Inadimplência:** 23 unidades, 145 recibos, 477 verbas, principal R$ 207.278,63 (Total Geral
+  atualizado R$ 303.639,21, data-base "Cálculo até 11/12/2026"). Valor = soma dos "Principal"
+  das verbas; multa, correção e juros ficam separados. Cada verba, cada recibo, cada unidade
+  (Subtotal) e o Total Geral são conferidos. A ordem das colunas de encargos foi confirmada pela
+  aritmética: a multa é exatamente 2% do principal nas 477 verbas, e a coluna de juros cresce
+  ~1% ao mês. Unidades "* Jurídico" (14) entram como as demais, como nos templates.
+- **Prazo:** atraso estritamente superior a 30 dias (régua de 14/12/2026 revisada, linha 219:
+  extrajudicial 30, judicial 60). Os dois templates usam 30 dias também para as unidades em
+  cobrança judicial.
+- **Identificadores:** "Bloco: 1/2/3" (cadastro "01/02/03") → BLA/BLB/BLC, como em todas as
+  unidades dos templates; `Condômino: 0104` → `BLA-UNI0104-CONDOMINIO EDIFICIO VILA BORGHESE`.
+  Exceção confirmada pelo usuário: 4 contratos já existentes usam 5 dígitos nos dois templates
+  (`BLA-UNI00203`, `BLB-UNI00407`, `BLC-UNI00910`, `BLC-UNI01111`) e são reproduzidos por lista
+  fechada; qualquer outra unidade usa 4 dígitos. NM_CEDENTE `CONCISA`, PRODUTO `CONDOMINIO
+  EDIFICIO VILA BORGHESE`, descrição `COTA MM/AAAA - N` pelo mês do vencimento.
+- **Cadastro e contatos:** 164 fichas (160 apartamentos e 4 registros sem código: gerência,
+  síndico e vagas). Só a ficha com o MESMO nome do condômino na MESMA unidade fornece CPF/CNPJ,
+  telefones ("Telefone" e depois "Cel.:", DDD só quando impresso) e até 3 e-mails na ordem
+  impressa. Correspondência e telefones do financeiro, RG e endereço da ficha não são usados.
+  O extrator junta os espaços duplos entre telefones, então cada número é reconhecido pelo
+  padrão; uma sobra com dígitos (número de 7 dígitos) fica em alerta. 2 unidades fora do
+  template têm nome diferente no cadastro (uma abreviada, outra com outro nome) e ficam em
+  revisão sem associação.
+- **Comparação com o template de dezembro** (ref. 14/12/2026, modos A e B): 133 dívidas,
+  R$ 186.747,47, exatamente as do template; CEDENTE, NOME, CPF, FONE1, EMAIL1, contrato, produto
+  e descrição completa (com a numeração) idênticos nas 133, e as listas completas de telefones e
+  e-mails iguais nas 16 unidades. Modo B: +12 linhas.
+- **Comparação com o template de novembro** (ref. 14/11/2026): 126 das 127 dívidas (a restante
+  não consta mais do relatório de dezembro); diferenças de contato vêm do cadastro mais antigo
+  usado naquele mês.
+- **Endereço:** Rua Vergueiro, 3645 · Vila Mariana · São Paulo/SP · 04101300 (do template),
+  salvo no cadastro local de endereços.
+
+## GRUPAMENTO RESIDENCIAL VIA ALTO MAPENDI 2 (BCF) — implementado em 14/12/2026
+
+Primeiro condomínio da BCF Consultoria Imobiliária (família `bcf`):
+`bcf_relatorio_devedores_xlsx_v1` ("RelatorioDevedores", XLSX) e
+`bcf_relatorio_unidades_pdf_v1` ("RELATÓRIO DE UNIDADES", cadastro em PDF).
+
+- **Identidade:** o financeiro não imprime condomínio nem data-base. Vale o hash homologado ou
+  a confirmação do usuário na tela, entre os perfis BCF. O cadastro imprime código e nome
+  (`1100 · VIA ALTO MAPENDI 2`), que precisam coincidir com o perfil. Nome de arquivo nunca
+  comprova a associação.
+- **Inadimplência:** 48 unidades, 147 recibos, R$ 137.545,41. Valor = `Vl. Recibo` (soma das
+  verbas, original); multa, juros e correção ficam separados (negativos nos acordos com
+  desconto). Cada verba, cada recibo e os resumos de unidade, bloco e geral são conferidos.
+  Recibos com cobrança "J" (27) e de acordo (19) entram como os demais, como no template, e
+  ficam marcados na auditoria.
+- **Cadastro em PDF Type3:** impressão Ghostscript sem mapa de caracteres (o texto extraído
+  vira nomes de glifos). O caractere vem da forma de cada glifo, por uma tabela fechada de
+  98 formas conferidas visualmente; glifo fora da tabela interrompe a leitura. Os 256 CPFs/CNPJs
+  decodificados têm dígito verificador válido. `startxref` deslocado: a sondagem do upload
+  continua estrita, e só o relatório BCF reconhecido passa pela leitura tolerante, com as
+  mesmas barreiras. Sem numeração de páginas: a completude é conferida pelas contagens
+  impressas (5 blocos, 265 unidades, unidades por bloco).
+- **Prazo:** atraso estritamente superior a 30 dias (régua de 14/12/2026, linha 121); o
+  template de dezembro reproduz esse corte.
+- **Identificadores:** unidade 101 do `BLOCO 1` → `BL01-UNI0101-VIA ALTO MAPENDI 2`. O
+  financeiro grava a unidade como número; o cadastro imprime `0101`. NM_CEDENTE `BCF
+  CONSULTORIA IMOBILIARIA`, PRODUTO `COND. DO GRUPAMENTO RESIDENCIAL VIA ALTO MAPENDI 2`.
+  Descrição `COTA MM/AAAA - N` pelo mês do vencimento, como nos templates; o histórico com a
+  competência fica na auditoria.
+- **Cadastro e contatos:** só a ficha de proprietário/coproprietário com o MESMO nome do
+  proprietário do financeiro, na MESMA unidade, fornece CPF/CNPJ, telefones e e-mails.
+  Inquilinos (2) e outros nomes ficam só na auditoria. E-mails da linha de contatos do próprio
+  financeiro vêm primeiro (como no template), só quando o pagador é o proprietário; telefones
+  vêm da ficha, celulares primeiro. RG, nascimento e endereço da ficha não são usados.
+- **Comparação com o template de dezembro** (ref. 14/12/2026, modos A e B): 111 dívidas,
+  R$ 95.761,47, exatamente as do template; CEDENTE, NOME, NM_CONTRATO, PRODUTO e mês da descrição
+  idênticos em todas. CPF igual em 100 (nas outras 11 o template está vazio e a ficha tem
+  documento válido); EMAIL1 igual em 110 (1 vazio: o e-mail da fonte é inválido no financeiro e
+  no cadastro); FONE1 igual em 105 (nas outras 6 o template está vazio). Modo B: +36 linhas.
+- **Comparação com o template de novembro** (ref. 14/11/2026): 100 dívidas em comum. Das 2 que
+  só o template tem, uma já não consta do relatório de dezembro (paga) e a outra consta com
+  outro valor (é a única dívida que só a saída tem).
+- **Endereço:** Rua Macembu, 369 · Taquara · Rio de Janeiro/RJ · 22710241 (do template), salvo
+  no cadastro local de endereços.
+
+## CONDOMINIO SOHO RESIDENCE (CIPA) — implementado em 14/12/2026
+
+Fonte composta CIPA (família `cipa_pdf`), um relatório por segmento:
+`cipa_devedores_reajuste_pdf_v1` ("Relatorio de Devedores com Reajuste") e
+`cipa_relatorio_condomino_pdf_v1` ("Relatorio de Condomino", cadastro). O financeiro é
+identificado por nome e código impressos (`Soho Residence [ 2575 ]`, `Soho Lojas [ 2584 ]`,
+`Soho Salas [ 2585 ]`).
+O cadastro não traz código: vale o segmento impresso em todos os registros, nunca o nome do
+arquivo. Cada cadastro só é cruzado com as unidades do próprio segmento.
+
+- **Segmentos:** apartamentos (2575), lojas (2584) e salas (2585). Salas integra o condomínio
+  (decisão do responsável, 14/12/2026); fica fora dos templates só porque os 5 recibos
+  (vencidos em 05/12) não cumprem o prazo da régua. `Soho Area Comum [2586]` (devedores são
+  os próprios segmentos, ex.: "Soho Residencial [2575]", R$ 717 mil vencido em 09/2026) é
+  recusado (`CONDOMINIO_DESCONHECIDO_OU_AMBIGUO`). Upload: até três relatórios e três
+  cadastros (campos adicionais e "segundo adicional").
+- **Inadimplência:** valor = `Vl Recibo` (original); correção, multa, juros e taxa de
+  cobrança ficam separados. Cada linha (soma = Valor Total), cada "Total da Unidade" e o
+  "Total do Condominio" são conferidos. Colunas pela borda direita (números alinhados à
+  direita). A unidade que continua na página seguinte repete o cabeçalho. O valor de
+  "Escritorio de Cobranca" sai meia linha abaixo do rótulo e não entra no nome.
+  Residence: 314 unidades, 587 recibos, R$ 1.004.192,15; Lojas: 26 unidades, 29 recibos.
+- **PDF do gerador:** `startxref` gravado deslocado (xref quebrada) nos financeiros e no
+  cadastro do Residence. A sondagem do upload continua estrita; só um PDF reconhecido como
+  relatório CIPA passa por leitura tolerante da xref, com as mesmas barreiras (proteção,
+  limites, página sem texto).
+- **Prazo:** atraso estritamente superior a 30 dias (régua de 14/12/2026, linha 199, CIPA,
+  SOHO RESIDENCE); o template de dezembro reproduz esse corte.
+- **Identificadores:** `APT 304 - 1A` → `BL1A-UNI0304-CONDOMINIO SOHO RESIDENCE` (blocos 1A,
+  1B, 1C, 2A, 2B, 2C); `Loja AB` → `BL00-LJAB-CONDOMINIO SOHO RESIDENCE`; `SL 101` →
+  `BL00-SL0101-CONDOMINIO SOHO RESIDENCE` (decisão do responsável, 14/12/2026: nenhum
+  template traz sala). NM_CEDENTE `CIPA`,
+  PRODUTO `SOHO RESIDENCE`. Descrição `COTA MM/AAAA - N` pelo mês do vencimento (o relatório
+  não imprime competência; o número do recibo fica na auditoria).
+- **Cadastro:** ficha por pessoa (física com CPF, jurídica com CGC/CNPJ), às vezes com várias
+  unidades e vários condôminos por unidade (Residence: 600 fichas, 497 unidades). Só a ficha
+  com o MESMO nome do condômino do financeiro na MESMA unidade fornece CPF/CNPJ, telefones e
+  e-mails (e-mail principal + e-mails com status Ativo; Inativo nunca), como nos templates.
+  Sem ficha com esse nome: associação retida com alerta por título, sem mudar elegibilidade.
+  Senha, login, nascimento, identidade e endereços da ficha não são lidos para a auditoria.
+  O "cadastro 2" (variante só de contatos, mesmas pessoas) também é aceito, sem CPF.
+- **Comparação com o template de dezembro** (ref. 14/12/2026, modos A e B): 281 dívidas,
+  R$ 465.615,40, exatamente as do template; CEDENTE, NOME e NM_DIVIDA_CEDENTE idênticos em
+  todas; CPF igual em 276 (5 que o template deixa vazio recebem o documento válido da ficha
+  com mesmo nome e unidade); telefones idênticos em 59 de 60 unidades e e-mails em 55
+  (3 unidades sem e-mail no template têm e-mail na ficha; 1 e-mail Inativo usado pelo
+  template; 1 de origem não identificada; 1 unidade sem ficha com o nome do condômino).
+  Modo B: +332 linhas cadastrais (+337 com Salas, cujas 5 unidades entram como linhas
+  cadastrais `BL00-SL0xxx`; Salas sem cadastro fornecido, então sem CPF/contatos).
+- **Comparação com o template de outubro** (ref. 31/10/2026): as 206 dívidas geradas estão
+  todas no template; 61 do template já não constam (pagas entre outubro e dezembro).
+- **Endereço:** Avenida Ator José Wilker, 400 · Barra Olímpica · Rio de Janeiro/RJ ·
+  22775024 (dos templates), salvo no cadastro local de endereços.
+
+## CONDOMINIO RESERVA MARAJOARA PARK (BERVEL) — implementado em 14/12/2026
+
+Superlógica impresso em PDF, com leitores próprios (família `superlogica_pdf`):
+`superlogica_w002d_pdf_v1` (inadimplência com composição) e `superlogica_w045a_pdf_v1`
+(contatos das unidades). A identidade vem do rodapé da primeira página,
+`W002D/W045A Reserva Marajoara Park (65)`; as páginas são conferidas por "Página n de N".
+
+- **Inadimplência:** 36 unidades, 273 cobranças, data-base 09/12/2026. Linha a linha:
+  valor + juros + multa + atualização + honorários = total; totais por unidade conferidos.
+  O relatório não tem fechamento geral (registrado como aviso informativo). Uma coluna Total
+  sai cortada na impressão ("…,9"); só é aceita como prefixo exato da soma conferida.
+- **Cobrança:** lançamentos com o mesmo código formam um boleto (cota, fundo de reserva,
+  rateio extra). "Juros Moratórios", "Multas" e "Atualização Monetária" lançados como linha
+  própria são encargos, não valor original (o template confirma em 55 boletos).
+- **Acordo (decisão do responsável, 14/12/2026):** a parcela vale só "Acordos
+  Extrajudiciais"; "Honorário Administrativo Acordo Extrajudicial", "Honorários Advocatícios"
+  e "Custas Processuais" ficam fora do valor e preservados na auditoria, como no template.
+- **Prazo:** atraso estritamente superior a 60 dias (régua de 14/12/2026, linha 233, BERVEL).
+- **Identificadores:** `021 1 CASTANHEIRA` → `BLOCAS-UNI0021-CONDOMINIO RESERVA MARAJOARA
+  PARK`; blocos `1 CASTANHEIRA`, `2 SERINGUEIRA` e `3 PINHEIROS` (OCAS, OSER, OPIN).
+  NM_CEDENTE `BERVEL`.
+- **Descrição:** `COTA MM/AAAA - N` pelo mês do vencimento, como no template (a competência
+  impressa difere do vencimento em 193 cobranças e fica na auditoria).
+- **Cadastro W045A:** 44 contatos (36 proprietários, 8 residentes). Só o proprietário único da
+  unidade é associado, com documento, telefones, e-mails e endereço; residentes ficam na
+  auditoria. Todos os nomes coincidem com o financeiro.
+- **Comparação com o template de dezembro** (ref. 14/12/2026, modos A e B): 238 dívidas,
+  R$ 220.451,82, exatamente as do template; CEDENTE, NOME, CPF, EMAIL1 e NM_DIVIDA_CEDENTE
+  idênticos em todas; FONE1 igual em 233 (5 com o telefone do template em outra posição).
+  Modo B: +26 linhas cadastrais.
+- **Comparação com o template de novembro** (ref. 14/11/2026): 229 dívidas em comum; 28 do
+  template já não constam do relatório (pagas ou com outro valor de acordo).
+- **Endereço:** AV JOAO PEIXOTO VIEGAS, 193 · JARDIM CONSORCIO · SÃO PAULO/SP · 04437000
+  (do template), salvo no cadastro local de endereços.
+
+**Pendente:** homologação dos diagnósticos A/B e teste de importação controlada.
+
+## COND. RES. MEDITERRANEO (PROPSTARTER) — implementado em 14/12/2026
+
+"Relação Analítica de Pendentes" (Inadimplência Zero) em PDF, mesmo leitor do George V e do
+Pablo Picasso (família `zangari_pdf`): código 0020 e nome "COND. RES. MEDITERRANEO" impressos.
+
+- **Inadimplência:** 54 unidades, 257 recibos, R$ 301.060,05; resumo reconciliado. Devedor e
+  CPF no próprio relatório; sem telefones e e-mails (o template também não tem).
+- **Prazo — conflito registrado:** a régua de 14/12/2026 (linha 228, PROPSTARTER, Mediterrâneo)
+  indica cobrança extrajudicial 30, mas os templates de novembro e dezembro só fecham com corte
+  estritamente superior a 60 dias. Com 30 dias entrariam mais 17 recibos (14 cotas de 09/11 e 3
+  cobranças de uso de 20–23/10). Decisão do responsável em 14/12/2026: **60 dias**, conforme os
+  templates. O perfil guarda a linha da régua e os hashes dos templates em `conflito_prazo`.
+- **Identificadores:** bloco 1–4 e unidade com letra e cinco dígitos (`A00013`) →
+  `BL1A-UNI0013-MEDITERRÂNEO`; só os pares comprovados 1A, 2B, 3C e 4D. NM_CEDENTE
+  `PROPSTARTER`; produto `MEDITERRÂNEO`.
+- **Descrição:** `COTA MM/AAAA - N` pelo mês do vencimento (apresentação), inclusive garagem
+  extra, como no template de dezembro; competência não é inferida.
+- **Marcas A/J:** ficam na auditoria e não alteram a elegibilidade (o template as inclui).
+- **Comparação com o template de dezembro** (ref. 09/12 e 14/12/2026): 198 dívidas,
+  R$ 230.498,92, exatamente as do template; CEDENTE, NOME, CPF e NM_DIVIDA_CEDENTE idênticos
+  em todas. Modo B: +46 linhas cadastrais.
+- **Comparação com o template de novembro** (ref. 09/11/2026): 184 dívidas em comum; 32 do
+  template já foram pagas; 3 recibos com marca A não constam dele; o template de novembro
+  ainda usava rótulos EXTRA/sem mês em parte das dívidas.
+- **Endereço:** Rua Sócrates, 853 · Vila Sofia · São Paulo/SP · 04671072 (do template), salvo
+  no cadastro local de endereços.
+
+**Pendente:** confirmação da régua (30 × 60) pela operação, homologação dos diagnósticos A/B e
+teste de importação controlada.
+
+## LIVING MAGIC (BBZ) — implementado em 14/12/2026
+
+Relatório BBZ em XLSX (família `bbz_exp04`), código 1382 (`Condomínio: 1382 - LIVING MAGIC`).
+Política de cobrança CONFIRMADA e integração APROVADA pelo responsável em 14/12/2026.
+
+- **Inadimplência:** 55 unidades, 161 recibos, R$ 131.673,89; recibos e fechamento
+  reconciliados. Política de descrições BBZ 1.6.0: `COTA CONDOMINIAL DEZ/2025` comprova a
+  competência; demais históricos só descrevem a composição.
+- **Prazo:** atraso estritamente superior a 30 dias (régua de 14/12/2026, linha 89, BBZ,
+  LIVING MAGIC: cobrança extrajudicial 30). "CONDOMÍNIO LIVING MAGIC 2" (linha 309) é outro
+  condomínio.
+- **Identificadores:** blocos 01, 02, 03 e DEP, unidade de seis dígitos →
+  `BL{bloco}-UNI{quatro dígitos}-LIVING MAGIC`; NM_CEDENTE `BBZ`; produto `LIVING MAGIC`.
+- **Descrição:** `COTA MM/AAAA` pela competência (regra BBZ, sem sufixo de parcela); o template
+  usa `COTA MM/AAAA - N` com o mesmo mês e natureza.
+- **Cadastro:** "Relação de Condôminos Simplificada" (Inadimplência Zero, PDF de 27/07/2026),
+  com leitor próprio (`relacao_condominos_simplificada_pdf_v1`, habilitado por
+  `cadastro_relacao_condominos`). Identidade pelo código e nome impressos em todas as páginas;
+  533 registros conferidos com "Quantidade de Condômino"; agenda que continua na página
+  seguinte é unida ao registro anterior. Só os contatos do grupo `Cliente:` descrevem o
+  titular; `Unidade:` e `Locatário:` ficam na ficha de auditoria. Associação BBZ por papel
+  (nome e unidade conferidos); 1 unidade com nome divergente fica retida.
+- **CPF:** nenhuma das fontes traz CPF/CNPJ do condômino; coluna vazia com aviso (decisão do
+  responsável, 14/12/2026). O template de dezembro tem CPF em 109 linhas, de outra fonte.
+- **Comparação com o template de dezembro** (ref. 14/12/2026): 119 dívidas, R$ 94.620,68,
+  exatamente as do template; cedente, nome, mês, natureza, FONE1 e EMAIL1 iguais em todas.
+  Modo B: +42 linhas cadastrais.
+- **Comparação com o template de novembro:** 100 dívidas em comum; 12 do template já não
+  constam do relatório; o template de novembro ainda rotulava 20 dívidas como EXTRA.
+- **Endereço:** Avenida Manoel Pedro Pimentel, 101 · Continental · Osasco/SP · 06020194 (do
+  template), salvo no cadastro local de endereços.
+
+**Pendente:** CPF/CNPJ dos condôminos (cadastro BBZ com documentos), homologação dos
+diagnósticos A/B e teste de importação controlada.
+
+## CONDOMINIO DO EDIFICIO RESIDENCIAL PABLO PICASSO (CONAC IMOVEIS) — implementado em 14/12/2026
+
+"Relação Analítica de Pendentes" (Inadimplência Zero) em PDF, o mesmo formato e leitor do
+George V (família `zangari_pdf`). Identidade pelo código e nome impressos em todas as páginas
+(`Condominio: 1471 - Pablo Picasso 1471`). Devedor, documento e contatos vêm do próprio
+relatório; não há cadastro complementar.
+
+- **Inadimplência (posição 14/12/2026):** 27 unidades, 278 recibos, R$ 361.063,48; recibos,
+  unidades, total geral e resumo por tipo (Acordo, Acordo Extrajudicial) reconciliados.
+- **Prazo:** atraso estritamente superior a 91 dias (régua de 14/12/2026, linha 72, Conac
+  imóveis, COD. 1471: cobrança extrajudicial 91). O template de dezembro para em vencimentos
+  até 10/09/2026, coerente com essa regra.
+- **Marcas da legenda:** A (8 recibos) e AE (58) ficam na auditoria e não alteram a
+  elegibilidade; o template de dezembro inclui esses recibos.
+- **Identificadores:** `blo00-uni{andar}{apto}-1358` e `blo00-uniBAR-1358`, em caixa baixa e
+  com o sufixo 1358 como no template (o relatório imprime 1471); complemento sem o sufixo.
+  Codificador `pablo_picasso_documental`: somente bloco 0, unidades 0101..1010 e o literal
+  BAR. NM_CEDENTE `CONAC IMOVEIS`; produto `CONDOMINIO DO EDIFICIO RESIDENCIAL PABLO PICASSO`.
+- **Descrição:** `COTA MM/AAAA - N` com mês/ano do vencimento como apresentação
+  (`vencimento_apresentacao`). O template de dezembro usa `COTA MM/AAAA` pelo vencimento em
+  todas as dívidas; o de outubro ainda marcava 13º salário e custas como EXTRA.
+- **Telefones:** o leitor passou a aceitar o DDD colado ao número (`2199999-0001`,
+  `213333-4444`) como `(21) ...`, só mudando a grafia.
+- **Comparação com o template de dezembro** (ref. 14/12/2026): 241 recibos elegíveis,
+  R$ 309.180,15, o mesmo total do template. 239 iguais um a um (cedente, nome, CPF, mês e
+  valor). Os outros 2 são recibos de 05/01/2024 da mesma unidade que o template somou em uma
+  dívida (R$ 1.276,48 + R$ 456,20 = R$ 1.732,68); o conversor mantém um por recibo. FONE1
+  igual em 172, com o telefone do template entre os da saída em mais 11; uma unidade (56
+  linhas) tem telefone no template que não consta do relatório. Modo B: +21 linhas
+  cadastrais.
+- **Comparação com o template de outubro:** 230 dívidas em comum; o restante é movimento
+  entre os meses.
+- **Endereço:** RUA GUERNICA, 100 · RECREIO DOS BANDEIRANTES · RIO DE JANEIRO/RJ · 22795210
+  (do template), salvo no cadastro local de endereços.
+
+**Pendente:** confirmação do código 1358 (template) frente ao 1471 (relatório) como
+identidade no easyCollector, homologação dos diagnósticos A/B pelo responsável e teste de
+importação controlada.
+
+## CONDOMINIO EDIFICIO BAHIA (FA CONDOMINIAL) — implementado em 14/12/2026
+
+Superlógica 003A/045A em XLSX, como o Solar das Dunas; identidade por relatório, nome e
+código impressos em A1 (`003A COND. BAHIA  (73)`). O perfil declara
+`superlogica_formato_unidade: numero_letra`: a unidade é impressa como `101 A` (número e
+bloco), e o cabeçalho do 003A termina com o código interno da unidade (`(386 )`), preservado
+na auditoria. O Solar das Dunas segue no formato padrão `NNN BLOCO BB`.
+
+- **Inadimplência (base 09/12/2026):** 50 unidades, 335 boletos, principal R$ 145.746,51;
+  totais por unidade e fechamento reconciliados.
+- **Unidades fora do padrão:** `AL`, `PIAUI` e `Vaga Garag 103-H` são lidas como texto, sem
+  bloco e sem código, com alerta crítico `SL_UNIDADE_FORA_DO_PADRAO_DOCUMENTADO`; suas
+  dívidas ficam retidas para revisão (decisão do responsável, 14/12/2026). Não aparecem nos
+  templates.
+- **Identificadores:** `BLO{bloco}-UNI0{número}-CONDOMINIO EDIFICIO BAHIA`; complemento
+  `BLO{bloco}-UNI0{número}`; blocos A, B, C, D, F, G, H, I, J (045A). NM_CEDENTE
+  `FA CONDOMINIAL`; produto `CONDOMINIO EDIFICIO BAHIA`.
+- **Descrição:** `COTA MM/AAAA - N` pela competência (coluna Compet.), como o template.
+- **Prazo:** atraso estritamente superior a 30 dias (régua de 14/12/2026, linha 77:
+  cobrança extrajudicial 30).
+- **Contatos 045A:** somente `Proprietário` com unidade no padrão (142 de 172 registros);
+  dependentes, procuradores, vagas e unidades nomeadas ficam preservados e não associados.
+  A anotação de ordem após o telefone (`(1)`..`(9)`) é separada do número e registrada
+  (`SL_ANOTACAO_DE_TELEFONE_SEPARADA`); antes ela virava dígito e gerava DDD falso. Telefones
+  de 8/9 dígitos com espaço (`9 9999-9999`) saem com DDD vazio.
+- **Comparação com o template de dezembro** (ref. 09/12/2026): 268 dívidas, exatamente as
+  do template (nenhuma a mais ou a menos); cedente, nome, CPF, e-mail e rótulo iguais em
+  todas; FONE1 igual em 265 (3 com os mesmos dois telefones em ordem diferente). Modo B:
+  +44 linhas cadastrais.
+- **Comparação com o template de outubro:** 198 dívidas em comum; as diferenças são
+  movimento entre os meses (70 novas na fonte atual; 8 do template já não constam do
+  relatório: 6 de 2011 da BLOC-UNI0201 e 2 de 08/2026 da BLOG-UNI0301).
+- **Endereço:** AVENIDA BURITI, 329 · DISTRITO INDUSTRIAL I · MANAUS/AM · 69075000 (do
+  template), salvo no cadastro local de endereços.
+
+**Pendente:** homologação dos diagnósticos A/B pelo responsável e teste de importação
+controlada no easyCollector.
 
 ## SOLAR DAS DUNAS — implementado em 11/12/2026
 

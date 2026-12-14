@@ -7,6 +7,12 @@ atualizado só é conferido. Compet. comprova a competência. Tudo é reconcilia
 
 045A: um contato por unidade; documento é evidência da unidade (não titularidade individual).
 Nada é inferido: unidade fora do padrão documentado é registrada e não associada.
+
+Formato da unidade por perfil: "numero_bloco" ("101 BLOCO 01", Solar das Dunas, padrão) ou
+"numero_letra" ("101 A", Edifício Bahia). No segundo, o cabeçalho do 003A pode terminar com o
+código interno da unidade entre parênteses ("101 A  - NOME (386 )"), preservado na auditoria, e
+unidades fora do padrão ("AL", "Vaga Garag 103-H") são lidas como texto, sem bloco, sem
+codificação presumida e com alerta crítico (dívidas retidas para revisão).
 """
 from datetime import datetime
 from decimal import Decimal
@@ -35,8 +41,18 @@ CABECALHO_CONTATOS = ('Unidade', 'Nome', 'Tipo', 'Telefone', 'Celular', 'Endere�
                       'Estado', 'CEP', 'CPF/CNPJ', 'E-mail', 'Fração', 'Forma entrega')
 UNIDADE = r'([0-9]{3}(?:-[A-Z])?) BLOCO ([0-9]{2})'
 CABECA_UNIDADE = re.compile(UNIDADE + r'\s+- (.+)')
+# (número, bloco) em ambos os formatos.
+FORMATOS_UNIDADE = {'numero_bloco': UNIDADE, 'numero_letra': r'([0-9]{3}) ([A-Z])'}
+CABECA_TEXTUAL = re.compile(r'(\S.*?)\s+- (.+?)(?:\s*\(([0-9]+)\s*\))?')
+
+
+def _formato_unidade(formato):
+    if formato not in FORMATOS_UNIDADE:
+        falha('FORMATO_DE_UNIDADE_NAO_CONFIGURADO')
+    return formato
 DINHEIRO = re.compile(r'-?[0-9]{1,3}(?:\.[0-9]{3})*,[0-9]{2}')
 MONETARIOS = ('principal', 'juros', 'multa', 'atualizacao', 'honorarios', 'total')
+ANOTACAO_TELEFONE = re.compile(r'(.*[0-9])\s*\([1-9]\)')
 FECHAMENTO = re.compile(r'([0-9]+) unidades? inadimplentes? \([0-9]+,[0-9]{2}%\)')
 
 
@@ -119,8 +135,21 @@ def _texto(v):
 class LeitorSuperlogica003A:
     formato_id = FORMATO
 
-    def __init__(self, nome_impresso, codigo_relatorio):
+    def __init__(self, nome_impresso, codigo_relatorio, formato_unidade='numero_bloco'):
         self.nome_impresso, self.codigo_relatorio = nome_impresso, codigo_relatorio
+        self.formato_unidade = _formato_unidade(formato_unidade)
+
+    def _cabeca(self, texto):
+        """(bloco, número, nome, código interno, padronizada) ou None."""
+        if self.formato_unidade == 'numero_bloco':
+            cab = CABECA_UNIDADE.fullmatch(texto)
+            return (cab[2], cab[1], cab[3], None, True) if cab else None
+        cab = CABECA_TEXTUAL.fullmatch(texto)
+        if cab is None:
+            return None
+        rotulo = ' '.join(cab[1].split())
+        u = re.fullmatch(FORMATOS_UNIDADE['numero_letra'], rotulo)
+        return (u[2], u[1], cab[2], cab[3], True) if u else ('', rotulo, cab[2], cab[3], False)
 
     def ler(self, conteudo, *, contexto):
         ctx = ContextoSuperlogica(contexto, self.nome_impresso, self.codigo_relatorio)
@@ -153,12 +182,13 @@ class LeitorSuperlogica003A:
                     falha('CABECALHO_FORA_DE_SEQUENCIA', n)
                 atual['estado'] = 'lancamentos'
                 continue
-            cab = CABECA_UNIDADE.fullmatch(texto[0]) if not any(texto[1:]) else None
+            cab = self._cabeca(texto[0]) if not any(texto[1:]) else None
             if cab:
                 if atual is not None:
                     falha('UNIDADE_SEM_TOTAL', n)
                 o = origem(n, 'A')
-                numero, bloco, nome = cab[1], cab[2], ' '.join(cab[3].split())
+                bloco, numero, nome, _, padronizada = cab
+                nome = ' '.join(nome.split())
                 u = unidade_canonica(bloco, numero, contexto, o)
                 if u.id in unidades:
                     falha('UNIDADE_REPETIDA', n)
@@ -167,6 +197,11 @@ class LeitorSuperlogica003A:
                                        nome=nome, relacao_unidade='titular_informado_na_fonte', origem=o)
                 notas.append(RessalvaLeitura(codigo='SL_UNIDADE_ORIGINAL', gravidade='informativo', registro_id=u.id,
                                              origens=(o,), valores_originais=(texto[0],)))
+                if not padronizada:
+                    # Crítico: as dívidas da unidade ficam retidas para revisão (decisão do responsável,
+                    # 14/12/2026, Edifício Bahia); nada é codificado nem exportado por presunção.
+                    notas.append(RessalvaLeitura(codigo='SL_UNIDADE_FORA_DO_PADRAO_DOCUMENTADO', gravidade='critico', registro_id=u.id,
+                                                 origens=(o,), valores_originais=(numero,)))
                 atual = {'unidade': u, 'estado': 'cabecalho', 'soma': dict.fromkeys(MONETARIOS, Decimal(0)), 'qtd': 0}
                 continue
             if texto[:3] == ('', '', '') and texto[3] == 'Total':
@@ -255,11 +290,17 @@ def _endereco(texto):
                     cep=cep.replace('-', ''))
 
 
+def _sem_ddd(texto):
+    """Telefone de 8/9 dígitos só com separadores ("9999-9999", "9 9999-9999", "999999999")."""
+    return bool(re.fullmatch(r'[0-9][0-9 \-]*[0-9]', texto)) and len(re.sub(r'\D', '', texto)) in (8, 9)
+
+
 class LeitorSuperlogica045A:
     formato_id = FORMATO_CONTATOS
 
-    def __init__(self, nome_impresso, codigo_relatorio):
+    def __init__(self, nome_impresso, codigo_relatorio, formato_unidade='numero_bloco'):
         self.nome_impresso, self.codigo_relatorio = nome_impresso, codigo_relatorio
+        self.formato_unidade = _formato_unidade(formato_unidade)
 
     def ler(self, conteudo, *, contexto):
         ctx = ContextoSuperlogica(contexto, self.nome_impresso, self.codigo_relatorio)
@@ -284,7 +325,7 @@ class LeitorSuperlogica045A:
                        leitor_versao=contexto.leitor_versao or FORMATO_CONTATOS + '@1', linha=n,
                        identificador=f'pasta1_A_O{n}')
             original = json.dumps(dict(zip(CABECALHO_CONTATOS, texto)), ensure_ascii=False)
-            u_m = re.fullmatch(UNIDADE, texto[0])
+            u_m = re.fullmatch(FORMATOS_UNIDADE[self.formato_unidade], texto[0])
             if u_m is None or texto[2] != 'Proprietário' or not texto[1]:
                 # Linha preservada e não associada: unidade/papel fora do padrão documentado.
                 notas.append(RessalvaLeitura(codigo='SL_CONTATO_NAO_ASSOCIAVEL', gravidade='informativo', origens=(o,),
@@ -299,10 +340,21 @@ class LeitorSuperlogica045A:
             if texto[11] and documento is None:
                 notas.append(RessalvaLeitura(codigo='SL_DOCUMENTO_INVALIDO_NAO_ATRIBUIDO', registro_id=u.id,
                                              origens=(doc_origem,), valores_originais=(texto[11],)))
-            telefones, pendentes = segmentar_telefones([t for t in texto[3:5] if t])
+            # Anotação "(1)".."(9)" após o número (ordem do contato na fonte) não é dígito do telefone:
+            # separada antes da segmentação e preservada na auditoria.
+            brutos, anotados = [], []
+            for t in texto[3:5]:
+                m = ANOTACAO_TELEFONE.fullmatch(t)
+                brutos.append(m[1] if m else t)
+                if m:
+                    anotados.append(t)
+            if anotados:
+                notas.append(RessalvaLeitura(codigo='SL_ANOTACAO_DE_TELEFONE_SEPARADA', gravidade='informativo',
+                                             registro_id=u.id, origens=(o,), valores_originais=tuple(anotados)))
+            telefones, pendentes = segmentar_telefones([t for t in brutos if t])
             # 8/9 dígitos sem DDD: DDD vazio, sem herdar código de outro contato.
-            sem_ddd = [re.sub(r'\D', '', t) for t in pendentes if re.fullmatch(r'[0-9]{4,5}-?[0-9]{4}', t)]
-            pendentes = [t for t in pendentes if not re.fullmatch(r'[0-9]{4,5}-?[0-9]{4}', t)]
+            sem_ddd = [re.sub(r'\D', '', t) for t in pendentes if _sem_ddd(t)]
+            pendentes = [t for t in pendentes if not _sem_ddd(t)]
             telefones += [d for d in sem_ddd if d not in telefones]
             if pendentes:
                 notas.append(RessalvaLeitura(codigo='TELEFONE_INVALIDO_OU_SEM_DDD', registro_id=u.id, origens=(o,),
