@@ -49,10 +49,10 @@ def test_tres_casos_e_sem_canonicos_por_padrao(area, capsys):
     assert resumo["estados"] == {"comparacao_confere": 3}
     assert resumo["homologado_producao"] is False
     assert sorted(p.name for p in destino.iterdir()) == ["relatorio_leitores.json"]
-    r = json.loads((destino / "relatorio_leitores.json").read_text())
+    r = json.loads((destino / "relatorio_leitores.json").read_text(encoding='utf-8'))
     assert [c["boletos"] for c in r["casos"]] == [1, 1, 0]
     assert all(c["alertas"] == {"DOCUMENTO_AUSENTE": 1} for c in r["casos"])
-    assert "example.invalid" not in (destino / "relatorio_leitores.json").read_text()
+    assert "example.invalid" not in (destino / "relatorio_leitores.json").read_text(encoding='utf-8')
 
 
 def test_canonicos_so_por_opcao_explicita_na_area_privada(area, request):
@@ -84,7 +84,7 @@ def test_conflito_documental_nao_confirma_gabarito_e_grava_auditoria_protegida(a
     assert main(['--raiz',str(raiz),'--manifesto',str(manifesto),'--saida',str(destino)])==2
     stdout=capsys.readouterr().out
     assert '00000000191'not in stdout and '00000000000191'not in stdout
-    relatorio=json.loads((destino/'relatorio_leitores.json').read_text())
+    relatorio=json.loads((destino/'relatorio_leitores.json').read_text(encoding='utf-8'))
     assert all(c['status']=='revisao_humana'for c in relatorio['casos'])
     assert all(c['total_campos_divergentes']==0 for c in relatorio['casos'])
     assert not list(destino.glob('*.canonico.json'))
@@ -94,7 +94,7 @@ def test_conflito_documental_nao_confirma_gabarito_e_grava_auditoria_protegida(a
             assert auditoria.stat().st_mode & 0o777 == 0o600
         else:
             request.node.user_properties.append(("seguranca_ntfs", "DACL_WINDOWS_NAO_VALIDADA; EVIDENCIA_INSUFICIENTE"))
-        dados=json.loads(auditoria.read_text())
+        dados=json.loads(auditoria.read_text(encoding='utf-8'))
         fontes=dados['ocorrencias'][0]['evidencias_documentais']
         assert {f['documento']['tipo']for f in fontes}=={'cpf','cnpj'}
 
@@ -103,7 +103,7 @@ def test_conflito_documental_nao_confirma_gabarito_e_grava_auditoria_protegida(a
     ("fonte_ausente", "FONTE_INDISPONIVEL"), ("contexto", "CONDOMINIO_DIVERGENTE")])
 def test_incompatibilidade_bloqueia_somente_caso_sem_salvar_parcial(area, falha, codigo):
     raiz, manifesto = area
-    dados = json.loads(manifesto.read_text())
+    dados = json.loads(manifesto.read_text(encoding='utf-8'))
     if falha == "hash": dados["casos"][0]["fonte"]["sha256"] = "0" * 64
     elif falha == "gabarito_ausente": dados["casos"][0]["gabarito"] = "ausente.json"
     elif falha == "fonte_ausente": dados["casos"][0]["arquivo"] = "ausente.pdf"
@@ -120,19 +120,19 @@ def test_incompatibilidade_bloqueia_somente_caso_sem_salvar_parcial(area, falha,
 def test_gabarito_divergente_nao_alimenta_valor_extraido(area, capsys):
     raiz, manifesto = area
     p = raiz / "gabaritos/habita.json"
-    esperado = json.loads(p.read_text())
+    esperado = json.loads(p.read_text(encoding='utf-8'))
     esperado["boletos"][0]["composicao"]["itens"][0]["valor"] = "101.00"
     esperado["boletos"][0]["composicao"]["total_original"] = "121.00"
     p.write_text(json.dumps(esperado))
-    dados = json.loads(manifesto.read_text())
+    dados = json.loads(manifesto.read_text(encoding='utf-8'))
     dados["casos"][0]["gabarito_sha256"] = sha256(p.read_bytes()).hexdigest()
     manifesto.write_text(json.dumps(dados))
     destino = raiz / "resultado"
     assert main(["--raiz", str(raiz), "--manifesto", str(manifesto), "--saida", str(destino), "--salvar-canonicos"]) == 1
-    r = json.loads((destino / "relatorio_leitores.json").read_text())
+    r = json.loads((destino / "relatorio_leitores.json").read_text(encoding='utf-8'))
     assert r["casos"][0]["total_campos_divergentes"] == 2
     assert all("valor" not in d for d in r["casos"][0]["campos_divergentes"])
-    atual = json.loads((destino / "habita.canonico.json").read_text())
+    atual = json.loads((destino / "habita.canonico.json").read_text(encoding='utf-8'))
     assert atual["boletos"][0]["composicao"]["total_original"] == "120.00"
     assert "120.00" not in capsys.readouterr().out
 

@@ -18,7 +18,7 @@ from conversor.rules.conditions import ContextoCondicao, avaliar_condicao
 from tests.sinteticos.layouts_sinteticos import pdf_posicionado
 from tests.sinteticos.habita_mapeamento_sintetico import paginas_mapeamento, pdf_mapeamento
 
-FIXTURE = json.loads(Path('tests/fixtures/synthetic/habita_mapeamento_4_3b.json').read_text())
+FIXTURE = json.loads(Path('tests/fixtures/synthetic/habita_mapeamento_4_3b.json').read_text(encoding='utf-8'))
 FORMATO = 'fmt_habita_sintetico_mapeamento'
 VERSAO = 'habita_composicao_real_v1@1'
 

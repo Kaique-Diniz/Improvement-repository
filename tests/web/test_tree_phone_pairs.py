@@ -61,7 +61,7 @@ def test_comercial_sem_ddd_e_celular_com_ddd_exportados_sem_contaminacao(tmp_pat
     infos=[o for o in r['ocorrencias']if o['codigo']=='TELEFONE_SEM_DDD']
     assert len(infos)==1 and infos[0]['gravidade']=='informativo'and infos[0]['origem']['pagina']==1
     assert not r['decisoes'][0]['bloqueios']and r['resumo']['dividas_efetivamente_geradas']==1
-    canon=json.loads((tmp_path/'canonico.json').read_text())
+    canon=json.loads((tmp_path/'canonico.json').read_text(encoding='utf-8'))
     provas=[x for x in canon['ressalvas']if x['codigo']=='TELEFONE_IDENTIFICADO_NA_FONTE']
     assert len(provas)==2 and all(x['origens'][0]['pagina']==1 for x in provas)
     wb.close()
@@ -77,7 +77,7 @@ def test_unico_telefone_sem_ddd_nao_e_descartado(tmp_path):
 def test_duplicados_exatos_unificados_sem_unificar_ddd_ausente_ou_diferente(tmp_path):
     r=executar(tmp_path,[['Telefone comercial: 00000001 Telefone empresarial: 0000-0001',
         'Celular: 1100000001 / 2100000001']])
-    canon=json.loads((tmp_path/'canonico.json').read_text());ps=canon['pessoas'][0]['contato']['telefones']
+    canon=json.loads((tmp_path/'canonico.json').read_text(encoding='utf-8'));ps=canon['pessoas'][0]['contato']['telefones']
     assert ps==[{'ddd':'11','numero':'00000001'},{'ddd':'21','numero':'00000001'},{'ddd':'','numero':'00000001'}]
     provas=[x for x in canon['ressalvas']if x['codigo']=='TELEFONE_IDENTIFICADO_NA_FONTE']
     assert len(provas)==4 # classificações originais preservadas, apesar de três pares
@@ -85,7 +85,7 @@ def test_duplicados_exatos_unificados_sem_unificar_ddd_ausente_ou_diferente(tmp_
 
 def test_limite_cinco_pares_e_isolamento_de_unidades(tmp_path):
     r=executar(tmp_path,[['Telefone comercial: '+ ' / '.join(f'000000{i:02d}'for i in range(1,7))],['Celular: 21900000002']])
-    canon=json.loads((tmp_path/'canonico.json').read_text());a,b=canon['pessoas']
+    canon=json.loads((tmp_path/'canonico.json').read_text(encoding='utf-8'));a,b=canon['pessoas']
     assert len(a['contato']['telefones'])==5 and len(b['contato']['telefones'])==1
     assert all(t['ddd']==''for t in a['contato']['telefones'])
     assert b['contato']['telefones'][0]=={'ddd':'21','numero':'900000002'}

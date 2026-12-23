@@ -37,7 +37,7 @@ def test_roundtrip_oito_arquivos_versao_e_backup(repo, catalogo):
     pasta = repo.raiz / "generations" / manifesto["geracao"]
     assert len(list(pasta.glob("*.json"))) == 9  # 8 coleções + manifesto de backup
     assert (pasta / "manifest.json").read_bytes() == antigo
-    assert json.loads((pasta / "administradoras.json").read_text())["schema_version"] == "1.0"
+    assert json.loads((pasta / "administradoras.json").read_text(encoding='utf-8'))["schema_version"] == "1.0"
     if os.name == "posix":
         assert (repo.raiz / "current.json").stat().st_mode & 0o777 == 0o600
 
@@ -115,7 +115,7 @@ def test_corrupto_versao_futura_e_chaves_duplicadas(repo, catalogo, conteudo, co
 def test_danos_em_colecao_sao_explicitos(repo, catalogo, modo):
     repo.salvar(catalogo, revisao_esperada=0)
     ponteiro = repo.raiz / "current.json"
-    manifesto = json.loads(ponteiro.read_text())
+    manifesto = json.loads(ponteiro.read_text(encoding='utf-8'))
     pasta = repo.raiz / "generations" / manifesto["geracao"]
     arquivo = pasta / "administradoras.json"
     if modo == "ausente":
@@ -123,7 +123,7 @@ def test_danos_em_colecao_sao_explicitos(repo, catalogo, modo):
     elif modo == "hash":
         arquivo.write_text("{}")
     else:
-        dados = json.loads(arquivo.read_text())
+        dados = json.loads(arquivo.read_text(encoding='utf-8'))
         if modo == "referencia":
             dados["administradoras"] = []
         else:

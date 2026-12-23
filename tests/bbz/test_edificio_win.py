@@ -74,7 +74,7 @@ def test_datas_antigas_validas_e_encargos_preservados(tmp_path,due):
         componentes=[('COTA CONDOMINIAL JAN/2010','100'),('DESCONTO COTA CONDOMINIAL','-1')],encargos=('2','3','4'))])])
     r=executar(tmp_path,raw);row=rows(tmp_path)[1]
     assert row[26]=='COTA 01/2010' and row[29]==99 and row[28].date()==date(2010,1,5)
-    c=json.loads((tmp_path/'canonico.json').read_text())['boletos'][0]
+    c=json.loads((tmp_path/'canonico.json').read_text(encoding='utf-8'))['boletos'][0]
     assert c['emissao'] is None and c['emissao_original']=='01/10'
     assert (Decimal(c['multa']),Decimal(c['correcao']),Decimal(c['juros']))==(Decimal(2),Decimal(3),Decimal(4))
     assert [Decimal(i['valor'])for i in c['composicao']['itens']]==[Decimal(100),Decimal(-1)]
@@ -121,7 +121,7 @@ def test_zero_e_prazo_modob_um_cadastro_por_unidade(tmp_path):
     assert a['resumo']['cadastros_adicionais']==0 and b['resumo']['cadastros_adicionais']==1
     assert b['resumo']['boletos_nao_selecionados_zero']==1 and b['resumo']['boletos_nao_selecionados_prazo']==1
     assert rows(tmp_path/'A')[1]==rows(tmp_path/'B')[1] and all(v is None for v in rows(tmp_path/'B')[-1][24:30])
-    assert len(json.loads((tmp_path/'B/canonico_extraido.json').read_text())['boletos'])==3
+    assert len(json.loads((tmp_path/'B/canonico_extraido.json').read_text(encoding='utf-8'))['boletos'])==3
 
 
 def test_sem_cadastro_e_estado_explicito_sem_copiar_historico(tmp_path):
@@ -133,7 +133,7 @@ def test_sem_cadastro_e_estado_explicito_sem_copiar_historico(tmp_path):
     assert len(ocorr)==1 and ocorr[0]['gravidade']=='informativo' and ocorr[0]['escopo']=='processamento'
     row=rows(tmp_path/'depois')[1];assert row[2]is None and all(v is None for v in row[11:24])
     assert (tmp_path/'depois/TESTE_LOCAL_NAO_IMPORTAR.xlsx').read_bytes()==ref
-    manifest=json.loads((tmp_path/'depois/manifesto_diagnostico.json').read_text())
+    manifest=json.loads((tmp_path/'depois/manifesto_diagnostico.json').read_text(encoding='utf-8'))
     assert manifest['cadastro_complementar']==b['cadastro_complementar']
 
 

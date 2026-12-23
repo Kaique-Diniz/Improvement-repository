@@ -194,7 +194,7 @@ def test_auditoria_documental_persiste_em_json_protegido(tmp_path,pessoa,request
         assert destino.stat().st_mode & 0o777 == 0o600
     else:
         request.node.user_properties.append(("seguranca_ntfs", "DACL_WINDOWS_NAO_VALIDADA; EVIDENCIA_INSUFICIENTE"))
-    assert type(o).model_validate(json.loads(destino.read_text()))==o
+    assert type(o).model_validate(json.loads(destino.read_text(encoding='utf-8')))==o
 
 
 @pytest.mark.parametrize('valor,tipo', [(CPF,'cpf'),(CNPJ,'cnpj'),('00.000.000/0001-91','cnpj'),('invalido','outro')])

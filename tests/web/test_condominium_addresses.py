@@ -26,7 +26,7 @@ def test_duas_gravacoes_simultaneas_nao_perdem_atualizacao(tmp_path):
         except ErroLeitura as e:return e.codigo
     with ThreadPoolExecutor(max_workers=2)as pool:resultados=list(pool.map(gravar,['1','2']))
     assert sorted(map(str,resultados))==['1','ENDERECO_ALTERADO_POR_OUTRA_SESSAO']
-    assert len(json.loads((root/'enderecos_condominios.json').read_text())['registros'])==1
+    assert len(json.loads((root/'enderecos_condominios.json').read_text(encoding='utf-8'))['registros'])==1
 
 
 def test_endereco_cadastrado_parcial_nao_mistura_campos_da_fonte(tmp_path):

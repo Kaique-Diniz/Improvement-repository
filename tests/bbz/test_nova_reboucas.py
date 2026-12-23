@@ -91,7 +91,7 @@ def test_modos_a_b_zero_multiplos_recibos_e_parcelas(tmp_path,cad):
     ar,br=linhas(tmp_path/'A'),linhas(tmp_path/'B')
     assert ar[1]==br[1] and ar[1][26:]==('COTA 08/2026',1,ar[1][28],110)
     assert all(v is None for v in br[-1][24:30]) and len(br[0])==30
-    extracted=json.loads((tmp_path/'B/canonico_extraido.json').read_text())
+    extracted=json.loads((tmp_path/'B/canonico_extraido.json').read_text(encoding='utf-8'))
     assert len(extracted['boletos'])==3 and len(extracted['boletos'][0]['composicao']['itens'])==2
 
 
