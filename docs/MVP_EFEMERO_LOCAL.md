@@ -17,7 +17,7 @@ No PowerShell, ative com `.\.venv\Scripts\Activate.ps1`; os comandos Python são
 
 Abra `http://127.0.0.1:8000`. A interface clássica inicia com sessão técnica automática por navegador, sem senha, prompt ou variável CONVERSOR_CHAVE_LOCAL. Origem, Host e token CSRF administrado pelo próprio cliente protegem a API; não há opção de host público neste modo. Os detalhes estão em `docs/UX_01_CLASSICO_LOCAL.md`.
 
-`python -m conversor.web.ephemeral` é uma entrada equivalente. A aplicação antiga continua importável pelos testes; seu inicializador só pode ser usado explicitamente com `--legado-persistente` e não faz parte do contrato efêmero. Não use esse modo para a nova entrega.
+`python -m conversor.web.ephemeral` e `conversor-web` são entradas equivalentes. O antigo servidor persistente (`--legado-persistente`) foi removido em 23/12/2026, antes da migração de repositório.
 
 ## Fluxo e evidências
 
@@ -46,7 +46,7 @@ Autenticação local por cookie HttpOnly/SameSite=Strict, comparação constante
 
 O processamento e os parsers rodam no processo local, com limites já existentes de documentos e dois workers. Não há isolamento de processo para um parser comprometido nem prazo máximo de CPU de conversão. Os limites de RAM do cache não são limite de RSS da aplicação ou do tamanho transitório das estruturas financeiras. Não há suporte operacional à exposição na rede; manter o bind local.
 
-Os testes legados de persistência continuam executados sem remoção/skip. Eles validam o contrato antigo nas fábricas antigas; isso não habilita seus endpoints no novo aplicativo. A substituição de contrato é explícita: referências/endereços/revisões de outra conversão não são reaproveitados no fluxo efêmero. As regressões novas testam o bloqueio por ausência de evidência, em vez de simular comprovação ausente.
+Os testes do antigo servidor persistente foram removidos com ele em 23/12/2026; o teste de identidade por nome de arquivo foi portado para o app efêmero. A substituição de contrato é explícita: referências/endereços/revisões de outra conversão não são reaproveitados no fluxo efêmero. As regressões novas testam o bloqueio por ausência de evidência, em vez de simular comprovação ausente.
 
 ## Próxima etapa
 
@@ -71,7 +71,7 @@ A publicação é para auditoria. Permanecem pendentes o limite global de memór
 - Testes direcionados: **77 aprovados**. Suíte Linux/Python 3.12 completa: **1.935 aprovados**, zero falhas, erros ou skips; um warning de depreciação do Starlette/AnyIO.
 - Em três processos Python separados, com intervalo entre execuções, passaram os três cenários de cada execução: mesmos bytes preservam decisões/canônicos/Excel, fontes distintas mantêm seus hashes SHA-256 reais, e o endpoint efêmero produz Excel idêntico para entradas idênticas. Nenhum hash é normalizado.
 - Chromium real confirmou autenticação, upload sintético PDF/cadastro/referência, reconhecimento FL/PLAZA, 30 colunas e valores esperados, download, exemplo sintético e descarte normal. A área temporária ficou vazia após converter e foi removida no SIGTERM.
-- `compileall`, `pip check`, sintaxe JavaScript, YAML do workflow e whitespace foram verificados localmente. Nenhum teste legado foi removido, ignorado ou relaxado.
+- `compileall`, `pip check`, sintaxe JavaScript, YAML do workflow e whitespace foram verificados localmente.
 
 O workflow herdado da main configurava Python 3.11 e instalava somente pytest/openpyxl, incompatível com o requisito Python >=3.12 do projeto. Nesta branch funcional, ele usa `windows-latest`, Python 3.12, venv exclusivo, instalação `.[test,web]`, `pip check`, `compileall`, três repetições de idempotência em processos separados e a suíte completa. Permissões: `contents: read`. O push nesta branch também dispara a validação; o gatilho de PR para main foi preservado. Não foram transportados os módulos experimentais Windows nem modificados testes para esconder diferenças nativas.
 

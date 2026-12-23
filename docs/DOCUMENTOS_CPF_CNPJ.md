@@ -70,14 +70,8 @@ não equivale à homologação integral do Excel: demais campos, formatos,
 cadastros, duplicidades e comportamentos do importador continuam pendentes.
 Não há acesso de homologação configurado neste repositório.
 
-Gere um arquivo exclusivamente sintético para o ensaio autorizado, fora do Git:
-
-```sh
-PYTHONPATH=src .venv/bin/python examples/documentos/gerar_ensaio_importador.py \
-  --saida /workspace/validacao-privada-fase3/ensaio_importador_sintetico.xlsx
-```
-
-Contém quatro linhas cadastrais: CPF válido com zeros, CNPJ válido com zeros,
+O gerador do ensaio sintético do importador foi removido com os exemplos legados (consultar o histórico do Git
+se o ensaio for retomado). Ele continha quatro linhas cadastrais: CPF válido com zeros, CNPJ válido com zeros,
 documento ausente e documento inválido (os dois últimos ficam vazios com
 alertas). Documentos são vetores de teste algorítmicos, sem identidade real.
 Não há dívida ou cobrança. Não importar em produção.
@@ -105,7 +99,6 @@ conflitos de CPF permanecem bloqueados para revisão, sem preferência automáti
 ```sh
 .venv/bin/python -m conversor.schemas --check
 .venv/bin/python -m pytest -q
-.venv/bin/python -m pytest -q tests/homologacao/pacote_suite.py tests/homologacao/revisao_suite.py tests/homologacao/leitores_fase3_suite.py
 ```
 
 `tests/test_documents.py` cobre validação, zeros, tipos, máscaras, ausência,
@@ -121,4 +114,4 @@ os três bloqueios estruturais existentes; não se declara a Fase 3 concluída.
 
 Atualização estrutural posterior: os bloqueios de layout descritos acima foram
 corrigidos; os três PDFs já foram processados. Permanecem bloqueios de dados
-críticos, não de reconhecimento estrutural. Ver [resultado atual](CORRECOES_LEITORES_REAIS_FASE3.md).
+críticos, não de reconhecimento estrutural. Ver resultado atual (`docs/CORRECOES_LEITORES_REAIS_FASE3.md`, removido; ver histórico do Git).

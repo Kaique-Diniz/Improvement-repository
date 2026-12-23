@@ -1,8 +1,7 @@
 """Regressões sintéticas BPQ-01; não dependem dos documentos privados."""
-from datetime import timedelta,date
+from datetime import timedelta
 from decimal import Decimal
 from hashlib import sha256
-from io import BytesIO
 import json
 import pytest
 from openpyxl import load_workbook
@@ -12,8 +11,8 @@ from conversor.readers.beach_parque_xlsx import LeitorBeachParqueXLSX,originais
 from conversor.readers.beach_parque_cadastro import LeitorCadastroBeachParque
 from conversor.readers.beach_parque_identity import IdentidadeBeachParqueNaoComprovada
 from conversor.readers.text_support import ContextoLeitura,ErroLeitura
-from conversor.application.beach_parque_cadastro import associar,POLITICA
-from conversor.web.service import analisar,ler,reconhecer,PERFIS,PedidoDiagnostico
+from conversor.application.beach_parque_cadastro import POLITICA
+from conversor.web.service import analisar, reconhecer, PERFIS, PedidoDiagnostico
 from .fixtures import financeiro,cadastro,recibo,ficha,dividir,REF,NOME,CPF
 
 PROFILE='terraco_beach_parque'

@@ -9,7 +9,7 @@ from conversor.domain.canonical import LoteCanonico, Ocorrencia, Origem
 from .real_support import PDFReal
 from .text_support import ContextoLeitura, ErroLeitura, id_estavel
 
-CODIGOS = ('A', 'AJ', 'J')
+CODIGOS = ('A', 'AE', 'AJ', 'J')
 UNIDADE = re.compile(r'^\s*Bloco:\s*(\w+)\s*•\s*Unidade:\s*(\w+)\b')
 CABECALHO = re.compile(r'^\s*(\d{8})\s+(.*?)\b(\d{2}/\d{2}/\d{2})\s+')
 TOLERANCIA_Y = 0.3
@@ -20,7 +20,7 @@ class CampoApontamentoConferido(Modelo):
     unidade_id: Id
     namespace: Id
     estado: Literal['vazio_validado', 'preenchido_validado', 'inconclusivo']
-    codigo: Literal['A', 'AJ', 'J'] | None = None
+    codigo: Literal['A', 'AE', 'AJ', 'J'] | None = None
     motivo_codigo: Id
     origens: tuple[Origem, ...] = Field(min_length=1, repr=False)
 

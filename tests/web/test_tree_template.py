@@ -1,9 +1,6 @@
 """Dados inventados; nenhum endereço ou contato real nas configurações de teste."""
 import json
-from pathlib import Path
-from io import BytesIO
 
-from openpyxl import load_workbook
 import pytest
 from pydantic import ValidationError
 
@@ -11,11 +8,7 @@ from conversor.domain.canonical import Endereco
 from conversor.export.identifiers import selecionar_perfil, EnderecoPadrao
 from conversor.readers.text_support import ErroLeitura
 from conversor.web import service
-from conversor.web.app import criar_app
-from fastapi.testclient import TestClient
 from tests.web.test_template_identifiers import unidade
-from tests.web.test_tree_group_veto import boleto,pdf_unidades
-from tests.web.test_mvp import KEY,aguardar
 
 
 def perfil_tree():
@@ -61,24 +54,3 @@ def test_endereco_ambiguo_ou_complemento_de_unidade_nao_e_padrao(campo,valor):
     with pytest.raises(ValidationError):EnderecoPadrao.model_validate(data)
 
 
-def test_upload_com_configuracao_privada_endereco_e_rotulo_nao_muda_canonico(tmp_path):
-    dados=json.loads(service.PERFIS_SAIDA_PATH.read_bytes());dados[1]['endereco_padrao']=endereco()
-    config=tmp_path/'perfis_saida_privados.json';config.write_text(json.dumps(dados))
-    pdf=pdf_unidades([('1','000007',[boleto('99000001',vencimento='17/08/26')])])
-    original=service.analisar(pdf,service.PedidoDiagnostico(data_ref='2026-10-23',modo='A'),
-        processamento_id='sintetico',destino=tmp_path/'original')
-    with TestClient(criar_app(tmp_path/'privado',acesso=KEY,perfis_saida=config))as c:
-        c.post('/api/session',json={'chave':KEY})
-        r=aguardar(c,c.post('/api/processamentos',data={'data_ref':'2026-10-23','modo':'A'},files={'inadimplencia':('SINTETICO.pdf',pdf)}))
-        assert r['estado']=='concluido';data=r['resultado']
-        blob=c.get('/api/processamentos/'+r['id']+'/arquivo-teste.xlsx').content
-        wb=load_workbook(BytesIO(blob));s=wb['Dados']
-        assert s['AA1'].value=='NM_DIVIDA_CEDENTE'and s.max_column==30
-        assert s['E2'].value=='Rua Inteiramente Ficticia'and s['G2'].value=='BL01-UNI0007'
-        assert s['AA2'].value=='COTA 08/2026 - 1'
-        assert data['decisoes'][0]['competencia']is None
-        assert data['decisoes'][0]['boleto']=='99000001'
-        assert data['resumo']['dividas_efetivamente_geradas']==original['resumo']['dividas_efetivamente_geradas']==1
-        assert (tmp_path/'privado/processamentos'/r['id']/'canonico.json').read_bytes()==(tmp_path/'original/canonico.json').read_bytes()
-        assert c.get('/api/processamentos/'+r['id']+'/operacional.xlsx').status_code==409
-        wb.close()

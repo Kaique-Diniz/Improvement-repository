@@ -9,7 +9,7 @@ from openpyxl import load_workbook
 from conversor.adapters.document_probe import SondadorLocal
 from conversor.domain.canonical import Apontamento, Boleto, Composicao, ItemComposicao, LoteCanonico, Origem, Pessoa, RessalvaLeitura, Unidade
 from conversor.domain.identity import chave_unidade
-from .bbz_xlsx import moeda, data_fonte, somar, ZERO
+from .bbz_xlsx import moeda, data_fonte, somar
 from .text_support import ErroLeitura, id_estavel
 
 CABECALHO = ('Recibo','Vencimento','Emissão','Conta','Histórico','',

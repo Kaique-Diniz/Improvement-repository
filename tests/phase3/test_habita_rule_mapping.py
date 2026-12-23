@@ -15,10 +15,10 @@ from conversor.readers.contracts import FonteProtegida
 from conversor.readers.operational import RegistroLeitores
 from conversor.readers.text_support import ContextoLeitura, ErroLeitura
 from conversor.rules.conditions import ContextoCondicao, avaliar_condicao
-from examples.fase3.layouts_sinteticos import pdf_posicionado
-from examples.fase4.habita_mapeamento_sintetico import paginas_mapeamento, pdf_mapeamento
+from tests.sinteticos.layouts_sinteticos import pdf_posicionado
+from tests.sinteticos.habita_mapeamento_sintetico import paginas_mapeamento, pdf_mapeamento
 
-FIXTURE = json.loads(Path('tests/fixtures/synthetic/habita_mapeamento_4_3b.json').read_text())
+FIXTURE = json.loads(Path('tests/fixtures/synthetic/habita_mapeamento_4_3b.json').read_text(encoding='utf-8'))
 FORMATO = 'fmt_habita_sintetico_mapeamento'
 VERSAO = 'habita_composicao_real_v1@1'
 

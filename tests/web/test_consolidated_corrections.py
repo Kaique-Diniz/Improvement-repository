@@ -1,15 +1,14 @@
 """Regressões do incremento consolidado; nenhum conteúdo de clientes."""
-from datetime import date
 from io import BytesIO
 
 from openpyxl import load_workbook
 import pytest
 
-from conversor.application.cadastro import cruzar_cadastro, reavaliar_pendencias_cadastrais
-from conversor.domain.canonical import LoteCanonico, Ocorrencia, Pessoa
+from conversor.application.cadastro import cruzar_cadastro
+from conversor.domain.canonical import LoteCanonico, Ocorrencia
 from conversor.web.demo import documentos_demo, pdf
 from conversor.web.service import PedidoDiagnostico, analisar, ler, reconhecer
-from examples.fase3.layouts_sinteticos import pdf_posicionado
+from tests.sinteticos.layouts_sinteticos import pdf_posicionado
 from tests.web.test_unit_contacts import documentos, legado, lotes
 
 

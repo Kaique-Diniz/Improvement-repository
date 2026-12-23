@@ -45,3 +45,10 @@ def planilha(unidades=None,codigo='287',nome='CONDOMINIO NOVA YORK PENTHOUSES',m
 
 @pytest.fixture
 def xlsx():return planilha
+
+
+@pytest.fixture
+def abrolhos_sem_regra_bloco(monkeypatch):
+    """Exercita a prova individual por unidade isolada da regra por bloco aprovada."""
+    from conversor.web.service import PERFIS
+    monkeypatch.setitem(PERFIS, 'abrolhos', {k: v for k, v in PERFIS['abrolhos'].items() if k != 'escopo_por_bloco'})

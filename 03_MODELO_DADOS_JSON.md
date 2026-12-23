@@ -34,7 +34,6 @@ dados/
   ocorrencias.json
 ```
 
-- `config_exemplos/` contém apenas exemplos sanitizados, **não versões aprovadas para produção**.
 - Em produção, persistência JSON precisa de gravação atômica, lock de escrita para alterações concorrentes, backup e validação por schema.
 - Não guardar conteúdo integral dos PDFs em JSON. Guardar referência protegida com expiração ou retenção previamente definida.
 - Não guardar credenciais da régua: separar somente texto de regra interpretável, protegendo a fonte original.
@@ -50,44 +49,14 @@ dados/
 5. Rodar mesma suíte de testes contra os dois repositórios.
 6. Executar migração em ambiente de homologação antes de trocar produção.
 
-## Exemplos
-Veja `config_exemplos/`; os IDs são ilustrativos e devem ser harmonizados no cadastramento real.
+## Exemplos e contratos removidos
 
-### Proposta documental revisada — preparação do 4.3B
-
-O modo universal A/B pertence ao **processamento**, não ao perfil do condomínio;
-registrá-lo em histórico/auditoria e contexto de reprodução. Não há default
-selecionado. Os campos propostos na tabela acima ainda não foram implementados
-ou migrados nesta revisão documental. Booleanos históricos `cadastro_antecipado`
-continuam legíveis pelos contratos existentes, sem determinar o modo de uma nova
-execução. Não reescrever processamentos anteriores ou schemas 1.0/1.1.
-
-Valor → cota/componentes exige mapeamento revisado antes de configurar centavo;
-não assumir equivalência com `Boleto.valor_original`. Requisitos, papéis acumuláveis
-e pendências constam na [proposta atual](docs/ATUALIZACAO_REQUISITOS_EXTRAJUDICIAL_FASE4_3B.md).
-Ela não aprova planos nem modifica as interfaces JSON/PostgreSQL implementadas.
+Os exemplos de `config_exemplos/`, os schemas gerados em `schemas/` e os contratos sintéticos das fases 4.x
+(planos de régua, simulação privada, ensaio integrado) foram removidos com o código legado antes da migração de
+repositório; o histórico continua no Git. Configurações vigentes: perfis em `src/conversor/web/perfis.json` e
+`perfis_saida.json`.
 
 ## Documentos e auditoria (atualização geral de 21/10/2026)
-
-Extensão **4.3B.2A**: `PedidoProcessamentoIntegrado`, `ExecucaoIntegradaSintetica`
-e `ReciboProcessamentoSintetico` ligam preparação/inventário, plano/versionamento,
-fonte/versão da régua, data/modo explícitos e ato autenticado do operador.
-Persistência idempotente/assinada somente de ensaios sintéticos, sem alterar
-`Processamento` ou pacotes históricos 1.0/1.1. Cinco schemas em
-`schemas/ensaio-integrado-sintetico/1.0/`; casos de uso dependem de portas,
-permitindo outro backend. A restrição de identidade do 4.3B.1 é reutilizada.
-Veja [arquitetura e reprodução](docs/INCREMENTO_4_3B_2A_INTEGRACAO_SINTETICA.md).
-
-Extensão posterior **4.3B.1**, sem migração de contratos históricos:
-`SolicitacaoProcessamentoSintetico` exige ambiente sintético e modo A/B explícito;
-`ProjecaoProcessamentoSintetico` associa modo, versão da projeção, relatório do
-motor e hash a decisões de dívida/cadastro, com autorização operacional sempre
-falsa. Schemas aditivos em `schemas/processamento-sintetico/1.0/`. O novo fluxo
-retém CPF/CNPJ inválido para revisão conforme decisão específica do responsável;
-ausência permanece alerta. A política geral histórica abaixo continua legível.
-Persistência operacional assinada da nova projeção não integra esta entrega;
-não reescrever históricos 1.0/1.1. Veja os
-[contratos e limites](docs/INCREMENTO_4_3B_1_TREE_SINTETICO.md).
 
 `Pessoa.documento` preserva tipo e valor bruto textual; `documento_origem` e
 `evidencias_documentais` preservam referências de fonte e vínculo explícito ao
@@ -97,11 +66,9 @@ não bloqueia; conflito entre documentos válidos ou associação não confirmad
 bloqueia resolução/exportação automática do cadastro e encaminha à revisão humana.
 A coluna literal `CPF` aceita CPF (11) ou CNPJ (14), validado e sempre texto.
 Os campos de evidência são aditivos, com defaults vazios para ler JSON anterior.
-Schemas 1.0 regenerados; acrescentado `resolucao_documental.schema.json`. Não há
-migração do catálogo nem mudança nas interfaces JSON/PostgreSQL. Códigos novos:
+Não há migração do catálogo nem mudança nas interfaces JSON/PostgreSQL. Códigos novos:
 `DOCUMENTO_AUSENTE`, `DOCUMENTO_INVALIDO`, `DOCUMENTOS_CONFLITANTES`,
-`DOCUMENTO_TITULAR_NAO_CONFIRMADO`. O comparador de laboratório ainda reconhece
-o código legado `CPF_AUSENTE_OU_INVALIDO` em resultados históricos.
+`DOCUMENTO_TITULAR_NAO_CONFIRMADO`.
 
 ## Extensão dos leitores reais na Fase 3
 
@@ -111,4 +78,4 @@ competência/data. `LoteCanonico.ressalvas` conserva registros críticos ou
 informativos com origem e conteúdo bruto protegido. JSON com os campos
 anteriores continua legível; consumidores precisam tratar competência ausente
 explicitamente. Interfaces de repositório e schemas de catálogo não mudam por
-condomínio ou leitor. Ver [leitores reais](docs/CORRECOES_LEITORES_REAIS_FASE3.md).
+condomínio ou leitor.

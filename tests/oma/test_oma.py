@@ -2,9 +2,7 @@
 from datetime import timedelta
 from decimal import Decimal
 from hashlib import sha256
-from io import BytesIO
 import json
-import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,12 +10,11 @@ from openpyxl import load_workbook
 
 from conversor.domain.oma import complemento_unidade
 from conversor.domain.documents import resolver_documento
-from conversor.domain.recognition import normalizar_assinatura
 from conversor.readers.oma_xlsx import LeitorOMAXLSX,originais
 from conversor.readers.oma_cadastro import LeitorCadastroOMA
 from conversor.readers.text_support import ContextoLeitura,ErroLeitura
 from conversor.web import ephemeral as ep
-from conversor.web.service import PERFIS,PedidoDiagnostico,analisar,reconhecer,ler
+from conversor.web.service import PERFIS, PedidoDiagnostico, analisar, reconhecer
 from tests.web.test_classic_local import boot,ORIGIN,ADDRESS
 from tests.web.test_ephemeral import Clock
 from .fixtures import financeiro,cadastro,recibo,ficha,dividir,REF,NOME,CPF

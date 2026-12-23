@@ -194,7 +194,7 @@ def test_auditoria_documental_persiste_em_json_protegido(tmp_path,pessoa,request
         assert destino.stat().st_mode & 0o777 == 0o600
     else:
         request.node.user_properties.append(("seguranca_ntfs", "DACL_WINDOWS_NAO_VALIDADA; EVIDENCIA_INSUFICIENTE"))
-    assert type(o).model_validate(json.loads(destino.read_text()))==o
+    assert type(o).model_validate(json.loads(destino.read_text(encoding='utf-8')))==o
 
 
 @pytest.mark.parametrize('valor,tipo', [(CPF,'cpf'),(CNPJ,'cnpj'),('00.000.000/0001-91','cnpj'),('invalido','outro')])
@@ -208,7 +208,7 @@ def test_leitores_preservam_cnpj_valido_na_origem_sintetica(familia):
     from conversor.readers.cadastro import LeitorCadastroFLSintetico
     from conversor.readers.habita import LeitorHabitaSintetico
     from conversor.readers.text_support import ContextoLeitura
-    from examples.fase2.gerar_demo import pdf_sintetico
+    from tests.sinteticos.gerar_demo import pdf_sintetico
     if familia=='habita':
         leitor=LeitorHabitaSintetico()
         texto=('Inadimplencia Atualizada\nCondominio: 9999 - LAB\n'

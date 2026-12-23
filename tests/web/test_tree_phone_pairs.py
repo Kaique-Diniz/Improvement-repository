@@ -1,8 +1,6 @@
 """Telefones/endereço criados do zero; nenhuma identidade ou fonte pessoal real."""
-from io import BytesIO
 import json
 
-from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 from pydantic import ValidationError
 import pytest
@@ -10,11 +8,9 @@ import pytest
 from conversor.domain.canonical import Telefone, Endereco
 from conversor.readers.habita_contacts import extrair_telefones
 from conversor.web import service
-from conversor.web.app import criar_app
-from tests.web.test_mvp import KEY,aguardar
 from tests.web.test_tree_group_veto import boleto,pdf_unidades
 from tests.web.test_tree_template import endereco
-from examples.fase3.layouts_sinteticos import pdf_posicionado
+from tests.sinteticos.layouts_sinteticos import pdf_posicionado
 
 
 def fonte(contatos):
@@ -65,7 +61,7 @@ def test_comercial_sem_ddd_e_celular_com_ddd_exportados_sem_contaminacao(tmp_pat
     infos=[o for o in r['ocorrencias']if o['codigo']=='TELEFONE_SEM_DDD']
     assert len(infos)==1 and infos[0]['gravidade']=='informativo'and infos[0]['origem']['pagina']==1
     assert not r['decisoes'][0]['bloqueios']and r['resumo']['dividas_efetivamente_geradas']==1
-    canon=json.loads((tmp_path/'canonico.json').read_text())
+    canon=json.loads((tmp_path/'canonico.json').read_text(encoding='utf-8'))
     provas=[x for x in canon['ressalvas']if x['codigo']=='TELEFONE_IDENTIFICADO_NA_FONTE']
     assert len(provas)==2 and all(x['origens'][0]['pagina']==1 for x in provas)
     wb.close()
@@ -81,7 +77,7 @@ def test_unico_telefone_sem_ddd_nao_e_descartado(tmp_path):
 def test_duplicados_exatos_unificados_sem_unificar_ddd_ausente_ou_diferente(tmp_path):
     r=executar(tmp_path,[['Telefone comercial: 00000001 Telefone empresarial: 0000-0001',
         'Celular: 1100000001 / 2100000001']])
-    canon=json.loads((tmp_path/'canonico.json').read_text());ps=canon['pessoas'][0]['contato']['telefones']
+    canon=json.loads((tmp_path/'canonico.json').read_text(encoding='utf-8'));ps=canon['pessoas'][0]['contato']['telefones']
     assert ps==[{'ddd':'11','numero':'00000001'},{'ddd':'21','numero':'00000001'},{'ddd':'','numero':'00000001'}]
     provas=[x for x in canon['ressalvas']if x['codigo']=='TELEFONE_IDENTIFICADO_NA_FONTE']
     assert len(provas)==4 # classificações originais preservadas, apesar de três pares
@@ -89,27 +85,11 @@ def test_duplicados_exatos_unificados_sem_unificar_ddd_ausente_ou_diferente(tmp_
 
 def test_limite_cinco_pares_e_isolamento_de_unidades(tmp_path):
     r=executar(tmp_path,[['Telefone comercial: '+ ' / '.join(f'000000{i:02d}'for i in range(1,7))],['Celular: 21900000002']])
-    canon=json.loads((tmp_path/'canonico.json').read_text());a,b=canon['pessoas']
+    canon=json.loads((tmp_path/'canonico.json').read_text(encoding='utf-8'));a,b=canon['pessoas']
     assert len(a['contato']['telefones'])==5 and len(b['contato']['telefones'])==1
     assert all(t['ddd']==''for t in a['contato']['telefones'])
     assert b['contato']['telefones'][0]=={'ddd':'21','numero':'900000002'}
     assert any(o['codigo']=='CONTATOS_EXCEDENTES_PRESERVADOS'for o in r['ocorrencias'])
-
-
-def test_configuracao_privada_automatica_endereco_so_tree_e_sem_sobrescrever(tmp_path):
-    root=tmp_path/'privado';root.mkdir()
-    perfis=json.loads(service.PERFIS_SAIDA_PATH.read_bytes());perfis[1]['endereco_padrao']=endereco()
-    (root/'perfis_saida.json').write_text(json.dumps(perfis))
-    with TestClient(criar_app(root,acesso=KEY))as c:
-        c.post('/api/session',json={'chave':KEY})
-        job=aguardar(c,c.post('/api/processamentos',data={'data_ref':'2026-10-23','modo':'A'},
-            files={'inadimplencia':('SINTETICO.pdf',fonte([['Telefone: 00000001']]))}))
-        assert job['estado']=='concluido'
-        wb=load_workbook(BytesIO(c.get('/api/processamentos/'+job['id']+'/arquivo-teste.xlsx').content))
-        assert wb['Dados']['E2'].value=='Rua Inteiramente Ficticia'and wb['Dados']['G2'].value=='BL01-UNI0001'
-        assert job['resultado']['manifesto_diagnostico']['enderecos_template'];wb.close()
-        plaza=aguardar(c,c.post('/api/exemplo',data={'data_ref':'2026-10-23','modo':'A'}))
-        assert all(e['estado']=='sem_endereco_configurado'for e in plaza['resultado']['enderecos_template'].values())
 
 
 def test_endereco_configurado_prevalece_com_fonte_parcial_na_auditoria(tmp_path,monkeypatch):

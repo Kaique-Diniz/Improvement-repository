@@ -7,13 +7,12 @@ import pytest
 
 from conversor.application.cadastro import cruzar_cadastro
 from conversor.application.reading import resultado_leitura
-from conversor.domain.canonical import Documento, EvidenciaDocumento, LoteCanonico, Pessoa
+from conversor.domain.canonical import Documento, LoteCanonico, Pessoa
 from conversor.domain.documents import resolver_documento
-from conversor.export.build_lines import PerfilSaidaLaboratorio, construir_linhas
 from conversor.readers.contracts import FonteProtegida
 from conversor.readers.operational import RegistroLeitores, validar_assinatura_para_leitura
 from conversor.readers.text_support import ContextoLeitura, ErroLeitura
-from examples.fase3.layouts_sinteticos import cadastro_paginas, fl_paginas, habita_paginas, pdf_posicionado
+from tests.sinteticos.layouts_sinteticos import cadastro_paginas, fl_paginas, habita_paginas, pdf_posicionado
 
 
 IDS={'habita':'habita_composicao_real_v1','fl':'fl_composicao_real_v1','cadastro':'cadastro_fl_real_v1'}
@@ -67,17 +66,6 @@ def test_habita_truncada_sem_global_bloqueia():
 def test_habita_repeticao_de_boleto_no_mesmo_pagina_bloqueia():
     ps=habita_paginas();ps[1].insert(8,(31,690,ps[1][7][2]))
     with pytest.raises(ErroLeitura,match='DUPLICIDADE_NAO_RECONCILIADA'):ler('habita',ps)
-
-
-def test_habita_subtotal_divergente_preserva_valores_mas_bloqueia_exportacao():
-    ps=habita_paginas();ps[1].insert(-1,(31,655,'Total do Bloco VG: 120,00 2,00 3,00 4,00 129,00'))
-    lote=ler('habita',ps)
-    assert lote.boletos[0].composicao.total_original==Decimal('120.00')
-    r=resultado_leitura(lote,processamento_id='exec')
-    assert r.bloqueante and any(o.codigo=='SUBTOTAL_BLOCO_DIVERGENTE'for o in r.ocorrencias)
-    perfil=PerfilSaidaLaboratorio(codificador='habita_bloco_unidade',nome_cedente='SINTETICO',produto='SINTETICO')
-    with pytest.raises(ErroLeitura,match='LEITURA_COM_PENDENCIA_CRITICA'):
-        construir_linhas(lote,(),perfil,politica_cadastro='nunca',processamento_id='exec')
 
 
 def test_fl_reconstroi_desconto_saldo_e_valores_em_linhas_separadas():
@@ -262,16 +250,6 @@ def test_cruzamento_cpf_valido_conflitante_mantem_duas_fontes():
     resolucao=resolver_documento(unido.pessoas[0])
     assert resolucao.bloqueante and not resolucao.valor
     assert {e.origem.arquivo_id for e in resolucao.evidencias}=={'fl','cadastro'}
-
-
-def test_habita_competencia_ausente_nao_e_fabricada_no_exportador():
-    from conversor.domain.canonical import ResultadoCobranca
-    lote=ler('habita');u=lote.unidades[0];b=lote.boletos[0]
-    decisao=ResultadoCobranca(processamento_id='exec',unidade_id=u.id,boleto_id=b.id,
-        acao='incluir',regra_id='fixture_sem_regra_real',regra_versao='1',motivo_codigo='teste',origens=b.origens)
-    perfil=PerfilSaidaLaboratorio(codificador='habita_bloco_unidade',nome_cedente='SINTETICO',produto='SINTETICO')
-    with pytest.raises(ErroLeitura,match='COMPETENCIA_NAO_INFORMADA'):
-        construir_linhas(lote,(decisao,),perfil,politica_cadastro='nunca',processamento_id='exec')
 
 
 @pytest.mark.parametrize('familia',['habita','fl','cadastro'])

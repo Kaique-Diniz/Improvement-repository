@@ -13,7 +13,7 @@ import pytest
 from conversor.adapters.document_probe import LimitesSondagem, SondadorLocal
 from conversor.application.ports import ErroAplicacao
 from conversor.domain.recognition import Motivo, TipoDocumento
-from examples.fase2.gerar_demo import pdf_sintetico
+from tests.sinteticos.gerar_demo import pdf_sintetico
 
 
 def xlsx_sintetico(linhas=None):

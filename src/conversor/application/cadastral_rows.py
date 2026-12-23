@@ -10,7 +10,7 @@ PAPEIS = {
 }
 
 
-def associacao_cadastral_b(lote, unidade, pessoa_base, decisoes, pessoas_a1, cadastro):
+def associacao_cadastral_b(lote, unidade, pessoa_base, decisoes, pessoas_a1, cadastro, *, papel_perfil=None):
     """Exige concordância de TODOS os lançamentos fora da seleção e do cadastro.
 
     Não escolhe documento pela ordem, não usa template e não revê retenções A1.
@@ -21,7 +21,8 @@ def associacao_cadastral_b(lote, unidade, pessoa_base, decisoes, pessoas_a1, cad
     def recusar(codigo):
         return None, dict(audit, estado=codigo)
 
-    papel = PAPEIS.get((unidade.administradora_id, unidade.condominio_id))
+    # papel_perfil: papel declarado pelo perfil (subcondomínios do layout OMA lidos com o mesmo cadastro).
+    papel = PAPEIS.get((unidade.administradora_id, unidade.condominio_id)) or papel_perfil
     ids = [d['id'] for d in decisoes if d['unidade_id'] == unidade.id
         and d['situacao_financeira'] == 'excluido']
     if not papel or cadastro is None or not ids or len(ids) != len(set(ids)):
@@ -30,7 +31,7 @@ def associacao_cadastral_b(lote, unidade, pessoa_base, decisoes, pessoas_a1, cad
     if len(cu) != 1 or (cu[0].administradora_id, cu[0].condominio_id) != (
             unidade.administradora_id, unidade.condominio_id):
         return recusar('B_UNIDADE_DIVERGENTE')
-    if unidade.administradora_id == 'oma':
+    if unidade.administradora_id == 'oma' or papel_perfil:
         mesma_unidade = unidades_equivalentes(unidade, cu[0])
     else:
         mesma_unidade = (unidade.bloco_original, unidade.unidade_original) == (

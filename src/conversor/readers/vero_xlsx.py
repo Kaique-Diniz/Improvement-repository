@@ -1,4 +1,8 @@
-"""LELLO Vero: um recibo por dívida, componentes e fechamento conferidos."""
+"""LELLO (Vero Encanto e demais condomínios do mesmo relatório): um recibo por dívida, componentes e fechamento conferidos.
+
+A referência impressa ("código - nome") e a gramática do código de unidade são declaradas por condomínio
+em `CONDOMINIOS`; nada de uma configuração é aplicado a outra.
+"""
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -19,6 +23,53 @@ CABECALHO = ('Código', 'Vencimento', 'Valor Original', 'Valor Multa', 'Correç�
 COMPONENTES = ('', 'Conta', 'Histórico', '', 'Valor', '')
 REFERENCIA = '10888 - VERO ENCANTO'
 EMPRESA = 'LELLO CONDOMINIOS LTDA'
+
+
+def _unidade_vero(codigo):
+    torre, _ = torre_unidade(codigo)
+    return torre, codigo, 'vero_identidade_textual@1'
+
+
+def _unidade_sem_bloco(codigo):
+    # Código impresso sem bloco: preservado como texto (zeros incluídos), sem dividir em bloco/unidade.
+    return '', codigo, 'lello_identidade_textual@1'
+
+
+def _unidade_bloco_letra(codigo):
+    # Bloco impresso (letra ou dígito) + número (ex.: "A00011", "100043"): bloco "A"/"1", unidade "00011"/"00043",
+    # ambos textuais.
+    # Vagas ("VG212P") não têm bloco comprovado: ficam com o código inteiro e bloco vazio.
+    if re.fullmatch(r'[A-Z0-9]0[0-9]{4}', codigo):
+        return codigo[0], codigo[1:], 'lello_bloco_letra@1'
+    return '', codigo, 'lello_bloco_letra@1'
+
+
+# (administradora_id, condominio_id) -> (referência impressa, gramática da unidade, identidade)
+CONDOMINIOS = {
+    ('lello_2', 'condominio_vero_encanto'): (REFERENCIA, r'[AB]0[0-9]{4}', _unidade_vero),
+    ('lello_2', 'cond_lello_arbos_butanta'): ('10326 - ARBOS BUTANTA', r'[0-9]{6}', _unidade_sem_bloco),
+    ('lello_2', 'cond_lello_tucuna'): ('10181 - CONDOMINIO EDIFICIO TUCUNA', r'[0-9]{6}', _unidade_sem_bloco),
+    ('lello_2', 'cond_lello_the_winner'): ('10665 - CONDOMINIO EDIFICIO THE WINNER', r'[0-9]{6}', _unidade_sem_bloco),
+    ('lello_2', 'cond_lello_sao_judas_iii'): ('6458 - SAO JUDAS III', r'[A-F]0[0-9]{4}', _unidade_bloco_letra),
+    ('lello_2', 'cond_lello_sppace_jardim_botanica'): ('10233 - SPPACE JARDIM BOTANICO', r'[A-E]0[0-9]{4}',
+                                                      _unidade_bloco_letra),
+    ('lello_2', 'cond_lello_scorpius_antares'): ('10538 - EDIFICIO SCORPIUS E EDIFICIO ANTARES', r'[0-9]0[0-9]{4}',
+                                                _unidade_bloco_letra),
+    ('lello_2', 'cond_lello_prime_office_park_granja_viana'): ('5907 - PRIME OFFICE PARK GRANJA VIANNA', r'[A-C]0[0-9]{4}',
+                                                              _unidade_bloco_letra),
+    ('lello_2', 'cond_lello_maxhaus_vila_leopoldina_i'): ('2922 - MAXHAUS VLA', r'[ALV]0[0-9]{4}|VG[0-9]{3}P',
+                                                         _unidade_bloco_letra),
+    # Administradora LELLO (não LELLO_2), conforme régua e templates.
+    ('lello', 'cond_lello_diamond_office_tower'): ('2838 - DIAMOND OFFICE TOWER', r'[0-9]{6}', _unidade_sem_bloco),
+    ('lello', 'cond_lello_reserva_mata_atlantica'): ('5894 - RESERVA MATA ATLANTICA RESIDENCIAL', r'[1-3]0[0-9]{4}|VG[0-9]{4}', _unidade_bloco_letra),
+    ('lello', 'cond_lello_park_hills'): ('7625 - PARK HILLS', r'[A-N]0[0-9]{4}', _unidade_bloco_letra),
+    ('lello', 'cond_lello_openhouse_loft_panamby'): ('8977 - EDIFICIO OPENHOUSE LOFT PANAMBY', r'(?:ACT|ELE|FRE|SMA)[0-9]{3}|V[0-9]{4}[GM]', _unidade_sem_bloco),
+    ('lello', 'cond_lello_mata_atlantica_osasco_center_sul'): ('5895 - RES MATA ATLANTICA RES-OSASCO CENTER SUL', r'[0-9]{6}', _unidade_sem_bloco),
+    ('lello', 'cond_lello_square_ii'): ('3756 - SQUARE 2', r'[0-9]{6}', _unidade_sem_bloco),
+}
+# Conta 1803 confirmada como crédito pelo responsável em 18/12/2026 (Reserva Mata Atlântica: "DIF.AGUA" e
+# "DESCONTO F.RESERVA" na mesma conta). Nunca estender sem decisão explícita.
+CONTA_1803_CREDITO = frozenset({('lello', 'cond_lello_reserva_mata_atlantica')})
 
 
 def falha(codigo, linha=None):
@@ -42,8 +93,10 @@ class LeitorVeroXLSX:
     formato_id = FORMATO
 
     def ler(self, conteudo, *, contexto):
-        if (contexto.administradora_id, contexto.condominio_id) != ('lello_2', 'condominio_vero_encanto'):
+        configuracao = CONDOMINIOS.get((contexto.administradora_id, contexto.condominio_id))
+        if configuracao is None:
             falha('CONTEXTO_DIVERGENTE')
+        referencia, gramatica_unidade, identidade_unidade = configuracao
         probe = SondadorLocal().sondar(conteudo, arquivo_id='verificacao_vero')
         if probe.tipo != 'xlsx' or probe.bloqueios or not probe.completo:
             falha('XLSX_NAO_EXTRAIVEL')
@@ -54,7 +107,8 @@ class LeitorVeroXLSX:
             sheet = book.active
             if any(c.data_type == 'f' for row in sheet for c in row):
                 falha('FORMULA_NAO_PERMITIDA')
-            if tuple(texto(sheet.cell(i, 1).value) for i in (1, 2)) != ('Cota', '* PDF * Email * XLS'):
+            # Algumas exportações gravam o título com espaço não separável (U+00A0): mesmo texto.
+            if tuple(texto(sheet.cell(i, 1).value).replace('\xa0', ' ') for i in (1, 2)) != ('Cota', '* PDF * Email * XLS'):
                 falha('TITULO_INVALIDO')
             if any(texto(c.value) for row in list(sheet)[:2] for c in row[1:]):
                 falha('TITULO_AMBIGUO')
@@ -75,6 +129,20 @@ class LeitorVeroXLSX:
                 if receipt is None:
                     return
                 items = receipt['items']
+                descontos = ()
+                if items and sum(i.valor for i in items) != receipt['values'][0]:
+                    # Desconto impresso com valor positivo ("DESCONTO", "(DESCONTO ...)"): só é subtraído quando isso fecha
+                    # exatamente com o valor original impresso; o valor da dívida continua sendo o original.
+                    # Condomínios com conta 1803 de crédito comprovada pelo responsável: item positivo dessa conta
+                    # (ex.: "DIF.AGUA") segue a mesma regra, só quando fecha exatamente com o valor original.
+                    credito_1803 = (contexto.administradora_id, contexto.condominio_id) in CONTA_1803_CREDITO
+                    descontos = tuple(i for i in items if i.valor > 0 and (re.match(r'\(?DESCONTO\b', i.descricao_original.upper())
+                                      or (credito_1803 and i.codigo.startswith('conta_1803_'))))
+                    if descontos and sum(-i.valor if i in descontos else i.valor for i in items) == receipt['values'][0]:
+                        items = [i.model_copy(update={'valor': -i.valor}) if i in descontos else i for i in items]
+                        receipt['items'] = items
+                    else:
+                        descontos = ()
                 if not items or sum(i.valor for i in items) != receipt['values'][0]:
                     falha('SOMA_COMPONENTES_DIVERGENTE', receipt['line'])
                 rid = id_estavel('recibo_vero', current.id, receipt['id'])
@@ -83,6 +151,10 @@ class LeitorVeroXLSX:
                     composicao=Composicao(itens=tuple(items), total_original=receipt['values'][0]),
                     multa=receipt['values'][1],
                     origens=tuple(receipt['origins'])))
+                if descontos:
+                    notes.append(RessalvaLeitura(codigo='VERO_DESCONTO_IMPRESSO_POSITIVO_SUBTRAIDO', gravidade='informativo',
+                        registro_id=rid, origens=tuple(i.origem for i in descontos),
+                        valores_originais=tuple(f'{i.descricao_original}: {-i.valor}' for i in descontos)))
                 notes.append(RessalvaLeitura(codigo='VERO_RECIBO_ORIGINAL', gravidade='informativo',
                     registro_id=rid, origens=(origem(receipt['line']),), valores_originais=(json.dumps({
                         'responsavel': people[-1].nome, 'recibo':receipt['id'],
@@ -120,19 +192,20 @@ class LeitorVeroXLSX:
                         falha('EMPRESA_DIVERGENTE', n)
                     company, state = labels[1], 'referencia'
                 elif state == 'referencia':
-                    if labels[:2] != ('Referência', REFERENCIA) or any(labels[2:]):
+                    if labels[:2] != ('Referência', referencia) or any(labels[2:]):
                         falha('IDENTIDADE_DIVERGENTE', n)
                     state = 'unidade'
                 elif state == 'unidade':
-                    m = re.fullmatch(r'([AB]0[0-9]{4}) - (.+)', labels[1])
+                    m = re.fullmatch(f'({gramatica_unidade}) - (.+)', labels[1])
                     if labels[0] != 'Unidade' or not m or any(labels[2:]) or m[1] in seen_units:
                         falha('UNIDADE_INVALIDA_OU_DUPLICADA', n)
                     seen_units.add(m[1])
-                    torre, _ = torre_unidade(m[1])
-                    current = Unidade(id=id_estavel('uni_real', contexto.condominio_id, chave_unidade(torre, m[1])),
+                    torre, codigo_unidade, normalizador = identidade_unidade(m[1])
+                    current = Unidade(id=id_estavel('uni_real', contexto.condominio_id, chave_unidade(torre, codigo_unidade)),
                         condominio_id=contexto.condominio_id, administradora_id=contexto.administradora_id,
-                        bloco_original=torre, unidade_original=m[1], chave_normalizada=chave_unidade(torre,m[1]),
-                        normalizador_versao='vero_identidade_textual@1', origem=origem(n))
+                        bloco_original=torre, unidade_original=codigo_unidade,
+                        chave_normalizada=chave_unidade(torre, codigo_unidade),
+                        normalizador_versao=normalizador, origem=origem(n))
                     units.append(current)
                     people.append(Pessoa(id=id_estavel('pessoa_vero', current.id), unidade_id=current.id,
                         nome=m[2], relacao_unidade='responsavel_da_fonte_financeira', origem=origem(n)))

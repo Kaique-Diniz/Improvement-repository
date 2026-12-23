@@ -146,7 +146,6 @@ Comandos de regressão local:
 
 ```sh
 python -m pytest -q
-python -m pytest -q tests/homologacao/pacote_suite.py tests/homologacao/revisao_suite.py tests/homologacao/leitores_fase3_suite.py
 ```
 
 Artefatos privados: `/workspace/validacao-privada-fase3/bbz/edificio_win/`.

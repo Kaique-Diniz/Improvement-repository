@@ -70,7 +70,7 @@ para experimentar o diagnóstico agora expressamente autorizado.
 
 Conferida a semântica 1 > 0 no motor sem alterá-lo, com 21 novos testes puros:
 **1.132 aprovados no total**, mais oito verificações de schemas. Consulte a
-[tabela final TREE/PLAZA](docs/preparacao_4_3B_2B/VERIFICACAO_FINAL_E_DECISOES_HUMANAS.md).
+tabela final TREE/PLAZA (`docs/preparacao_4_3B_2B/VERIFICACAO_FINAL_E_DECISOES_HUMANAS.md`, removido; ver histórico do Git).
 Propostas, vigências, fonte/hash da régua e atos humanos continuam pendentes.
 Nenhum plano real ativado, simulação privada real executada ou crítico liberado;
 Fase 5 não iniciada. A verificação técnica não é aprovação das prioridades.
@@ -80,7 +80,7 @@ Fase 5 não iniciada. A verificação técnica não é aprovação das prioridad
 4.3B.2A aceito tecnicamente, sujeito à revisão posterior do código. Preparadas
 fichas TREE/PLAZA, precedências propostas, vigência com lacunas, cinco fichas de
 atesto e checklist separado de aprovação/simulação/exportação. Veja a
-[prontidão para revisão humana](docs/preparacao_4_3B_2B/PRONTIDAO_E_CHECKLIST.md).
+prontidão para revisão humana (`docs/preparacao_4_3B_2B/PRONTIDAO_E_CHECKLIST.md`, removido; ver histórico do Git).
 Esta tarefa não inicia execução real do 4.3B.2B nem Fase 5; não altera código,
 planos, bloqueios ou contratos. Aprovações e atestos continuam não registrados.
 
@@ -89,7 +89,7 @@ planos, bloqueios ou contratos. Aprovações e atestos continuam não registrado
 Integrados, somente com sintéticos, preparação reconciliada 4.3A, controles de
 aprovação 4.1, motor 4.2, projeção A/B 4.3B.1 e persistência assinada/idempotente.
 **1.111 testes e oito verificações de schemas aprovados.** Consulte o
-[relatório técnico e atos humanos pendentes](docs/INCREMENTO_4_3B_2A_INTEGRACAO_SINTETICA.md).
+relatório técnico e atos humanos pendentes (`docs/INCREMENTO_4_3B_2A_INTEGRACAO_SINTETICA.md`, removido; ver histórico do Git).
 Sem atestos humanos novos, aprovação/ativação real, simulação com documentos
 privados ou XLSX. Bloqueios obrigatórios preservados. 4.3B.2B e Fase 5 não
 iniciados. Os marcos anteriores abaixo permanecem como histórico.
@@ -99,7 +99,7 @@ iniciados. Os marcos anteriores abaixo permanecem como histórico.
 Implementação autorizada exclusivamente com dados sintéticos: cinco condições
 TREE usando o motor 4.2 existente e projeção universal A/B sem XLSX.
 Regressão: **1.027 aprovados**, incluindo os 943 anteriores. O
-[relatório do incremento](docs/INCREMENTO_4_3B_1_TREE_SINTETICO.md) registra os
+relatório do incremento (`docs/INCREMENTO_4_3B_1_TREE_SINTETICO.md`, removido; ver histórico do Git) registra os
 contratos aditivos, a restrição de identidade e as pendências do 4.3B.2.
 Os registros abaixo de etapas preparatórias são históricos. Nenhum plano real
 foi aprovado, assinado ou ativado; bloqueios continuam obrigatórios. Não houve
@@ -146,31 +146,31 @@ das branches e a conferência Windows dependem de autorização posterior.
 Fase 3 tecnicamente encerrada pelo responsável, com 458 testes aprovados, 884
 boletos reconciliados e 132 correspondências financeiras. As ressalvas e os
 bloqueios operacionais de lote/unidade/cadastro continuam obrigatórios; não há
-homologação para produção. Ver [aceite técnico](docs/ACEITE_TECNICO_FASE3.md).
+homologação para produção. Ver aceite técnico (`docs/ACEITE_TECNICO_FASE3.md`, removido; ver histórico do Git).
 O incremento 4.1 da Fase 4 foi aprovado e implementado: contratos, schemas e
 persistência de planos/aprovações, sem avaliação de boletos. Consulte o
-[relatório do incremento](docs/INCREMENTO_4_1_PLANOS_E_APROVACOES.md).
+relatório do incremento (`docs/INCREMENTO_4_1_PLANOS_E_APROVACOES.md`, removido; ver histórico do Git).
 Após o aceite técnico do 4.1 (595 testes), o incremento 4.2 foi autorizado e
 implementado para revisão: avaliação determinística e relatórios somente de
-simulação. Ver [entrega e limites](docs/INCREMENTO_4_2_AVALIADOR_DETERMINISTICO.md).
+simulação. Ver entrega e limites (`docs/INCREMENTO_4_2_AVALIADOR_DETERMINISTICO.md`, removido; ver histórico do Git).
 O 4.2 foi aceito tecnicamente com 716 testes. Foi autorizado exclusivamente o
 4.3A: preparação da homologação, com inventário de entradas/bloqueios, persistência
 privada, reprodução e comparação, sem regras reais. Veja a
-[entrega e matriz preliminar](docs/INCREMENTO_4_3A_PREPARACAO_HOMOLOGACAO.md).
+entrega e matriz preliminar (`docs/INCREMENTO_4_3A_PREPARACAO_HOMOLOGACAO.md`, removido; ver histórico do Git).
 A etapa corretiva das duas colisões FL preserva os IDs históricos e acrescenta
 reconciliação de auditoria, identificação documental v2 e preparação técnica
-assinada. Veja [causa e evidências de preservação](docs/CORRECAO_IDENTIDADES_AUDITORIA_4_3A.md).
+assinada. Veja causa e evidências de preservação (`docs/CORRECAO_IDENTIDADES_AUDITORIA_4_3A.md`, removido; ver histórico do Git).
 O 4.3B depende de autorização própria e das decisões documentadas. Sem Fase 5
 e sem homologação para produção.
 
 O responsável aceitou tecnicamente a correção do 4.3A com 872 testes e autorizou
 exclusivamente a preparação documental seguinte. O
-[relatório de prontidão documental](docs/PRONTIDAO_DOCUMENTAL_FASE4_3B.md) contém
+relatório de prontidão documental (`docs/PRONTIDAO_DOCUMENTAL_FASE4_3B.md`, removido; ver histórico do Git) contém
 conferência privada, checklist de atesto, matriz das oito propostas e perguntas
 de decisão. Não foram configurados, aprovados ou ativados planos reais. O 4.3B
 efetivo continua aguardando os atestos, decisões e autorização posterior.
 
-Os [requisitos extrajudiciais esclarecidos posteriormente](docs/ATUALIZACAO_REQUISITOS_EXTRAJUDICIAL_FASE4_3B.md)
+Os requisitos extrajudiciais esclarecidos posteriormente (`docs/ATUALIZACAO_REQUISITOS_EXTRAJUDICIAL_FASE4_3B.md`, removido; ver histórico do Git)
 foram incorporados somente à documentação/matriz/proposta: centavo por cota,
 prazo estrito em dias corridos, retirada de filtros judiciais e de exclusão
 autônoma por garantidora, cadastro universal A/B e papéis acumuláveis com atos
@@ -182,7 +182,7 @@ mapeamento dos campos e vínculo à régua continuam pendentes de validação t�
 e formalização, preservando todos os bloqueios operacionais.
 
 A validação técnica preparatória posterior conferiu o
-[mapeamento no PDF TREE autorizado](docs/MAPEAMENTO_TECNICO_TREE_PREPARATORIO_4_3B.md),
+mapeamento no PDF TREE autorizado (`docs/MAPEAMENTO_TECNICO_TREE_PREPARATORIO_4_3B.md`, removido; ver histórico do Git),
 sem execução de regras reais. Original integral, encargos e apontamentos dos 769
 boletos batem com a fonte e o canônico preservado. Isso supera a pendência de
 mapeamento técnico **neste arquivo**, sem substituir atesto humano, aprovação de
@@ -192,7 +192,7 @@ sintéticos; leitores e bloqueios existentes permanecem inalterados.
 O mapeamento foi aceito tecnicamente com 915 testes. A conferência preparatória
 seguinte distingue presença, vazio validado e inconclusão para todos os 769
 boletos, com evidências privadas e fichas individuais ainda não aprovadas. Ver
-[cobertura e prontidão](docs/COBERTURA_APONTAMENTOS_FICHAS_TREE_4_3B.md). Não
+cobertura e prontidão (`docs/COBERTURA_APONTAMENTOS_FICHAS_TREE_4_3B.md`, removido; ver histórico do Git). Não
 implementa planos reais, não gera aprovação/atesto e não inicia o 4.3B efetivo
 ou Fase 5; bloqueios anteriores mantidos.
 

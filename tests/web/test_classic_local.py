@@ -11,7 +11,7 @@ from conversor.readers.text_support import ErroLeitura
 from conversor.web import ephemeral as ep
 from conversor.web.service import PERFIS,reconhecer
 from conversor.web.demo import documentos_demo
-from tests.passaredo.fixtures import financeiro,cadastro,ficha,debito
+from tests.passaredo.fixtures import financeiro, debito
 from tests.web.test_ephemeral import Clock
 
 ORIGIN='http://127.0.0.1'
@@ -71,6 +71,30 @@ def test_hash_exato_auto_mas_layout_novo_exige_confirmacao(client,monkeypatch):
     different=financeiro([debito(valor='101.11')])
     suggested=identify(client,different);assert suggested.status_code==409 and suggested.json()['confirmacao_necessaria']
     assert identify(client,different,'passaredo').status_code==200
+
+
+def test_mesma_identificacao_gera_A_e_B_em_sequencia_e_renova_com_uso(tmp_path,monkeypatch):
+    clock=Clock();raw=financeiro()
+    monkeypatch.setitem(PERFIS['passaredo']['fontes_homologacao_sha256'],'inadimplencia',sha256(raw).hexdigest())
+    with TestClient(ep.criar_app_efemero(area_temporaria=tmp_path,relogio=clock),base_url=ORIGIN) as c:
+        boot(c);ctx=identify(c,raw).json()['contexto']
+        a=convert(c,raw,contexto=ctx);assert a.status_code==200 and a.json()['modo']=='A'
+        output(c,a.json()['id'])
+        clock.now+=600
+        b=convert(c,raw,contexto=ctx,modo='B');assert b.status_code==200 and b.json()['modo']=='B'
+        clock.now+=600  # 20 min desde a identificação, 10 desde o último uso
+        assert convert(c,raw,contexto=ctx).status_code==200
+        clock.now+=901
+        expirado=convert(c,raw,contexto=ctx);assert expirado.status_code==404 and expirado.json()['detail']=='CONTEXTO_INDISPONIVEL'
+        assert convert(c,financeiro([debito(valor='101.11')]),contexto=identify(c,raw).json()['contexto']).status_code==409
+
+
+def test_download_mantem_arquivos_selecionados_e_identificacao():
+    from pathlib import Path
+    js=(Path(ep.__file__).parent/'static'/'classico.js').read_text(encoding='utf-8')
+    handler=js[js.index("$('download').onclick"):js.index("$('sair').onclick")]
+    assert ".value=''" not in handler and 'clearContext()' not in handler
+    assert 'Os arquivos continuam selecionados' in handler
 
 
 @pytest.mark.parametrize('tipo',['fechamento','formula','aba'])

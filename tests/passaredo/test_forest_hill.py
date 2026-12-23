@@ -8,12 +8,11 @@ import pytest
 from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 
-from conversor.domain.forest_hill import complemento_unidade, rotulo_descricao
+from conversor.domain.forest_hill import complemento_unidade
 from conversor.domain.template import Template
-from conversor.readers.forest_hill import identificar
 from conversor.readers.text_support import ErroLeitura
 from conversor.web.ephemeral import criar_app_efemero
-from conversor.web.service import PedidoDiagnostico, analisar, reconhecer, ler, PERFIS
+from conversor.web.service import PedidoDiagnostico, analisar, reconhecer, PERFIS
 from .fixtures import CPF, CNPJ, OUTRO_CPF, REF, financeiro, cadastro, debito, ficha
 
 AV = 'AV.P02 231'

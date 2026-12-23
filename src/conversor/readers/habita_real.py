@@ -7,7 +7,8 @@ from .text_support import VALOR_BRL, dinheiro_brl
 from .habita_contacts import VERSAO as VERSAO_TELEFONES, extrair_telefones
 
 UNIDADE=re.compile(r'^\s*Bloco:\s*(\w+)\s*•\s*Unidade:\s*(\w+)\s+(.+?)\s+(?:CPF(?:/CNPJ)?|CNPJ):\s*(.*?)\s*$')
-INICIO=re.compile(r'^\s*(\d{8})\s+(?:(A|AJ|J)\s+)?(\d{2}/\d{2}/\d{2})\s+(.*)$')
+# Marcas impressas na legenda do relatório: A acordo, AE acordo extrajudicial, AJ acordo judicial, J jurídico.
+INICIO=re.compile(r'^\s*(\d{8})\s+(?:(A|AE|AJ|J)\s+)?(\d{2}/\d{2}/\d{2})\s+(.*)$')
 CAUDA=re.compile(r'\s+('+VALOR_BRL+r')\s+('+VALOR_BRL+r')\s+('+VALOR_BRL+r')\s+('+VALOR_BRL+r')\s+('+VALOR_BRL+r')\s*$')
 
 
@@ -16,11 +17,14 @@ class LeitorHabitaReal:
 
     def ler(self,conteudo,*,contexto):
         fonte=PDFReal(conteudo,contexto,layout=True);fonte.validar_condominio('habita')
-        acc=AcervoReal(fonte);atual=None;ativo=None;geral=False;contatos={}
+        acc=AcervoReal(fonte);atual=None;ativo=None;geral=False;contatos={};pendente=None
+        def divergente(p):
+            acc.ressalva('SUBTOTAL_BLOCO_DIVERGENTE',p[0],critico=True,valores=p[1])
         for page in fonte.paginas:
             for linha in page:
                 text=linha.texto.strip()
                 if m:=UNIDADE.fullmatch(text):
+                    if pendente:divergente(pendente);pendente=None
                     if geral:falhar('UNIDADE_APOS_TOTAL_GERAL',linha)
                     unidade=acc.unidade(m[1],m[2],m[3].strip(),linha,documento_de_texto(m[4]))
                     if atual is None or atual.id!=unidade.id:ativo=None
@@ -58,15 +62,28 @@ class LeitorHabitaReal:
                     if geral:falhar('TOTAL_GERAL_DUPLICADO',linha)
                     total=tuple(sum((b.totais()[i]for b in acc.boletos.values()),ZERO)for i in range(5))
                     if total!=valores:falhar('SOMA_GERAL_INCONSISTENTE',linha)
+                    if pendente:
+                        # Coincidência com o geral não comprova escopo: continua crítico. Só marca o padrão exato
+                        # (último "Total do Bloco", imediatamente antes do Total Geral e igual a ele) para que um
+                        # perfil com decisão explícita do responsável possa aceitá-lo (application/habita_subtotal.py).
+                        divergente(pendente)
+                        if pendente[2]==valores:
+                            acc.ressalva('SUBTOTAL_BLOCO_REPETE_TOTAL_GERAL',pendente[0],valores=pendente[1],gravidade='informativo')
+                        pendente=None
                     geral=True;ativo=None;continue
                 if prefixo.startswith('Total do Bloco ')and prefixo.endswith(':'):
                     bloco=prefixo[len('Total do Bloco '):-1].strip()
                     bills=[b for b in acc.boletos.values()if b.unidade.bloco_original==bloco]
                     total=tuple(sum((b.totais()[i]for b in bills),ZERO)for i in range(5))
+                    if pendente:divergente(pendente);pendente=None
                     if not bills or total!=valores:
-                        acc.ressalva('SUBTOTAL_BLOCO_DIVERGENTE',linha,critico=True,valores=(prefixo,*map(str,valores),*map(str,total)))
+                        geral_ate_aqui=tuple(sum((b.totais()[i]for b in acc.boletos.values()),ZERO)for i in range(5))
+                        p=(linha,(prefixo,*map(str,valores),*map(str,total)),valores)
+                        if bills and valores==geral_ate_aqui:pendente=p
+                        else:divergente(p)
                     ativo=None;continue
                 if prefixo.startswith('Total'):falhar('TOTAL_NAO_RECONHECIDO',linha)
+                if pendente:divergente(pendente);pendente=None
                 if geral:falhar('COMPOSICAO_APOS_TOTAL_GERAL',linha)
                 if m:=INICIO.fullmatch(prefixo):
                     if atual is None:falhar('BOLETO_SEM_UNIDADE',linha)
@@ -90,6 +107,7 @@ class LeitorHabitaReal:
                     if ativo is None:falhar('COMPOSICAO_SEM_BOLETO',linha)
                     descricao=prefixo
                 ativo.adicionar(valores,descricao,linha,fonte)
+        if pendente:divergente(pendente)
         if not geral:falhar('TOTAL_GERAL_AUSENTE')
         for b in acc.boletos.values():
             if b.competencia is None:

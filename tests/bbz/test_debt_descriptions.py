@@ -34,7 +34,7 @@ def test_vencimento_nao_define_competencia_e_parcela_nao_entra_no_rotulo(xlsx,tm
     r=analisar(raw,PedidoDiagnostico(data_ref='2026-10-26',modo='A'),processamento_id='sintetico',destino=tmp_path)
     d=next(iter(r['descricoes_recibos'].values()))
     assert d['descricao']=='COTA 08/2025'and d['competencia']=='2025-08'
-    extraido=json.loads((tmp_path/'canonico_extraido.json').read_text())
+    extraido=json.loads((tmp_path/'canonico_extraido.json').read_text(encoding='utf-8'))
     assert extraido['boletos'][0]['competencia']is None
     assert extraido['boletos'][0]['identificador']==d['identificador_origem']
     assert r['manifesto_diagnostico']['canonico_extraido']['nome']=='canonico_extraido.json'

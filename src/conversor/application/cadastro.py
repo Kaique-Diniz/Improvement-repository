@@ -7,7 +7,9 @@ from conversor.readers.text_support import ErroLeitura
 from .enrichment import complementar_cadastro
 
 
-def cruzar_cadastro(lote: LoteCanonico, cadastro: LoteCanonico) -> LoteCanonico:
+def cruzar_cadastro(lote: LoteCanonico, cadastro: LoteCanonico, *, manter_nome_financeiro=False) -> LoteCanonico:
+    """``manter_nome_financeiro``: só por declaração do perfil; o nome do devedor no relatório financeiro
+    permanece e os nomes do cadastro ficam como DIVERGENCIA_NOME_ENTRE_FONTES (contatos e documento não mudam)."""
     if {u.condominio_id for u in lote.unidades}!={u.condominio_id for u in cadastro.unidades}:
         raise ErroLeitura('CADASTRO_DE_OUTRO_CONDOMINIO')
     def pessoas_unicas(l):
@@ -36,7 +38,8 @@ def cruzar_cadastro(lote: LoteCanonico, cadastro: LoteCanonico) -> LoteCanonico:
         pequeno=LoteCanonico(unidades=(u,),boletos=(),pessoas=(atual,))
         key=(u.condominio_id,u.bloco_original,u.unidade_original)
         unido=complementar_cadastro(pequeno,{key:complementar},Endereco(),politica_titular='cadastro_por_unidade')
-        pessoas.append(unido.pessoas[0])
+        pessoas.append(unido.pessoas[0].model_copy(update={'nome': atual.nome}) if manter_nome_financeiro
+                       else unido.pessoas[0])
         ressalvas.extend(unido.ressalvas)
         ressalvas.append(RessalvaLeitura(codigo='CADASTRO_POR_UNIDADE_CONFERIDO',gravidade='informativo',
             registro_id=u.id,origens=(atual.origem,complementar.origem),

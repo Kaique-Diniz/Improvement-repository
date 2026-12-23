@@ -16,7 +16,9 @@ def unidades_equivalentes(a, b):
     # a outras letras, larguras ou vínculos de bloco; originais ficam intactos.
     escopo = ('oma', 'condominio_parque_santa_monica')
     if any((u.administradora_id,u.condominio_id) != escopo for u in (a,b)):
-        return False
+        # Demais condomínios do layout OMA: só a identidade textual exata, no mesmo condomínio.
+        return ((a.administradora_id, a.condominio_id) == (b.administradora_id, b.condominio_id)
+                and (a.bloco_original, a.unidade_original) == (b.bloco_original, b.unidade_original))
     try:
         return (a.bloco_original == b.bloco_original and
                 a.unidade_original.upper() == b.unidade_original.upper() and

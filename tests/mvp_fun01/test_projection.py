@@ -22,7 +22,7 @@ vm.runInContext("'use strict';\n"+source+'\nresult=buildUnitConference(input.dat
 assert.equal(JSON.stringify(input),original);
 process.stdout.write(JSON.stringify(context.result));
 '''.replace('result=buildUnitConference','globalThis.result=buildUnitConference')
-    run=subprocess.run([node,'-e',script,str(STATIC/'classico.js')],input=json.dumps({'data':data or {},'reviews':reviews or []}),text=True,capture_output=True,timeout=20)
+    run=subprocess.run([node,'-e',script,str(STATIC/'classico.js')],input=json.dumps({'data':data or {},'reviews':reviews or []}),text=True,encoding='utf-8',capture_output=True,timeout=20)
     assert run.returncode==0,run.stderr
     return json.loads(run.stdout)
 

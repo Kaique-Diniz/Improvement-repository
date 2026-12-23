@@ -94,7 +94,7 @@ def test_documentos_validos_conflitantes_retidos_sem_retirar_divida(tmp_path):
     assert row[29]==100 and r['cadastro_bbz']['resumo']['documentos_validos_vinculados']==0
     assert r['decisoes'][0]['contato']['documento']=='revisao'
     assert r['cadastro_bbz']['resumo']['documentos_ausentes']==0
-    canonico=json.loads((tmp_path/'depois/canonico.json').read_text())
+    canonico=json.loads((tmp_path/'depois/canonico.json').read_text(encoding='utf-8'))
     o=next(o for o in canonico['ressalvas']if o['codigo']=='BBZ_DOCUMENTO_HISTORICO_CONFLITANTE_ASSOCIACAO_RETIDA')
     assert {orig['arquivo_id'] for orig in o['origens']}=={'inadimplencia','cadastro','referencia'}
     assert info['financeiro_original']['nome']==row[3]

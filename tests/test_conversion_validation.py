@@ -1,5 +1,5 @@
 """Testes sintéticos da Central de Validação, sem documentos privados."""
-from datetime import date, datetime
+from datetime import date
 from decimal import Decimal
 
 from openpyxl import Workbook, load_workbook

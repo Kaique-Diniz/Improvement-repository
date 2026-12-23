@@ -1,6 +1,5 @@
 from hashlib import sha256
 import json
-from io import BytesIO
 
 import pytest
 
@@ -204,3 +203,58 @@ def test_adapter_operacional_confere_hash_e_origens_sem_expor_campos():
         def resolver(self,f,**kw):return ContextoLeitura('cond_bbz_nova_york','adm_bbz',LeitorCadastroBBZ.formato_id,'cadastro','287',LeitorCadastroBBZ.formato_id+'@1')
     r=RegistroLeitores(Fontes(),Contextos()).obter(LeitorCadastroBBZ.formato_id,'1').ler(fonte,formato_id=LeitorCadastroBBZ.formato_id,condominio_id='cond_bbz_nova_york')
     assert all(o.pagina and o.linha and o.sha256==fonte.sha256 for o in r.ressalvas[-1].origens)
+
+
+def test_locatario_explicitamente_vazio_nao_identifica_locatario_e_texto_ambiguo_bloqueia():
+    def trocar(texto):
+        return [(x,y,texto) if t.startswith('Locatário:') else (x,y,t) for x,y,t in ficha(locatario=True)]
+    lote=ler(cadastro([trocar('Locatário:')]))
+    assert lote.unidades and not any('LOCATARIO TOTALMENTE' in p.nome for p in lote.pessoas)
+    with pytest.raises(ErroLeitura) as erro:
+        ler(cadastro([trocar('Locatário: SEM SEPARADOR')]))
+    assert erro.value.codigo=='BBZ_CADASTRO_LOCATARIO_AMBIGUO'
+
+
+def test_rotulo_cnpj_partido_em_fragmentos_e_aceito():
+    # Alguns PDFs (Reserva JB) imprimem "C" e "NPJ: ..." como fragmentos separados.
+    def partir(i, rows):
+        saida = []
+        for x, y, t in rows:
+            if t.startswith('CNPJ: '):
+                saida += [(464, y, 'C'), (470, y, t[1:])]
+            else:
+                saida.append((x, y, t))
+        return saida
+    identidade = identificar(cadastro(mutar=partir))
+    assert identidade['codigo'] == '287'
+    # Fragmento fora da faixa do campo fiscal continua recusado.
+    def fora(i, rows):
+        return [(300, y, t) if t.startswith('CNPJ: ') else (x, y, t) for x, y, t in rows]
+    with pytest.raises(ErroLeitura, match='BBZ_CADASTRO_IDENTIDADE_INCOMPLETA'):
+        identificar(cadastro(mutar=fora))
+
+
+def _associacao(i, rows):
+    trocas = (('Condomínio:', 'ASSOCIACAO:'), ('Bloco:', 'QUADRA:'), ('Unidade:', 'LOTE:'),
+              ('Quantidade de Unidade por tipo', 'Quantidade de LOTE por tipo'), ('Total de Unidade', 'Total de LOTE'))
+    out = []
+    for x, y, s in rows:
+        for a, b in trocas:
+            if s.startswith(a): s = b + s[len(a):]
+        out.append((x, y, s))
+    return out
+
+
+def test_relatorio_de_associacao_usa_quadra_e_lote_como_bloco_e_unidade():
+    raw = cadastro([ficha('12', bloco='03')], mutar=_associacao)
+    assert identificar(raw)['rotulos'] == 'associacao_quadra_lote'
+    (u,) = ler(raw).unidades
+    assert (u.bloco_original, u.unidade_original) == ('03', '12')
+
+
+def test_relatorio_de_associacao_com_rotulo_padrao_falha():
+    def misturar(i, rows):
+        return [(x, y, s) if s.startswith('Bloco:') else r for r, (x, y, s) in zip(_associacao(i, rows), rows)]
+    with pytest.raises(ErroLeitura) as erro:
+        identificar(cadastro([ficha('12', bloco='03')], mutar=misturar))
+    assert erro.value.codigo == 'BBZ_CADASTRO_ROTULOS_MISTOS'

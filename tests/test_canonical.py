@@ -5,10 +5,7 @@ import pytest
 from pydantic import ValidationError
 
 from conversor.domain.base import Modelo, Dinheiro
-from conversor.domain.canonical import (
-    Apontamento, Boleto, Composicao, Contato, Documento, LoteCanonico,
-    Ocorrencia, Origem, Pessoa, ResultadoCobranca, cpf_validado,
-)
+from conversor.domain.canonical import (Apontamento, Boleto, Composicao, Contato, Documento, LoteCanonico, Ocorrencia, Origem, ResultadoCobranca, cpf_validado)
 
 
 class Valor(Modelo):

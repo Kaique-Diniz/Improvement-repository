@@ -78,7 +78,10 @@ def test_upload_xlsx_bbz_sem_persistencia(client):
     assert not list(client.app.state.ciclo.root.iterdir())
 
 
-def test_sem_reutilizar_vinculo_documental_de_outra_conversao(client):
+def test_sem_reutilizar_vinculo_documental_de_outra_conversao(client,monkeypatch):
+    # Prova individual isolada da regra por bloco aprovada (que incluiria o bloco D sem referência).
+    from conversor.web.service import PERFIS
+    monkeypatch.setitem(PERFIS,'abrolhos',{k:v for k,v in PERFIS['abrolhos'].items() if k!='escopo_por_bloco'})
     raw=abrolhos(); ref=referencia(raw)
     valid=post(client,{'inadimplencia':raw,'referencia':ref},{'data_ref':'2026-10-26','modo':'A'})
     assert valid.status_code==200 and valid.json()['arquivo_teste_disponivel']
@@ -242,17 +245,9 @@ def test_falha_de_limpeza_nao_declara_sucesso_e_pode_ser_retentada(client,monkey
     assert not runtime.pendentes and not list(runtime.root.iterdir())
 
 
-def test_inicializador_padrao_e_efemero_e_legado_explicito(monkeypatch):
+def test_inicializador_padrao_e_efemero():
     from conversor.web import __main__ as launcher
-    calls=[]
-    monkeypatch.setattr(ep,'main',lambda:calls.append('efemero'))
-    monkeypatch.setattr(launcher,'main_legado',lambda args:calls.append(('legado',args)))
-    monkeypatch.setattr(launcher.sys,'argv',['conversor-web'])
-    launcher.main()
-    assert calls==['efemero']
-    monkeypatch.setattr(launcher.sys,'argv',['conversor-web','--legado-persistente','--private-dir','sintetico'])
-    launcher.main()
-    assert calls[1]==('legado',['--private-dir','sintetico'])
+    assert launcher.main is ep.main
 
 
 def test_nome_de_arquivo_nao_vira_path(client):
