@@ -2,18 +2,14 @@
 from datetime import date, timedelta
 from decimal import Decimal
 from io import BytesIO
-import json
 
 import pytest
-from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 
 from conversor.readers.text_support import ErroLeitura
-from conversor.web.app import criar_app
 from conversor.web.service import analisar, PedidoDiagnostico, reconhecer, ler, PERFIS
 from tests.bbz.conftest import planilha, unidade, recibo
 from tests.bbz.cadastro_fixtures import cadastro, ficha, dividir, CPF
-from tests.web.test_mvp import KEY, aguardar
 
 REF = date(2026, 10, 26)
 
@@ -145,21 +141,6 @@ def test_inat_e_zero_sao_blocos_distintos_sem_equivalencia(tmp_path):
     r=executar(tmp_path,raw)
     assert r['resumo']['unidades']==2
     assert {v[1] for v in valores(tmp_path)[1:]}=={'BlocINAT-UniPASTEL','Bloc0-UniPASTEL'}
-
-
-def test_upload_opcional_modos_e_download_autenticado(tmp_path):
-    with TestClient(criar_app(tmp_path/'privado',acesso=KEY)) as c:
-        c.post('/api/session',json={'chave':KEY})
-        raw=financeiro([unidade(recibos=[recibo(),recibo(id='99000002',componentes=[('AJUSTE','0')])])])
-        for modo in ('A','B'):
-            r=aguardar(c,c.post('/api/processamentos',data={'data_ref':REF.isoformat(),'modo':modo,'condominio':'innova_blue'},
-                files={'inadimplencia':('nome_irrelevante.xlsx',raw),'cadastro':('outro_nome.pdf',cadastro_innova())}))
-            assert r['estado']=='concluido'
-            assert r['resultado']['resumo']['dividas_efetivamente_geradas']==1
-            assert r['resultado']['resumo']['cadastros_adicionais']==(modo=='B')
-            assert c.get('/api/processamentos/'+r['id']+'/operacional.xlsx').status_code==409
-            w=load_workbook(BytesIO(c.get('/api/processamentos/'+r['id']+'/arquivo-teste.xlsx').content))
-            assert w['Dados'].max_column==30 and w['Dados']['C2'].data_type=='s';w.close()
 
 
 @pytest.mark.parametrize('componentes,rotulo,competencia', [

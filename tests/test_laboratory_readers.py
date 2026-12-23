@@ -8,7 +8,7 @@ from conversor.readers.cadastro import LeitorCadastroFLSintetico
 from conversor.readers.fl import LeitorFLSintetico
 from conversor.readers.habita import LeitorHabitaSintetico
 from conversor.readers.text_support import ContextoLeitura, ErroLeitura, dinheiro_brl
-from examples.fase2.gerar_demo import pdf_sintetico
+from tests.sinteticos.gerar_demo import pdf_sintetico
 
 
 @pytest.fixture

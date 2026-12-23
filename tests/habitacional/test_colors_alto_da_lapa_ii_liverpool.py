@@ -14,7 +14,7 @@ from conversor.web.ephemeral import criar_app_efemero
 import json
 
 from conversor.web.service import PERFIS, PERFIS_SAIDA_PATH, PedidoDiagnostico, analisar, reconhecer
-from examples.fase3.layouts_sinteticos import pdf_posicionado
+from tests.sinteticos.layouts_sinteticos import pdf_posicionado
 from tests.web.test_classic_local import ORIGIN, boot
 
 PERFIL = 'colors_alto_da_lapa_ii_liverpool'

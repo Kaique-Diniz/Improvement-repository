@@ -1,9 +1,6 @@
-from collections import Counter
 from datetime import timedelta
 from decimal import Decimal
 from io import BytesIO
-import json
-from pathlib import Path
 
 from openpyxl import load_workbook
 import pytest

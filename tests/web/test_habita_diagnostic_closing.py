@@ -1,18 +1,14 @@
 """Fontes construídas do zero; dispensa diagnóstica não altera críticas históricas."""
 from hashlib import sha256
-from io import BytesIO
 import json
 
-from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 import pytest
 
 from conversor.application.reading import resultado_leitura
 from conversor.domain.canonical import Documento, EvidenciaDocumento, Ocorrencia
 from conversor.readers.habita_closing import conferir_fechamento_habita
-from conversor.web.app import criar_app
 from conversor.web.service import analisar, ler, reconhecer, PedidoDiagnostico
-from tests.web.test_mvp import KEY, aguardar
 from tests.web.test_tree_group_veto import boleto, pdf_unidades
 
 
@@ -187,20 +183,3 @@ def test_colisao_de_identidade_nao_dispensa_outra_ocorrencia(tmp_path):
     assert r['fechamento_habita']['estado']=='nao_reconciliado'
 
 
-def test_manifesto_http_autenticado_vinculado_ao_xlsx_e_relatorio(tmp_path):
-    with TestClient(criar_app(tmp_path/'privado',acesso=KEY))as client:
-        client.post('/api/session',json={'chave':KEY})
-        job=aguardar(client,client.post('/api/processamentos',data={'data_ref':'2026-10-23','modo':'B'},
-            files={'inadimplencia':('SINTETICO.pdf',fonte())}))
-        assert job['estado']=='concluido'
-        base='/api/processamentos/'+job['id']
-        wb=client.get(base+'/arquivo-teste.xlsx');assert wb.status_code==200
-        m=client.get(base+'/manifesto-diagnostico.json');assert m.status_code==200
-        assert m.json()['arquivo']['sha256']==sha256(wb.content).hexdigest()
-        r=client.get(base+'/inconsistencias.json').json()
-        assert r['manifesto_diagnostico']==m.json()and r['fechamento_habita']['estado']=='reconciliado_somente_diagnostico'
-        assert client.get(base+'/operacional.xlsx').status_code==409
-        client.delete('/api/session')
-        assert client.get(base+'/manifesto-diagnostico.json').status_code==401
-        client.post('/api/session',json={'chave':KEY})
-        assert client.get(base+'/manifesto-diagnostico.json').status_code==404

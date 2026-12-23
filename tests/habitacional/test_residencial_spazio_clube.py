@@ -9,7 +9,7 @@ from openpyxl import load_workbook
 from conversor.export.identifiers import PerfilIdentificadores
 from conversor.web.ephemeral import criar_app_efemero
 from conversor.web.service import PERFIS, PERFIS_SAIDA_PATH, PedidoDiagnostico, analisar, reconhecer
-from examples.fase3.layouts_sinteticos import pdf_posicionado
+from tests.sinteticos.layouts_sinteticos import pdf_posicionado
 from tests.habitacional.test_colors_alto_da_lapa_ii_liverpool import brl, pagina
 from tests.web.test_classic_local import ORIGIN, boot
 

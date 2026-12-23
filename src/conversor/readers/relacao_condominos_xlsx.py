@@ -8,7 +8,6 @@ são derivadas do cabeçalho impresso; qualquer linha fora da gramática bloquei
 """
 from hashlib import sha256
 from io import BytesIO
-import re
 
 from openpyxl import load_workbook
 

@@ -5,7 +5,6 @@ from io import BytesIO
 import re
 import unicodedata
 
-from openpyxl.utils import column_index_from_string
 from openpyxl import load_workbook
 
 from conversor.adapters.document_probe import SondadorLocal

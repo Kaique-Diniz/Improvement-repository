@@ -1,6 +1,6 @@
 # 05 — Pendências, decisões e plano de testes
 
-**Verificação técnica final:** [decisões comprovadas versus atos pendentes](docs/preparacao_4_3B_2B/VERIFICACAO_FINAL_E_DECISOES_HUMANAS.md).
+**Verificação técnica final:** decisões comprovadas versus atos pendentes (`docs/preparacao_4_3B_2B/VERIFICACAO_FINAL_E_DECISOES_HUMANAS.md`, removido; ver histórico do Git).
 21 casos puros de prioridades adicionados; total de **1.132 testes aprovados**
 e oito verificações de schemas. Proposta 1/0 é compatível, mas não está aprovada.
 Régua candidata nominal de 20/10/2026 sem hash/vigência comprovados nos metadados
@@ -8,7 +8,7 @@ consultados; nenhuma data foi inferida. Atestos humanos continuam não preenchid
 
 **Preparação atual de aprovações do 4.3B.2B:** fichas consolidadas TREE/PLAZA,
 proposta técnica de precedência, vigências não informadas e cinco fichas humanas
-em [prontidão/checklist](docs/preparacao_4_3B_2B/PRONTIDAO_E_CHECKLIST.md).
+em prontidão/checklist (`docs/preparacao_4_3B_2B/PRONTIDAO_E_CHECKLIST.md`, removido; ver histórico do Git).
 Negócio já resolvido não é reapresentado como pergunta. Pendem manifestação
 formal, fonte/versionamento da régua, parâmetros técnicos e autorização futura;
 nenhuma decisão/ativação/liberação foi registrada nesta preparação.
@@ -17,7 +17,7 @@ nenhuma decisão/ativação/liberação foi registrada nesta preparação.
 persistência auditável, **1.111 testes aprovados** (1.027 anteriores + 84 novos)
 e oito conferências de schemas. Planos não aprovados/ativos ou inválidos são
 recusados; reprodução histórica não concede autorização atual. Confira
-[evidências e atos humanos para o 4.3B.2B](docs/INCREMENTO_4_3B_2A_INTEGRACAO_SINTETICA.md).
+evidências e atos humanos para o 4.3B.2B (`docs/INCREMENTO_4_3B_2A_INTEGRACAO_SINTETICA.md`, removido; ver histórico do Git).
 Atestos, prioridades/vigências e aprovações reais continuam pendentes. Sem
 simulação privada real, liberação de críticos ou Fase 5. Os estágios abaixo
 são históricos; não substituem essa delimitação mais recente.
@@ -27,27 +27,27 @@ com **1.027 testes aprovados** (943 anteriores + 84 novos), sete conferências d
 schemas e nenhuma execução sobre dados privados. Cinco condições TREE reutilizam
 o motor existente; A/B permanece no nível de decisões estruturadas. CPF/CNPJ
 inválido exige revisão nesse novo fluxo, mantendo ausência como alerta. Veja
-[testes, bloqueios e pendências](docs/INCREMENTO_4_3B_1_TREE_SINTETICO.md).
+testes, bloqueios e pendências (`docs/INCREMENTO_4_3B_1_TREE_SINTETICO.md`, removido; ver histórico do Git).
 Planos reais, atestos, prioridades/vigências reais e autorização do 4.3B.2
 continuam pendentes. Bloqueios de lote/unidade/cadastro preservados. Sem Fase 5
 ou homologação de produção. Os parágrafos de preparação abaixo são históricos.
 
 **Preparação de 22/10/2026:** a correção do 4.3A foi aceita tecnicamente com
 872 testes. A etapa atual é exclusivamente documental: confira o
-[checklist de atesto humano](docs/ATESTO_HUMANO_FONTES_FASE4_3B.md), a
-[matriz das oito propostas](docs/MATRIZ_NEGOCIO_PRELIMINAR_8_REGRAS.md) e as
-[perguntas para decisão](docs/DECISOES_PENDENTES_HOMOLOGACAO_REGRAS.md).
+checklist de atesto humano (`docs/ATESTO_HUMANO_FONTES_FASE4_3B.md`, removido; ver histórico do Git), a
+matriz das oito propostas (`docs/MATRIZ_NEGOCIO_PRELIMINAR_8_REGRAS.md`, removido; ver histórico do Git) e as
+perguntas para decisão (`docs/DECISOES_PENDENTES_HOMOLOGACAO_REGRAS.md`, removido; ver histórico do Git).
 Os cenários particulares de regra abaixo são material de levantamento/teste,
 sem plano real aprovado por essa descrição. A identificação de uma fonte de régua
 não equivale à aprovação de todas as interpretações do seu conteúdo. Atestos,
 prioridades e vigências reais continuam pendentes; à época o 4.3B não havia iniciado.
 
-Os [esclarecimentos extrajudiciais posteriores](docs/ATUALIZACAO_REQUISITOS_EXTRAJUDICIAL_FASE4_3B.md)
+Os esclarecimentos extrajudiciais posteriores (`docs/ATUALIZACAO_REQUISITOS_EXTRAJUDICIAL_FASE4_3B.md`, removido; ver histórico do Git)
 definiram centavo por cota, contagem estrita em dias corridos, ausência de filtros
 judiciais/garantidora e modo universal A/B. São requisitos documentados, ainda
 sem implementação nova, plano real aprovado ou atesto emitido.
 
-A [validação técnica preparatória TREE posterior](docs/MAPEAMENTO_TECNICO_TREE_PREPARATORIO_4_3B.md)
+A validação técnica preparatória TREE posterior (`docs/MAPEAMENTO_TECNICO_TREE_PREPARATORIO_4_3B.md`, removido; ver histórico do Git)
 conferiu o mapeamento de Valor e A/AJ/J no PDF autorizado e adicionou testes
 sintéticos de leitor/predicados. Não executou regras reais nem modificou o motor.
 Atestos e aprovação de planos continuam pendentes; subtotal VG permanece crítico.
@@ -144,7 +144,7 @@ Foram segmentados 389 endereços; um cadastro com dois endereços permanece bloq
 Competências Habita continuam ausentes, com alerta e impedimento de exportação
 quando exigidas; não houve inferência pelo vencimento. Consulte a classificação
 completa e a recomendação de encerramento técnico, com bloqueios preservados,
-em [Aceite técnico da Fase 3](docs/ACEITE_TECNICO_FASE3.md).
+em Aceite técnico da Fase 3 (`docs/ACEITE_TECNICO_FASE3.md`, removido; ver histórico do Git).
 Na época da revisão final da Fase 3, a Fase 4 ainda não havia sido iniciada.
 O estado posterior está na atualização no início deste documento; o sistema
 continua sem homologação para produção.

@@ -8,7 +8,7 @@ perfil, e o arquivo só é aceito no papel de cadastro.
 """
 from .lista_condominos_pdf import LeitorListaCondominos, identificar as identificar_lista
 from .text_support import ContextoLeitura, ErroLeitura
-from .zangari_pdf import FORMATO, LeitorZangariPendentes, eh_relatorio, identificar, protegido
+from .zangari_pdf import LeitorZangariPendentes, eh_relatorio, identificar, protegido
 from .zangari_xlsx import LeitorZangariPendentesXLSX, eh_relatorio_xlsx, identificar_xlsx
 
 FAMILIA = 'zangari_pdf'

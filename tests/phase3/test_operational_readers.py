@@ -13,7 +13,7 @@ from conversor.domain.recognition import CatalogoAssinaturas, ResultadoReconheci
 from conversor.readers.contracts import FonteProtegida, Leitor
 from conversor.readers.operational import ContextosCatalogo, RegistroLeitores, validar_assinatura_para_leitura
 from conversor.readers.text_support import ErroLeitura
-from examples.fase2.gerar_demo import pdf_sintetico
+from tests.sinteticos.gerar_demo import pdf_sintetico
 
 
 @pytest.mark.parametrize("familia,leitor,valor", [("habita", "habita_composicao_sintetico_v1", "120.00"),

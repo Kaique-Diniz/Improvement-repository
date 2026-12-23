@@ -7,7 +7,7 @@ from openpyxl import load_workbook
 from conversor.application.debt_descriptions import POLITICAS_BBZ
 from conversor.readers.text_support import ErroLeitura
 from conversor.web.service import PERFIS, PedidoDiagnostico, analisar, reconhecer
-from tests.bbz.conftest import planilha, recibo, unidade, xlsx  # noqa: F401 (fixture)
+from tests.bbz.conftest import planilha, recibo, unidade
 
 PERFIL = 'jardins_do_brasil_amazonia'
 REF = date(2026, 12, 11)

@@ -7,7 +7,7 @@ from conversor.domain.documents import resolver_documento
 from conversor.readers.contact_segments import segmentar_endereco
 from conversor.readers.contact_segments import segmentar_emails
 from conversor.readers.contact_segments import segmentar_telefones
-from examples.fase3.layouts_sinteticos import cadastro_paginas, habita_paginas
+from tests.sinteticos.layouts_sinteticos import cadastro_paginas, habita_paginas
 from tests.phase3.test_real_layouts import ler, trocar
 
 

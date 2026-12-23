@@ -2,7 +2,6 @@
 from datetime import date, timedelta
 from io import BytesIO
 import asyncio
-import json
 
 import pytest
 from fastapi.testclient import TestClient

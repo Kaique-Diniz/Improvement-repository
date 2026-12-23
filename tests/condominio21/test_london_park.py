@@ -1,5 +1,4 @@
 """London Park (OTAC, Condomínio21, carta com seção ACORDOS): somente documentos fictícios."""
-from collections import Counter
 from datetime import date
 
 import pytest

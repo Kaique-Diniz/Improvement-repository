@@ -7,7 +7,7 @@ from openpyxl import load_workbook
 from conversor.readers.exp04_identity import PERFIS_EXP04
 from conversor.readers.text_support import ErroLeitura
 from conversor.web.service import PERFIS, PedidoDiagnostico, analisar, reconhecer
-from tests.bbz.conftest import planilha, recibo, unidade, xlsx  # noqa: F401 (fixture)
+from tests.bbz.conftest import planilha, recibo, unidade
 
 PERFIL = 'on_melo_alves'
 REF = date(2026, 10, 9)

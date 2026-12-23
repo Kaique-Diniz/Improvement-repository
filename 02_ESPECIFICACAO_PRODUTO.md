@@ -7,7 +7,7 @@ O conversor seleciona cotas elegíveis pela régua **extrajudicial**, organiza o
 dados e gera Excel para importação no easyCollector. A análise posterior das
 medidas de cobrança cabe ao CRM. Prazos judiciais não são filtros adicionais
 de seleção. Requisitos revistos em 22/10/2026, somente na documentação; veja
-[decisões e limites](docs/ATUALIZACAO_REQUISITOS_EXTRAJUDICIAL_FASE4_3B.md).
+decisões e limites (`docs/ATUALIZACAO_REQUISITOS_EXTRAJUDICIAL_FASE4_3B.md`, removido; ver histórico do Git).
 
 ## 2. Entidades e cardinalidades
 - **Administradora (1:N Condomínios):** um condomínio pertence a exatamente uma administradora ativa em cada instante. Planejar histórico de mudanças de administradora sem violar associação única atual.
@@ -44,26 +44,26 @@ boletos correspondentes; permissões genéricas da unidade não liberam boletos
 individualmente inelegíveis. Prioridade não supera bloqueio crítico ou integridade
 documental. A ativação de configuração exige aprovação autorizada da versão/hash,
 não apenas um campo JSON. Os contratos e a persistência estão em
-[Incremento 4.1](docs/INCREMENTO_4_1_PLANOS_E_APROVACOES.md). O
-[incremento 4.2](docs/INCREMENTO_4_2_AVALIADOR_DETERMINISTICO.md) implementa avaliação
+Incremento 4.1 (`docs/INCREMENTO_4_1_PLANOS_E_APROVACOES.md`, removido; ver histórico do Git). O
+incremento 4.2 (`docs/INCREMENTO_4_2_AVALIADOR_DETERMINISTICO.md`, removido; ver histórico do Git) implementa avaliação
 somente de simulação, com plano/versão/hash/aprovação/vigência verificados e todos
 os bloqueios críticos preservados. Não autoriza cobrança nem exportação. Regras
 operacionais específicas continuam dependendo de aprovação própria.
 
-O [incremento 4.3A](docs/INCREMENTO_4_3A_PREPARACAO_HOMOLOGACAO.md) prepara
+O incremento 4.3A (`docs/INCREMENTO_4_3A_PREPARACAO_HOMOLOGACAO.md`, removido; ver histórico do Git) prepara
 inventários revisados, catálogos completos de impedimentos, armazenamento privado
 assinado, reprodução histórica e comparação diagnóstica. A ausência/carga parcial
 de fonte ou bloqueio impede simular pelo fluxo privado. Um candidato ainda não
 atestado não é pacote autorizado; a revisão técnica do inventário não aprova
 regras financeiras. Replay histórico não equivale à validade administrativa atual.
-Na [correção de integridade do 4.3A](docs/CORRECAO_IDENTIDADES_AUDITORIA_4_3A.md),
+Na correção de integridade do 4.3A (`docs/CORRECAO_IDENTIDADES_AUDITORIA_4_3A.md`, removido; ver histórico do Git),
 IDs internos de importação são separados por namespace/fonte/conteúdo, com vínculo
 integral ao identificador e registro legados. Evidências distintas não são fundidas
 ou deduplicadas pelo ID antigo. Assinatura de preparação técnica não substitui
 atesto humano de completude nem aprovação de plano; contratos privados 1.0 são
 preservados e pacotes reconciliados usam schema 1.1 explícito.
 Após o aceite técnico dessa correção, foi preparada somente a
-[documentação de revisão humana do 4.3B](docs/PRONTIDAO_DOCUMENTAL_FASE4_3B.md).
+documentação de revisão humana do 4.3B (`docs/PRONTIDAO_DOCUMENTAL_FASE4_3B.md`, removido; ver histórico do Git).
 O checklist de fontes e a matriz em linguagem de negócio não emitem atestos nem
 aprovam regras. Continuam necessários responsáveis, evidências e aprovação
 expressa das condições, ações, prioridades e vigências antes dos planos reais.
@@ -76,17 +76,17 @@ vínculo à régua e atestos continuam pendentes. A atualização específica TR
 confirma A/AJ/J como exclusões da cota e componentes, sem aprovação técnica ou ativação.
 Nenhuma observação administrativa ou credencial pode virar condição financeira.
 As oito entradas históricas e seus novos estados estão na
-[matriz revisada](docs/MATRIZ_NEGOCIO_PRELIMINAR_8_REGRAS.md).
+matriz revisada (`docs/MATRIZ_NEGOCIO_PRELIMINAR_8_REGRAS.md`, removido; ver histórico do Git).
 
 ### TREE MORUMBI — requisitos e pendências atuais
 
-O [incremento técnico 4.3B.1](docs/INCREMENTO_4_3B_1_TREE_SINTETICO.md) implementa
+O incremento técnico 4.3B.1 (`docs/INCREMENTO_4_3B_1_TREE_SINTETICO.md`, removido; ver histórico do Git) implementa
 essas condições somente em plano demonstrativo sintético, reutilizando o motor
 4.2, sem ativar planos reais. O modo universal A/B é projetado como decisões
 estruturadas, sem antecipar o exportador da Fase 5. Datas/prioridades das fixtures
 não constituem decisões para planos reais.
 
-O [incremento 4.3B.2A](docs/INCREMENTO_4_3B_2A_INTEGRACAO_SINTETICA.md) integra
+O incremento 4.3B.2A (`docs/INCREMENTO_4_3B_2A_INTEGRACAO_SINTETICA.md`, removido; ver histórico do Git) integra
 essas decisões sintéticas com preparação reconciliada, fonte/versão da régua,
 controles de aprovação e persistência auditável. Modo e data são obrigatórios;
 o ato autenticado de operador é distinto das aprovações e não emite atesto humano.
@@ -98,7 +98,7 @@ Não habilita dados reais, XLSX ou autorização operacional.
 - Associação à garantidora não altera isoladamente a elegibilidade; não implementar exclusão autônoma nem duplicar a regra monetária.
 - **A, AJ ou J**, comprovado no campo/namespace apropriado de qualquer boleto, veta todos os boletos da mesma cota/unidade, independentemente do vencimento. Uma condição basta; preservar todos os boletos causadores e suas fontes quando houver múltiplos vetos. Legendas, observações e descrições não são apontamentos. Outras unidades continuam sendo avaliadas normalmente.
 - Campo **Valor confirmado como referência do valor do boleto**. O mapeamento técnico no PDF autorizado foi conferido na preparação posterior, distinguindo componentes, original integral, multas, juros, atualização e totais. Isso não altera valores nem aprova planos; novas fontes/layouts precisam de validação própria e atesto.
-- Validação técnica preparatória posterior: no PDF autorizado, `Valor` por componente mapeia para `composicao.itens[].valor`; o original **integral do boleto** é `Boleto.composicao.total_original`, conferido com fechamento explícito quando presente. A/AJ/J estão entre número e vencimento e usam namespace do formato do contexto. Ver [evidências e limites históricos](docs/MAPEAMENTO_TECNICO_TREE_PREPARATORIO_4_3B.md); nesses registros, o uso antigo de "cota" para boleto não define o alcance atual do veto. Essa conferência técnica não é atesto nem aprovação do plano; fontes/layouts distintos exigem nova validação. Encargos/total atualizado não substituem o original.
+- Validação técnica preparatória posterior: no PDF autorizado, `Valor` por componente mapeia para `composicao.itens[].valor`; o original **integral do boleto** é `Boleto.composicao.total_original`, conferido com fechamento explícito quando presente. A/AJ/J estão entre número e vencimento e usam namespace do formato do contexto. Ver evidências e limites históricos (`docs/MAPEAMENTO_TECNICO_TREE_PREPARATORIO_4_3B.md`, removido; ver histórico do Git); nesses registros, o uso antigo de "cota" para boleto não define o alcance atual do veto. Essa conferência técnica não é atesto nem aprovação do plano; fontes/layouts distintos exigem nova validação. Encargos/total atualizado não substituem o original.
 - O dado financeiro de exportação é o valor original totalizado do boleto (composição), sem adicionar multa/juros/correção, salvo outra regra aprovada.
 - No histórico da conversa, uma contagem duplicada em `BLDEP-UNI0040` foi causada por boleto dividido entre páginas; o boleto é único.
 - Registro de unidade específica em outro jurídico deve existir no perfil mesmo que não esteja presente no PDF do período, desde que confirmado na régua.

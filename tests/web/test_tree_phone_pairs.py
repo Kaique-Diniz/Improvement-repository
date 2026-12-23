@@ -1,8 +1,6 @@
 """Telefones/endereço criados do zero; nenhuma identidade ou fonte pessoal real."""
-from io import BytesIO
 import json
 
-from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 from pydantic import ValidationError
 import pytest
@@ -10,11 +8,9 @@ import pytest
 from conversor.domain.canonical import Telefone, Endereco
 from conversor.readers.habita_contacts import extrair_telefones
 from conversor.web import service
-from conversor.web.app import criar_app
-from tests.web.test_mvp import KEY,aguardar
 from tests.web.test_tree_group_veto import boleto,pdf_unidades
 from tests.web.test_tree_template import endereco
-from examples.fase3.layouts_sinteticos import pdf_posicionado
+from tests.sinteticos.layouts_sinteticos import pdf_posicionado
 
 
 def fonte(contatos):
@@ -94,22 +90,6 @@ def test_limite_cinco_pares_e_isolamento_de_unidades(tmp_path):
     assert all(t['ddd']==''for t in a['contato']['telefones'])
     assert b['contato']['telefones'][0]=={'ddd':'21','numero':'900000002'}
     assert any(o['codigo']=='CONTATOS_EXCEDENTES_PRESERVADOS'for o in r['ocorrencias'])
-
-
-def test_configuracao_privada_automatica_endereco_so_tree_e_sem_sobrescrever(tmp_path):
-    root=tmp_path/'privado';root.mkdir()
-    perfis=json.loads(service.PERFIS_SAIDA_PATH.read_bytes());perfis[1]['endereco_padrao']=endereco()
-    (root/'perfis_saida.json').write_text(json.dumps(perfis))
-    with TestClient(criar_app(root,acesso=KEY))as c:
-        c.post('/api/session',json={'chave':KEY})
-        job=aguardar(c,c.post('/api/processamentos',data={'data_ref':'2026-10-23','modo':'A'},
-            files={'inadimplencia':('SINTETICO.pdf',fonte([['Telefone: 00000001']]))}))
-        assert job['estado']=='concluido'
-        wb=load_workbook(BytesIO(c.get('/api/processamentos/'+job['id']+'/arquivo-teste.xlsx').content))
-        assert wb['Dados']['E2'].value=='Rua Inteiramente Ficticia'and wb['Dados']['G2'].value=='BL01-UNI0001'
-        assert job['resultado']['manifesto_diagnostico']['enderecos_template'];wb.close()
-        plaza=aguardar(c,c.post('/api/exemplo',data={'data_ref':'2026-10-23','modo':'A'}))
-        assert all(e['estado']=='sem_endereco_configurado'for e in plaza['resultado']['enderecos_template'].values())
 
 
 def test_endereco_configurado_prevalece_com_fonte_parcial_na_auditoria(tmp_path,monkeypatch):

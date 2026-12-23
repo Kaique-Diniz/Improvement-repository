@@ -8,10 +8,7 @@ import re
 from pydantic import ValidationError
 
 from conversor.adapters.document_probe import SondadorLocal
-from conversor.domain.canonical import (
-    Apontamento, Boleto, Composicao, Contato, Documento, ItemComposicao,
-    LoteCanonico, Origem, Pessoa, Telefone, Unidade,
-)
+from conversor.domain.canonical import (Apontamento, Boleto, Composicao, ItemComposicao, LoteCanonico, Origem, Pessoa, Telefone, Unidade)
 
 NUMERO_BRL = r"(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}"
 VALOR_BRL = rf"(?:-?{NUMERO_BRL}|\({NUMERO_BRL}\))"

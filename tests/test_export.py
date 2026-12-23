@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from conversor.domain.canonical import Documento, Ocorrencia, Pessoa
+from conversor.domain.canonical import Ocorrencia, Pessoa
 from conversor.export.contract import COLUNAS, DividaExportacao, LinhaExportacao, Template, materializar
 
 

@@ -1,5 +1,4 @@
 """Contratos; não extrai documentos, reconcilia boletos ou aplica réguas."""
-from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 from hashlib import sha256

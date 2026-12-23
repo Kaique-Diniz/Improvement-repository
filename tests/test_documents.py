@@ -208,7 +208,7 @@ def test_leitores_preservam_cnpj_valido_na_origem_sintetica(familia):
     from conversor.readers.cadastro import LeitorCadastroFLSintetico
     from conversor.readers.habita import LeitorHabitaSintetico
     from conversor.readers.text_support import ContextoLeitura
-    from examples.fase2.gerar_demo import pdf_sintetico
+    from tests.sinteticos.gerar_demo import pdf_sintetico
     if familia=='habita':
         leitor=LeitorHabitaSintetico()
         texto=('Inadimplencia Atualizada\nCondominio: 9999 - LAB\n'

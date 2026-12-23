@@ -12,7 +12,7 @@ from conversor.readers.exp04_identity import PERFIS_EXP04
 from conversor.readers.text_support import ErroLeitura
 from conversor.web.ephemeral import criar_app_efemero
 from conversor.web.service import PERFIS, PERFIS_SAIDA_PATH, PedidoDiagnostico, analisar, reconhecer
-from tests.bbz.analitico_fixtures import fechamento, para_associacao, recibo, relatorio, total_recibo, total_unidade, unidade
+from tests.bbz.analitico_fixtures import fechamento, para_associacao, recibo, relatorio, total_unidade, unidade
 from tests.bbz.analitico_fixtures import valores as v
 from tests.bbz.cadastro_fixtures import cadastro, ficha
 from tests.web.test_classic_local import ORIGIN, boot

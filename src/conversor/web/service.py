@@ -16,7 +16,6 @@ import re
 from typing import Literal
 
 from openpyxl import load_workbook
-from pydantic import Field
 
 from conversor.adapters.document_probe import SondadorLocal
 from conversor.adapters.xlsx_reader import cabecalho_normalizado
@@ -35,11 +34,10 @@ from conversor.application.grouped_diagnostics import projetar_cotas
 from conversor.application.reading import resultado_leitura
 from conversor.application.passaredo_cadastro import associar as associar_passaredo
 from conversor.application.cadastral_rows import associacao_cadastral_b
-from conversor.domain.audit_identity import ReconciliacaoOcorrencias
 from conversor.domain.base import Data, Modelo
 from conversor.domain.billing_evaluation import CoberturaApontamentos, EntradaSimulacao
-from conversor.domain.billing_rules import ClausulaCobranca, bytes_canonicos, hash_modelo
-from conversor.domain.canonical import Contato, Endereco, Ocorrencia, Origem, Pessoa, RessalvaLeitura
+from conversor.domain.billing_rules import ClausulaCobranca, hash_modelo
+from conversor.domain.canonical import Contato, Ocorrencia, Origem, Pessoa, RessalvaLeitura
 from conversor.domain.documents import resolver_documento
 from conversor.domain.identity import chave_unidade
 from conversor.domain.template import Template
@@ -143,7 +141,6 @@ from conversor.readers.zangari_pdf import LeitorZangariPendentes
 from conversor.readers.zangari_xlsx import LeitorZangariPendentesXLSX
 from conversor.readers.nova_klabin_cadastro import LeitorCadastroNovaKlabin
 from conversor.application.nova_klabin import associar as associar_nova_klabin
-from conversor.readers.oma_xlsx import originais as originais_oma
 
 PERFIS_PATH = Path(__file__).with_name('perfis.json')
 PERFIS_SAIDA_PATH = Path(__file__).with_name('perfis_saida.json')

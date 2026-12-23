@@ -1,21 +1,16 @@
 """NOVA REBOUÇAS: fontes fabricadas do zero; nenhum dado pessoal de clientes."""
 from datetime import date, timedelta
-from decimal import Decimal
-from io import BytesIO
 import json
 
 import pytest
-from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 
 from conversor.domain.canonical import Ocorrencia
 from conversor.export.identifiers import EnderecoPadrao
 from conversor.readers.text_support import ErroLeitura
-from conversor.web.app import criar_app
 from conversor.web.service import analisar, PedidoDiagnostico, reconhecer, ler, PERFIS
 from tests.bbz.conftest import planilha, unidade, recibo
-from tests.bbz.cadastro_fixtures import cadastro, ficha, dividir, CPF, ENDERECO
-from tests.web.test_mvp import KEY, aguardar
+from tests.bbz.cadastro_fixtures import cadastro, ficha, dividir, CPF
 
 REF = date(2026, 10, 26)
 
@@ -219,21 +214,6 @@ def test_idempotencia_financeira_e_cadastral(tmp_path):
     assert a==b
     for f in ('canonico.json','canonico_extraido.json','TESTE_LOCAL_NAO_IMPORTAR.xlsx'):
         assert (tmp_path/'primeiro'/f).read_bytes()==(tmp_path/'segundo'/f).read_bytes()
-
-
-def test_upload_download_com_e_sem_cadastro_e_autenticacao(tmp_path):
-    with TestClient(criar_app(tmp_path/'privado',acesso=KEY)) as c:
-        assert c.get('/api/condominios').status_code==401
-        c.post('/api/session',json={'chave':KEY})
-        for mode in ('A','B'):
-            r=aguardar(c,c.post('/api/processamentos',data={'data_ref':REF.isoformat(),'modo':mode,'condominio':'nova_reboucas'},
-                files={'inadimplencia':('arquivo_sem_identidade.xlsx',financeiro()),'cadastro':('cadastro.pdf',cadastral())}))
-            assert r['estado']=='concluido' and r['resultado']['cadastro_bbz']['referencia_temporal']['periodo_anterior']
-            assert c.get('/api/processamentos/'+r['id']+'/operacional.xlsx').status_code==409
-            w=load_workbook(BytesIO(c.get('/api/processamentos/'+r['id']+'/arquivo-teste.xlsx').content))
-            assert w['Dados'].max_column==30;w.close()
-        r=aguardar(c,c.post('/api/processamentos',data={'data_ref':REF.isoformat(),'modo':'A'},files={'inadimplencia':('f.xlsx',financeiro())}))
-        assert r['resultado']['resumo']['dividas_efetivamente_geradas']==1 and 'cadastro_bbz'not in r['resultado']
 
 
 @pytest.mark.parametrize('codigo,nome',[('117','CONDOMINIO EDIFICIO WIN'),('575','CONDOMINIO JARDINS DO BRASIL')])

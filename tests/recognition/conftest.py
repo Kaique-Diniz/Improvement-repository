@@ -6,12 +6,22 @@ import pytest
 
 from conversor.adapters.document_probe import SondadorLocal
 from conversor.adapters.json_repository import RepositorioJSON
-from conversor.adapters.signature_repository import AssinaturasJSON
 from conversor.application.recognition import ReconhecerDocumento
 from conversor.domain.catalog import Catalogo
-from examples.fase2.gerar_demo import catalogo_sintetico, pdf_sintetico
+from conversor.domain.recognition import CatalogoAssinaturas
+from tests.sinteticos.gerar_demo import catalogo_sintetico, pdf_sintetico
 
-EXEMPLOS = Path(__file__).resolve().parents[2] / "examples/fase2"
+EXEMPLOS = Path(__file__).resolve().parents[1] / "sinteticos"
+
+
+
+class AssinaturasEmMemoria:
+    """Repositório de assinaturas só para teste (o conversor web usa perfis próprios)."""
+    def __init__(self, dados):
+        self.dados = dados
+
+    def carregar(self):
+        return CatalogoAssinaturas.model_validate(self.dados)
 
 
 @pytest.fixture
@@ -53,9 +63,7 @@ def reconhecer(tmp_path, dados_reconhecimento, assinaturas_reconhecimento):
         raiz = tmp_path / f"exec_{contador}"
         repo = RepositorioJSON(raiz)
         repo.salvar(Catalogo.model_validate(catalogo or dados_reconhecimento), revisao_esperada=0)
-        arquivo = raiz / "assinaturas.json"
-        arquivo.write_text(json.dumps(assinaturas or assinaturas_reconhecimento), encoding="utf-8")
         conteudo = paginas if isinstance(paginas, bytes) else pdf_sintetico(paginas)
         sonda = SondadorLocal().sondar(conteudo, arquivo_id="fonte_sintetica")
-        return ReconhecerDocumento(repo, AssinaturasJSON(arquivo)).executar(sonda, data_ref=data_ref or date(2026, 10, 21))
+        return ReconhecerDocumento(repo, AssinaturasEmMemoria(assinaturas or assinaturas_reconhecimento)).executar(sonda, data_ref=data_ref or date(2026, 10, 21))
     return executar

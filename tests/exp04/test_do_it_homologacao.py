@@ -2,7 +2,7 @@
 
 Fixtures integralmente sintéticas; nenhum dado real.
 """
-from datetime import date, timedelta
+from datetime import timedelta
 from types import SimpleNamespace
 
 import pytest

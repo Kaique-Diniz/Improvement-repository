@@ -99,7 +99,6 @@ autenticação, endereço privado e preservação dos bloqueios críticos.
 
 ```bash
 python -m pytest -q
-python -m pytest -q tests/homologacao/pacote_suite.py tests/homologacao/revisao_suite.py tests/homologacao/leitores_fase3_suite.py
 ```
 
 Navegador validado com upload real A/B, referência opcional, endereço fictício

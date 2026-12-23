@@ -11,7 +11,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def dados_catalogo():
-    return json.loads((RAIZ / "examples/fase1/catalogo.sintetico.json").read_text())
+    return json.loads((RAIZ / "tests/sinteticos/catalogo.sintetico.json").read_text())
 
 
 @pytest.fixture

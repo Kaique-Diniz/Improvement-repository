@@ -9,7 +9,7 @@ from conversor.readers.condofy_devedores_pdf import LeitorCondofyDevedoresPDF
 from conversor.readers.proprietarios_unidade_xlsx import LeitorProprietariosUnidade
 from conversor.readers.text_support import ContextoLeitura
 from conversor.web.ephemeral import criar_app_efemero
-from conversor.web.service import PERFIS, PedidoDiagnostico, analisar, reconhecer
+from conversor.web.service import PERFIS, PedidoDiagnostico, analisar
 from tests.web.test_classic_local import ORIGIN, boot
 from .fixtures import CPF_A, NEGOCIACAO, NORMAIS, cota, planilha, relatorio
 

@@ -9,7 +9,7 @@ from conversor.domain.canonical import Documento, EvidenciaDocumento, Ocorrencia
 from conversor.domain.documents import CONTATO_UNIDADE, resolver_documento
 from conversor.web.demo import documentos_demo
 from conversor.web.service import PedidoDiagnostico, analisar, ler, reconhecer
-from examples.fase3.layouts_sinteticos import cadastro_paginas, pdf_posicionado
+from tests.sinteticos.layouts_sinteticos import cadastro_paginas, pdf_posicionado
 
 CPF = '00000000191'
 OUTRO_CPF = '00000000272'

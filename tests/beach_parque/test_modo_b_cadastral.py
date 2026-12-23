@@ -1,5 +1,4 @@
 """BPQ-B1: fixtures fictícias; dívida e pessoa-base não são alteradas."""
-from dataclasses import replace
 from hashlib import sha256
 from io import BytesIO
 from zipfile import ZipFile

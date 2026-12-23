@@ -12,7 +12,6 @@ from openpyxl import load_workbook
 from pypdf import PdfReader,PdfWriter
 
 from conversor.domain.itajuba import complemento_unidade
-from conversor.domain.documents import resolver_documento
 from conversor.readers.itajuba_pdf import LeitorItajubaPDF,originais
 from conversor.readers.itajuba_cadastro import LeitorCadastroItajuba
 from conversor.readers.itajuba_identity import IdentidadeItajubaNaoComprovada
@@ -21,7 +20,7 @@ from conversor.web.service import analisar,PedidoDiagnostico,PERFIS,reconhecer
 from conversor.web.ephemeral import criar_app_efemero
 from tests.web.test_classic_local import boot,ORIGIN
 from tests.web.test_ephemeral import Clock
-from .fixtures import REF,NOME,CPF,OUTRO_CPF,linha,financeiro,ficha,cadastro
+from .fixtures import REF, NOME, CPF, linha, financeiro, ficha, cadastro
 
 
 def ler(raw,cad=False):

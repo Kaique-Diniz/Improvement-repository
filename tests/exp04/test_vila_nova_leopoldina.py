@@ -5,12 +5,12 @@ from datetime import date, timedelta
 import pytest
 from openpyxl import load_workbook
 
-from conversor.application.debt_descriptions import POLITICAS_BBZ, interpretar_recibo
+from conversor.application.debt_descriptions import POLITICAS_BBZ
 from conversor.domain.vila_nova_leopoldina import codigos
 from conversor.readers.exp04_identity import PERFIS_EXP04
 from conversor.readers.text_support import ErroLeitura
 from conversor.web.service import PERFIS, PedidoDiagnostico, analisar, reconhecer
-from tests.bbz.conftest import planilha, recibo, unidade, xlsx  # noqa: F401 (fixture)
+from tests.bbz.conftest import planilha, recibo, unidade
 
 PERFIL = 'vila_nova_leopoldina_i'
 REF = date(2026, 12, 11)

@@ -1,6 +1,6 @@
 """Edifício Machado de Assis (Euro Administradora): "Relatório de Inadimplentes" do portal Euro em PDF e Superlógica
 045A em XLSX na exportação reduzida (sem colunas de endereço); unidade do síndico excluída. Documentos fictícios."""
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from decimal import Decimal
 from io import BytesIO
 import json

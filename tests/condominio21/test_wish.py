@@ -14,7 +14,7 @@ from conversor.export.identifiers import PerfilIdentificadores
 from conversor.readers.condominio21_cadastro import LeitorCadastroCondominio21
 from conversor.readers.condominio21_pdf import LeitorCondominio21PDF, originais
 from conversor.readers.text_support import ContextoLeitura, ErroLeitura
-from conversor.web.service import PERFIS, PedidoDiagnostico, analisar, reconhecer
+from conversor.web.service import PedidoDiagnostico, analisar, reconhecer
 from .fixtures import (CNPJ, CPF, OUTRO_CPF, SACADO, cadastro, componente, financeiro, proprietario, unidade)
 
 REF = date(2026, 11, 11)

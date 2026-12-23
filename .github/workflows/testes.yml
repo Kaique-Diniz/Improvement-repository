@@ -2,7 +2,7 @@ name: Testes Automatizados (Python)
 
 on:
   push:
-    branches: [ "main", "feature/central-validacao-v2", "experiment/**", "feat/mvp-efemero-consolidado" ]
+    branches: [ "main", "feat/**" ]
   pull_request:
     branches: [ "main" ]
 

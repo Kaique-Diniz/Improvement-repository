@@ -1,8 +1,6 @@
 """API e contratos preservados; somente fixtures fictícias dos seis perfis."""
-from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
-import json
 
 import pytest
 from fastapi.testclient import TestClient

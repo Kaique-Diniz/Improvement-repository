@@ -2,15 +2,12 @@ from datetime import date
 from io import BytesIO
 import json
 
-from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 import pytest
 from pydantic import ValidationError
 
-from conversor.web.app import criar_app
 from conversor.web.service import analisar,PedidoDiagnostico,reconhecer
 from conversor.readers.text_support import ErroLeitura
-from tests.web.test_mvp import KEY,aguardar
 from tests.bbz.conftest import recibo,unidade
 
 
@@ -65,24 +62,6 @@ def test_zero_nao_e_liberado_como_divida(xlsx,tmp_path):
         PedidoDiagnostico(data_ref='2026-10-26',modo='A'),processamento_id='sintetico',destino=tmp_path)
     assert r['decisoes'][0]['situacao']=='revisao'and'VALOR_ORIGINAL_NAO_POSITIVO'in r['decisoes'][0]['bloqueios']
     assert r['resumo']['dividas_efetivamente_geradas']==0 and not(tmp_path/'TESTE_LOCAL_NAO_IMPORTAR.xlsx').exists()
-
-
-def test_upload_comum_xlsx_nome_irrelevante_endereco_e_isolamento(xlsx,tmp_path):
-    root=tmp_path/'privado';endereco={'logradouro':'RUA APENAS FICTICIA','numero':'001','cep':'00000001','bairro':'BAIRRO FICTICIO','cidade':'CIDADE FICTICIA','uf':'SP'}
-    with TestClient(criar_app(root,acesso=KEY))as c:
-        assert c.post('/api/session',json={'chave':KEY}).status_code==200
-        assert c.put('/api/condominios/adm_bbz/cond_bbz_nova_york/endereco',json={'endereco':endereco,'versao_esperada':0}).status_code==200
-        job=aguardar(c,c.post('/api/processamentos',data={'data_ref':'2026-10-26','modo':'B'},files={'inadimplencia':('NOME_ENGANOSO.pdf',caso(xlsx),'application/octet-stream')}))
-        assert job['estado']=='concluido'and(root/'processamentos'/job['id']/'inadimplencia.xlsx').exists()
-        assert job['resultado']['resumo']['dividas_efetivamente_geradas']==1
-        assert c.get('/api/processamentos/'+job['id']+'/operacional.xlsx').status_code==409
-        w=load_workbook(BytesIO(c.get('/api/processamentos/'+job['id']+'/arquivo-teste.xlsx').content));rows=list(w['Dados'].values)[1:]
-        assert len(rows)==3 and all(row[4]==endereco['logradouro']and row[7]=='00000001'for row in rows)
-        assert all(w['Dados'].cell(i,8).data_type=='s'for i in range(2,5))
-        assert not c.get('/api/condominios/adm_fl/cond_fl/endereco').json()['cadastrado']
-        assert not c.get('/api/condominios/adm_habita/cond_habita/endereco').json()['cadastrado'];w.close()
-    with TestClient(criar_app(root,acesso=KEY))as c:
-        c.post('/api/session',json={'chave':KEY});assert c.get('/api/condominios/adm_bbz/cond_bbz_nova_york/endereco').json()['endereco']==endereco|{'complemento':''}
 
 
 def test_bbz_rejeita_cadastro_pdf_de_outra_administradora(xlsx,tmp_path):

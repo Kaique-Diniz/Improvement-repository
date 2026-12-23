@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 from decimal import Decimal
 
-from conversor.domain.canonical import Contato, RessalvaLeitura
+from conversor.domain.canonical import RessalvaLeitura
 from conversor.domain.documents import resolver_documento
 from conversor.domain.identity import chave_unidade
 from conversor.domain.recognition import normalizar_assinatura

@@ -6,7 +6,7 @@ import pytest
 from conversor.domain.catalog import Catalogo
 from conversor.readers.contracts import FonteProtegida
 from conversor.readers.operational import ContextosCatalogo, RegistroLeitores
-from examples.fase2.gerar_demo import pdf_sintetico
+from tests.sinteticos.gerar_demo import pdf_sintetico
 
 
 @pytest.fixture

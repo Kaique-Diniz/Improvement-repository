@@ -3,23 +3,18 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal
 from io import BytesIO
 from hashlib import sha256
-from pathlib import Path
 import json
 
 import pytest
-from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 from pydantic import ValidationError
 
 from conversor.domain.canonical import Ocorrencia
-from conversor.domain.identity import chave_unidade
 from conversor.export.identifiers import PerfilIdentificadores
 from conversor.readers.text_support import ErroLeitura
-from conversor.web.app import criar_app
 from conversor.web.service import analisar, PedidoDiagnostico, reconhecer, ler, PERFIS
 from tests.bbz.conftest import planilha, unidade, recibo
 from tests.bbz.cadastro_fixtures import cadastro, ficha, CPF
-from tests.web.test_mvp import KEY, aguardar
 
 REF=date(2026,10,26)
 
@@ -225,19 +220,6 @@ def test_fontes_xlsx_distintas_preservam_hashes_reais(tmp_path):
     assert a['fontes'][0]['sha256']==sha256(um).hexdigest()
     assert b['fontes'][0]['sha256']==sha256(dois).hexdigest()
     assert a['fontes'][0]['sha256']!=b['fontes'][0]['sha256']
-
-
-def test_upload_comum_e_download_autenticado_sem_cadastro(tmp_path):
-    with TestClient(criar_app(tmp_path/'privado',acesso=KEY))as c:
-        assert c.get('/api/condominios').status_code==401
-        c.post('/api/session',json={'chave':KEY})
-        for modo in ('A','B'):
-            j=aguardar(c,c.post('/api/processamentos',data={'data_ref':REF.isoformat(),'modo':modo,'condominio':'edificio_win'},
-                files={'inadimplencia':('nome_que_nao_comprova_identidade.xlsx',financeiro())}))
-            assert j['estado']=='concluido' and j['resultado']['resumo']['dividas_efetivamente_geradas']==1
-            assert j['resultado']['cadastro_complementar']['codigo']=='CADASTRO_GERAL_NAO_FORNECIDO'
-            assert c.get('/api/processamentos/'+j['id']+'/operacional.xlsx').status_code==409
-            w=load_workbook(BytesIO(c.get('/api/processamentos/'+j['id']+'/arquivo-teste.xlsx').content));assert w['Dados'].max_column==30;w.close()
 
 
 def test_abrolhos_sem_evidencia_de_destino_e_formato_desconhecido_bloqueados(tmp_path):

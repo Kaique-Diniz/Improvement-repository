@@ -1,5 +1,5 @@
 """Arbos Butantã (LELLO_2, mesmo relatório do Vero): somente documentos fictícios."""
-from datetime import date, timedelta
+from datetime import timedelta
 from decimal import Decimal
 import json
 

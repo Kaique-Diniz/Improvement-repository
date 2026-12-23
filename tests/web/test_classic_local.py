@@ -11,7 +11,7 @@ from conversor.readers.text_support import ErroLeitura
 from conversor.web import ephemeral as ep
 from conversor.web.service import PERFIS,reconhecer
 from conversor.web.demo import documentos_demo
-from tests.passaredo.fixtures import financeiro,cadastro,ficha,debito
+from tests.passaredo.fixtures import financeiro, debito
 from tests.web.test_ephemeral import Clock
 
 ORIGIN='http://127.0.0.1'

@@ -17,7 +17,7 @@ Competência impressa é a competência da cota; "Judicial" fica na auditoria (i
 Valor é o valor original; juro e multa ficam separados.
 """
 from collections import Counter
-from datetime import date, datetime
+from datetime import datetime
 from decimal import Decimal
 from hashlib import sha256
 import json

@@ -14,7 +14,6 @@ from io import BytesIO
 from openpyxl import load_workbook
 
 from conversor.adapters.document_probe import SondadorLocal
-from .text_support import ErroLeitura
 from .zangari_pdf import CONDOMINIO, TITULO, LeitorZangariPendentes, falha
 
 FORMATO = 'zangari_pendentes_xlsx_v1'

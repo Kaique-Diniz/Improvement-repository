@@ -14,7 +14,7 @@ from conversor.domain.canonical import (
 )
 from conversor.domain.recognition import normalizar_assinatura
 from conversor.domain.identity import chave_unidade
-from .text_support import ErroLeitura, LinhaFonte, VALOR_BRL, dinheiro_brl, id_estavel
+from .text_support import ErroLeitura, LinhaFonte, VALOR_BRL, id_estavel
 
 MOEDA = re.compile(VALOR_BRL)
 EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")

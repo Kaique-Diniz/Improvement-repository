@@ -3,10 +3,8 @@ from datetime import date,timedelta
 from decimal import Decimal
 from hashlib import sha256
 from io import BytesIO
-import json
 
 from openpyxl import Workbook,load_workbook
-from fastapi.testclient import TestClient
 from pydantic import ValidationError
 import pytest
 
@@ -16,10 +14,8 @@ from conversor.domain.billing_rules import hash_modelo
 from conversor.domain.template import COLUNAS
 from conversor.readers.text_support import ErroLeitura
 from conversor.web.service import analisar,PedidoDiagnostico,reconhecer,ler
-from conversor.web.app import criar_app
 from tests.bbz.conftest import planilha,unidade,recibo
 from tests.bbz.cadastro_fixtures import cadastro,ficha,dividir,CPF
-from tests.web.test_mvp import KEY,aguardar
 
 pytestmark = pytest.mark.usefixtures('abrolhos_sem_regra_bloco')
 REF=date(2026,10,26)
@@ -182,17 +178,6 @@ def test_bloqueio_critico_preexistente_nunca_e_liberado(tmp_path):
     raw=financeiro();p,c,f=reconhecer(raw);l,_=ler(raw,p,c,f,'inadimplencia')
     o=Ocorrencia(id='critico_ficticio',processamento_id='hist_ficticio',codigo='CRITICO_FICTICIO',gravidade='critico',escopo='registro',registro_id=l.unidades[0].id)
     r=executar(tmp_path,raw,historico=(o,));assert r['resumo']['dividas_efetivamente_geradas']==0
-
-
-def test_upload_nome_cadastro_xlsx_e_referencia_e_download_autenticado(tmp_path):
-    raw=financeiro();ref=referencia(raw)
-    with TestClient(criar_app(tmp_path/'privado',acesso=KEY))as c:
-        assert c.get('/api/condominios').status_code==401;c.post('/api/session',json={'chave':KEY})
-        for mode in ('A','B'):
-            r=aguardar(c,c.post('/api/processamentos',data={'data_ref':REF.isoformat(),'modo':mode,'condominio':'abrolhos'},files={'inadimplencia':('Cadastro.xlsx',raw),'referencia':('ref.xlsx',ref),'cadastro':('pessoas.pdf',cadastral())}))
-            assert r['estado']=='concluido'and r['resultado']['resumo']['boletos']==1 and r['resultado']['resumo']['dividas_efetivamente_geradas']==1
-            assert c.get('/api/processamentos/'+r['id']+'/arquivo-teste.xlsx').status_code==200
-            assert c.get('/api/processamentos/'+r['id']+'/operacional.xlsx').status_code==409
 
 
 def test_colisao_de_chave_normalizada_rejeitada(tmp_path):

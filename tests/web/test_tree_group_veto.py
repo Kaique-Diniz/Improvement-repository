@@ -1,12 +1,11 @@
 """Cota TREE = unidade; boletos/componentes e identidades inteiramente fictícios."""
 from decimal import Decimal
-import json
 
 from openpyxl import load_workbook
 import pytest
 
 from conversor.web.service import PedidoDiagnostico, analisar, configurar, PERFIS
-from examples.fase3.layouts_sinteticos import pdf_posicionado
+from tests.sinteticos.layouts_sinteticos import pdf_posicionado
 
 
 def boleto(numero, *, valor='10.00', apontamento=None, vencimento='01/09/26', componentes=None, encargos=False):

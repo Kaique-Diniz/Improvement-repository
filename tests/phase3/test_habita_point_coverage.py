@@ -9,7 +9,7 @@ from conversor.readers.habita_point_coverage import (
     CampoApontamentoConferido, conferir_apontamentos_habita, conferir_posicao,
 )
 from conversor.readers.text_support import ContextoLeitura, ErroLeitura
-from examples.fase3.layouts_sinteticos import pdf_posicionado
+from tests.sinteticos.layouts_sinteticos import pdf_posicionado
 from tests.phase3.test_habita_rule_mapping import FORMATO, VERSAO, ler
 
 

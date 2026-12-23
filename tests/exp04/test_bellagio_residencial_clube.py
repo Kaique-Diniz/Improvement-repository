@@ -11,7 +11,7 @@ from openpyxl import load_workbook
 
 from conversor.domain.canonical import Origem, Unidade
 from conversor.export.identifiers import PerfilIdentificadores
-from conversor.readers.bbz_cadastro import LeitorCadastroBBZ, identificar
+from conversor.readers.bbz_cadastro import identificar
 from conversor.readers.exp04_identity import PERFIS_EXP04
 from conversor.readers.text_support import ErroLeitura
 from conversor.web.ephemeral import criar_app_efemero

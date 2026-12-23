@@ -14,6 +14,7 @@ from tests.web.test_classic_local import ADDRESS, ORIGIN, boot
 from tests.int02.fixtures import caso, homologar
 from tests.mvp_f1.test_regression import app, config, save, convert, rows
 from tests.int02.test_integracao import executar, ler_saida
+from tests.windows_support import criar_symlink
 
 
 def persist(repo, number='1', version=0):
@@ -55,14 +56,14 @@ def test_links_recusados_sem_alterar_sentinela(tmp_path, tipo):
     outside = tmp_path/'externo'; outside.mkdir(); sentinel = outside/'SENTINELA'; sentinel.write_bytes(b'PRESERVAR')
     root = tmp_path/'config'
     if tipo == 'ancestral':
-        link = tmp_path/'redirecionado'; link.symlink_to(outside, target_is_directory=True)
+        link = tmp_path/'redirecionado'; criar_symlink(link, outside, target_is_directory=True)
         root = link/'config'
     elif tipo == 'quebrado':
-        root.symlink_to(tmp_path/'INEXISTENTE', target_is_directory=True)
+        criar_symlink(root, tmp_path/'INEXISTENTE', target_is_directory=True)
     else:
         root.mkdir(); target = root/'enderecos_condominios.json'
         if tipo == 'arquivo':
-            target.symlink_to(sentinel)
+            criar_symlink(target, sentinel)
         else:
             target.hardlink_to(sentinel)
     with pytest.raises(ErroLeitura):

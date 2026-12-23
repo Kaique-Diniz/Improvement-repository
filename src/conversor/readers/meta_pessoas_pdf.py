@@ -14,7 +14,7 @@ cadastro próprio, não impresso);
 depois dele pode começar outro bloco, com o cabeçalho repetido. Funções: Proprietário, Inquilino, Dependente,
 Imobiliária. Telefone sem DDD ("9999-9999") é preservado com DDD vazio; documento inválido não é atribuído.
 """
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime
 from hashlib import sha256
 import json

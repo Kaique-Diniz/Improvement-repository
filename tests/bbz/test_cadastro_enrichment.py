@@ -1,18 +1,13 @@
 from datetime import date
-from io import BytesIO
-import json
 
-from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 import pytest
 
 from conversor.domain.canonical import Ocorrencia
 from conversor.readers.text_support import ErroLeitura
-from conversor.web.app import criar_app
 from conversor.web.service import analisar,PedidoDiagnostico,reconhecer,ler
 from tests.bbz.conftest import planilha,unidade,recibo
 from tests.bbz.cadastro_fixtures import cadastro,ficha,NOME,CPF,CNPJ
-from tests.web.test_mvp import KEY,aguardar
 
 
 def analisar_ficha(tmp_path,*,rows=None,modo='A',financeiro=None,total=1,**kwargs):
@@ -134,23 +129,3 @@ def test_cadastro_respeita_habilitacao_incremental(codigo,nome):
         reconhecer(cadastro(codigo=codigo,nome=nome),cadastro=True)
 
 
-def test_upload_comum_com_e_sem_cadastro_autenticacao_download_e_reinicio(tmp_path):
-    area=tmp_path/'privado'
-    with TestClient(criar_app(area,acesso=KEY))as c:
-        assert c.post('/api/processamentos',data={'data_ref':'2026-10-26','modo':'A'},files={'inadimplencia':('f.xlsx',planilha())}).status_code==401
-        c.post('/api/session',json={'chave':KEY})
-        r=aguardar(c,c.post('/api/processamentos',data={'data_ref':'2026-10-26','modo':'B'},files={
-            'inadimplencia':('QUALQUER_NOME.xlsx',planilha()),'cadastro':('OUTRO_NOME.pdf',cadastro(protecao='permitida'))}))
-        assert r['estado']=='concluido'and r['resultado']['cadastro_bbz']['resumo']['documentos_validos_vinculados']==1
-        assert c.get('/api/processamentos/'+r['id']+'/operacional.xlsx').status_code==409
-        raw=c.get('/api/processamentos/'+r['id']+'/arquivo-teste.xlsx').content
-        w=load_workbook(BytesIO(raw));assert w['Dados']['C2'].value==CPF;w.close()
-        r2=aguardar(c,c.post('/api/processamentos',data={'data_ref':'2026-10-26','modo':'A'},files={'inadimplencia':('QUALQUER_NOME.xlsx',planilha())}))
-        assert 'cadastro_bbz'not in r2['resultado']and r2['resultado']['resumo']['dividas_efetivamente_geradas']==1
-        assert (area/'processamentos'/r['id']/'cadastro_bbz_original.json').exists()
-    with TestClient(criar_app(area,acesso=KEY))as c:
-        c.post('/api/session',json={'chave':KEY})
-        assert c.get('/api/processamentos/'+r['id']+'/arquivo-teste.xlsx').status_code==404
-        novo=aguardar(c,c.post('/api/processamentos',data={'data_ref':'2026-10-26','modo':'A'},files={
-            'inadimplencia':('f.xlsx',planilha()),'cadastro':('c.pdf',cadastro())}))
-        assert novo['resultado']['cadastro_bbz']['resumo']['documentos_validos_vinculados']==1

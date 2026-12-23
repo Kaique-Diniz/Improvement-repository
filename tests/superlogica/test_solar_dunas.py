@@ -1,6 +1,5 @@
 """Solar das Dunas (GRUPO SOLUÇÃO & CIA_2, Superlógica XLSX): somente documentos fictícios."""
 from collections import Counter
-from datetime import date
 from decimal import Decimal
 import json
 

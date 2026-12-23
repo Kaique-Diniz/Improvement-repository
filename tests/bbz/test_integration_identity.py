@@ -1,7 +1,5 @@
 """Relações e variações sintéticas, sem cadastro financeiro dos próximos condomínios."""
 from hashlib import sha256
-from pathlib import Path
-import json
 
 import pytest
 from pydantic import ValidationError
@@ -88,18 +86,16 @@ def test_porta_permite_outro_repositorio_sem_mudar_reconhecedor(xlsx):
 
 def test_filename_de_outro_condominio_nao_muda_identidade_do_conteudo(xlsx,tmp_path):
     from fastapi.testclient import TestClient
-    from conversor.web.app import criar_app
-    from tests.web.test_mvp import KEY,aguardar
-    with TestClient(criar_app(tmp_path/'privado',acesso=KEY))as c:
-        c.post('/api/session',json={'chave':KEY})
-        job=aguardar(c,c.post('/api/processamentos',data={'data_ref':'2026-10-26','modo':'A'},
-            files={'inadimplencia':('363 - INNOVA BLUE.xlsx',xlsx())}))
-        assert job['estado']=='concluido'
-        r=job['resultado'];assert r['identidade_integracao']['codigo_easycollector']=='884'
-        assert r['identidade_integracao']['codigo_origem_observado']=='287'
-        assert all(v['cedente'].endswith('-884')and v['cedente']!='287'for v in r['codificacao_template']['unidades'].values())
-        manifest=c.get('/api/processamentos/'+job['id']+'/manifesto-diagnostico.json').json()
-        assert manifest['identidade_integracao']['codigo_easycollector']=='884'
+    from conversor.web.ephemeral import criar_app_efemero
+    from tests.web.test_classic_local import ORIGIN, boot
+    with TestClient(criar_app_efemero(area_temporaria=tmp_path),base_url=ORIGIN)as c:
+        boot(c)
+        resposta=c.post('/api/conversoes',data={'data_ref':'2026-10-26','modo':'A','condominio':'auto'},
+            files={'inadimplencia':('363 - INNOVA BLUE.xlsx',xlsx())})
+        assert resposta.status_code==200,resposta.text
+        detalhes=c.get('/api/conversoes/'+resposta.json()['id']+'/detalhes').json()
+        cedentes=[v['cedente'] for v in detalhes['codificacao_template']['unidades'].values()]
+        assert cedentes and all(v.endswith('-884') and v!='287' for v in cedentes)
 
 
 def test_codigo_auxiliar_pode_repetir_sem_ser_chave_prioritaria():

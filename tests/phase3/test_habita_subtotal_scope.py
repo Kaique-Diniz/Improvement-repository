@@ -5,7 +5,7 @@ import pytest
 
 from conversor.application.reading import resultado_leitura
 from conversor.readers.text_support import ErroLeitura
-from examples.fase3.layouts_sinteticos import habita_paginas
+from tests.sinteticos.layouts_sinteticos import habita_paginas
 from tests.phase3.test_real_layouts import ler, trocar
 
 

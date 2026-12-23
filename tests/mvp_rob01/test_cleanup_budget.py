@@ -1,11 +1,9 @@
-import asyncio
 import gc
 from pathlib import Path
 import threading
 import weakref
 
 import pytest
-from fastapi import HTTPException
 
 from conversor.web import ephemeral as ep
 from .test_reproductions import client, free_slots, post

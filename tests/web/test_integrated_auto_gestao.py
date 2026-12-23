@@ -2,7 +2,6 @@
 from dataclasses import replace
 from hashlib import sha256
 from io import BytesIO
-import json
 
 import pytest
 from fastapi.testclient import TestClient
