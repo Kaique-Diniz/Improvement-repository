@@ -11,7 +11,7 @@ import re
 
 from openpyxl import load_workbook
 
-from conversor.adapters.document_probe import SondadorLocal
+from conversor.adapters.document_probe import LimitesSondagem, SondadorLocal
 from conversor.adapters.pdf_texto import texto_layout
 from conversor.domain.canonical import (
     Apontamento, Boleto, Composicao, ItemComposicao, LoteCanonico, Origem,
@@ -24,6 +24,10 @@ CABECALHO = ('Recibo','Vencimento','Emissão','Conta','Histórico','Moeda',
              'Valor Original','Valor Principal','Multa','Correção','Juros','Total')
 IDENTIDADE = re.compile(r'^Condom[ií]nio:\s*([0-9]+)\s*-\s*(.+)$', re.I)
 UNIDADE = re.compile(r'^Bloco:\s*(\S+)\s+Unidade:\s*(\S+)\s+(.+)$', re.I)
+# Emissão XLSX que imprime só bloco e unidade, sem o nome do devedor (ex.: SELL, Vivaz Lapa). A unidade
+# fica retida até a associação cadastral trazer o nome do registro único da unidade.
+NOME_AUSENTE = 'nome_ausente_no_cabecalho_financeiro'
+UNIDADE_SEM_NOME = re.compile(r'^Bloco:\s*(\S+)\s+Unidade:\s*(\S+)$', re.I)
 PERIODO = re.compile(r'^Per[ií]odo de (\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}) a (\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2})$',re.I)
 CONTAGEM = re.compile(r'^Quantidade de unidade\(s\) em aberto:\s*([0-9]+)$', re.I)
 RECIBO = re.compile(r'^(?:(A|AJ|J|AE)\s+)?([0-9]+)$')
@@ -38,9 +42,10 @@ def texto(valor):
     return str(valor).strip() if valor is not None else ''
 
 
-def carregar(conteudo):
+def carregar(conteudo, permitir_protegido=False, permitir_sem_fechamento=False):
     if conteudo.startswith(b'%PDF-'):
-        return carregar_pdf(conteudo)
+        return carregar_pdf(conteudo, permitir_protegido=permitir_protegido,
+                            permitir_sem_fechamento=permitir_sem_fechamento)
     sonda = SondadorLocal().sondar(conteudo, arquivo_id='verificacao_xlsx')
     if sonda.tipo != 'xlsx' or sonda.bloqueios or not sonda.completo:
         falha('XLSX_NAO_EXTRAIVEL_COM_SEGURANCA')
@@ -76,8 +81,9 @@ def carregar(conteudo):
         raise
 
 
-def identificar(conteudo):
-    livro,aba,identidade = carregar(conteudo)
+def identificar(conteudo, permitir_protegido=False, permitir_sem_fechamento=False):
+    livro,aba,identidade = carregar(conteudo, permitir_protegido=permitir_protegido,
+                                    permitir_sem_fechamento=permitir_sem_fechamento)
     try:
         return identidade[1],identidade[2]
     finally:
@@ -122,9 +128,11 @@ class _PDFCell:
 
 
 class _PDFRow(list):
-    def __init__(self,numero,valores,origem,subtotal_observado=None,total_derivado=False,zero_omitido=False):
+    def __init__(self,numero,valores,origem,subtotal_observado=None,total_derivado=False,zero_omitido=False,
+                 total_implicito=False):
         super().__init__(_PDFCell(v) for v in valores)
         self.row=numero; self.origem_pdf=origem
+        self.total_implicito=total_implicito
         self.subtotal_observado=subtotal_observado
         self.total_derivado=total_derivado
         self.zero_omitido=zero_omitido
@@ -203,30 +211,119 @@ def _anexar_continuacoes(lancamentos, continuacoes):
         alvo[4].value = valor or None
 
 
-def carregar_pdf(conteudo):
+def _abrir_pdf_protegido(conteudo):
+    """PDF BBZ protegido que abre com senha vazia e EXTRACT explícito, nos limites da sondagem.
+
+    Não remove a proteção, não grava cópia e não aceita senha informada.
+    """
+    from pypdf import PdfReader
+    from pypdf.constants import UserAccessPermissions
+    limites=LimitesSondagem()
+    if len(conteudo)>limites.bytes_arquivo: falha('LIMITE_ARQUIVO_EXCEDIDO')
+    try:
+        pdf=PdfReader(BytesIO(conteudo),strict=True)
+        if not pdf.is_encrypted or not pdf.decrypt('') or not pdf.user_access_permissions & UserAccessPermissions.EXTRACT:
+            falha('BBZ_PDF_EXTRACAO_NAO_AUTORIZADA')
+        if not pdf.pages: falha('PDF_INVALIDO')
+        if len(pdf.pages)>limites.paginas: falha('LIMITE_ARQUIVO_EXCEDIDO')
+        textos=[]; caracteres=0
+        for pagina in pdf.pages:
+            stream=pagina.get_contents()
+            if stream is not None and len(stream.get_data())>limites.bytes_stream_pdf:
+                falha('LIMITE_ARQUIVO_EXCEDIDO')
+            texto_pagina=pagina.extract_text() or ''
+            caracteres+=len(texto_pagina)
+            if not texto_pagina.strip(): falha('PDF_NAO_EXTRAIVEL_COM_SEGURANCA')
+            if caracteres>limites.caracteres: falha('LIMITE_ARQUIVO_EXCEDIDO')
+            textos.append(texto_pagina)
+    except ErroLeitura: raise
+    except Exception: falha('PDF_INVALIDO')
+    return pdf,textos
+
+
+# "Relação Analítica de Pendentes Atualizado Monetariamente": cabeçalho de unidade repetido
+# no topo de cada página, recibo continuado com vencimento/emissão repetidos, lançamentos
+# seguintes só com conta, e fechamento com contagem, totais e resumo por tipo de processo.
+TITULO_ANALITICO = 'Relação Analítica de Pendentes Atualizado Monetariamente'
+PERIODO_ANALITICO = re.compile(r'Per[ií]odo de:\s*(\d{2}/\d{2}/\d{4})\s+até\s+(\d{2}/\d{2}/\d{4})')
+FECHAMENTO_ANALITICO = re.compile(r'^Quantidade de Unidades inadimplentes do Condom[ií]nio:\s*(\d+)\s+Total:', re.I)
+PROCESSO_ANALITICO = re.compile(r'^(Acordo(?: Extrajudicial| Judicial)?|Jurídico|Depósito identificado|Boleto bancário|Protesto)'
+                                r'\s+(\d+)\s+(-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2})$')
+MOLDURA_ANALITICA = re.compile(r'^(Relação Analítica de Pendentes|Per[ií]odo de:|Condom[ií]nio:|Legenda:|original\s+principal)')
+# Variante de rótulos do mesmo relatório para associações de loteamento: ASSOCIACAO, QUADRA e LOTE
+# no lugar de Condomínio, Bloco e Unidade. Só vale com o documento inteiro na variante; quadra e
+# lote continuam textuais como bloco e unidade originais.
+ASSOCIACAO_ANALITICA = re.compile(r'(?m)^\s*ASSOCIACAO:\s*\d+\s*-')
+ROTULOS_PADRAO_ANALITICOS = re.compile(r'(?m)^\s*(?:Condom[ií]nio:|Bloco:|Total da Unidade:|Quantidade de Unidades inadimplentes)')
+ROTULOS_ASSOCIACAO = (
+    (re.compile(r'^(\s*)ASSOCIACAO:'), r'\1Condomínio:'),
+    (re.compile(r'^(\s*)QUADRA:(\s*\S+\s+)LOTE:'), r'\1Bloco:\2Unidade:'),
+    (re.compile(r'^(\s*)Total da LOTE:'), r'\1Total da Unidade:'),
+    (re.compile(r'^(\s*)Quantidade de LOTEs inadimplentes do ASSOCIACAO:'), r'\1Quantidade de Unidades inadimplentes do Condomínio:'))
+
+
+def _rotulos_associacao(texto):
+    linhas = []
+    for linha in texto.splitlines():
+        for padrao, troca in ROTULOS_ASSOCIACAO:
+            linha = padrao.sub(troca, linha, count=1)
+        linhas.append(linha)
+    return '\n'.join(linhas)
+
+
+def carregar_pdf(conteudo, permitir_protegido=False, permitir_sem_fechamento=False):
     """Projeta o relatório BBZ textual em linhas comuns, guardando página/linha."""
     from pypdf import PdfReader
     sonda=SondadorLocal().sondar(conteudo,arquivo_id='verificacao_pdf')
-    if sonda.tipo!='pdf_texto' or sonda.bloqueios or not sonda.completo:
+    protegido=(permitir_protegido and sonda.tipo=='pdf_texto' and
+               tuple(sonda.bloqueios)==('DOCUMENTO_PROTEGIDO',))
+    if not protegido and (sonda.tipo!='pdf_texto' or sonda.bloqueios or not sonda.completo):
         falha('PDF_NAO_EXTRAIVEL_COM_SEGURANCA')
+    if protegido:
+        pdf,textos=_abrir_pdf_protegido(conteudo)
     try:
-        pdf=PdfReader(BytesIO(conteudo),strict=True)
-        if pdf.is_encrypted or not pdf.pages: falha('PDF_INVALIDO')
-        # A sondagem acima já extraiu o texto simples de todas as páginas e só passa
-        # sem bloqueio quando nenhuma página está vazia: fragmentos == páginas.
-        if len(sonda.fragmentos)!=len(pdf.pages): falha('PDF_NAO_EXTRAIVEL_COM_SEGURANCA')
-        all_text='\n'.join(f.texto for f in sonda.fragmentos)
+        if not protegido:
+            pdf=PdfReader(BytesIO(conteudo),strict=True)
+            if pdf.is_encrypted or not pdf.pages: falha('PDF_INVALIDO')
+            # A sondagem acima já extraiu o texto simples de todas as páginas e só passa
+            # sem bloqueio quando nenhuma página está vazia: fragmentos == páginas.
+            if len(sonda.fragmentos)!=len(pdf.pages): falha('PDF_NAO_EXTRAIVEL_COM_SEGURANCA')
+            textos=[f.texto for f in sonda.fragmentos]
+        all_text='\n'.join(textos).replace('\xa0',' ')
         digest=sha256(conteudo).hexdigest()
+        analitico=TITULO_ANALITICO in all_text
+        if protegido and not analitico: falha('FORMATO_DESCONHECIDO')
+        associacao=analitico and ASSOCIACAO_ANALITICA.search(all_text) is not None
+        if associacao:
+            if ROTULOS_PADRAO_ANALITICOS.search(all_text): falha('BBZ_ROTULOS_MISTOS')
+            all_text=_rotulos_associacao(all_text)
+        rotulos=_rotulos_associacao if associacao else (lambda texto: texto)
         im=re.search(r'(?im)^.*?Condom[ií]nio:\s*(\d+)\s*-\s*([^\r\n]+)',all_text)
-        pm=re.search(r'(\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2})\s+(?:a\s+)?(\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2})',all_text)
+        if analitico:
+            # O nome termina antes do bloco de rótulos à direita da mesma linha impressa.
+            im=next((m for linha in rotulos(texto_layout(pdf.pages[0],digest=digest,indice=1).replace('\xa0',' ')).splitlines()
+                     if (m:=re.match(r'^\s*Condom[ií]nio:\s*(\d+)\s*-\s*(.+?)(?:\s{2,}|\s*$)',linha))),None)
+            pa=PERIODO_ANALITICO.search(all_text)
+            pm=(None,pa[1]+' 00:00:00',pa[2]+' 23:59:59') if pa else None
+        else:
+            pm=re.search(r'(\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2})\s+(?:a\s+)?(\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2})',all_text)
         if not im or not pm: falha('FORMATO_DESCONHECIDO')
         inicio=datetime.strptime(pm[1],'%d/%m/%Y %H:%M:%S'); fim=datetime.strptime(pm[2],'%d/%m/%Y %H:%M:%S')
         if inicio > fim:
             falha('BBZ_PERIODO_INVALIDO')
         identity=f"Condomínio: {im[1]} - {im[2].strip()}"
         rows=[]; headers=0; count_units=0; seq=0; active_receipt_id=None; active_receipt_token=None
+        unidade_aberta=None; recibo_aberto=None; fechamento_visto=False; tabela_processos=False; processos=[]
+        ultima_fechada=None; cabecalho_residual=False; paginas_residuais=set()
+        lancamentos_recibo=0; ultimo_lancamento=None
+        def fechar_recibo_unico(li):
+            # Recibo de um único lançamento pode vir sem "Total do recibo:"; o total é o próprio
+            # lançamento (mesma linha de origem) e o total da unidade continua conferindo a soma.
+            if lancamentos_recibo!=1 or ultimo_lancamento is None: falha('BBZ_RECIBO_NAO_FECHADO',li)
+            rows.append(_PDFRow(ultimo_lancamento.row,('Total do Recibo:',None,None,None,None,'R$',
+                *(c.value for c in ultimo_lancamento[6:12])),ultimo_lancamento.origem_pdf,total_implicito=True))
         starts=(8,23,39,52,61,89,100,114,129,139,152,162)
-        header_token=re.compile(r'Recibo|Vencimento|Emiss[aã�o]+|Conta|Hist[oó]rico|Moeda|Valor|Multa|Corre[cç][aã]o|Juros|Total',re.I)
+        header_token=re.compile(r'Recibo|Vencimento|Emiss[aã�o]+|Conta|Hist[oó]rico|Moeda|Valor|Multa|Corre[cç][aã]o|Atualiza[cç][aã]o|Juros|Total',re.I)
         money_re=re.compile(r'-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}')
         def pdf_money(value): return Decimal(value.replace('.','').replace(',','.'))
         def colunas_monetarias(matches,bounds):
@@ -234,7 +331,7 @@ def carregar_pdf(conteudo):
             indices=[min(range(6),key=lambda i:abs(m.start()-inicios[i])) for m in matches]
             return indices,all(abs(m.start()-inicios[i])<=8 for m,i in zip(matches,indices))
         for pi,page in enumerate(pdf.pages,1):
-            lines=texto_layout(page,digest=digest,indice=pi).splitlines()
+            lines=rotulos(texto_layout(page,digest=digest,indice=pi).replace('\xa0',' ')).splitlines()
             bloco_pagina=0; lancamentos_pagina=[]; continuacoes=[]
             shift=None; bounds=None;header_completo=False;last_receipt_row=None
             for line in lines:
@@ -272,6 +369,85 @@ def carregar_pdf(conteudo):
                 seq+=1
                 if 'Vencimento' in raw and 'Conta' in raw and 'Moeda' in raw:
                     headers+=1; bloco_pagina+=1; continue
+                if analitico:
+                    if MOLDURA_ANALITICA.match(raw) or 'Página' in raw: continue
+                    if fechamento_visto:
+                        # Depois do fechamento só o resumo por tipo de processo, sem vínculo a unidade.
+                        if re.fullmatch(r'Tipo do processo\s+Qtde de unidades\s+Valor total',raw):
+                            tabela_processos=True; continue
+                        pm_proc=PROCESSO_ANALITICO.fullmatch(re.sub(r'\s+',' ',raw))
+                        if not tabela_processos or not pm_proc: falha('BBZ_CONTEUDO_APOS_FECHAMENTO',li)
+                        processos.append({'tipo':pm_proc[1],'unidades':int(pm_proc[2]),
+                                          'valor_total':pdf_money(pm_proc[3]),'pagina':pi,'linha':li})
+                        continue
+                    if fm:=FECHAMENTO_ANALITICO.match(raw):
+                        vals=[m.group() for m in money_re.finditer(line) if m.start()>=bounds[5]]
+                        if len(vals)!=6 or unidade_aberta is not None: falha('BBZ_CONTAGEM_OU_FECHAMENTO_INVALIDO',li)
+                        rows.append(_PDFRow(seq,(f'Quantidade de unidade(s) em aberto: {fm[1]}',None,None,None,
+                            'Total do condomínio :','R$',*(pdf_money(v) for v in vals)),(pi,li)))
+                        fechamento_visto=True; last_receipt_row=None; bloco_pagina+=1
+                        continue
+                    if raw.startswith('Total do recibo:'):
+                        line=line.replace('Total do recibo:','Total do Recibo:',1); raw=line.strip()
+                    elif raw.startswith('Total da Unidade:'):
+                        line=line.replace('Total da Unidade:','Total Geral da Unidade:',1); raw=line.strip()
+                    if cabecalho_residual and (raw.startswith(('Total do Recibo:','Total Geral da Unidade:'))
+                            or ('R$' in line and re.match(r'^\s*(?:[A-Z]{1,2}\s+)?\d{1,9}\s',line))):
+                        falha('BBZ_LANCAMENTO_APOS_CABECALHO_REPETIDO',li)
+                    if UNIDADE.fullmatch(raw):
+                        # O documento do cabeçalho financeiro não é usado: identidade documental vem do cadastro.
+                        raw=re.sub(r'\s+(?:CPF|CNPJ)\s*:\s*[\d./-]*$','',raw)
+                        cabecalho_residual=False
+                        if unidade_aberta is None and ultima_fechada==(raw,pi-1):
+                            # Emissão paginada por unidade ("Página 2 de 2"): a folha seguinte à unidade já
+                            # totalizada só repete o cabeçalho (contatos transbordados). Não abre outra unidade;
+                            # lançamento ou total depois dele bloqueia.
+                            cabecalho_residual=True; ultima_fechada=None; bloco_pagina+=1; paginas_residuais.add(pi); continue
+                        if unidade_aberta is not None:
+                            if unidade_aberta[0]!=raw or unidade_aberta[1]==pi:falha('BBZ_UNIDADE_NAO_FECHADA',li)
+                            # Mesma unidade continuada na página seguinte: o cabeçalho repetido não abre outra.
+                            bloco_pagina+=1; last_receipt_row=None; continue
+                        unidade_aberta=(raw,pi)
+                    elif raw.startswith('Total Geral da Unidade:'):
+                        if recibo_aberto is not None: fechar_recibo_unico(li); recibo_aberto=None
+                        ultima_fechada=(unidade_aberta[0],pi) if unidade_aberta is not None else None
+                        unidade_aberta=None
+                    elif raw.startswith('Total do Recibo:'):
+                        recibo_aberto=None
+                    elif (cm_analitico:=re.match(r'^(\s*)(\d{1,6})\s+(?!(?:[A-Z]{1,2}\s+)?\d{2}/\d{2}/\d{4})\S',line)) and 'R$' in line:
+                        # (Recibo de seis dígitos com marcador antes do vencimento não é lançamento seguinte.)
+                        # Lançamento seguinte do recibo: só a conta; o número do recibo vem do recibo aberto.
+                        if recibo_aberto is None or len(cm_analitico[1])<len(recibo_aberto[0])+1:
+                            falha('BBZ_LINHA_NAO_RECONHECIDA',li)
+                        prefixo=recibo_aberto[0]+' '
+                        line=prefixo+line[len(prefixo):]; raw=line.strip()
+                    elif (dm_analitico:=re.match(r'^\s*(\d{5,})\s+(?:([A-Z]{1,2})\s+)?(\d{2}/\d{2}/\d{4})\s+(\S+)\s',line)):
+                        if dm_analitico[2] and dm_analitico[2] not in ('A','AJ','J','AE'):
+                            # Depósito, boleto, protesto: sem semântica homologada neste leitor.
+                            falha('BBZ_RECIBO_OU_MARCADOR_INVALIDO',li)
+                        datas=(dm_analitico[2],dm_analitico[3],dm_analitico[4])
+                        if recibo_aberto is not None and recibo_aberto[0]!=dm_analitico[1]:
+                            fechar_recibo_unico(li); recibo_aberto=None
+                        if recibo_aberto is not None and recibo_aberto[0]==dm_analitico[1]:
+                            # Recibo continuado na página seguinte: marcador, vencimento e emissão repetidos.
+                            if recibo_aberto[1]!=datas or recibo_aberto[2]==pi:
+                                falha('BBZ_CONTINUACAO_DE_RECIBO_AMBIGUA',li)
+                            inicio=dm_analitico.start(2) if dm_analitico[2] else dm_analitico.start(3)
+                            line=line[:inicio]+' '*(dm_analitico.end(4)-inicio)+line[dm_analitico.end(4):]
+                        elif recibo_aberto is not None:
+                            falha('BBZ_RECIBO_NAO_FECHADO',li)
+                        else:
+                            recibo_aberto=(dm_analitico[1],datas,pi); lancamentos_recibo=0
+                            if dm_analitico[2]:
+                                # Marcador impresso entre recibo e vencimento: mesma posição semântica do
+                                # marcador antes do recibo no relatório anterior; colunas preservadas.
+                                sem=line[:dm_analitico.start(2)]+line[dm_analitico.end(2):]
+                                resto=sem.lstrip(); recuo=len(sem)-len(resto); fim_recibo=len(dm_analitico[1])
+                                if recuo<1: falha('BBZ_RECIBO_OU_MARCADOR_INVALIDO',li)
+                                line=dm_analitico[2]+' '+resto[:fim_recibo]+' '*(recuo-1)+resto[fim_recibo:]
+                        raw=line.strip()
+                    elif re.match(r'^\s*(?:[A-Z]{1,2}\s+)?\d{5,}\s',line):
+                        falha('BBZ_LINHA_NAO_RECONHECIDA',li)
                 if m:=UNIDADE.fullmatch(raw):
                     count_units+=1; bloco_pagina+=1
                     last_receipt_row=None
@@ -332,8 +508,11 @@ def carregar_pdf(conteudo):
                         amounts=[format(v,'.2f').replace('.',',') for v in componentes]
                     if len(amounts)==6:
                         # Coluna de conta/histórico pode conter espaços; as datas
-                        # só aparecem na linha inicial do recibo.
-                        dates=re.findall(r'\d{2}/\d{2}/\d{4}',line[:bounds[5]])[:2]
+                        # só aparecem na linha inicial do recibo. Data dentro do histórico
+                        # (ex.: "CHURRASQUEIRA 05/10/2026") não é vencimento nem emissão:
+                        # com conta identificada, só o trecho antes da conta é lido.
+                        cm_datas=CONTA_HISTORICO.match(line)
+                        dates=re.findall(r'\d{2}/\d{2}/\d{4}',line[:cm_datas.start('conta') if cm_datas else bounds[5]])[:2]
                         dates=(dates+[None,None])[:2]
                         if dates[0]:
                             receipt=(rm[1]+' ' if rm[1] else '')+rm[2]
@@ -354,6 +533,7 @@ def carregar_pdf(conteudo):
                             hist=limpar_sobreposicao(line[inicio_hist:fim_hist]) or None
                         row=(receipt,dates[0],dates[1],acct,hist,'R$',*(pdf_money(v) for v in amounts))
                         rows.append(_PDFRow(seq,row,(pi,li),total_derivado=total_derivado,zero_omitido=zero_omitido))
+                        lancamentos_recibo+=1; ultimo_lancamento=rows[-1]
                         last_receipt_row=rows[-1]
                         lancamentos_pagina.append((li,bloco_pagina,rows[-1],inicio_hist,fim_hist))
                     elif any(x.strip() for x in line[bounds[5]:]):
@@ -374,9 +554,19 @@ def carregar_pdf(conteudo):
             _anexar_continuacoes(lancamentos_pagina,continuacoes)
         if not headers or not rows or count_units==0: falha('FORMATO_DESCONHECIDO')
         pages_with_data={row.origem_pdf[0] for row in rows}
-        if pages_with_data!=set(range(1,len(pdf.pages)+1)):
+        if pages_with_data|(paginas_residuais-pages_with_data)!=set(range(1,len(pdf.pages)+1)):
             falha('BBZ_PAGINA_SEM_LANCAMENTO')
+        # Emissão analítica paginada por unidade não imprime o fechamento do condomínio: só perfil que
+        # declara a exceção, com todas as unidades totalizadas (conferido no leitor) e alerta.
+        sem_fechamento=analitico and not fechamento_visto
+        if sem_fechamento and not permitir_sem_fechamento: falha('BBZ_RELATORIO_INCOMPLETO')
+        if sem_fechamento and (unidade_aberta is not None or recibo_aberto is not None):
+            falha('BBZ_UNIDADE_NAO_FECHADA')
         aba=_PDFSheet(rows,identity,f'Período de {pm[1]} a {pm[2]}',count_units)
+        aba.processos=tuple(processos)
+        aba.rotulos_associacao=associacao
+        aba.sem_fechamento_condominio=sem_fechamento
+        aba.cabecalhos_repetidos=tuple(sorted(paginas_residuais))
         return _PDFBook(aba),aba,IDENTIDADE.fullmatch(identity)
     except ErroLeitura: raise
     except Exception: falha('PDF_INVALIDO')
@@ -385,10 +575,13 @@ def carregar_pdf(conteudo):
 class _LeitorBBZFinanceiro:
     formato_id = ''
     pdf = False
+    permitir_protegido = False
+    permitir_sem_fechamento = False
 
     def ler(self, conteudo, *, contexto):
         if conteudo.startswith(b'%PDF-')!=self.pdf:falha('BBZ_FORMATO_DIVERGENTE')
-        livro,aba,identidade = carregar(conteudo)
+        livro,aba,identidade = carregar(conteudo, permitir_protegido=self.permitir_protegido,
+                                        permitir_sem_fechamento=self.permitir_sem_fechamento)
         try:
             if identidade[1] != contexto.codigo_condominio:
                 falha('IDENTIDADE_BBZ_DIVERGENTE')
@@ -424,7 +617,7 @@ class _LeitorBBZFinanceiro:
                 valores=tuple(c.value for c in row[:12]);a=texto(valores[0])
                 if fechado:falha('BBZ_CONTEUDO_APOS_FECHAMENTO',n)
                 if n in (1,2):continue
-                if m:=UNIDADE.fullmatch(a):
+                if m:=(UNIDADE.fullmatch(a) or (not self.pdf and UNIDADE_SEM_NOME.fullmatch(a))):
                     if not unidade_fechada or recibo:falha('BBZ_UNIDADE_NAO_FECHADA',n)
                     if any(v is not None for v in valores[1:]):falha('BBZ_CABECALHO_UNIDADE_AMBIGUO',n)
                     chave=chave_unidade(m[1],m[2])
@@ -435,8 +628,13 @@ class _LeitorBBZFinanceiro:
                         bloco_original=m[1],unidade_original=m[2],chave_normalizada=chave,
                         normalizador_versao='identidade_real_v1',origem=origem(n,'A'))
                     unidades.append(unidade)
+                    sem_nome=m.re is UNIDADE_SEM_NOME
                     pessoas.append(Pessoa(id=id_estavel('pessoa_bbz',unidade.id),unidade_id=unidade.id,
-                        nome=m[3],relacao_unidade='nome_no_cabecalho_financeiro',origem=origem(n,'A')))
+                        nome='' if sem_nome else m[3],origem=origem(n,'A'),
+                        relacao_unidade=NOME_AUSENTE if sem_nome else 'nome_no_cabecalho_financeiro'))
+                    if sem_nome:
+                        ressalvas.append(RessalvaLeitura(codigo='BBZ_NOME_AUSENTE_NO_CABECALHO_FINANCEIRO',
+                            gravidade='critico',registro_id=unidade.id,origens=(origem(n,'A'),)))
                     unidade_fechada=False;cabecalho=False;totais_recibos=[]
                     evidenciar('BBZ_CABECALHO_UNIDADE_ORIGINAL',n,{'aba':aba.title,'celula':f'A{n}','texto':a},unidade.id)
                     continue
@@ -473,6 +671,10 @@ class _LeitorBBZFinanceiro:
                         total=tuple(moeda(v,n)for v in valores[6:12])
                     if a=='Total do Recibo:':
                         if recibo is None or not recibo['itens']:falha('BBZ_RECIBO_SEM_COMPONENTES',n)
+                        if getattr(row,'total_implicito',False):
+                            if len(recibo['linhas'])!=1:falha('BBZ_RECIBO_NAO_FECHADO',n)
+                            ressalvas.append(RessalvaLeitura(codigo='BBZ_TOTAL_DE_RECIBO_COM_LANCAMENTO_UNICO_NAO_IMPRESSO',
+                                gravidade='informativo',registro_id=unidade.id,origens=(origem(n),)))
                         if total!=somar(recibo['vetores']):falha('BBZ_TOTAL_RECIBO_DIVERGENTE',n)
                         rid=id_estavel('boleto_bbz',unidade.id,recibo['id'])
                         boletos.append(Boleto(id=rid,condominio_id=contexto.condominio_id,unidade_id=unidade.id,
@@ -548,7 +750,22 @@ class _LeitorBBZFinanceiro:
                 'identidade_original':texto(aba['A2'].value),'periodo_original':texto(aba['A1'].value),
                 'colunas_monetarias':CABECALHO[6:],'fechamentos':fechamentos,
                 'unidades':len(unidades),'recibos':len(boletos),
-                'fechamento_total_impresso':not getattr(aba,'pdf',False)})
+                'fechamento_total_impresso':any(f['nivel']=='condominio' for f in fechamentos)})
+            if getattr(aba,'sem_fechamento_condominio',False):
+                # Completude do conjunto de unidades não é comprovável pelo documento: alerta, sem
+                # alterar elegibilidade; páginas que só repetem o cabeçalho ficam na auditoria.
+                ressalvas.append(RessalvaLeitura(codigo='BBZ_FECHAMENTO_CONDOMINIO_AUSENTE',gravidade='alerta',
+                    origens=(origem(linha_fechamento),)))
+                evidenciar('BBZ_EMISSAO_PAGINADA_POR_UNIDADE',linha_fechamento,{'unidades':len(unidades),
+                    'paginas_so_com_cabecalho_repetido':list(getattr(aba,'cabecalhos_repetidos',()))})
+            if getattr(aba,'rotulos_associacao',False):
+                evidenciar('BBZ_ROTULOS_ASSOCIACAO_QUADRA_LOTE',linha_fechamento,{'rotulos_originais':
+                    {'Condomínio':'ASSOCIACAO','Bloco':'QUADRA','Unidade':'LOTE'},
+                    'interpretacao':'quadra e lote textuais como bloco e unidade originais'})
+            if getattr(aba,'processos',()):
+                # Resumo impresso por tipo de processo: os recibos marcados já carregam o apontamento.
+                evidenciar('BBZ_RESUMO_DE_PROCESSOS_DO_RELATORIO',linha_fechamento,{'processos':[
+                    {k:v for k,v in item.items() if k not in ('pagina','linha')} for item in aba.processos]})
             return LoteCanonico(unidades=tuple(unidades),pessoas=tuple(pessoas),boletos=tuple(boletos),ressalvas=tuple(ressalvas))
         finally:
             livro.close()
@@ -561,3 +778,9 @@ class LeitorBBZXLSX(_LeitorBBZFinanceiro):
 class LeitorBBZPDF(_LeitorBBZFinanceiro):
     formato_id='bbz_inadimplencia_pdf_v1'
     pdf=True
+
+    def __init__(self, permitir_protegido=False, permitir_sem_fechamento=False):
+        # Só perfis que declaram a exceção: senha vazia e EXTRACT explícito (ver _abrir_pdf_protegido).
+        self.permitir_protegido=bool(permitir_protegido)
+        # Só perfis que declaram a emissão paginada por unidade sem fechamento do condomínio.
+        self.permitir_sem_fechamento=bool(permitir_sem_fechamento)

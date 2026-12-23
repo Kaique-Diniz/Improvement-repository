@@ -24,6 +24,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "conversor.web" = ["static/*", "perfis.json", "perfis_saida.json", "identidades_integracao.json", "exp04_historicos.json"]
+"conversor.readers" = ["glifos_print_to_pdf.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

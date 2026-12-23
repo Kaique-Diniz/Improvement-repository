@@ -5,7 +5,7 @@ from decimal import Decimal
 import operator
 
 from conversor.domain.billing_rules import (PlanoCobranca, Todas, Qualquer, Nao, ExisteBoleto,
-    TodosBoletos, PredicadoDias, PredicadoValor, PredicadoApontamento, PredicadoFato,
+    TodosBoletos, PredicadoDias, PredicadoValor, PredicadoApontamento, PredicadoFato, PredicadoUnidade, PredicadoVencimento, PredicadoDescricoes, ValorData, ValorTexto,
     ValorInteiro, ValorDinheiro, ErroPlano, hash_modelo)
 from conversor.domain.billing_evaluation import EntradaSimulacao, PassoCondicao
 from conversor.domain.canonical import Boleto, Unidade
@@ -72,6 +72,21 @@ def avaliar_condicao(condicao, contexto: ContextoCondicao, caminho='raiz') -> Pa
             observado=ValorDinheiro(tipo='dinheiro',valor=format(b.composicao.total_original,'.2f'));esperado=Decimal(c.valor)
         resultado=OPERADORES[c.operador](valor_comparavel(observado),esperado)
         return passo('verdadeiro'if resultado else'falso','COMPARACAO_TIPADA',origens=b.origens,observados=(observado,))
+    if isinstance(c,PredicadoVencimento):
+        if b is None:return passo('indeterminado','BOLETO_NAO_DISPONIVEL')
+        observado=ValorData(tipo='data',valor=b.vencimento)
+        resultado=OPERADORES[c.operador](b.vencimento,c.valor)
+        return passo('verdadeiro'if resultado else'falso','VENCIMENTO_DATA_FIXA',origens=b.origens,observados=(observado,))
+    if isinstance(c,PredicadoDescricoes):
+        if b is None:return passo('indeterminado','BOLETO_NAO_DISPONIVEL')
+        descricoes=tuple(i.descricao_original or ''for i in b.composicao.itens)
+        resultado=bool(descricoes)and all(d in c.descricoes for d in descricoes)
+        return passo('verdadeiro'if resultado else'falso','DESCRICOES_LITERAIS_DA_COMPOSICAO',origens=b.origens,
+                     observados=tuple(ValorTexto(tipo='texto',valor=d)for d in sorted(set(descricoes))))
+    if isinstance(c,PredicadoUnidade):
+        u=ctx.unidade
+        igual=(u.bloco_original,u.unidade_original)==(c.bloco,c.unidade)
+        return passo('verdadeiro'if igual else'falso','UNIDADE_ORIGINAL_LITERAL',origens=(u.origem,))
     if isinstance(c,PredicadoApontamento):
         if b is None:return passo('indeterminado','BOLETO_NAO_DISPONIVEL')
         positivos=[a for a in b.apontamentos if a.namespace_formato==c.namespace and a.codigo_original==c.codigo]

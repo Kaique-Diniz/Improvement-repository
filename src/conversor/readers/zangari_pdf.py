@@ -10,6 +10,10 @@ A marca da legenda (J, AE, A, AJ, D, B, P) fica registrada por recibo, sem alter
 elegibilidade: o perfil decide. Recibo partido pela quebra de página reaparece com o mesmo
 número e é unido ao anterior. Competência não é inferida do histórico (fica na auditoria).
 Endereço de correspondência e locatário não substituem endereço físico nem devedor.
+
+PDF protegido só para o perfil que declara "zangari_pdf_protegido_sem_senha" (Ibirapuera Park - Residencial): abre
+com senha vazia e permissão EXTRACT explícita, nos limites da sondagem; não remove a proteção, não grava cópia e
+não aceita senha informada.
 """
 from collections import Counter
 from datetime import datetime
@@ -21,7 +25,7 @@ import re
 
 from pypdf import PdfReader
 
-from conversor.adapters.document_probe import SondadorLocal
+from conversor.adapters.document_probe import LimitesSondagem, SondadorLocal
 from conversor.domain.canonical import (Boleto, Composicao, Contato, EvidenciaDocumento, ItemComposicao,
                                         LoteCanonico, Origem, Pessoa, RessalvaLeitura, Telefone, Unidade,
                                         documento_validado)
@@ -59,15 +63,48 @@ def _valor(texto):
     return Decimal(texto.replace('.', '').replace(',', '.'))
 
 
-def _linhas(conteudo):
-    """[(página, linha, texto)] do texto com colunas preservadas; bloqueia PDF não extraível."""
+def protegido(conteudo):
+    """PDF textual cujo único bloqueio da sondagem é a proteção do documento."""
     probe = SondadorLocal().sondar(conteudo, arquivo_id='verificacao_zangari')
-    if probe.tipo != 'pdf_texto' or probe.bloqueios or not probe.completo:
-        falha('PDF_NAO_EXTRAIVEL')
+    return probe.tipo == 'pdf_texto' and tuple(probe.bloqueios) == ('DOCUMENTO_PROTEGIDO',)
+
+
+def _abrir_protegido(stream):
+    """Senha vazia e EXTRACT explícito, nos limites da sondagem (páginas, streams e caracteres)."""
+    from pypdf.constants import UserAccessPermissions
+    limites = LimitesSondagem()
+    pdf = PdfReader(stream, strict=True)
+    if not pdf.is_encrypted or not pdf.decrypt('') or not pdf.user_access_permissions & UserAccessPermissions.EXTRACT:
+        falha('PDF_EXTRACAO_NAO_AUTORIZADA')
+    if len(pdf.pages) > limites.paginas:
+        falha('LIMITE_ARQUIVO_EXCEDIDO')
+    caracteres = 0
+    for pagina in pdf.pages:
+        stream_pagina = pagina.get_contents()
+        if stream_pagina is not None and len(stream_pagina.get_data()) > limites.bytes_stream_pdf:
+            falha('LIMITE_ARQUIVO_EXCEDIDO')
+        texto = pagina.extract_text() or ''
+        caracteres += len(texto)
+        if not texto.strip():
+            falha('PDF_NAO_EXTRAIVEL')
+        if caracteres > limites.caracteres:
+            falha('LIMITE_ARQUIVO_EXCEDIDO')
+    return pdf
+
+
+def _linhas(conteudo, permitir_protegido=False):
+    """[(página, linha, texto)] do texto com colunas preservadas; bloqueia PDF não extraível."""
+    if len(conteudo) > LimitesSondagem().bytes_arquivo:
+        falha('LIMITE_ARQUIVO_EXCEDIDO')
+    aberto_protegido = permitir_protegido and protegido(conteudo)
+    if not aberto_protegido:
+        probe = SondadorLocal().sondar(conteudo, arquivo_id='verificacao_zangari')
+        if probe.tipo != 'pdf_texto' or probe.bloqueios or not probe.completo:
+            falha('PDF_NAO_EXTRAIVEL')
     try:
         with BytesIO(conteudo) as stream:
-            pdf = PdfReader(stream, strict=True)
-            if pdf.is_encrypted or not pdf.pages:
+            pdf = _abrir_protegido(stream) if aberto_protegido else PdfReader(stream, strict=True)
+            if (pdf.is_encrypted and not aberto_protegido) or not pdf.pages:
                 falha('PDF_INVALIDO')
             saida = []
             for pi, page in enumerate(pdf.pages, 1):
@@ -82,9 +119,9 @@ def _linhas(conteudo):
         falha('PDF_INVALIDO')
 
 
-def identificar(conteudo):
+def identificar(conteudo, permitir_protegido=False):
     """(código, nome) impressos em todas as páginas; nada além da moldura do relatório."""
-    return _identidade(_linhas(conteudo)[0])
+    return _identidade(_linhas(conteudo, permitir_protegido)[0])
 
 
 def _identidade(linhas):
@@ -126,9 +163,23 @@ def normalizar_telefone(valor):
 class LeitorZangariPendentes:
     formato_id = FORMATO
 
+    def __init__(self, prefixos_unidade=(), permitir_protegido=False):
+        """``prefixos_unidade``: palavras declaradas no perfil que, impressas antes do número ("Unidade: Sbl 20"),
+        fazem parte da unidade (texto original preservado). Sem declaração, a unidade é a primeira palavra."""
+        self.permitir_protegido = permitir_protegido
+        prefixos = tuple(prefixos_unidade or ())
+        if any(not re.fullmatch(r'[A-Z][A-Za-z]{0,5}', x) for x in prefixos) or len(set(prefixos)) != len(prefixos):
+            falha('PREFIXOS_DE_UNIDADE_INVALIDOS')
+        self.unidade_re = UNIDADE if not prefixos else re.compile(UNIDADE.pattern.replace(
+            r'Unidade:\s*(\S+)', r'Unidade:\s*((?:' + '|'.join(map(re.escape, prefixos)) + r') [0-9]+|\S+)', 1))
+
+    def _documento(self, conteudo):
+        """Linhas [(página, linha, texto)] e código do condomínio; a variante XLSX projeta as células."""
+        linhas, _ = _linhas(conteudo, self.permitir_protegido)
+        return linhas, _identidade(linhas)[0]
+
     def ler(self, conteudo, *, contexto):
-        linhas, _ = _linhas(conteudo)
-        codigo, _ = _identidade(linhas)
+        linhas, codigo = self._documento(conteudo)
         digest = sha256(conteudo).hexdigest()
         emitido = None
         for _, _, t in linhas:
@@ -146,7 +197,7 @@ class LeitorZangariPendentes:
         moldura = ('Recibo', 'Período de', 'Legenda:', 'Condomínio:', 'Condominio:', TITULO)
         for pi, li, t in linhas:
             s = t.strip()
-            if m := UNIDADE.fullmatch(s):
+            if m := self.unidade_re.fullmatch(s):
                 chave = (m[1], m[2])
                 if atual and (atual['bloco'], atual['unidade']) == chave:
                     if (m[3], m[4] or '', m[6]) != (atual['nome'], atual['ac'], atual['doc']):
@@ -180,7 +231,7 @@ class LeitorZangariPendentes:
                     and not re.search(r'[0-9]', s)):
                 # Cabeçalho longo quebra o último campo (nome do locatário) na linha seguinte.
                 junto = atual['cabecalho'] + ' ' + s
-                if not (m := UNIDADE.fullmatch(junto)) or not m[7]:
+                if not (m := self.unidade_re.fullmatch(junto)) or not m[7]:
                     falha('CABECALHO_DE_UNIDADE_NAO_RECONHECIDO', pi, li)
                 atual.update(cabecalho=junto, locatario=' '.join(m[7].split()))
                 continue

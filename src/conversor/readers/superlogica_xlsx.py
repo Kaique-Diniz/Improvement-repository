@@ -6,13 +6,31 @@ lançamento por boleto (código Superlógica), total por unidade e fechamento ge
 atualizado só é conferido. Compet. comprova a competência. Tudo é reconciliado.
 
 045A: um contato por unidade; documento é evidência da unidade (não titularidade individual).
-Nada é inferido: unidade fora do padrão documentado é registrada e não associada.
+Exportação reduzida (Euro, Edifício Machado de Assis): só Unidade, Nome, Tipo, Telefone, Celular, CPF/CNPJ, E-mail e
+Forma entrega; as colunas ausentes ficam vazias (sem endereço do contato), nada é completado.
+Nada é inferido: unidade fora do padrão documentado é registrada e não associada. Com
+"proprietario_no_grupo" (perfil), a unidade impressa só na primeira linha vale para as linhas
+seguintes sem unidade (dependentes, imobiliária etc.) e o único "Proprietário" do grupo é o
+contato da unidade; mais de um "Proprietário" no mesmo grupo não associa ninguém (alerta).
 
 Formato da unidade por perfil: "numero_bloco" ("101 BLOCO 01", Solar das Dunas, padrão) ou
 "numero_letra" ("101 A", Edifício Bahia). No segundo, o cabeçalho do 003A pode terminar com o
 código interno da unidade entre parênteses ("101 A  - NOME (386 )"), preservado na auditoria, e
 unidades fora do padrão ("AL", "Vaga Garag 103-H") são lidas como texto, sem bloco, sem
-codificação presumida e com alerta crítico (dívidas retidas para revisão).
+codificação presumida e com alerta crítico (dívidas retidas para revisão). "numero_bloco_curto"
+("131 17", Residencial Boghos II) segue o mesmo tratamento do segundo. "numero_sem_bloco" ("104",
+"1104", Parque das Acácias): só o número de 3 ou 4 dígitos; bloco vazio, sem equivalência presumida.
+
+Colunas do 003A: com "Atualiz." (10) ou sem ela (9, Parque das Acácias). O layout vem do cabeçalho
+impresso, que deve ser exatamente um dos dois em todo o arquivo; sem a coluna, a atualização é zero.
+
+Marcação "Jurídico" na coluna B do cabeçalho da unidade (003A): preservada como ressalva
+informativa; não altera a seleção financeira (unidades em cobrança jurídica entram pelo prazo,
+como nos templates).
+
+Fonte composta (um relatório por torre): o perfil pode exigir o bloco impresso de cada
+relatório; unidade de outro bloco bloqueia a leitura, e o identificador do boleto passa a
+incluir o código do relatório, porque cada torre numera os seus boletos.
 """
 from datetime import datetime
 from decimal import Decimal
@@ -37,12 +55,20 @@ FORMATO = 'superlogica_inadimplentes_xlsx_v1'
 FORMATO_CONTATOS = 'superlogica_contatos_xlsx_v1'
 TITULO = re.compile(r'(003A|045A) (.+) \(([0-9]+)\)')
 CABECALHO = ('Vencimento', 'Compet.', 'Atraso', 'Código', 'Principal', 'Juros', 'Multa', 'Atualiz.', 'Honorários', 'Total')
+CABECALHO_SEM_ATUALIZACAO = ('Vencimento', 'Compet.', 'Atraso', 'Código', 'Principal', 'Juros', 'Multa', 'Honorários', 'Total')
+# Largura da planilha -> (cabeçalho impresso esperado, campos monetários na ordem das colunas).
+LAYOUTS = {10: (CABECALHO, ('principal', 'juros', 'multa', 'atualizacao', 'honorarios', 'total')),
+           9: (CABECALHO_SEM_ATUALIZACAO, ('principal', 'juros', 'multa', 'honorarios', 'total'))}
 CABECALHO_CONTATOS = ('Unidade', 'Nome', 'Tipo', 'Telefone', 'Celular', 'Endereço', 'Complemento', 'Bairro', 'Cidade',
                       'Estado', 'CEP', 'CPF/CNPJ', 'E-mail', 'Fração', 'Forma entrega')
+CABECALHO_CONTATOS_SEM_ENDERECO = ('Unidade', 'Nome', 'Tipo', 'Telefone', 'Celular', 'CPF/CNPJ', 'E-mail', 'Forma entrega')
 UNIDADE = r'([0-9]{3}(?:-[A-Z])?) BLOCO ([0-9]{2})'
 CABECA_UNIDADE = re.compile(UNIDADE + r'\s+- (.+)')
 # (número, bloco) em ambos os formatos.
-FORMATOS_UNIDADE = {'numero_bloco': UNIDADE, 'numero_letra': r'([0-9]{3}) ([A-Z])'}
+FORMATOS_UNIDADE = {'numero_bloco': UNIDADE, 'numero_letra': r'([0-9]{3}) ([A-Z])',
+                    'numero_bloco_curto': r'([0-9]{3}) ([0-9]{2})', 'numero_sem_bloco': r'([0-9]{3,4})()',
+                    # "Casa 09" (Village Itanema): a palavra fica no texto original da unidade, sem bloco.
+                    'casa_sem_bloco': r'(Casa [0-9]{2})()'}
 CABECA_TEXTUAL = re.compile(r'(\S.*?)\s+- (.+?)(?:\s*\(([0-9]+)\s*\))?')
 
 
@@ -135,9 +161,11 @@ def _texto(v):
 class LeitorSuperlogica003A:
     formato_id = FORMATO
 
-    def __init__(self, nome_impresso, codigo_relatorio, formato_unidade='numero_bloco'):
+    def __init__(self, nome_impresso, codigo_relatorio, formato_unidade='numero_bloco', bloco_esperado=None,
+                 fonte_composta=False):
         self.nome_impresso, self.codigo_relatorio = nome_impresso, codigo_relatorio
         self.formato_unidade = _formato_unidade(formato_unidade)
+        self.bloco_esperado, self.fonte_composta = bloco_esperado, fonte_composta
 
     def _cabeca(self, texto):
         """(bloco, número, nome, código interno, padronizada) ou None."""
@@ -148,7 +176,7 @@ class LeitorSuperlogica003A:
         if cab is None:
             return None
         rotulo = ' '.join(cab[1].split())
-        u = re.fullmatch(FORMATOS_UNIDADE['numero_letra'], rotulo)
+        u = re.fullmatch(FORMATOS_UNIDADE[self.formato_unidade], rotulo)
         return (u[2], u[1], cab[2], cab[3], True) if u else ('', rotulo, cab[2], cab[3], False)
 
     def ler(self, conteudo, *, contexto):
@@ -168,6 +196,11 @@ class LeitorSuperlogica003A:
 
         unidades, pessoas, boletos, notas, codigos = {}, {}, [], [], set()
         atual, fechado = None, False
+        largura = len(linhas[3]) if len(linhas) > 3 else 0
+        if largura not in LAYOUTS:
+            falha('COLUNAS_INVALIDAS', 4)
+        cabecalho_colunas, campos = LAYOUTS[largura]
+        i_total = 4 + len(campos) - 1
         geral = dict.fromkeys(MONETARIOS, Decimal(0))
         for n, valores in enumerate(linhas[3:], 4):
             texto = tuple(_texto(v) for v in valores)
@@ -175,20 +208,23 @@ class LeitorSuperlogica003A:
                 continue
             if fechado:
                 falha('CONTEUDO_APOS_FECHAMENTO', n)
-            if len(texto) != 10:
+            if len(texto) != largura:
                 falha('COLUNAS_INVALIDAS', n)
-            if texto == CABECALHO:
+            if texto == cabecalho_colunas:
                 if atual is None or atual['estado'] != 'cabecalho':
                     falha('CABECALHO_FORA_DE_SEQUENCIA', n)
                 atual['estado'] = 'lancamentos'
                 continue
-            cab = self._cabeca(texto[0]) if not any(texto[1:]) else None
+            juridico = texto[1] == 'Jurídico'
+            cab = self._cabeca(texto[0]) if not any(texto[2:]) and (juridico or not texto[1]) else None
             if cab:
                 if atual is not None:
                     falha('UNIDADE_SEM_TOTAL', n)
                 o = origem(n, 'A')
                 bloco, numero, nome, _, padronizada = cab
                 nome = ' '.join(nome.split())
+                if self.bloco_esperado is not None and bloco != self.bloco_esperado:
+                    falha('BLOCO_DIVERGENTE_DO_RELATORIO', n)
                 u = unidade_canonica(bloco, numero, contexto, o)
                 if u.id in unidades:
                     falha('UNIDADE_REPETIDA', n)
@@ -197,6 +233,9 @@ class LeitorSuperlogica003A:
                                        nome=nome, relacao_unidade='titular_informado_na_fonte', origem=o)
                 notas.append(RessalvaLeitura(codigo='SL_UNIDADE_ORIGINAL', gravidade='informativo', registro_id=u.id,
                                              origens=(o,), valores_originais=(texto[0],)))
+                if juridico:
+                    notas.append(RessalvaLeitura(codigo='SL_UNIDADE_EM_COBRANCA_JURIDICA', gravidade='informativo',
+                        registro_id=u.id, origens=(origem(n, 'B'),), valores_originais=(texto[1],)))
                 if not padronizada:
                     # Crítico: as dívidas da unidade ficam retidas para revisão (decisão do responsável,
                     # 14/12/2026, Edifício Bahia); nada é codificado nem exportado por presunção.
@@ -207,11 +246,11 @@ class LeitorSuperlogica003A:
             if texto[:3] == ('', '', '') and texto[3] == 'Total':
                 if atual is None or atual['estado'] != 'lancamentos' or not atual['qtd']:
                     falha('TOTAL_FORA_DE_SEQUENCIA', n)
-                total = self._dinheiro(texto[4:], n)
+                total = self._dinheiro(texto[4:], n, campos)
                 if total != atual['soma']:
                     falha('TOTAL_UNIDADE_DIVERGENTE', n)
                 notas.append(RessalvaLeitura(codigo='SL_TOTAL_UNIDADE_RECONCILIADO', gravidade='informativo',
-                    registro_id=atual['unidade'].id, origens=(origem(n),), valores_originais=(texto[4], texto[9])))
+                    registro_id=atual['unidade'].id, origens=(origem(n),), valores_originais=(texto[4], texto[i_total])))
                 atual = None
                 continue
             fim = FECHAMENTO.fullmatch(texto[0])
@@ -220,10 +259,11 @@ class LeitorSuperlogica003A:
                     falha('UNIDADE_SEM_TOTAL', n)
                 if int(fim[1]) != len(unidades):
                     falha('CONTAGEM_DE_UNIDADES_DIVERGENTE', n)
-                if (not DINHEIRO.fullmatch(texto[2]) or not DINHEIRO.fullmatch(texto[7])
-                        or any(texto[i] for i in (1, 3, 4, 5, 6, 8, 9))):
+                i_fim = largura - 3
+                if (not DINHEIRO.fullmatch(texto[2]) or not DINHEIRO.fullmatch(texto[i_fim])
+                        or any(texto[i] for i in range(1, largura) if i not in (2, i_fim))):
                     falha('FECHAMENTO_INVALIDO', n)
-                if (dinheiro_brl(texto[2]), dinheiro_brl(texto[7])) != (geral['principal'], geral['total']):
+                if (dinheiro_brl(texto[2]), dinheiro_brl(texto[i_fim])) != (geral['principal'], geral['total']):
                     falha('FECHAMENTO_DIVERGENTE', n)
                 notas.append(RessalvaLeitura(codigo='SL_FECHAMENTO_RECONCILIADO', gravidade='informativo',
                     origens=(origem(n),), valores_originais=(json.dumps({
@@ -245,7 +285,7 @@ class LeitorSuperlogica003A:
             if codigo in codigos:
                 falha('CODIGO_REPETIDO', n)
             codigos.add(codigo)
-            v = self._dinheiro(texto[4:], n)
+            v = self._dinheiro(texto[4:], n, campos)
             if v['principal'] + v['juros'] + v['multa'] + v['atualizacao'] + v['honorarios'] != v['total']:
                 falha('TOTAL_DO_LANCAMENTO_DIVERGENTE', n)
             for k in MONETARIOS:
@@ -255,14 +295,15 @@ class LeitorSuperlogica003A:
             u = atual['unidade']
             o = origem(n)
             mm, aaaa = texto[1].split('/')
-            bid = id_estavel('boleto_superlogica', contexto.condominio_id, codigo)
+            bid = (id_estavel('boleto_superlogica', contexto.condominio_id, self.codigo_relatorio, codigo)
+                   if self.fonte_composta else id_estavel('boleto_superlogica', contexto.condominio_id, codigo))
             boletos.append(Boleto(id=bid, identificador=codigo, condominio_id=contexto.condominio_id, unidade_id=u.id,
                 vencimento=vencimento, competencia=f'{aaaa}-{mm}', emissao=data_base,
                 composicao=Composicao(total_original=v['principal'], itens=(ItemComposicao(
                     codigo='principal', valor=v['principal'], origem=o, descricao_original='Principal'),)),
                 juros=v['juros'], multa=v['multa'], correcao=v['atualizacao'], origens=(o,)))
             notas.append(RessalvaLeitura(codigo='SL_LANCAMENTO_ORIGINAL', gravidade='informativo', registro_id=bid,
-                origens=(o,), valores_originais=(json.dumps(dict(zip(CABECALHO, texto)), ensure_ascii=False),)))
+                origens=(o,), valores_originais=(json.dumps(dict(zip(cabecalho_colunas, texto)), ensure_ascii=False),)))
             if valores[2] != (data_base - vencimento).days:
                 notas.append(RessalvaLeitura(codigo='SL_ATRASO_INFORMADO_DIVERGE_DA_DATA_BASE', gravidade='informativo',
                     registro_id=bid, origens=(o,), valores_originais=(texto[2],)))
@@ -274,10 +315,11 @@ class LeitorSuperlogica003A:
                             ressalvas=tuple(notas))
 
     @staticmethod
-    def _dinheiro(campos, n):
-        if len(campos) != 6 or not all(DINHEIRO.fullmatch(c) for c in campos):
+    def _dinheiro(valores, n, campos=MONETARIOS):
+        if len(valores) != len(campos) or not all(DINHEIRO.fullmatch(c) for c in valores):
             falha('VALOR_INVALIDO', n)
-        return dict(zip(MONETARIOS, map(dinheiro_brl, campos)))
+        # Coluna ausente no layout impresso (ex.: sem "Atualiz.") vale zero.
+        return dict(dict.fromkeys(MONETARIOS, Decimal(0)), **dict(zip(campos, map(dinheiro_brl, valores))))
 
 
 def _endereco(texto):
@@ -298,19 +340,28 @@ def _sem_ddd(texto):
 class LeitorSuperlogica045A:
     formato_id = FORMATO_CONTATOS
 
-    def __init__(self, nome_impresso, codigo_relatorio, formato_unidade='numero_bloco'):
+    def __init__(self, nome_impresso, codigo_relatorio, formato_unidade='numero_bloco', bloco_esperado=None,
+                 fonte_composta=False, proprietario_no_grupo=False):
         self.nome_impresso, self.codigo_relatorio = nome_impresso, codigo_relatorio
         self.formato_unidade = _formato_unidade(formato_unidade)
+        self.bloco_esperado, self.fonte_composta = bloco_esperado, fonte_composta
+        self.proprietario_no_grupo = proprietario_no_grupo
 
     def ler(self, conteudo, *, contexto):
         ctx = ContextoSuperlogica(contexto, self.nome_impresso, self.codigo_relatorio)
         linhas = _planilha(conteudo, 'verificacao_superlogica_045a')
         digest = sha256(conteudo).hexdigest()
         _cabecalho(linhas, '045A', 'Contatos das unidades', ctx)
-        if len(linhas) < 4 or tuple(_texto(v) for v in linhas[3]) != CABECALHO_CONTATOS or any(_texto(v) for v in linhas[2]):
+        cabecalho = tuple(_texto(v) for v in linhas[3]) if len(linhas) >= 4 else ()
+        if cabecalho not in (CABECALHO_CONTATOS, CABECALHO_CONTATOS_SEM_ENDERECO) or any(_texto(v) for v in linhas[2]):
             falha('CABECALHO_INVALIDO', 4)
+        # Posição de cada coluna do layout completo no impresso (ausente -> vazio).
+        posicoes = [cabecalho.index(c) if c in cabecalho else None for c in CABECALHO_CONTATOS]
+        com_endereco = cabecalho == CABECALHO_CONTATOS
         unidades, pessoas, notas, total_informado, registros = {}, [], [], None, 0
-        for n, valores in enumerate(linhas[4:], 5):
+        grupo, ambiguas = None, {}
+        for n, impressos in enumerate(linhas[4:], 5):
+            valores = tuple(impressos[i] if i is not None and i < len(impressos) else None for i in posicoes)
             texto = tuple(_texto(v) for v in valores)
             if not any(texto):
                 continue
@@ -324,14 +375,28 @@ class LeitorSuperlogica045A:
             o = Origem(arquivo_id=contexto.arquivo_id, sha256=digest,
                        leitor_versao=contexto.leitor_versao or FORMATO_CONTATOS + '@1', linha=n,
                        identificador=f'pasta1_A_O{n}')
-            original = json.dumps(dict(zip(CABECALHO_CONTATOS, texto)), ensure_ascii=False)
+            original = json.dumps({c: t for c, t, i in zip(CABECALHO_CONTATOS, texto, posicoes) if i is not None},
+                                  ensure_ascii=False)
+            if self.proprietario_no_grupo:
+                # Unidade impressa somente na primeira linha do grupo; as seguintes a herdam.
+                if texto[0]:
+                    grupo = texto[0]
+                elif grupo is not None:
+                    texto = (grupo,) + texto[1:]
             u_m = re.fullmatch(FORMATOS_UNIDADE[self.formato_unidade], texto[0])
             if u_m is None or texto[2] != 'Proprietário' or not texto[1]:
                 # Linha preservada e não associada: unidade/papel fora do padrão documentado.
                 notas.append(RessalvaLeitura(codigo='SL_CONTATO_NAO_ASSOCIAVEL', gravidade='informativo', origens=(o,),
                                              valores_originais=(original,)))
                 continue
+            if self.bloco_esperado is not None and u_m[2] != self.bloco_esperado:
+                falha('BLOCO_DIVERGENTE_DO_RELATORIO', n)
             u = unidade_canonica(u_m[2], u_m[1], contexto, o)
+            if u.id in unidades and self.proprietario_no_grupo:
+                ambiguas.setdefault(u.id, [unidades[u.id].origem]).append(o)
+                notas.append(RessalvaLeitura(codigo='SL_CONTATO_NAO_ASSOCIAVEL', gravidade='informativo', origens=(o,),
+                                             valores_originais=(original,)))
+                continue
             if u.id in unidades:
                 falha('CONTATO_UNIDADE_REPETIDA', n)
             unidades[u.id] = u
@@ -372,9 +437,16 @@ class LeitorSuperlogica045A:
                 contato=Contato(telefones=tuple(Telefone(ddd='' if len(d) < 10 else d[:2], numero=d if len(d) < 10 else d[2:])
                                                 for d in telefones[:5]),
                                 emails=tuple(e.lower() for e in emails[:3]),
-                                endereco=_endereco(texto), origem=o)))
+                                **({'endereco': _endereco(texto)} if com_endereco else {}), origem=o)))
             notas.append(RessalvaLeitura(codigo='SL_CONTATO_ORIGINAL', gravidade='informativo', registro_id=u.id,
                                          origens=(o,), valores_originais=(original,)))
+        if ambiguas:
+            # Mais de um "Proprietário" no grupo: nenhum é escolhido por presunção.
+            for uid, origens in ambiguas.items():
+                del unidades[uid]
+                notas.append(RessalvaLeitura(codigo='SL_PROPRIETARIOS_MULTIPLOS_NAO_ASSOCIADOS', gravidade='alerta',
+                                             registro_id=uid, origens=tuple(origens)))
+            pessoas = [p for p in pessoas if p.unidade_id not in ambiguas]
         if total_informado is None:
             falha('TOTAL_AUSENTE')
         if total_informado != registros:

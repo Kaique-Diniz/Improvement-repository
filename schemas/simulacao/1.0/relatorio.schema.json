@@ -38,6 +38,7 @@
           "discriminator": {
             "mapping": {
               "apontamento": "#/$defs/PredicadoApontamento",
+              "descricoes_composicao": "#/$defs/PredicadoDescricoes",
               "dias_atraso": "#/$defs/PredicadoDias",
               "existe_boleto": "#/$defs/ExisteBoleto",
               "fato": "#/$defs/PredicadoFato",
@@ -45,7 +46,9 @@
               "qualquer": "#/$defs/Qualquer",
               "todas": "#/$defs/Todas",
               "todos_boletos": "#/$defs/TodosBoletos",
-              "valor_original": "#/$defs/PredicadoValor"
+              "unidade_original": "#/$defs/PredicadoUnidade",
+              "valor_original": "#/$defs/PredicadoValor",
+              "vencimento": "#/$defs/PredicadoVencimento"
             },
             "propertyName": "tipo"
           },
@@ -61,6 +64,15 @@
             },
             {
               "$ref": "#/$defs/PredicadoFato"
+            },
+            {
+              "$ref": "#/$defs/PredicadoUnidade"
+            },
+            {
+              "$ref": "#/$defs/PredicadoVencimento"
+            },
+            {
+              "$ref": "#/$defs/PredicadoDescricoes"
             },
             {
               "$ref": "#/$defs/Todas"
@@ -360,6 +372,7 @@
           "discriminator": {
             "mapping": {
               "apontamento": "#/$defs/PredicadoApontamento",
+              "descricoes_composicao": "#/$defs/PredicadoDescricoes",
               "dias_atraso": "#/$defs/PredicadoDias",
               "existe_boleto": "#/$defs/ExisteBoleto",
               "fato": "#/$defs/PredicadoFato",
@@ -367,7 +380,9 @@
               "qualquer": "#/$defs/Qualquer",
               "todas": "#/$defs/Todas",
               "todos_boletos": "#/$defs/TodosBoletos",
-              "valor_original": "#/$defs/PredicadoValor"
+              "unidade_original": "#/$defs/PredicadoUnidade",
+              "valor_original": "#/$defs/PredicadoValor",
+              "vencimento": "#/$defs/PredicadoVencimento"
             },
             "propertyName": "tipo"
           },
@@ -383,6 +398,15 @@
             },
             {
               "$ref": "#/$defs/PredicadoFato"
+            },
+            {
+              "$ref": "#/$defs/PredicadoUnidade"
+            },
+            {
+              "$ref": "#/$defs/PredicadoVencimento"
+            },
+            {
+              "$ref": "#/$defs/PredicadoDescricoes"
             },
             {
               "$ref": "#/$defs/Todas"
@@ -545,6 +569,7 @@
           "discriminator": {
             "mapping": {
               "apontamento": "#/$defs/PredicadoApontamento",
+              "descricoes_composicao": "#/$defs/PredicadoDescricoes",
               "dias_atraso": "#/$defs/PredicadoDias",
               "existe_boleto": "#/$defs/ExisteBoleto",
               "fato": "#/$defs/PredicadoFato",
@@ -552,7 +577,9 @@
               "qualquer": "#/$defs/Qualquer",
               "todas": "#/$defs/Todas",
               "todos_boletos": "#/$defs/TodosBoletos",
-              "valor_original": "#/$defs/PredicadoValor"
+              "unidade_original": "#/$defs/PredicadoUnidade",
+              "valor_original": "#/$defs/PredicadoValor",
+              "vencimento": "#/$defs/PredicadoVencimento"
             },
             "propertyName": "tipo"
           },
@@ -568,6 +595,15 @@
             },
             {
               "$ref": "#/$defs/PredicadoFato"
+            },
+            {
+              "$ref": "#/$defs/PredicadoUnidade"
+            },
+            {
+              "$ref": "#/$defs/PredicadoVencimento"
+            },
+            {
+              "$ref": "#/$defs/PredicadoDescricoes"
             },
             {
               "$ref": "#/$defs/Todas"
@@ -893,6 +929,34 @@
       "title": "PredicadoApontamento",
       "type": "object"
     },
+    "PredicadoDescricoes": {
+      "additionalProperties": false,
+      "description": "Verdadeiro se o boleto tem componentes e todos têm descrição original exatamente entre as declaradas\n(ex.: régua \"só iremos atuar nas cobranças de multas\"); texto literal, sem normalização nem sinônimos.",
+      "properties": {
+        "descricoes": {
+          "items": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Descricoes",
+          "type": "array"
+        },
+        "tipo": {
+          "const": "descricoes_composicao",
+          "title": "Tipo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tipo",
+        "descricoes"
+      ],
+      "title": "PredicadoDescricoes",
+      "type": "object"
+    },
     "PredicadoDias": {
       "additionalProperties": false,
       "properties": {
@@ -991,6 +1055,35 @@
       "title": "PredicadoFato",
       "type": "object"
     },
+    "PredicadoUnidade": {
+      "additionalProperties": false,
+      "description": "Unidade pelos textos originais (bloco e unidade literais, sem normalização nem equivalência presumida).",
+      "properties": {
+        "bloco": {
+          "maxLength": 32,
+          "title": "Bloco",
+          "type": "string"
+        },
+        "tipo": {
+          "const": "unidade_original",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "unidade": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Unidade",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tipo",
+        "bloco",
+        "unidade"
+      ],
+      "title": "PredicadoUnidade",
+      "type": "object"
+    },
     "PredicadoValor": {
       "additionalProperties": false,
       "properties": {
@@ -1023,6 +1116,41 @@
         "valor"
       ],
       "title": "PredicadoValor",
+      "type": "object"
+    },
+    "PredicadoVencimento": {
+      "additionalProperties": false,
+      "description": "Vencimento do boleto comparado a uma data fixa declarada (ex.: corte de carteira da régua: \"somente cotas\nde fevereiro de 2024 em diante\"); não depende da data de referência nem infere competência.",
+      "properties": {
+        "operador": {
+          "enum": [
+            "eq",
+            "ne",
+            "gt",
+            "gte",
+            "lt",
+            "lte"
+          ],
+          "title": "Operador",
+          "type": "string"
+        },
+        "tipo": {
+          "const": "vencimento",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "valor": {
+          "format": "date",
+          "title": "Valor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tipo",
+        "operador",
+        "valor"
+      ],
+      "title": "PredicadoVencimento",
       "type": "object"
     },
     "ProvaPlanoSimulado": {
@@ -1078,6 +1206,7 @@
             "discriminator": {
               "mapping": {
                 "apontamento": "#/$defs/PredicadoApontamento",
+                "descricoes_composicao": "#/$defs/PredicadoDescricoes",
                 "dias_atraso": "#/$defs/PredicadoDias",
                 "existe_boleto": "#/$defs/ExisteBoleto",
                 "fato": "#/$defs/PredicadoFato",
@@ -1085,7 +1214,9 @@
                 "qualquer": "#/$defs/Qualquer",
                 "todas": "#/$defs/Todas",
                 "todos_boletos": "#/$defs/TodosBoletos",
-                "valor_original": "#/$defs/PredicadoValor"
+                "unidade_original": "#/$defs/PredicadoUnidade",
+                "valor_original": "#/$defs/PredicadoValor",
+                "vencimento": "#/$defs/PredicadoVencimento"
               },
               "propertyName": "tipo"
             },
@@ -1101,6 +1232,15 @@
               },
               {
                 "$ref": "#/$defs/PredicadoFato"
+              },
+              {
+                "$ref": "#/$defs/PredicadoUnidade"
+              },
+              {
+                "$ref": "#/$defs/PredicadoVencimento"
+              },
+              {
+                "$ref": "#/$defs/PredicadoDescricoes"
               },
               {
                 "$ref": "#/$defs/Todas"
@@ -1247,6 +1387,7 @@
             "discriminator": {
               "mapping": {
                 "apontamento": "#/$defs/PredicadoApontamento",
+                "descricoes_composicao": "#/$defs/PredicadoDescricoes",
                 "dias_atraso": "#/$defs/PredicadoDias",
                 "existe_boleto": "#/$defs/ExisteBoleto",
                 "fato": "#/$defs/PredicadoFato",
@@ -1254,7 +1395,9 @@
                 "qualquer": "#/$defs/Qualquer",
                 "todas": "#/$defs/Todas",
                 "todos_boletos": "#/$defs/TodosBoletos",
-                "valor_original": "#/$defs/PredicadoValor"
+                "unidade_original": "#/$defs/PredicadoUnidade",
+                "valor_original": "#/$defs/PredicadoValor",
+                "vencimento": "#/$defs/PredicadoVencimento"
               },
               "propertyName": "tipo"
             },
@@ -1270,6 +1413,15 @@
               },
               {
                 "$ref": "#/$defs/PredicadoFato"
+              },
+              {
+                "$ref": "#/$defs/PredicadoUnidade"
+              },
+              {
+                "$ref": "#/$defs/PredicadoVencimento"
+              },
+              {
+                "$ref": "#/$defs/PredicadoDescricoes"
               },
               {
                 "$ref": "#/$defs/Todas"
@@ -1313,6 +1465,7 @@
           "discriminator": {
             "mapping": {
               "apontamento": "#/$defs/PredicadoApontamento",
+              "descricoes_composicao": "#/$defs/PredicadoDescricoes",
               "dias_atraso": "#/$defs/PredicadoDias",
               "existe_boleto": "#/$defs/ExisteBoleto",
               "fato": "#/$defs/PredicadoFato",
@@ -1320,7 +1473,9 @@
               "qualquer": "#/$defs/Qualquer",
               "todas": "#/$defs/Todas",
               "todos_boletos": "#/$defs/TodosBoletos",
-              "valor_original": "#/$defs/PredicadoValor"
+              "unidade_original": "#/$defs/PredicadoUnidade",
+              "valor_original": "#/$defs/PredicadoValor",
+              "vencimento": "#/$defs/PredicadoVencimento"
             },
             "propertyName": "tipo"
           },
@@ -1336,6 +1491,15 @@
             },
             {
               "$ref": "#/$defs/PredicadoFato"
+            },
+            {
+              "$ref": "#/$defs/PredicadoUnidade"
+            },
+            {
+              "$ref": "#/$defs/PredicadoVencimento"
+            },
+            {
+              "$ref": "#/$defs/PredicadoDescricoes"
             },
             {
               "$ref": "#/$defs/Todas"

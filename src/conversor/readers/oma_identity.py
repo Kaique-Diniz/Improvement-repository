@@ -1,6 +1,7 @@
 """Identidade OMA: nomes/códigos documentais distintos do identificador destino."""
 from hashlib import sha256
 from .oma_cadastro import conferir_identidade, esperado_do_perfil
+from .oma_pdf import LeitorOMAPDF, nome_impresso_pdf
 from .oma_xlsx import LeitorOMAXLSX, configuracao_subcondominio, nome_impresso
 from .text_support import ContextoLeitura, ErroLeitura
 
@@ -79,3 +80,21 @@ def reconhecer_oma_subcondominio(conteudo, perfil, *, cadastro=False, escolha=No
         LeitorOMAXLSX(configuracao_subcondominio(perfil)).ler(conteudo, contexto=contexto)
         formato, identificacao = 'oma_inadimplencia_xlsx_v1', 'nome_impresso_no_documento'
     return dict(perfil, identificacao_diagnostica=identificacao), perfil['id'], formato
+
+
+def reconhecer_oma_pdf(conteudo, perfis, *, cadastro=False, escolha=None):
+    """Inadimplência OMA impressa em PDF: só para o subcondomínio cujo nome impresso é exatamente o de "Condomínio:"."""
+    if cadastro:
+        raise ErroLeitura('OMA_INADIMPLENCIA_NAO_E_CADASTRO')
+    nome = nome_impresso_pdf(conteudo)
+    achados = [p for p in subcondominios(perfis) if p['oma_subcondominio']['nome_impresso'] == nome]
+    if len(achados) > 1:
+        raise ErroLeitura('IDENTIDADE_DOCUMENTAL_CONFLITANTE')
+    if not achados:
+        raise ErroLeitura('OMA_CONDOMINIO_NAO_CONFIGURADO')
+    perfil = achados[0]
+    if escolha not in (None, 'auto', perfil['id']):
+        raise ErroLeitura('IDENTIDADE_DOCUMENTAL_CONFLITANTE')
+    contexto = ContextoLeitura(perfil['condominio_id'], perfil['administradora_id'], 'identificacao', 'identificacao', perfil['id'])
+    LeitorOMAPDF(configuracao_subcondominio(perfil)).ler(conteudo, contexto=contexto)
+    return dict(perfil, identificacao_diagnostica='nome_impresso_no_documento'), perfil['id'], LeitorOMAPDF.formato_id

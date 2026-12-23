@@ -233,3 +233,29 @@ def test_rotulo_cnpj_partido_em_fragmentos_e_aceito():
         return [(300, y, t) if t.startswith('CNPJ: ') else (x, y, t) for x, y, t in rows]
     with pytest.raises(ErroLeitura, match='BBZ_CADASTRO_IDENTIDADE_INCOMPLETA'):
         identificar(cadastro(mutar=fora))
+
+
+def _associacao(i, rows):
+    trocas = (('Condomínio:', 'ASSOCIACAO:'), ('Bloco:', 'QUADRA:'), ('Unidade:', 'LOTE:'),
+              ('Quantidade de Unidade por tipo', 'Quantidade de LOTE por tipo'), ('Total de Unidade', 'Total de LOTE'))
+    out = []
+    for x, y, s in rows:
+        for a, b in trocas:
+            if s.startswith(a): s = b + s[len(a):]
+        out.append((x, y, s))
+    return out
+
+
+def test_relatorio_de_associacao_usa_quadra_e_lote_como_bloco_e_unidade():
+    raw = cadastro([ficha('12', bloco='03')], mutar=_associacao)
+    assert identificar(raw)['rotulos'] == 'associacao_quadra_lote'
+    (u,) = ler(raw).unidades
+    assert (u.bloco_original, u.unidade_original) == ('03', '12')
+
+
+def test_relatorio_de_associacao_com_rotulo_padrao_falha():
+    def misturar(i, rows):
+        return [(x, y, s) if s.startswith('Bloco:') else r for r, (x, y, s) in zip(_associacao(i, rows), rows)]
+    with pytest.raises(ErroLeitura) as erro:
+        identificar(cadastro([ficha('12', bloco='03')], mutar=misturar))
+    assert erro.value.codigo == 'BBZ_CADASTRO_ROTULOS_MISTOS'

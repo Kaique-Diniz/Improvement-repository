@@ -8,6 +8,11 @@ Inadimplência: uma linha por cobrança, sem número de recibo; VALOR é o origi
 multa, correção e honorários ficam separados e ATUAL é conferido como soma. Competência
 não é inferida da descrição (texto livre), que fica preservada na auditoria.
 Unidades: uma linha por unidade; documento e contatos são evidências da unidade.
+
+Unidade sem bloco (ex.: "CS007", "CS109-A", "CS200 - B" no Residencial Laranjeiras) só com o prefixo
+declarado no perfil: bloco original vazio e unidade preservada como impressa.
+Lançamento repetido com o mesmo conteúdo falha a leitura; só com repetidos="reter" declarado no perfil
+todas as ocorrências são lidas (cada uma com sua linha) e retidas para revisão, nunca somadas ou descartadas.
 """
 from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
@@ -109,11 +114,16 @@ def _rodape(linhas, colunas):
     return corpo, datetime.strptime(m_gerado[1], '%d/%m/%Y').date()
 
 
-def unidade_canonica(texto, contexto, origem, n):
-    m = UNIDADE.fullmatch(texto)
-    if m is None:
-        falha('UNIDADE_FORA_DO_PADRAO', n)
-    bloco, numero = m[1], m[2]
+def unidade_canonica(texto, contexto, origem, n, prefixo_sem_bloco=None):
+    if prefixo_sem_bloco:
+        if not re.fullmatch(re.escape(prefixo_sem_bloco) + r'[0-9]{3}(?: ?- ?[A-Z])?', texto):
+            falha('UNIDADE_FORA_DO_PADRAO', n)
+        bloco, numero = '', texto
+    else:
+        m = UNIDADE.fullmatch(texto)
+        if m is None:
+            falha('UNIDADE_FORA_DO_PADRAO', n)
+        bloco, numero = m[1], m[2]
     chave = chave_unidade(bloco, numero)
     return Unidade(id=id_estavel('uni_real', contexto.condominio_id, chave), condominio_id=contexto.condominio_id,
                    administradora_id=contexto.administradora_id, bloco_original=bloco, unidade_original=numero,
@@ -134,6 +144,11 @@ def _dinheiro(v, n):
 class LeitorSolarisInadimplencia:
     formato_id = FORMATO
 
+    def __init__(self, prefixo_sem_bloco=None, repetidos='falhar'):
+        if repetidos not in ('falhar', 'reter'):
+            raise ValueError('SOLARIS_POLITICA_DE_REPETIDOS_INVALIDA')
+        self.prefixo_sem_bloco, self.repetidos = prefixo_sem_bloco, repetidos
+
     def ler(self, conteudo, *, contexto):
         linhas = _linhas(conteudo, 'verificacao_solaris_inadimplencia', CABECALHO)
         corpo, gerado = _rodape(linhas, len(CABECALHO))
@@ -143,12 +158,12 @@ class LeitorSolarisInadimplencia:
             return Origem(arquivo_id=contexto.arquivo_id, sha256=digest, leitor_versao=contexto.leitor_versao or FORMATO + '@1',
                           linha=n, identificador=f'Sheet1_A_K{n}', data_fonte=gerado)
 
-        unidades, pessoas, boletos, notas, vistos = {}, {}, [], [], set()
+        unidades, pessoas, boletos, notas, vistos = {}, {}, [], [], {}
         soma = dict.fromkeys(('VALOR', 'ATUAL'), Decimal(0))
         for n, valores in corpo:
             texto = tuple(_texto(v) for v in valores)
             o = origem(n)
-            u = unidade_canonica(texto[0], contexto, o, n)
+            u = unidade_canonica(texto[0], contexto, o, n, self.prefixo_sem_bloco)
             nome = ' '.join(texto[1].split())
             if not nome:
                 falha('RESPONSAVEL_AUSENTE', n)
@@ -171,14 +186,17 @@ class LeitorSolarisInadimplencia:
                 falha('ATUAL_DIVERGE_DA_SOMA', n)
             descricao = ' '.join(texto[2].split())
             chave = (u.chave_normalizada, vencimento.isoformat(), descricao, str(v['VALOR']))
-            if chave in vistos:
+            if chave in vistos and self.repetidos != 'reter':
                 falha('LANCAMENTO_DUPLICADO', n)
-            vistos.add(chave)
+            ocorrencia = len(vistos.setdefault(chave, [])) + 1
             for k in soma:
                 soma[k] += v[k]
-            # Sem número de recibo: identidade pelo conteúdo, independente da posição da linha.
-            identificador = 'SOL-' + sha256(json.dumps(chave, ensure_ascii=False).encode()).hexdigest()[:16]
+            # Sem número de recibo: identidade pelo conteúdo, independente da posição da linha; a 2ª ocorrência
+            # idêntica (só com repetidos="reter") acrescenta o número da ocorrência.
+            identificador = 'SOL-' + sha256(json.dumps(chave if ocorrencia == 1 else chave + (ocorrencia,),
+                                                       ensure_ascii=False).encode()).hexdigest()[:16]
             bid = id_estavel('boleto_solaris', contexto.condominio_id, identificador)
+            vistos[chave].append((bid, o))
             boletos.append(Boleto(id=bid, identificador=identificador, condominio_id=contexto.condominio_id,
                 unidade_id=u.id, vencimento=vencimento, competencia=None, emissao=None,
                 composicao=Composicao(total_original=v['VALOR'], itens=(ItemComposicao(
@@ -194,6 +212,12 @@ class LeitorSolarisInadimplencia:
                     registro_id=bid, origens=(o,), valores_originais=(texto[4],)))
         if not boletos:
             falha('SEM_LANCAMENTOS')
+        for chave, ocorrencias in vistos.items():
+            if len(ocorrencias) > 1:
+                for bid, o in ocorrencias:
+                    notas.append(RessalvaLeitura(codigo='SOLARIS_LANCAMENTO_IDENTICO_REPETIDO_RETIDO', gravidade='critico',
+                        registro_id=bid, origens=tuple(x for _, x in ocorrencias),
+                        valores_originais=(json.dumps({'ocorrencias': len(ocorrencias), 'linhas': [x.linha for _, x in ocorrencias]}),)))
         notas.append(RessalvaLeitura(codigo='SOLARIS_RODAPE_RECONCILIADO', gravidade='informativo',
             origens=(origem(len(linhas)),), valores_originais=(json.dumps({
                 'itens': len(boletos), 'unidades': len(unidades), 'valor_original': str(soma['VALOR']),
@@ -219,6 +243,9 @@ def telefones(texto):
 class LeitorSolarisUnidades:
     formato_id = FORMATO_CADASTRO
 
+    def __init__(self, prefixo_sem_bloco=None):
+        self.prefixo_sem_bloco = prefixo_sem_bloco
+
     def ler(self, conteudo, *, contexto):
         linhas = _linhas(conteudo, 'verificacao_solaris_unidades', CABECALHO_CADASTRO)
         corpo, gerado = _rodape(linhas, len(CABECALHO_CADASTRO))
@@ -229,7 +256,7 @@ class LeitorSolarisUnidades:
             o = Origem(arquivo_id=contexto.arquivo_id, sha256=digest,
                        leitor_versao=contexto.leitor_versao or FORMATO_CADASTRO + '@1', linha=n,
                        identificador=f'Sheet1_A_Q{n}', data_fonte=gerado)
-            u = unidade_canonica(texto[0], contexto, o, n)
+            u = unidade_canonica(texto[0], contexto, o, n, self.prefixo_sem_bloco)
             if u.id in unidades:
                 falha('CADASTRO_UNIDADE_REPETIDA', n)
             if not texto[1]:

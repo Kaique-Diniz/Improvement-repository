@@ -13,7 +13,8 @@ POLITICA = 'vero_participante_nominal_documento_valido_A1@1'
 def associar(lote, cadastro=None):
     groups = defaultdict(list)
     if cadastro is not None:
-        if cadastro.boletos or any((u.administradora_id,u.condominio_id) != ('lello_2','condominio_vero_encanto') for u in cadastro.unidades):
+        contextos = {(u.administradora_id,u.condominio_id) for u in lote.unidades} or {('lello_2','condominio_vero_encanto')}
+        if cadastro.boletos or len(contextos) != 1 or any((u.administradora_id,u.condominio_id) not in contextos for u in cadastro.unidades):
             raise ErroLeitura('CADASTRO_DE_OUTRO_CONDOMINIO')
         for p in cadastro.pessoas:
             groups[p.unidade_id].append(p)

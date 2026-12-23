@@ -158,7 +158,9 @@ class SondadorLocal:
                 aba.reset_dimensions()
                 linhas = []
                 for indice, linha in enumerate(aba.iter_rows(), 1):
-                    celulas += len(linha)
+                    # Orçamento de conteúdo: células preenchidas. Relatórios diagramados como página (ex.: Relatório
+                    # de Unidades em XLSX) têm grade larga quase vazia; linhas/colunas/caracteres/bytes continuam limitados.
+                    celulas += sum(1 for c in linha if c.value is not None)
                     if (indice > self.limites.linhas_planilha or len(linha) > self.limites.colunas_planilha
                             or celulas > self.limites.celulas):
                         raise _Limite

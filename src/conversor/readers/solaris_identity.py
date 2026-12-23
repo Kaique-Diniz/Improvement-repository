@@ -24,7 +24,8 @@ def eh_solaris(conteudo):
 
 
 def ler_solaris(conteudo, perfil, *, cadastro, contexto):
-    lote = (LeitorSolarisUnidades() if cadastro else LeitorSolarisInadimplencia()).ler(conteudo, contexto=contexto)
+    prefixo = perfil.get('solaris_unidade_sem_bloco')
+    lote = (LeitorSolarisUnidades(prefixo) if cadastro else LeitorSolarisInadimplencia(prefixo, perfil.get('solaris_repetidos', 'falhar'))).ler(conteudo, contexto=contexto)
     if perfil.get('codificacao_colisoes') == 'eliza_miranda':
         try:
             verificar_colisoes(lote.unidades)

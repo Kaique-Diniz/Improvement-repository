@@ -11,7 +11,7 @@ from conversor.readers.bbz_cadastro import conferir_emissoes
 from conversor.application.debt_descriptions import interpretar_lote_bbz, POLITICA_BBZ_CONDOMINIO_V11, POLITICAS_BBZ
 from conversor.export.contract import LinhaExportacao, DividaExportacao
 from conversor.export.identifiers import preencher_endereco
-from conversor.readers.exp04_identity import PERFIS_EXP04
+from conversor.readers.exp04_identity import PERFIS_EXP04, cadastro_do_mesmo_condominio
 from conversor.readers.text_support import ErroLeitura
 
 PAPEIS_TITULARES={'proprietario','proprietario: responsavel e morador','proprietario: responsavel nao morador'}
@@ -85,7 +85,8 @@ def preparar(fontes,perfil_id,*,cadastro=None,data_ref=None):
     cad=None
     if cadastro is not None:
         pc,cc,lc=reconhecer(cadastro,cadastro=True,perfil_informado=perfil_id)
-        if pc['id']!=perfil_id or cc!=codigo:raise ErroLeitura('CADASTRO_DE_OUTRO_CONDOMINIO')
+        if pc['id']!=perfil_id or not (cc==codigo or cadastro_do_mesmo_condominio(pc,cc,codigo)):
+            raise ErroLeitura('CADASTRO_DE_OUTRO_CONDOMINIO')
         cad,ctx_cadastro=ler(cadastro,pc,cc,lc,'cadastro')
     descricoes={}
     if perfil['familia']=='bbz_exp04':

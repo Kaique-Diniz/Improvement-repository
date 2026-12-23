@@ -88,6 +88,28 @@ class PredicadoApontamento(Modelo):
     namespace: Id
 
 
+class PredicadoUnidade(Modelo):
+    """Unidade pelos textos originais (bloco e unidade literais, sem normalização nem equivalência presumida)."""
+    tipo: Literal['unidade_original']
+    bloco: Annotated[str, Field(max_length=32)]
+    unidade: Annotated[str, Field(min_length=1, max_length=32)]
+
+
+class PredicadoVencimento(Modelo):
+    """Vencimento do boleto comparado a uma data fixa declarada (ex.: corte de carteira da régua: "somente cotas
+    de fevereiro de 2024 em diante"); não depende da data de referência nem infere competência."""
+    tipo: Literal['vencimento']
+    operador: Comparacao
+    valor: Data
+
+
+class PredicadoDescricoes(Modelo):
+    """Verdadeiro se o boleto tem componentes e todos têm descrição original exatamente entre as declaradas
+    (ex.: régua "só iremos atuar nas cobranças de multas"); texto literal, sem normalização nem sinônimos."""
+    tipo: Literal['descricoes_composicao']
+    descricoes: Annotated[tuple[Annotated[str, Field(min_length=1, max_length=120)], ...], Field(min_length=1, max_length=20)]
+
+
 class PredicadoFato(Modelo):
     tipo: Literal['fato']
     fato_id: Id
@@ -126,7 +148,8 @@ class TodosBoletos(Modelo):
     condicao: 'Condicao'
 
 
-Condicao = Annotated[Union[PredicadoDias, PredicadoValor, PredicadoApontamento, PredicadoFato,
+Condicao = Annotated[Union[PredicadoDias, PredicadoValor, PredicadoApontamento, PredicadoFato, PredicadoUnidade,
+                           PredicadoVencimento, PredicadoDescricoes,
                            Todas, Qualquer, Nao, ExisteBoleto, TodosBoletos], Field(discriminator='tipo')]
 for _modelo in (Todas, Qualquer, Nao, ExisteBoleto, TodosBoletos):
     _modelo.model_rebuild()
@@ -211,6 +234,8 @@ class PlanoCobranca(Modelo):
                         raise ValueError('FATO_INEXISTENTE_OU_TIPO_DIVERGENTE')
                     if fato.escopo == 'boleto' and escopo != 'boleto':
                         raise ValueError('FATO_FORA_DO_ESCOPO')
+                elif isinstance(c, PredicadoUnidade):
+                    pass  # vale para unidade e boleto: a unidade do contexto é sempre conhecida
                 elif escopo != 'boleto':
                     raise ValueError('PREDICADO_BOLETO_EXIGE_QUANTIFICADOR')
             verificar(regra.quando, regra.alvo, 1)

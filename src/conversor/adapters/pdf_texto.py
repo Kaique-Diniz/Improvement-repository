@@ -45,7 +45,27 @@ def memorizar(chave, calcular):
     return cache[chave]
 
 
+def _layout(pagina):
+    texto = pagina.extract_text(extraction_mode='layout') or ''
+    # Página com /Rotate cujo texto o modo layout descarta como "rotacionado" (ex.: relatório BBZ em paisagem):
+    # só então extrai de uma cópia com a rotação transferida ao conteúdo; a página original não é alterada e
+    # páginas que já extraem texto seguem exatamente como antes.
+    if texto.strip() or int(pagina.get('/Rotate', 0) or 0) % 360 == 0:
+        return texto
+    from io import BytesIO
+    from pypdf import PdfReader
+    origem = pagina.pdf.stream
+    posicao = origem.tell()
+    try:
+        origem.seek(0)
+        dados = origem.read()
+    finally:
+        origem.seek(posicao)
+    copia = PdfReader(BytesIO(dados), strict=False).pages[pagina.page_number]
+    copia.transfer_rotation_to_content()
+    return copia.extract_text(extraction_mode='layout') or ''
+
+
 def texto_layout(pagina, *, digest, indice):
     """Texto ``layout`` da página ``indice`` do PDF ``digest``."""
-    return memorizar(('pdf_layout', digest, indice),
-                     lambda: pagina.extract_text(extraction_mode='layout') or '')
+    return memorizar(('pdf_layout', digest, indice), lambda: _layout(pagina))

@@ -40,11 +40,34 @@ QUANTIDADE = re.compile(r'Quantidade de Cond[ôo]mino:\s*([0-9]+)')
 GRUPOS = {'Cliente:': 'titular', 'Unidade:': 'unidade', 'Locatário:': 'locatario'}
 CONTATO = re.compile(r'(E-mail|Celular|Telefone residencial|Telefone comercial):\s*(.*?)\s*')
 BLOCO = re.compile(r'[0-9]{1,3}|[A-Z]{1,4}')
-UNIDADE = re.compile(r'[0-9]{1,8}')
+# Unidade numérica ou sigla textual impressa (ex.: "CONSTR", unidade da construtora), preservada como está.
+UNIDADE = re.compile(r'[0-9]{1,8}|[A-Z]{2,8}')
 CLIENTE = re.compile(r'[0-9]{1,10}')
 # A primeira linha da agenda fica até ~1 pt acima da linha do registro.
 TOLERANCIA_AGENDA = 1.5
 MESMA_LINHA = 0.5
+
+
+def juntar_fragmentos(brutos):
+    """Reúne pedaços consecutivos de um mesmo texto partido pelo gerador do PDF.
+
+    Algumas emissões partem cada texto em pedaços ("Condomínio", ": ", "1873 ", "- ", "NOME"), com os
+    espaços dentro dos pedaços. Só junta pedaços emitidos em sequência, na mesma linha, à direita do
+    anterior e a no máximo uma largura de caractere (corpo da fonte) por caractere do pedaço anterior.
+    Pedaço que começa com espaço abre coluna nesse gerador (" Unidade", " Cliente", " NOME") e nunca é
+    juntado; colunas da tabela continuam separadas.
+    """
+    partes = []
+    anterior = None
+    for t, x, y, corpo in brutos:
+        if (anterior and not t[:1].isspace() and abs(y - anterior[2]) <= MESMA_LINHA and x > anterior[1] and
+                x - anterior[1] <= len(anterior[0]) * anterior[3] * 1.05 + 0.5):
+            texto, x0, y0 = partes[-1]
+            partes[-1] = (texto + t, x0, y0)
+        else:
+            partes.append((t, x, y))
+        anterior = (t, x, y, corpo)
+    return [(t.strip(), x, y) for t, x, y in partes if t.strip()]
 
 
 def falha(codigo, pagina=None):
@@ -58,6 +81,7 @@ class FonteRelacaoCondominos:
             raise ErroLeitura('FORMATO_DESCONHECIDO')
         self.digest = sha256(conteudo).hexdigest()
         self.paginas = []
+        reunidas = []
         try:
             pdf = PdfReader(BytesIO(conteudo), strict=True)
             if pdf.is_encrypted or not pdf.pages:
@@ -73,27 +97,38 @@ class FonteRelacaoCondominos:
                 stream = pagina.get_contents()
                 if stream is not None and len(stream.get_data()) > limites.bytes_stream_pdf:
                     raise ErroLeitura('LIMITE_ARQUIVO_EXCEDIDO')
-                partes = []
+                brutos = []
 
                 def visitor(texto, cm, tm, font, size):
-                    t = texto.replace('\r', '').replace('\n', '').strip()
-                    if t:
+                    t = texto.replace('\r', '').replace('\n', '')
+                    if t.strip():
                         x = tm[4]*cm[0]+tm[5]*cm[2]+cm[4]
                         y = tm[4]*cm[1]+tm[5]*cm[3]+cm[5]
                         if x < 0 or y < 0:
                             falha('GEOMETRIA_INCOMPATIVEL', pi)
-                        partes.append((t, x, y))
+                        brutos.append((t, x, y, abs(size*tm[0]*cm[0])))
                 caracteres += len(pagina.extract_text(visitor_text=visitor) or '')
                 if caracteres > limites.caracteres:
                     raise ErroLeitura('LIMITE_ARQUIVO_EXCEDIDO')
+                partes = [(t.strip(), x, y) for t, x, y, _ in brutos]
                 if not partes:
                     raise ErroLeitura('PDF_NAO_EXTRAIVEL_COM_SEGURANCA')
                 self.paginas.append(tuple(partes))
+                reunidas.append(tuple(juntar_fragmentos(brutos)))
         except ErroLeitura:
             raise
         except Exception:
             falha('PDF_INVALIDO')
-        self.identidade, self.registros = self._ler()
+        self.texto_reunido = False
+        try:
+            self.identidade, self.registros = self._ler()
+        except ErroLeitura as erro:
+            # Emissão que parte os textos em pedaços: a moldura só aparece com os pedaços reunidos.
+            # Documentos de textos inteiros nunca passam por aqui, e a moldura continua exigida.
+            if erro.codigo != 'RELACAO_CONDOMINOS_MOLDURA_INVALIDA' or reunidas == self.paginas:
+                raise
+            self.paginas, self.texto_reunido = reunidas, True
+            self.identidade, self.registros = self._ler()
 
     def _moldura(self, pi, partes):
         """Título, condomínio, CNPJ, cabeçalho das colunas e rodapé de paginação da página."""
@@ -213,9 +248,9 @@ def identificar(conteudo):
     return identidade['codigo'], identidade['nome']
 
 
-def reconhecer(conteudo, perfis, *, escolha=None):
+def reconhecer(conteudo, perfis, *, escolha=None, identificar_fonte=None, formato=FORMATO):
     """(perfil, código, formato) somente para perfis habilitados; senão None."""
-    codigo, nome = identificar(conteudo)
+    codigo, nome = (identificar_fonte or identificar)(conteudo)
     matches = [p for p in perfis.values() if p.get('cadastro_relacao_condominos') is True
                and normalizar_assinatura(nome) in {normalizar_assinatura(a) for a in p['aliases']}]
     if not matches:
@@ -227,21 +262,25 @@ def reconhecer(conteudo, perfis, *, escolha=None):
         raise ErroLeitura('IDENTIDADE_DOCUMENTAL_CONFLITANTE')
     if escolha not in (None, 'auto', perfil['id']):
         raise ErroLeitura('IDENTIDADE_DOCUMENTAL_CONFLITANTE')
-    return dict(perfil, identificacao_diagnostica='codigo_e_nome_impressos_no_documento'), codigo, FORMATO
+    return dict(perfil, identificacao_diagnostica='codigo_e_nome_impressos_no_documento'), codigo, formato
 
 
 class LeitorRelacaoCondominos:
     formato_id = FORMATO
+    Fonte = FonteRelacaoCondominos
+
+    def _origem(self, fonte, contexto, pagina, y, x=0):
+        return Origem(arquivo_id=contexto.arquivo_id, sha256=fonte.digest,
+            leitor_versao=contexto.leitor_versao or self.formato_id + '@1', pagina=pagina,
+            identificador=f'p{pagina}_y{int(round(y))}_x{int(round(x))}')
 
     def ler(self, conteudo, *, contexto):
-        fonte = FonteRelacaoCondominos(conteudo)
+        fonte = self.Fonte(conteudo)
         if codigo_origem(fonte.identidade['codigo']) != codigo_origem(contexto.codigo_condominio):
             falha('IDENTIDADE_DIVERGENTE')
 
         def origem(pagina, y, x=0):
-            return Origem(arquivo_id=contexto.arquivo_id, sha256=fonte.digest,
-                leitor_versao=contexto.leitor_versao or FORMATO + '@1', pagina=pagina,
-                identificador=f'p{pagina}_y{int(round(y))}_x{int(round(x))}')
+            return self._origem(fonte, contexto, pagina, y, x)
 
         unidades, pessoas, ressalvas, chaves = [], [], [], {}
         for r in fonte.registros:
@@ -310,6 +349,8 @@ class LeitorRelacaoCondominos:
         primeira = fonte.registros[0]
         o = origem(primeira['pagina'], primeira['y'])
         meta = dict(fonte.identidade, cabecalhos=len(fonte.registros))
+        if getattr(fonte, 'texto_reunido', False):
+            meta['texto_partido_reunido'] = True  # pedaços do mesmo texto reunidos antes da leitura
         ressalvas.append(RessalvaLeitura(codigo='BBZ_CADASTRO_IDENTIDADE_E_COMPLETUDE', gravidade='informativo',
             origens=(o,), valores_originais=(json.dumps(meta, ensure_ascii=False, sort_keys=True),)))
         ressalvas.append(RessalvaLeitura(codigo='CADASTRO_SEM_DOCUMENTO_DO_CONDOMINO', gravidade='informativo',

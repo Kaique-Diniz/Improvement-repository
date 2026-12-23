@@ -97,8 +97,20 @@ def reter_associacoes_persistentes(lote, auditoria, pendencias):
     return lote.model_copy(update={'pessoas':tuple(pessoas[p.unidade_id]for p in lote.pessoas),'ressalvas':tuple(ressalvas)}),saida
 
 
-def cruzar_cadastro_bbz(lote, cadastro, *, endereco_configurado=None, unidades_permitidas=None):
+EXCECOES_DE_ARQUIVO_ACEITAS = frozenset({'BBZ_CADASTRO_CONTAGEM_DIVERGENTE_ACEITA', 'BBZ_CADASTRO_VARIANTE_SEM_CNPJ_ACEITA'})
+
+
+NOME_AUSENTE = 'nome_ausente_no_cabecalho_financeiro'
+NOME_DO_CADASTRO = 'nome_do_cadastro_por_ausencia_no_financeiro'
+
+
+def cruzar_cadastro_bbz(lote, cadastro, *, endereco_configurado=None, unidades_permitidas=None, unidades_equivalentes=()):
     financeiras={u.id:u for u in lote.unidades};cadastrais={}
+    # Grafia alternativa declarada pelo responsável (ex.: GO022X no financeiro = GO0022 no cadastro).
+    equivalentes={(e.bloco_original,e.unidade_fonte):e.unidade_equivalente for e in unidades_equivalentes}
+    presentes={(u.bloco_original,u.unidade_original)for u in lote.unidades}
+    if any((b,eq)in presentes for (b,f),eq in equivalentes.items()if(b,f)in presentes):
+        raise ErroLeitura('EQUIVALENCIA_DE_UNIDADE_COLIDE')
     if unidades_permitidas is not None and not set(unidades_permitidas) <= set(financeiras):
         raise ErroLeitura('ESCOPO_CADASTRAL_DE_OUTRO_LOTE')
     if {(u.administradora_id,u.condominio_id)for u in cadastro.unidades}!={(u.administradora_id,u.condominio_id)for u in lote.unidades}:
@@ -121,12 +133,19 @@ def cruzar_cadastro_bbz(lote, cadastro, *, endereco_configurado=None, unidades_p
     except (ValueError,IndexError):
         raise ErroLeitura('BBZ_CADASTRO_CONTRATO_INCOMPLETO')from None
     fisico=endereco_fisico(meta['endereco']);ressalvas=list(lote.ressalvas);auditoria={};stats=Counter()
+    # Exceções de arquivo aprovadas pelo responsável (contagem divergente, variante sem CNPJ) seguem como alerta
+    # de arquivo no resultado e na auditoria, e não só na cópia preservada do cadastro.
+    ressalvas+=[r for r in cadastro.ressalvas if r.registro_id is None and r.codigo in EXCECOES_DE_ARQUIVO_ACEITAS]
     def alerta(codigo,u,origens,*,valores=(),gravidade='alerta'):
         ressalvas.append(RessalvaLeitura(codigo=codigo,gravidade=gravidade,registro_id=u.id,
             origens=tuple(origens),valores_originais=tuple(valores)))
     for uid,u in financeiras.items():
         original=pessoas[uid]
-        cad=cadastrais.get((u.administradora_id,u.condominio_id,chave_unidade(u.bloco_original,u.unidade_original)))
+        numero_cadastral=equivalentes.get((u.bloco_original,u.unidade_original),u.unidade_original)
+        cad=cadastrais.get((u.administradora_id,u.condominio_id,chave_unidade(u.bloco_original,numero_cadastral)))
+        if numero_cadastral!=u.unidade_original:
+            alerta('BBZ_UNIDADE_EQUIVALENTE_DECLARADA',u,(u.origem,),gravidade='informativo',
+                   valores=(json.dumps({'fonte':u.unidade_original,'cadastro':numero_cadastral}),))
         info={'unidade_id':uid,'politica':POLITICA,'estado':'sem_cadastro','motivos':[],
               'documento_vinculado':False,'telefones_aproveitados':0,'emails_aproveitados':0,
               'financeiro_original':original.model_dump(mode='json'),'dados_retidos':[]}
@@ -139,9 +158,17 @@ def cruzar_cadastro_bbz(lote, cadastro, *, endereco_configurado=None, unidades_p
         if cad is None:
             info['motivos']=['CADASTRO_COMPLEMENTAR_AUSENTE']
             alerta('CADASTRO_COMPLEMENTAR_AUSENTE',u,(u.origem,));auditoria[uid]=info;continue
-        if cad.id!=uid:raise ErroLeitura('NORMALIZADORES_DE_UNIDADE_INCOMPATIVEIS')
-        ficha=fichas[uid];titular=cadastradas[uid]
+        if cad.id!=uid and numero_cadastral==u.unidade_original:raise ErroLeitura('NORMALIZADORES_DE_UNIDADE_INCOMPATIVEIS')
+        cid=cad.id;ficha=fichas[cid];titular=cadastradas[cid]
         stats['unidades_financeiras_localizadas']+=1
+        if original.relacao_unidade==NOME_AUSENTE:
+            # Decisão do responsável (Vivaz Lapa, 18/12/2026): financeiro sem nome usa o nome do registro único da
+            # unidade no cadastro (chave estrutural bloco + unidade), com aviso; a retenção crítica da leitura cai.
+            original=Pessoa.model_validate(original.model_dump()|{'nome':titular.nome,'relacao_unidade':NOME_DO_CADASTRO})
+            pessoas[uid]=Pessoa.model_validate(pessoas[uid].model_dump()|{'nome':titular.nome,'relacao_unidade':NOME_DO_CADASTRO})
+            ressalvas=[r for r in ressalvas if not (r.codigo=='BBZ_NOME_AUSENTE_NO_CABECALHO_FINANCEIRO' and r.registro_id==uid)]
+            stats['nomes_do_cadastro_por_ausencia_no_financeiro']+=1
+            alerta('BBZ_NOME_DO_CADASTRO_POR_AUSENCIA_NO_FINANCEIRO',u,(u.origem,titular.origem),gravidade='informativo')
         info.update(ficha=ficha.model_dump(mode='json'),cadastro_original=titular.model_dump(mode='json'))
         # Endereço físico é independente do titular. Correspondência/locação não entram.
         if fisico!=Endereco() and original.contato.endereco==Endereco():
@@ -186,7 +213,7 @@ def cruzar_cadastro_bbz(lote, cadastro, *, endereco_configurado=None, unidades_p
                 stats['emails_aproveitados']+=len(titular.contato.emails)
                 for codigo in resolucao.codigos:info['motivos'].append(codigo)
                 for r in cadastro.ressalvas:
-                    if r.registro_id==uid and r.codigo!='BBZ_CADASTRO_FICHA_ORIGINAL':ressalvas.append(r)
+                    if r.registro_id==cid and r.codigo!='BBZ_CADASTRO_FICHA_ORIGINAL':ressalvas.append(r)
                 if any(not t.ddd for t in titular.contato.telefones):
                     alerta('TELEFONE_SEM_DDD',u,(titular.origem,),gravidade='informativo')
         info['dados_nao_utilizados_por_papel']=['locatario','pagador','unidade','correspondencia','observacoes']

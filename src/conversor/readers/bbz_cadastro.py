@@ -53,8 +53,23 @@ def falha(codigo, linha=None):
     raise ErroLeitura(codigo, pagina=linha.pagina if linha else None, linha=linha.numero if linha else None)
 
 
+# Variante de rótulos do mesmo relatório para associações de loteamento (ASSOCIACAO/QUADRA/LOTE no
+# lugar de Condomínio/Bloco/Unidade). Escolhida pela identidade da página 1 e exigida em todo o documento;
+# quadra e lote continuam textuais como bloco e unidade originais.
+ROTULOS_CADASTRO = {
+    'padrao': dict(identidade=r'Condom[ií]nio', bloco='Bloco', unidade='Unidade', variante=None),
+    'associacao': dict(identidade='ASSOCIACAO', bloco='QUADRA', unidade='LOTE', variante='associacao_quadra_lote'),
+}
+
+
 class FonteCadastroBBZ:
-    def __init__(self, conteudo):
+    rotulos = ROTULOS_CADASTRO['padrao']
+
+    def __init__(self, conteudo, variantes_sem_cnpj_aceitas=()):
+        # Exceção do responsável para UM arquivo (sha256 + código): relatório antigo sem CNPJ no cabeçalho
+        # e com rodapé "Total de Unidade 0". Identidade só pelo código declarado, nome e endereço; sem contagem.
+        self.variantes_sem_cnpj_aceitas = {e['sha256']: codigo_origem(e['codigo_origem']) for e in variantes_sem_cnpj_aceitas}
+        self.variante_sem_cnpj = False
         limites = LimitesSondagem()
         if not conteudo.startswith(b'%PDF-') or len(conteudo)>limites.bytes_arquivo:
             falha('PDF_NAO_EXTRAIVEL_COM_SEGURANCA')
@@ -110,7 +125,10 @@ class FonteCadastroBBZ:
             self.identidade['caracteres_normalizados']={'u00ad_hifen':hifens_suaves,'u00a0_espaco':espacos_rigidos}
 
     def _conferir(self):
-        identidades = set(); endereco = set(); resumo = None; codigos_originais = set()
+        identidades = set(); endereco = set(); resumo = None; codigos_originais = set(); resumo_em_quadros = False
+        if self.paginas and any(re.match(r'^ASSOCIACAO:',l.texto()) for l in self.paginas[0]):
+            self.rotulos = ROTULOS_CADASTRO['associacao']
+        R = self.rotulos
         for pi, linhas in enumerate(self.paginas,1):
             textos = [l.texto() for l in linhas]
             if textos.count('Relatório de Unidades - Completo') != 1:
@@ -119,53 +137,72 @@ class FonteCadastroBBZ:
                 (m:=re.fullmatch(r'Emitido em \d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2} - Página (\d+) de (\d+)',l.texto()))]
             if len(rodapes) != 1 or tuple(map(int,rodapes[0][1].groups())) != (pi,len(self.paginas)):
                 falha('BBZ_CADASTRO_PAGINACAO_INCOMPLETA')
-            cab = [l for l in linhas if re.match(r'^Condom[ií]nio:',l.texto())]
+            if R['variante'] and any(re.match(r'^(?:Condom[ií]nio:|Bloco\s*:|Total de Unidade|Quantidade de Unidade)',l.texto())
+                                     for l in linhas):
+                falha('BBZ_CADASTRO_ROTULOS_MISTOS')
+            cab = [l for l in linhas if re.match(rf"^{R['identidade']}:",l.texto())]
             if len(cab) != 1:falha('BBZ_CADASTRO_IDENTIDADE_INCOMPLETA')
             l = cab[0]
             # O rótulo pode vir partido em fragmentos ("C" + "NPJ:"); o início é o fragmento a
             # partir do qual o texto da linha começa com CNPJ, ainda na faixa do campo fiscal.
             fiscais = [x for t,x in l.partes if 450 <= x < 600 and t.strip()
                        and re.match(r'^CNPJ(?:\s*:|$)',l.texto(x,600))]
-            if len(fiscais)!=1:falha('BBZ_CADASTRO_IDENTIDADE_INCOMPLETA',l)
-            limite = fiscais[0]
-            m = re.fullmatch(r'Condom[ií]nio:\s*([0-9]+)\s*-\s*(.+)',l.texto(0,limite))
-            fiscal = re.fullmatch(r'CNPJ\s*:\s*(.+)',l.texto(limite,600))
-            if not m or not fiscal:falha('BBZ_CADASTRO_IDENTIDADE_INCOMPLETA',l)
-            doc = Documento(tipo='cnpj',valor=fiscal[1])
-            valido = cnpj_validado(doc)
-            if not valido:falha('BBZ_CADASTRO_CNPJ_CONDOMINIO_INVALIDO',l)
+            if not fiscais and self.digest in self.variantes_sem_cnpj_aceitas:
+                m = re.fullmatch(rf"{R['identidade']}:\s*([0-9]+)\s*-\s*(.+)",l.texto(0,600))
+                if not m or codigo_origem(m[1]) != self.variantes_sem_cnpj_aceitas[self.digest]:
+                    falha('BBZ_CADASTRO_IDENTIDADE_INCOMPLETA',l)
+                valido = None; self.variante_sem_cnpj = True
+            else:
+                if len(fiscais)!=1:falha('BBZ_CADASTRO_IDENTIDADE_INCOMPLETA',l)
+                limite = fiscais[0]
+                m = re.fullmatch(rf"{R['identidade']}:\s*([0-9]+)\s*-\s*(.+)",l.texto(0,limite))
+                fiscal = re.fullmatch(r'CNPJ\s*:\s*(.+)',l.texto(limite,600))
+                if not m or not fiscal:falha('BBZ_CADASTRO_IDENTIDADE_INCOMPLETA',l)
+                doc = Documento(tipo='cnpj',valor=fiscal[1])
+                valido = cnpj_validado(doc)
+                if not valido:falha('BBZ_CADASTRO_CNPJ_CONDOMINIO_INVALIDO',l)
             identidades.add((codigo_origem(m[1]),normalizar_assinatura(m[2]),valido))
             codigos_originais.add(m[1])
             linhas_end = [x for x in linhas if x.y > 730 and x.texto().startswith('Endereço:')]
             if len(linhas_end) != 1:falha('BBZ_CADASTRO_ENDERECO_CABECALHO_INVALIDO',l)
             endereco.add(linhas_end[0].texto()[len('Endereço:'):].strip())
             if pi==1:self.cabecalho_inicial=(l,linhas_end[0])
-            candidatos = [x for x in linhas if x.texto().startswith('Total de Unidade')]
-            if candidatos:
+            candidatos = [x for x in linhas if x.texto().startswith(f"Total de {R['unidade']}")]
+            if candidatos and self.variante_sem_cnpj and len(candidatos) > 1:
+                # Variante aceita com resumo em quadros por tipo ("Total de Unidade" repetido): só na última
+                # página e sem uso na contagem, como o rodapé zerado.
+                if pi != len(self.paginas) or resumo is not None:
+                    falha('BBZ_CADASTRO_RESUMO_AMBIGUO',candidatos[0])
+                resumo_em_quadros = True; self.resumo_linha = candidatos[0]
+            elif candidatos:
                 if pi != len(self.paginas) or len(candidatos) != 1 or resumo is not None:
                     falha('BBZ_CADASTRO_RESUMO_AMBIGUO',candidatos[0])
-                totais = re.fullmatch(r'Total de Unidade\s*([0-9]+)',candidatos[0].texto(0,210))
+                totais = re.fullmatch(rf"Total de {R['unidade']}\s*([0-9]+)",candidatos[0].texto(0,210))
                 if not totais:falha('BBZ_CADASTRO_RESUMO_INVALIDO',candidatos[0])
                 resumo = int(totais[1])
                 self.resumo_linha=candidatos[0]
         if len(identidades) != 1:falha('BBZ_CADASTRO_CONDOMINIO_DIVERGENTE')
         if len(endereco) != 1:falha('BBZ_CADASTRO_ENDERECO_CABECALHO_DIVERGENTE')
-        if resumo is None or not resumo:falha('BBZ_CADASTRO_RESUMO_AUSENTE')
+        if self.variante_sem_cnpj and (resumo == 0 or resumo_em_quadros):
+            resumo = None  # rodapé zerado ou em quadros na variante aceita: contagem não comprovável
+        elif resumo is None or not resumo:falha('BBZ_CADASTRO_RESUMO_AUSENTE')
         codigo,nome,cnpj = next(iter(identidades))
         return dict(codigo=codigo,codigos_originais=tuple(sorted(codigos_originais)),nome=nome,cnpj=cnpj,endereco=next(iter(endereco)),
+                    **({'rotulos':R['variante']} if R['variante'] else {}),
+                    **({'variante_sem_cnpj_aceita':True} if self.variante_sem_cnpj else {}),
                     unidades_resumo=resumo,paginas=len(self.paginas),localizacao_cabecalho={
                         'pagina':1,'linha_identidade':self.cabecalho_inicial[0].numero,
                         'linha_endereco':self.cabecalho_inicial[1].numero,
                         'y_identidade':self.cabecalho_inicial[0].y,'y_endereco':self.cabecalho_inicial[1].y})
 
 
-def identificar(conteudo):
-    return FonteCadastroBBZ(conteudo).identidade
+def identificar(conteudo, variantes_sem_cnpj_aceitas=()):
+    return FonteCadastroBBZ(conteudo, variantes_sem_cnpj_aceitas).identidade
 
 
-def conferir_emissoes(conteudo, *, contexto):
+def conferir_emissoes(conteudo, *, contexto, variantes_sem_cnpj_aceitas=()):
     """Metadados adicionais opt-in, sem mudar os canônicos históricos do leitor."""
-    fonte = FonteCadastroBBZ(conteudo)
+    fonte = FonteCadastroBBZ(conteudo, variantes_sem_cnpj_aceitas)
     evidencias = []
     for pagina in fonte.paginas:
         rodape = next(l for l in pagina if l.y < 45 and l.texto().startswith('Emitido em '))
@@ -194,6 +231,8 @@ def _telefone(texto):
             return (), False
         digitos = re.sub(r'\D','',parte)
         if len(digitos) in (12,13) and digitos.startswith('55'):digitos=digitos[2:]
+        # Discagem internacional com zero ("0551199999 9999", Vivaz Estação Vila Prudente 2): só 055 + 11 dígitos.
+        elif len(digitos)==14 and digitos.startswith('055'):digitos=digitos[3:]
         if len(digitos) in (8,9):numeros.append(Telefone(ddd='',numero=digitos))
         elif len(digitos) in (10,11)and not digitos.startswith('0'):
             numeros.append(Telefone(ddd=digitos[:2],numero=digitos[2:]))
@@ -204,8 +243,18 @@ def _telefone(texto):
 class LeitorCadastroBBZ:
     formato_id = FORMATO
 
+    def __init__(self, blocos_fora_do_resumo=(), contagem_divergente_aceita=(), variantes_sem_cnpj_aceitas=()):
+        self.variantes_sem_cnpj_aceitas = tuple(variantes_sem_cnpj_aceitas)
+        # Blocos declarados no perfil cujas fichas o rodapé não conta (ex.: unidade de outro setor
+        # do empreendimento). Saem do lote com ressalva; a contagem das demais continua exata.
+        self.blocos_fora_do_resumo = frozenset(blocos_fora_do_resumo)
+        # Exceção aprovada pelo responsável para UM arquivo (sha256) cujo rodapé diverge das fichas lidas:
+        # vale só para o par exato (fichas, resumo) declarado; fica registrada como alerta na auditoria.
+        self.contagem_divergente_aceita = frozenset(
+            (e['sha256'], int(e['fichas']), int(e['resumo'])) for e in contagem_divergente_aceita)
+
     def ler(self, conteudo, *, contexto):
-        fonte = FonteCadastroBBZ(conteudo)
+        fonte = FonteCadastroBBZ(conteudo, self.variantes_sem_cnpj_aceitas)
         if fonte.identidade['codigo'] != codigo_origem(contexto.codigo_condominio):
             falha('BBZ_CADASTRO_IDENTIDADE_DIVERGENTE')
         def origem(l, inicio=0, fim=600):
@@ -213,25 +262,27 @@ class LeitorCadastroBBZ:
                 leitor_versao=contexto.leitor_versao or FORMATO+'@1',pagina=l.pagina,linha=l.numero,
                 identificador=f'p{l.pagina}_l{l.numero}_x{int(inicio)}_{int(fim)}')
         fichas = {}; atual = None; secao = ''; papel = 'geral'; cabecalhos = 0; continuidades = 0; em_resumo=False
+        R = fonte.rotulos
+        cabecalho_unidade = (lambda texto: re.match(r'^QUADRA\s*:',texto)) if R['variante'] else (lambda texto: texto.startswith('Bloco'))
         for pi, linhas in enumerate(fonte.paginas,1):
             primeiro = True
             for l in linhas:
                 texto = l.texto(); norm = normalizar_assinatura(texto)
-                if (l.y < 45 and texto.startswith('Emitido em ')) or l.y > 750 or re.match(r'^Condom[ií]nio:',texto):
+                if (l.y < 45 and texto.startswith('Emitido em ')) or l.y > 750 or re.match(rf"^{R['identidade']}:",texto):
                     continue
                 if l.y > 730 and texto.startswith('Endereço:'):continue
-                if texto.startswith('Quantidade de Unidade por tipo'):
+                if texto.startswith(f"Quantidade de {R['unidade']} por tipo"):
                     em_resumo=True;continue
                 if em_resumo:
-                    if texto.startswith('Bloco'):falha('BBZ_CADASTRO_CONTEUDO_APOS_RESUMO',l)
+                    if cabecalho_unidade(texto):falha('BBZ_CADASTRO_CONTEUDO_APOS_RESUMO',l)
                     continue
-                if texto.startswith('Bloco'):
-                    pos_unidade=[x for t,x in l.partes if re.match(r'^Unidade(?:\s*:|$)',t.strip()) and 140<=x<=180]
+                if cabecalho_unidade(texto):
+                    pos_unidade=[x for t,x in l.partes if re.match(rf"^{R['unidade']}(?:\s*:|$)",t.strip()) and 140<=x<=180]
                     pos_cliente=[x for t,x in l.partes if re.match(r'^Código do cliente(?:\s*:|$)',t.strip()) and 450<=x<=510]
                     if len(pos_unidade)!=1 or len(pos_cliente)!=1:falha('BBZ_CADASTRO_CABECALHO_UNIDADE_INVALIDO',l)
                     x_unidade,x_cliente=pos_unidade[0],pos_cliente[0]
-                    bloco = re.fullmatch(r'Bloco\s*:\s*(\S+)',l.texto(0,x_unidade))
-                    unidade = re.fullmatch(r'Unidade\s*:\s*(\S+)\s+-\s+(.+)',l.texto(x_unidade,x_cliente))
+                    bloco = re.fullmatch(rf"{R['bloco']}\s*:\s*(\S+)",l.texto(0,x_unidade))
+                    unidade = re.fullmatch(rf"{R['unidade']}\s*:\s*(\S+)\s+-\s+(.+)",l.texto(x_unidade,x_cliente))
                     cliente = re.fullmatch(r'Código do cliente\s*:\s*(\S+)',l.texto(x_cliente,600))
                     if not all((bloco,unidade,cliente)):falha('BBZ_CADASTRO_CABECALHO_UNIDADE_INVALIDO',l)
                     chave = chave_unidade(bloco[1],unidade[1]);cabecalhos += 1
@@ -305,9 +356,26 @@ class LeitorCadastroBBZ:
                             telefones,valido=_telefone(m[2])
                             if not valido:atual['alertas'].append('TELEFONE_NAO_SEGMENTADO')
                             for telefone in telefones:dados['tels'].append((telefone,origem(l,inicio,fim)))
-        if len(fichas)!=fonte.identidade['unidades_resumo']:
-            falha('BBZ_CADASTRO_CONTAGEM_UNIDADES_DIVERGENTE')
-        unidades=[];pessoas=[];ressalvas=[]
+        fora_do_resumo={k:f for k,f in fichas.items() if f['bloco'] in self.blocos_fora_do_resumo}
+        fichas={k:f for k,f in fichas.items() if k not in fora_do_resumo}
+        contagem_aceita=None
+        if fonte.identidade['unidades_resumo'] is None:
+            pass  # variante sem CNPJ aceita: sem contagem comprovável (alerta registrado abaixo)
+        elif len(fichas)!=fonte.identidade['unidades_resumo']:
+            contagem_aceita=(fonte.digest,len(fichas),fonte.identidade['unidades_resumo'])
+            if contagem_aceita not in self.contagem_divergente_aceita:
+                falha('BBZ_CADASTRO_CONTAGEM_UNIDADES_DIVERGENTE')
+        unidades=[];pessoas=[]
+        ressalvas=[RessalvaLeitura(codigo='BBZ_CADASTRO_CONTAGEM_DIVERGENTE_ACEITA',gravidade='alerta',
+            origens=(next(iter(fichas.values()))['cabecalhos'][0],),valores_originais=(json.dumps(
+                {'fichas':contagem_aceita[1],'resumo':contagem_aceita[2],'sha256':contagem_aceita[0]}),))]if contagem_aceita else []
+        if fonte.variante_sem_cnpj:
+            ressalvas.append(RessalvaLeitura(codigo='BBZ_CADASTRO_VARIANTE_SEM_CNPJ_ACEITA',gravidade='alerta',
+                origens=(next(iter(fichas.values()))['cabecalhos'][0],),valores_originais=(json.dumps(
+                    {'fichas':len(fichas),'resumo_impresso':0,'sha256':fonte.digest}),)))
+        ressalvas+=[RessalvaLeitura(codigo='BBZ_CADASTRO_FICHA_FORA_DO_RESUMO_DESCARTADA',gravidade='informativo',
+            origens=tuple(f['cabecalhos']),valores_originais=(json.dumps({'bloco':f['bloco'],'unidade':f['unidade']}),))
+            for f in fora_do_resumo.values()]
         for chave,f in fichas.items():
             uid=id_estavel('uni_real',contexto.condominio_id,chave);o=f['cabecalhos'][0]
             u=Unidade(id=uid,administradora_id=contexto.administradora_id,condominio_id=contexto.condominio_id,

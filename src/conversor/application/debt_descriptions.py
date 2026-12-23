@@ -130,10 +130,22 @@ POLITICA_BBZ_CONDOMINIO_V16 = PoliticaDescricoes(id=POLITICA_BBZ_CONDOMINIO.id, 
         _acessorio('consumo_area_comum', r'CONSUMO (?:GAS PISCINA|GAS -AREA COMUM|AGUA AREA COMUM)'),
         _acessorio('lavagem_fachada', r'LAVAGEM DA FACHADA [0-9]{2}/[0-9]{2}'),
         _acessorio('energia_area_comum', r'ENEL (?:AREEA COMUM|PRIV\. A\.COM) ' + PERIODO),))
+# Vivaz Estação Vila Prudente 2 (BBZ 0684, VERTI): o principal "CONDOMINIO SETEMBRO/2026" já define a
+# competência (regra 1.0.0). Acessórios recorrentes da fonte só descrevem a composição; fundos, consumos,
+# segurança e IPTU não definem competência. Históricos raros (salão de festas) seguem não reconhecidos.
+POLITICA_BBZ_CONDOMINIO_V17 = PoliticaDescricoes(id=POLITICA_BBZ_CONDOMINIO.id, versao='1.7.0',
+    namespace_formato=POLITICA_BBZ.namespace_formato, regras=POLITICA_BBZ_CONDOMINIO_V16.regras + (
+        _acessorio('fundo_reserva_abreviado', r'F\. RESERVA ' + PERIODO),
+        _acessorio('fundo_melhorias_abreviado', r'F\. MELHORIAS ' + PERIODO),
+        _acessorio('agua_periodo', r'AGUA(?: ' + PERIODO + r')?'),
+        _acessorio('energia_periodo', r'ENERGIA ' + PERIODO),
+        _acessorio('gas_duplo_periodo', r'GAS [0-9]{2} E ' + PERIODO),
+        _acessorio('sistema_seguranca_parcelado', r'SISTEMA DE SEGURANCA [0-9]{2}/[0-9]{2}'),
+        _acessorio('iptu_parcelado', r'IPTU [0-9]{4} [0-9]{2}/[0-9]{2}'),))
 POLITICAS_BBZ = {p.id+'@'+p.versao:p for p in (POLITICA_BBZ,POLITICA_BBZ_CONDOMINIO,POLITICA_BBZ_CONDOMINIO_V11,
                                                POLITICA_BBZ_CONDOMINIO_V12,POLITICA_BBZ_CONDOMINIO_V13,
                                                POLITICA_BBZ_CONDOMINIO_V14,POLITICA_BBZ_CONDOMINIO_V15,
-                                               POLITICA_BBZ_CONDOMINIO_V16)}
+                                               POLITICA_BBZ_CONDOMINIO_V16,POLITICA_BBZ_CONDOMINIO_V17)}
 
 
 def normalizar_historico(texto):

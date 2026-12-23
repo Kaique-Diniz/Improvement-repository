@@ -21,14 +21,14 @@ def recibo(codigo=900001,dias=31,componentes=None):
         'componentes':componentes if componentes is not None else [(1,'DESPESA FICTICIA','100.10'),(2,'MEMORIA FICTICIA',None)]}
 
 
-def financeiro(grupos=None,mutar=None):
+def financeiro(grupos=None,mutar=None,referencia='10888 - VERO ENCANTO'):
     grupos = grupos if grupos is not None else [('A00004',NOME,[recibo()])]
     b=Workbook();s=b.active;s.title='Planilha1'
     b.properties.created=b.properties.modified=datetime(2000,1,1)
     s.append(['Cota']);s.append(['* PDF * Email * XLS']);total=[Decimal(0)]*4
     for unit,name,receipts in grupos:
         s.append(['Empresa',EMPRESA])
-        s.append(['Referência','10888 - VERO ENCANTO'])
+        s.append(['Referência',referencia])
         s.append(['Unidade',unit+' - '+name]);s.append(['Multicontas','NÃO'])
         for r in receipts:
             original=sum(Decimal(v)for _,_,v in r['componentes']if v is not None)

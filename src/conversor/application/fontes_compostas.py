@@ -11,6 +11,7 @@ from conversor.domain.canonical import LoteCanonico, RessalvaLeitura
 from conversor.readers.text_support import ErroLeitura
 
 from .bbz_cadastro import POLITICA, cruzar_cadastro_bbz
+from .cadastro import cruzar_cadastro
 
 
 def unir_lotes(lotes):
@@ -74,3 +75,29 @@ def cruzar_cadastros_bbz_compostos(lote, segmentos, *, endereco_configurado=None
         'divergencias_endereco_configurado': sorted({k for f in fontes for k in f.get('divergencias_endereco_configurado', ())}),
         'fontes_compostas': fontes,
         'limite': principal['limite'] + ' Fonte composta: cada cadastro só é cruzado com o seu próprio código.'}
+
+
+def cruzar_cadastros_compostos(lote, segmentos):
+    """Cadastro genérico por segmento (ex.: Superlógica, um relatório por torre).
+
+    Cada cadastro só é cruzado com as unidades financeiras do mesmo código; segmento sem
+    cadastro mantém o titular do relatório financeiro e registra a ausência.
+    """
+    pessoas = {p.unidade_id: p for p in lote.pessoas}
+    ressalvas = list(lote.ressalvas)
+    for segmento in segmentos:
+        parcial = sublote(lote, segmento['unidade_ids'])
+        if segmento['cadastro'] is None:
+            ressalvas.extend(RessalvaLeitura(codigo='CADASTRO_COMPLEMENTAR_AUSENTE', registro_id=u.id, origens=(u.origem,))
+                             for u in parcial.unidades)
+            continue
+        saida = cruzar_cadastro(parcial, segmento['cadastro'])
+        pessoas.update({p.unidade_id: p for p in saida.pessoas})
+        ressalvas.extend(saida.ressalvas)
+    return LoteCanonico(unidades=lote.unidades, boletos=lote.boletos,
+                        pessoas=tuple(pessoas[u.id] for u in lote.unidades), ressalvas=tuple(ressalvas))
+
+
+def segmentos_ausentes(perfil, codigos_recebidos):
+    """Segmentos declarados no perfil sem relatório nesta conversão (na ordem do perfil)."""
+    return [s for s in perfil['fontes_compostas']['segmentos'] if s['codigo_origem'] not in set(codigos_recebidos)]

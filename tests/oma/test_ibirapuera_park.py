@@ -114,3 +114,9 @@ def test_conversao_prazo_30_codigos_por_bloco_e_associacao(tmp_path):
     assert (r['NM_CEDENTE_CEDENTE'], r['PRODUTO_CEDENTE']) == ('VERTI ADMINISTRAÇÃO LTDA', 'CONDOMINIO IBIRAPUERA PARK - STUDIOS')
     assert (r['NOME'], r['CPF']) == (NOME, CPF)
     assert resultado['cadastro_' + PERFIL]['associacoes_retidas'] == 0
+
+
+def test_homologacao_diagnostica_registrada():
+    from conversor.web.service import PERFIS as _PERFIS
+    h = _PERFIS['ibirapuera_park_studios']['homologacao_diagnostico']
+    assert (h['estado'], h['data'], h['importacao_easycollector']) == ('HOMOLOGADO_PELO_RESPONSAVEL', '2026-12-21', 'NAO_EXECUTADA')
